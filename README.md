@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
+[Upper bound](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) · [Fourier coefficients](half-circle/half-circle.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -46,6 +46,8 @@ The [Rankin paper](rankin-constants/manuscript.md) gives a polylogarithmic bound
 
 The [cubic Balog–Szemerédi–Gowers bound](cubic-bsg/cubic-bsg.pdf) finds a single subset of size at least $(1-\varepsilon)m/\sqrt K$ whose sum and difference sets each have size at most $O_\varepsilon(K^3)$ times the subset size, given energy at least $m^3/K$. It addresses the cubic case raised by [Reiher and Schoen](https://arxiv.org/pdf/2308.10245#page=2). For every fixed length $k$, a progression-free set $A$ of density $\alpha$ and size comparable to $r_k(N)$ therefore has normalized energy $E(A)/|A|^3\le\alpha^{1/3-o(1)}$ as $\alpha\to0$. The paper also treats every subset of $A$.
 
+The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normalized Fourier coefficients of modulus at least $2/\pi$ for these near-maximal sets. Writing $g=\log(1/\alpha)$, the bound is $O_{k,c}((1+g)^4/\log^2(2+g))$ when $|A|\ge c\,r_k(N)$. The [logarithmic mixing paper](logarithmic-mixing/manuscript.md) gives a polynomial of unspecified degree at every fixed positive threshold.
+
 ## Papers and supporting material
 
 | Paper | Main contribution | Supporting files |
@@ -56,6 +58,7 @@ The [cubic Balog–Szemerédi–Gowers bound](cubic-bsg/cubic-bsg.pdf) finds a s
 | [A two-thirds alphabet](five-terms/five-terms.pdf) | A weighted circle lemma and the five-term lower bound | [Source, Lean and finite tests](five-terms/) |
 | [Periodic components](periodic-lifts/periodic-lifts.pdf) | Explicit lower-bound coefficients at lengths 5–16 and a general lifting criterion | [Source and four exact checks](periodic-lifts/) |
 | [Constants in Rankin’s construction](rankin-constants/manuscript.md) | Dependence on progression length | [Reading guide](rankin-constants/) |
+| [Fourier coefficients at the half-circle threshold](half-circle/half-circle.pdf) | Explicit fourth power with a logarithmic saving and restrictions on short signed relations | [Source and Lean tree estimate](half-circle/) |
 | [Logarithmic Fourier mixing](logarithmic-mixing/manuscript.md) | Fourier moment estimates for near-extremal sets at every fixed length | [Scope](logarithmic-mixing/) |
 | [A cubic bound in BSG](cubic-bsg/cubic-bsg.pdf) | Simultaneous sum and difference bounds and an energy estimate for all lengths | [Source and Lean entropy deductions](cubic-bsg/) |
 | [Weighted rectangles](weighted-rectangles/manuscript.md) | Earlier estimates using weighted rectangles | [Six Lean deductions](weighted-rectangles/) |

@@ -1,0 +1,530 @@
+% Compile three times with pdfLaTeX. All references are included below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Fourier coefficients at the half-circle threshold for large progression-free sets},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={Fourier spectrum, sumsets, arithmetic progressions}]{hyperref}
+\urlstyle{same}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\stephead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{Fourier coefficients at the half-circle threshold}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{\mathbb T}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Fourier coefficients at the half-circle\\[3pt]
+      threshold for large progression-free sets\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+Let \(A\subseteq[1,N]\) have size comparable to the largest possible
+size of a set avoiding nonconstant \(k\)-term arithmetic progressions,
+where \(k\ge3\) is fixed. Allow even a bounded number of progressions
+through each point of \(A\). Put \(g=\log(N/|A|)\) and embed \(A\) in
+a prime cyclic group of order between \(4N\) and \(8N\).
+We bound the number of Fourier coefficients of the uniform probability
+on \(A\) of modulus at least \(2/\pi\) by
+\(O((1+g)^4/\log^2(2+g))\). The same bound holds for families whose
+average modulus approaches the threshold from slightly below.
+An endpoint sum with a bounded density gives an approximation by
+principal square roots. Translations across the cuts of these square
+roots rule out large disjoint collections of short signed relations.
+\end{abstract}
+
+\section{Statement and context}
+
+Write \([N]=\{1,\ldots,N\}\). Let \(r_k(N)\) be the largest size of a
+subset of \([N]\) containing no arithmetic progression of length \(k\)
+and positive common difference. For a probability law \(\mu\) on
+\(\F_P=\mathbb Z/P\mathbb Z\), put
+\[
+  e(u)=\exp(2\pi i u),\qquad
+  \widehat\mu(\gamma)=\sum_{x\in\F_P}\mu(x)e(\gamma x/P).
+\]
+All logarithms are natural. The threshold \(b_*=2/\pi\) is the modulus
+of the first Fourier coefficient of uniform probability on a semicircle.
+It also appears as the mean of \(|\cos(\pi u)|\) on \(\T=\mathbb R/\mathbb Z\).
+
+\begin{theorem}\label{thm:main}
+Fix \(k\ge3\), \(c>0\) and \(\Delta\ge0\). Suppose \(A\subseteq[N]\)
+has size \(M\ge c\,r_k(N)\), and every element belongs to at most
+\(\Delta\) nonconstant \(k\)-term progressions in \(A\).
+Take a prime \(4N<P\le8N\) and let \(\mu\) be uniform on \(A\) in
+\(\F_P\). Write \(g=\log(N/M)\).
+There exist \(C,\eta>0\), depending only on \(k,c,\Delta\), such
+that for any \(d\ge1\) distinct frequencies \(\gamma_1,\ldots,\gamma_d\),
+\begin{equation}\label{eq:main}
+ \frac1d\sum_{i=1}^d|\widehat\mu(\gamma_i)|
+   \ge \frac2\pi-\eta\frac{\log(2+g)}{(1+g)^2}
+ \quad\Longrightarrow\quad
+ d\le C\,\frac{(1+g)^4}{\log^2(2+g)} .
+\end{equation}
+\end{theorem}
+
+In particular this bounds the entire set of coefficients of modulus
+at least \(2/\pi\). Parseval alone gives \(O(e^g)\). For general sets
+Chang's theorem, as stated in Green~\cite[Theorem~1]{green}, controls
+the size of a set of generators with coefficients in \(\{-1,0,1\}\).
+For sets as in Theorem~\ref{thm:main}, the logarithmic mixing
+estimate of~\cite[eq.~(2)]{mix} gives a polynomial bound in \(1+g\)
+at every fixed positive threshold, with an unspecified exponent.
+Here the power and logarithmic saving are explicit at the semicircle
+threshold. We also obtain a restriction on short signed relations.
+The question of an asymptotic equivalent for \(r_k(N)\) in
+Erd\H{o}s problem~142~\cite{erdos} remains open.
+
+\section{A criterion in terms of sumsets}
+
+We prove a statement for general probability measures. Assume that
+for fixed \(a>0\) and \(1\le\beta<2\),
+\begin{equation}\label{eq:expansion}
+    |E+E|\ge aP\,\mu(E)^\beta \qquad(E\subseteq\F_P).
+\end{equation}
+Write \(L=\log(P\max_x\mu(x))\). Given \(d\) distinct frequencies,
+denote their average Fourier modulus by \(b\).
+A signed relation on a set of sites \(J\) means
+\(\sum_{i\in J}\epsilon_i\gamma_i=0\) in \(\F_P\), with
+\(J\ne\varnothing\) and \(\epsilon_i\in\{-1,1\}\).
+Its length is \(|J|\).
+
+\begin{theorem}\label{thm:criterion}
+Suppose \eqref{eq:expansion} holds. Then \(b\le b_*+O(d^{-1/2})\).
+There exist constants \(C_*,\eta_*>0\) with the following property.
+For an integer \(s\ge2\) assume
+\begin{equation}\label{eq:s}
+ \log P\ge C_*s\log(2s),\qquad d\ge C_*s^4\log^2(2s),
+ \qquad b\ge b_*-\frac{\eta_*}{s^2\log(2s)} .
+\end{equation}
+There is a subfamily of \(\gg d/s^2\) frequencies with individual
+Fourier modulus at least \(1/2\) and no signed relation of length
+at most \(2s\). Moreover
+\begin{equation}\label{eq:d}
+                          d\ll s^3\exp(L/s).
+\end{equation}
+All constants depend at most on \(a,\beta\).
+\end{theorem}
+
+\subsection{A sumset estimate for the application}
+We give the compression argument to specify the dependence needed
+in \eqref{eq:expansion}. It also occurs in the energy estimate
+of~\cite{cubic}. Abbreviate \(r_k(n)\) to \(r(n)\).
+We use Behrend's bound~\cite{behrend}
+\begin{equation}\label{eq:behrend}
+             r(n)\ge r_3(n)\ge n\exp(-O(\sqrt{\log(2n)})).
+\end{equation}
+For completeness, for large \(n\) take
+\(t=\lceil\sqrt{\log n}\rceil\) and
+\(m=\lfloor n^{1/t}/2\rfloor\). Represent the vectors in
+\(\{0,\ldots,m-1\}^t\) as integers in base \(2m\), then translate by
+one. A single squared norm occurs at least \(m^t/(1+tm^2)\) times.
+A three-term progression would give one in each digit since pair
+sums have no carries. Strict convexity of the squared norm forces
+all terms equal. This gives \eqref{eq:behrend}.
+
+Let \(E\subseteq\F_P\) have \(\lambda=\mu(E)>0\) with \(\mu\) as in
+Theorem~\ref{thm:main}. Greedily color \(A\cap E\) with
+\(1+\lfloor\Delta\rfloor\) colors, avoiding monochromatic progressions.
+At each vertex at most \(\lfloor\Delta\rfloor\) colors are forbidden.
+Take a color class \(B\) of size \(m_B\ge\lambda M/(1+\lfloor\Delta\rfloor)\).
+Choose an integer \(H\) with
+\[
+ r(H)\ge\frac{8(1+\lfloor\Delta\rfloor)}{\lambda c},
+ \qquad H\ll_{c,\Delta}\lambda^{-3/2}.
+\]
+This follows from \eqref{eq:behrend}, for instance using
+\(r(H)\gg H^{2/3}\). Put \(l=\lfloor N/(2H)\rfloor\).
+If \(l\le1\), then \(P\lambda^{3/2}=O_{c,\Delta}(1)\), which suffices.
+Otherwise \(r(l)r(H)\le r(N)\) by using a product of two free sets
+with spacing \(2l\). A zero second difference forces the low digits
+to have zero second difference by reduction modulo \(2l\), and
+then the same holds for the high digits. Thus \(m_B\ge8r(l)\).
+
+Suppose \(|B+B|<l/100\). Choose a uniform nonzero \(z\in\F_P\).
+Delete \(y\in B\) if
+\[
+         z(u-2y)=jl\pmod P
+        \quad\text{for some }u\in B+B,\quad 0<|j|<2P/l .
+\]
+For \(u=2y\) this cannot occur since \(l\ge2\) and \(P\) is prime.
+For each other \(u\) its probability is at most \(8/l\).
+Fix a multiplier retaining at least \(3m_B/4\) points.
+
+Send \(x\) to the integer representative of \(zx\) in \([0,P-1]\),
+then reduce it modulo \(l\). For any three retained points mapping
+to a progression modulo \(l\), their representatives before the
+last reduction have second difference \(jl\) with \(|j|<2P/l\).
+The deletion rule at the middle point forces \(j=0\). Hence the
+original points satisfy the progression relation in \(\F_P\), and
+also over the integers since \(P>4N\). No three distinct points
+can share an image, by applying the same conclusion in two different
+orders. Taking one point per image now gives at least \(3m_B/8>r(l)\)
+distinct residues whose representatives contain no nonconstant
+\(k\)-term progression, since any such progression lifts in consecutive
+triples to one in \(B\). This contradiction proves
+\[
+   |E+E|\ge |B+B|\ge l/100\gg_{c,\Delta}P\lambda^{3/2}.
+\]
+Thus \eqref{eq:expansion} holds with \(\beta=3/2\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:criterion}]
+We have \(L=g+O(1)\). For bounded \(g\) use Parseval and take
+\(\eta\) small enough that the hypothesis gives \(b\ge1/2\).
+For large \(g\) set \(s=\lceil4(1+g)/\log(2+g)\rceil\). By
+\eqref{eq:behrend}, \(g\ll_c1+\sqrt{\log P}\),
+so the first condition of \eqref{eq:s} holds eventually. For small
+enough \(\eta\) the last condition follows from \eqref{eq:main}'s
+hypothesis. If \(d\ge C_*s^4\log^2(2s)\), then \eqref{eq:d} would
+give \(s\log^2(2s)\ll (2+g)^{1/4}\), impossible for large \(g\).
+The opposite inequality for \(d\) gives the claimed bound.
+\end{proof}
+
+\section{Approximating phases by square roots}
+
+From now on assume \eqref{eq:expansion}. We use normalized counting
+measure on \(\F_P\) and normalized Lebesgue measure on \(\T\) unless
+another law is indicated. Choose \(\theta_i\in\T\) so that
+\[
+ L_i(x)=e(\gamma_i x/P-\theta_i),\qquad
+ \E_\mu L_i=|\widehat\mu(\gamma_i)|,\qquad
+ p(x)=d^{-1}\sum_i\Re L_i(x).
+\]
+For \(z\in\T\) let \([z]\in[-1/2,1/2)\) be its centered representative.
+Define
+\[
+ R(z)=e([z]/2),\qquad B(z)=\Re R(z)=|\cos(\pi z)|,\qquad
+ z_i(y)=\gamma_i y/P-2\theta_i .
+\]
+For a pair \(x,x'\) with sum \(y\), the product
+\(L_i(x)L_i(x')=R(z_i(y))^2\). Dividing each factor by the root
+gives conjugate unit numbers. Therefore
+\begin{equation}\label{eq:root}
+ \frac{\Re L_i(x)+\Re L_i(x')}{2}
+  =B(z_i(y))\left(1-\tfrac12|L_i(x)-R(z_i(y))|^2\right).
+\end{equation}
+
+\stephead{Upper tail}
+The function \(B\) has mean \(b_*\) and Fourier coefficients
+\(O(j^{-2})\) for \(j\ne0\), by two integrations by parts on its
+smooth interval.
+For \(P\nmid j\), the characters with frequencies
+\(j\gamma_i\) are orthogonal. The other nonzero harmonics have
+total absolute coefficient \(O(P^{-2})\). The triangle inequality
+over harmonics thus gives, with \(\Phi(y)=d^{-1}\sum_i B(z_i(y))\),
+\begin{equation}\label{eq:haar}
+                       \|\Phi-b_*\|_2\ll d^{-1/2}.
+\end{equation}
+For \(E_u=\{x:p(x)>b_*+u\}\), \(u>0\), equation~\eqref{eq:root}
+shows that \(\Phi>b_*+u\) on \(E_u+E_u\). Thus
+\[
+          a\mu(E_u)^\beta\le |E_u+E_u|/P\ll 1/(du^2).
+\]
+Since \(2/\beta>1\), integration, splitting at \(u=d^{-1/2}\),
+gives \(\E_\mu(p-b_*)_+\ll d^{-1/2}\). This proves the first
+assertion of Theorem~\ref{thm:criterion} since \(\E_\mu p=b\).
+
+\stephead{A common pair}
+Set \(\delta=(b_*-b)_++d^{-1/2}\). Then
+\(\E_\mu(b_*-p)_+\ll\delta\). For a suitable constant \(C_1\), the
+set \(D=\{x:p(x)\ge b_*-C_1\delta\}\) has \(\mu\)-mass at least
+\(1/2\). Take \(Y\) uniform on \(D+D\) and for each \(Y\) pick any
+representation \(Y=X+X'\) with both endpoints in \(D\).
+By \eqref{eq:expansion},
+\begin{equation}\label{eq:cap}
+              \max_y\Pr(Y=y)\le C_0/P,\qquad C_0=2^\beta/a.
+\end{equation}
+In particular \(\E\Phi(Y)\le b_*+O(d^{-1/2})\) by \eqref{eq:haar}.
+Averaging \eqref{eq:root} gives
+\[
+     d^{-1}\sum_i \E\!\left[B(z_i(Y))|L_i(X)-R(z_i(Y))|^2\right]
+                \ll\delta .
+\]
+Assume now \eqref{eq:s}, taking \(C_*\) large and \(\eta_*\) small.
+As \(b\ge0.6\), at least \(d/5\) coefficients have modulus at least
+\(1/2\). By Markov's inequality there is a list \(I\) of at least
+\(d/10\) nonzero frequencies of modulus at least \(1/2\) for which
+\begin{equation}\label{eq:quad}
+        \E[B(z_i(Y))|L_i(X)-R(z_i(Y))|^2]\ll\delta\qquad(i\in I).
+\end{equation}
+Here and below a modulus condition on a frequency refers to the
+modulus of its Fourier coefficient.
+
+\stephead{Near the cut}
+Fix a small \(\xi>0\), to be specified in terms of \(C_0\) only.
+For \(i\in I\), primality and \eqref{eq:cap} give
+\(\Pr(B(z_i(Y))\le r)\ll r+P^{-1}\) for \(0<r\le1\), by the length
+of the corresponding arc. Use the trivial bound two on the error
+below \(1/(Ks)\), where \(K\ge1\) is fixed and \(Ks\le P\).
+Above this cutoff the expected truncated reciprocal of \(B\) is
+\(O(\log(2Ks))\), by dyadic summation. Cauchy's inequality with
+\eqref{eq:quad} yields
+\[
+  \E|L_i(X)-R(z_i(Y))|
+  \ll (Ks)^{-1}+P^{-1}+\sqrt{\delta\log(2Ks)}.
+\]
+By \eqref{eq:s}, \(\delta\le(\eta_*+C_*^{-1/2})/(s^2\log(2s))\).
+First taking \(K\) large and then making \(\eta_*\) small and
+\(C_*\) large ensures that the error is at most \(\xi/(2s)\).
+
+\section{An invariant distribution on the torus}
+
+For \(n=\lceil C_2s\rceil\), let the \(U_i\) be independent angles
+independent of \(Y\), each with density \(F_n^2/\int F_n^2\), where
+\[
+                F_n(u)=\frac1n\left|\sum_{j=0}^{n-1}e(ju)\right|^2 .
+\]
+The density has Fourier support in \((-2n,2n)\) and
+\(\E|[U_i]|\ll 1/n\). Indeed \(\int F_n^2\asymp n\) by its triangular
+coefficients, and \(F_n(u)\ll\min(n,1/(n[u]^2))\). Integrate the
+squared bound on either side of \(1/n\) in absolute value.
+Put \(Z_i=z_i(Y)+U_i\). Given the smoothing angle, the probability
+that this addition crosses the cut at \(1/2\) is
+\(O(|[U_i]|+P^{-1})\) by \eqref{eq:cap}. Otherwise the root changes
+by at most \(\pi|[U_i]|\). Taking \(C_2\) sufficiently large in terms
+of \(\xi,C_0\), and increasing \(C_*\) if necessary, gives
+\begin{equation}\label{eq:precise}
+                   \E|L_i(X)-R(Z_i)|\le\xi/s\qquad(i\in I).
+\end{equation}
+
+Let \(\rho\) be the reference law obtained by replacing \(Y\) in
+this construction by a uniform residue. The actual law is dominated
+by \(C_0\rho\). On any sublist of sites, the reference density has
+Fourier support contained in
+\begin{equation}\label{eq:support}
+  \mathcal K=\{u\in\mathbb Z^{m}:\ \|u\|_\infty<2n,\
+                          u\cdot\gamma=0\bmod P\},
+\end{equation}
+where \(m\) is the sublist length and \(\gamma\) its frequency vector.
+This follows by averaging each character over the uniform residue
+and then over the independent smoothing angles. Choose \(J\subset I\)
+greedily so that no two distinct sites in \(J\) satisfy
+\(u\gamma_i+v\gamma_j=0\bmod P\) with \(0<|u|,|v|<2n\).
+Each selection excludes \(O(n^2)\) choices since \(2n<P\).
+We obtain
+\begin{equation}\label{eq:J}
+            |J|\gg_\xi d/s^2,
+\end{equation}
+and by \eqref{eq:support} the individual coordinates in \(J\)
+are uniform and pairwise independent under \(\rho\).
+
+\begin{lemma}\label{lem:relations}
+For suitable constants in \eqref{eq:s} and \eqref{eq:precise}, there
+are at most a bounded number of pairwise disjoint signed relations
+in \(J\) of length at most \(2s\). The bound depends only on \(C_0\).
+\end{lemma}
+
+\begin{proof}
+Set \(\omega=1/(2C_0)\), \(\tau=\omega/100\), and take an integer
+\(B_0\ge1000/\omega\). Choose an integer \(q\) sufficiently large in
+terms of \(\omega\), as specified below. Suppose there are
+\(R_0=1+B_0+\cdots+B_0^{q-1}\) such disjoint relations. Restrict
+to their union of \(m\le 2sR_0\) sites with signs \(\epsilon_i\).
+Use \(\rho,\mathcal K\) for this restriction.
+
+\stephead{A direction moving every coordinate}
+The law \(\rho\) is invariant under translation by any vector in
+\(V=(\operatorname{span}_{\mathbb R}\mathcal K)^\perp\) by its Fourier
+support. No coordinate unit vector is in the span. Otherwise choose
+independent rows in \(\mathcal K\) spanning it and solve for that
+unit vector using a nonsingular minor. Multiplying by the determinant
+expresses the resulting multiple of the unit vector as an integer
+combination of the rows.
+The determinant has absolute value between
+one and \((2n\sqrt m)^m<P\), the last inequality by \eqref{eq:s}
+with \(C_*\) large in terms of \(R_0,C_2\). Taking the dot product
+with \(\gamma\) modulo \(P\) forces a frequency to vanish. Thus
+there exists \(v\in V\) with every coordinate nonzero, by avoiding
+a finite union of proper subspaces.
+
+\stephead{Grouping the relations}
+Order the relations by increasing sum of \(|v_i|\) over their sites.
+Combine them into \(q\) consecutive groups \(G_1,\ldots,G_q\), with
+\(B_0^{j-1}\) relations in group \(j\). Write
+\[
+                  a_j=\sum_{i\in G_j}|v_i|.
+\]
+The ordering ensures \(a_{j+1}\ge B_0a_j>0\).
+The combined signed relation on each group is in \(\mathcal K\),
+so \(\sum_{i\in G_j}\epsilon_i v_i=0\) over the reals. Put
+\[
+  f_j(z)=\prod_{i\in G_j}R(z_i)^{\epsilon_i},\qquad
+  c_j=e\Big(-\sum_{i\in G_j}\epsilon_i\theta_i\Big).
+\]
+On the original endpoint phases the corresponding product is
+identically \(c_j\). By \eqref{eq:precise}, under the actual law
+\(\sum_j\E|f_j(Z)-c_j|\le m\xi/s\le2R_0\xi\).
+Choose \(\xi\) so small that this is at most \(1/4\). By Markov's
+inequality and domination,
+\begin{equation}\label{eq:good}
+       \rho(\mathcal G)\ge\omega,\qquad
+       \mathcal G=\{z:\ |f_j(z)-c_j|\le1/2\text{ for every }j\}.
+\end{equation}
+
+\stephead{Random translations}
+Take \(W\) of law \(\rho\) and independent fair bits
+\(b_1,\ldots,b_q\), independent of \(W\).
+Define
+\[
+ v^{(j)}=\frac{\tau v}{a_j},\qquad
+ W^{(j)}=W+\sum_{\ell<j}b_\ell v^{(\ell)},\qquad
+ W'=W+\sum_{\ell=1}^q b_\ell v^{(\ell)}.
+\]
+Conditional on all the bits, each partial translate and \(W'\)
+has law \(\rho\). For \(i\in G_j\), let \(u_i=|v_i^{(j)}|\).
+Then \(\sum_{i\in G_j}u_i=\tau\) and the total magnitude of all
+later motions in this coordinate is at most \(u_i/(B_0-1)\).
+
+Test the segment from \(W_i^{(j)}\) to \(W_i^{(j)}+v_i^{(j)}\) for
+a crossing of \(1/2\) modulo one. Call the coordinate unsafe if
+either endpoint is within \(u_i/(B_0-1)\) of the cut. Let \(D_j\)
+be the event of exactly one crossing and no unsafe coordinate
+in group \(j\). It is determined by \(W\) and the bits strictly
+before \(j\).
+
+On \(D_j\), at most one choice of \(b_j\) permits \(W'\in\mathcal G\),
+regardless of the later choices. Indeed the smooth phase changes
+cancel in the product \(f_j\), since the combined relation annihilates
+\(v\) over the reals. Each crossing changes the sign of one factor
+for either exponent. Later motions cannot reach a cut from either
+endpoint. Hence the values of \(f_j(W')\) for the two choices are
+opposites, which cannot both be within \(1/2\) of \(c_j\).
+
+\stephead{Counting forced choices}
+Fix the whole bit string for the next probability estimate. The
+crossing tests are interval tests in distinct individual coordinates
+of \(W\), each of length \(u_i\). They are pairwise independent.
+Let \(T_j\) be the crossing count in group \(j\), \(T=\sum_jT_j\)
+and \(U\) the total number of unsafe coordinates. Then
+\[
+ \E T=q\tau,\quad \operatorname{Var}(T)\le q\tau,\quad
+ \E\sum_jT_j(T_j-1)\le q\tau^2,\quad
+ \E U\le 4q\tau/(B_0-1).
+\]
+The number \(H\) of events \(D_j\) occurring is at least
+\(T-\sum_j T_j(T_j-1)-U\). Chebyshev's and Markov's inequalities give
+\begin{equation}\label{eq:forced}
+       \Pr(H<q\tau/2)
+       \le\frac{16}{q\tau}+4\tau+\frac{16}{B_0-1}<\omega/2
+\end{equation}
+for \(q\) large enough. This holds also on averaging over the bits.
+
+Now fix \(W\). In the binary tree of prefixes, keep only nodes that
+extend to strings with \(W'\in\mathcal G\). At a node before bit \(j\)
+where \(D_j\) occurs, there is at most one surviving child.
+Starting with unit weight, pass all the weight to that child in
+this case. At other nodes pass half to each surviving child.
+The total never increases, and each surviving leaf receives
+\(2^{-q+H}\). Hence
+\[
+                \E[1_{\mathcal G}(W')\,2^H\mid W]\le1 .
+\]
+Together with \eqref{eq:forced} this gives
+\(\rho(\mathcal G)\le\Pr(H<q\tau/2)+2^{-q\tau/2}<\omega\) for
+large \(q\), contradicting \eqref{eq:good}. We choose \(q\) to meet
+both requirements before fixing \(\xi\), then choose \(K,C_2\)
+and finally \(\eta_*, C_*\). This proves the lemma.
+\end{proof}
+
+\section{A moment on distinct frequencies}
+
+Delete from \(J\) the union of a maximal disjoint collection as in
+Lemma~\ref{lem:relations}. This loses at most \(2sR_0\) sites.
+By \eqref{eq:J} and \eqref{eq:s},
+increasing \(C_*\) if necessary,
+we retain \(m'\gg d/s^2\) sites and \(m'\ge 200s\). Call this
+subfamily \(J'\). It has no signed relation of length at most \(2s\).
+In particular distinct \(s\)-element subsets have distinct sums of
+frequencies, by canceling overlaps.
+
+For \(1\le j\le s\), let \(Q_j(x)\) be the sum of all products
+\(L_{i_1}(x)\cdots L_{i_j}(x)\) over ordered distinct indices in
+\(J'\). Set \(Q_0=1\). By the individual modulus condition and the
+choice of phases, \(\E_\mu\Re Q_1\ge m'/2\), so the event
+\(|Q_1|\ge m'/4\) has probability at least \(1/3\) under \(\mu\).
+On this event we claim
+\begin{equation}\label{eq:newton}
+                   |Q_j|\ge(m'/8)|Q_{j-1}|\qquad (1\le j\le s).
+\end{equation}
+Indeed the logarithmic derivative of
+\(\prod_{i\in J'}(1+uL_i)=\sum_{j=0}^{m'}Q_j u^j/j!\), extending the
+definition to \(m'\), gives
+\[
+ Q_j=\sum_{r=1}^j(-1)^{r-1}\frac{(j-1)!}{(j-r)!}
+                         \Big(\sum_{i\in J'} L_i^r\Big) Q_{j-r}.
+\]
+Assuming \eqref{eq:newton} up through \(j-1\), the terms with
+\(r\ge2\) have total magnitude at most
+\(m'|Q_{j-1}|\sum_{r\ge2}(8s/m')^{r-1}\le(m'/8)|Q_{j-1}|\).
+Subtracting this from the leading term proves the induction.
+
+By orthogonality, \(\E_{\F_P}|Q_s|^2=(s!)^2\binom{m'}s\le s!(m')^s\).
+Thus
+\[
+              \tfrac13(m'/8)^{2s}
+              \le \E_\mu|Q_s|^2\le e^L s! (m')^s .
+\]
+Since \(s!\le s^s\) and \(m'\gg d/s^2\), we obtain \eqref{eq:d}.
+This completes the proof of Theorem~\ref{thm:criterion}.
+
+\stephead{AI assistance}
+The author credits \textbf{GPT-6.3 Astra} (OpenAI) and
+\textbf{Claude Fable 5.2} (Anthropic) as AI research assistants on
+the Erd\H{o}s 142 project. This preprint is offered for expert
+review. The proof has received model-assisted checks and has no
+complete formalization.
+
+\begin{thebibliography}{9}
+\bibitem{behrend} F. A. Behrend,
+\emph{On sets of integers which contain no three terms in arithmetical
+progression}, Proc. Nat. Acad. Sci. U.S.A. \textbf{32} (1946), 331--332,
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+\bibitem{erdos} T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+\bibitem{green} B. Green,
+\href{https://people.maths.ox.ac.uk/greenbj/papers/spectral-structure-sets-of-integers.pdf}{\emph{Spectral structure of sets of integers}}, Theorem~1.
+\bibitem{cubic} Z. J. Lewis,
+\href{https://github.com/ZachL111/erdos-142/blob/14c25b3c7de4b9c3d98b125e8c28b38fe93b23b2/cubic-bsg/main.tex}{\emph{A cubic bound in the Balog--Szemer\'edi--Gowers theorem}},
+research preprint, December 2026.
+\bibitem{mix} Z. J. Lewis,
+\href{https://github.com/ZachL111/erdos-142/blob/14c25b3c7de4b9c3d98b125e8c28b38fe93b23b2/logarithmic-mixing/manuscript.md}{\emph{Logarithmic Fourier mixing from expansion of all subsets}},
+research note, December 2026.
+\end{thebibliography}
+\end{document}

@@ -17,6 +17,7 @@ python3 -B coefficients.py
 sh repeated-smoothing/lean/check.sh
 sh five-terms/check.sh
 sh cubic-bsg/check.sh
+sh half-circle/check.sh
 sh weighted-rectangles/check.sh
 ```
 
@@ -31,6 +32,7 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 | [Signed displacements](signed-tower/) | The exact rational verifier checks 64,007 evaluations and the final logarithm estimate. [Output](signed-tower/verification.txt) | Geometry, control between the test points, induction on depth and transfer |
 | [Two-thirds alphabet](five-terms/) | [Lean](five-terms/check-output.txt) checks the local rational inequality after clearing denominators and the single-row bin estimate. [Finite tests](five-terms/finite-output.txt) check all relevant rows through modulus 120 and three digit examples. | General counting and lifting, quadratic avoidance and asymptotic optimization |
 | [Periodic components](periodic-lifts/) | Four exact programs check affine regions, quadratic masks, quartic labels and the exceptional partition at length fifteen. | General decomposition, passage to the digit map, graph construction, asymptotic optimization |
+| [Fourier coefficients at the half-circle threshold](half-circle/) | [Lean](half-circle/check-output.txt) bounds the weighted count of accepted binary strings, assuming at most one viable branch at each forced choice. | Sumset and Fourier estimates, torus translations, verification of the forced choices, probabilities and moment bounds |
 | [Cubic BSG](cubic-bsg/) | [Lean](cubic-bsg/check-output.txt) verifies the signed entropy comparisons from the stated Shannon properties, conditional independence and marginal equalities, and the scalar deduction of the cubic bound. | Entropy properties, the coupling and scaling arguments, large multiplicities, cross-entropy estimates and the application to progressions |
 | [Weighted rectangles](weighted-rectangles/) | [Lean](weighted-rectangles/check-output.txt) checks six algebraic implications or identities over an abstract ring. | Combinatorial, entropy and probabilistic arguments providing the hypotheses |
 | [Rankin constants](rankin-constants/) and [Fourier mixing](logarithmic-mixing/) | Model-assisted mathematical review of the arguments | The written proofs and their stated external inputs |
@@ -40,7 +42,7 @@ The formal files print axiom reports for selected declarations. The reports cont
 
 ## Rebuild the PDFs
 
-Run the following in each of [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/) and [cubic-bsg](cubic-bsg/) with pdfLaTeX and Latin Modern fonts.
+Run the following in each of [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX and Latin Modern fonts.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
