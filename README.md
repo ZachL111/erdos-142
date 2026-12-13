@@ -47,6 +47,7 @@ The [Rankin paper](rankin-constants/manuscript.md) gives a polylogarithmic bound
 | Paper | Main contribution | Supporting files |
 |---|---|---|
 | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | Three-term upper bound for every exponent below one quarter | [Source and four Lean files](repeated-smoothing/) |
+| [A logarithmic saving](rank-saving/manuscript.md) | A separate sixth-root proof without the iterated logarithm | [Argument and earlier work](rank-saving/) |
 | [Signed displacements](signed-tower/manuscript.md) | Three-term lower bound via a recursive torus construction | [Witness and exact verifier](signed-tower/) |
 | [A two-thirds alphabet](five-terms/five-terms.pdf) | A weighted circle lemma and the five-term lower bound | [Source, Lean and finite tests](five-terms/) |
 | [Periodic components](periodic-lifts/periodic-lifts.pdf) | Explicit lower-bound coefficients at lengths 5–16 and a general lifting criterion | [Source and four exact checks](periodic-lifts/) |

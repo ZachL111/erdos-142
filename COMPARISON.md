@@ -20,6 +20,8 @@ $$
 
 For $\epsilon<1/12$, the power here is strictly greater than $1/6$. This comparison is asymptotic. The manuscript neither reaches the endpoint $1/4$ nor specifies an effective finite crossover. Its almost-periodicity argument in Lemma 5 uses differences of shifts. That distinction matters for the [single-shift issue](https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md#L31-L35) raised in the audit. The comparison takes the cited sixth-root conclusion at face value.
 
+[A logarithmic saving](rank-saving/manuscript.md) gives a separate proof with $(\log N)^{1/6}$ in the exponent. It uses differences of shifts in A3 and weighted localization in A5. The note credits related work in B. C. Kiral’s [withdrawn preprint](https://doi.org/10.5281/zenodo.24643030).
+
 The all-length manuscripts listed in the audit use length-dependent exponents. We make no general comparison with an unspecified exponent. This repository makes no claim of a new upper bound for the interval extremum at lengths four and above.
 
 ## Lower bounds in common units
