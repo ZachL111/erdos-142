@@ -1,0 +1,10 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Circle.lean
+'FiveTerms.shortStep' depends on axioms: [propext, Quot.sound]
+'FiveTerms.longStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveTerms.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveTerms.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveTerms.weightBin' depends on axioms: [propext, Quot.sound]
+
+All selected deductions checked.

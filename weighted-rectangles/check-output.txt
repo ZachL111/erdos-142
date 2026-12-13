@@ -1,0 +1,11 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Rectangle.lean
+'WeightedRectangles.edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedRectangles.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedRectangles.addition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedRectangles.cutoffs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedRectangles.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeightedRectangles.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.

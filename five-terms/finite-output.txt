@@ -1,0 +1,7 @@
+Circle, moduli 3..120: 68130 rows, 25950 failed lifts detected.
+q=15, d=3: 512 words, 23 bins, 0 positive-step progressions checked.
+q=27, d=3: 4096 words, 27 bins, 2610 positive-step progressions checked.
+q=45, d=2: 576 words, 12 bins, 307 positive-step progressions checked.
+Binary coefficient for alphabet 0.60000000 = 5.4195969293
+Binary coefficient for alphabet 0.66666667 = 5.0179607405
+PASS

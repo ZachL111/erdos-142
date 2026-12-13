@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "For a specific result cite the individual manuscript and the commit you consulted."
+title: "Erdős 142: Progression-free sets"
+authors:
+  - family-names: Lewis
+    given-names: Zachary J.
+    email: zachthinksmedia@gmail.com
+repository-code: "https://github.com/ZachL111/erdos-142"
+url: "https://github.com/ZachL111/erdos-142"
+keywords:
+  - additive combinatorics
+  - arithmetic progressions
+  - extremal sets
+  - Erdős problem 142

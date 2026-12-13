@@ -1,0 +1,361 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={A two-thirds alphabet for five-term progression-free sets},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={arithmetic progressions, digit lifts, Rankin construction}]{hyperref}
+\urlstyle{same}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\stephead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{A two-thirds alphabet for five terms}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\renewcommand{\lg}{\log_2}
+\newcommand{\df}{\Delta}
+\newcommand{\innerbox}{\mathcal B}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries A two-thirds alphabet for\\[3pt]
+      five-term progression-free sets\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+We construct sets of integers without five-term arithmetic progressions
+using a real-valued weight on the circle. On a set of measure arbitrarily
+close to \(2/3\), every progression whose doubled residues fail to form
+a real progression has a strictly positive midpoint defect. Fixing a
+narrow interval for the sum of the weights eliminates these failures
+simultaneously in all digits. This reduces the coefficient of
+\((\log_2 N)^{1/3}\) in the binary logarithm of the density loss from
+\(5.4195969\ldots\) in Donahue's construction to \(5.0179607\ldots\).
+\end{abstract}
+
+\section{The bound}
+Write \(r_k(N)\) for the largest size of a subset of
+\([0,N)\cap\Z\) containing no nonconstant \(k\)-term arithmetic
+progression. Translation gives the same quantity on
+\(\{1,\ldots,N\}\). Write \(\lg\) for the logarithm to base two.
+
+\begin{theorem}\label{thm:main}
+Put \(L=\lg N\) and \(a=\lg(3/2)\). For some absolute \(c>0\)
+and all sufficiently large integers \(N\),
+\[
+  r_6(N)\ \ge\ r_5(N)\ \ge\
+     c\,N L^{-1/3}\, 2^{-6(aL)^{1/3}} .
+\]
+\end{theorem}
+
+Rankin's construction \cite{rankin} gives the cube-root power.
+O'Bryant \cite{ob} gives a binary coefficient of \(6\) for five terms.
+See also Hunter \cite[\S5.2]{hunter} for a discussion of adaptations to
+longer progressions. Our immediate starting point is the five-term construction
+of Alexander Stephen Donahue \cite[Theorem~1]{donahue}. He uses a
+binary label on two intervals of total length \(3/5\) and fixes the
+total label count across prefixes. This gives the coefficient
+\(6(\lg(5/3))^{1/3}\).
+
+We retain his prefix and doubling method. The new observation is that
+the \emph{distance to the nearest integer} can detect every failed lift
+on a larger set. A bin of width comparable to the reciprocal of the
+dimension suffices. A second construction, on a torus, removes quadratic
+sequences from the squared norms of the lifted digit vectors. The two
+concentration estimates together give the factor \(L^{-1/3}\).
+The comparison concerns explicit constructions. The asymptotic equivalent
+asked for in Erd\H{o}s problem~142 \cite{erdos} remains open.
+
+\section{A weight on the circle}
+Let \(\T=\R/\Z\) with normalized Haar measure. Use signed representatives
+in \([-1/2,1/2)\), and write \(\{z\}\in[0,1)\) for the fractional part.
+For \(0<\eta<1/3\) put
+\[
+ X_\eta=[-1/3,-\eta]\cup[\eta,1/3),\qquad
+ w(x)=\|x\|_{\T}=|x|,\qquad y(x)=\{2x\}.
+\]
+Here \(|x|\) refers to the signed representative. A circle progression
+has constant consecutive differences modulo one. A real progression
+has constant consecutive differences in \(\R\). Both may be constant.
+
+\begin{lemma}\label{lem:circle}
+For any circle progression \(x_0,\ldots,x_4\) in \(X_\eta\), put
+\[
+  J=w(x_0)+w(x_4)-2w(x_2).
+\]
+Then \(J\ge0\). If \(J<2\eta\), the five values \(y(x_i)\)
+form a real progression.
+\end{lemma}
+
+\begin{proof}
+Reversing the progression preserves both conclusions, so we may take
+its step \(t\) in \([0,1/2]\). Each difference of consecutive signed
+representatives is \(t\) or \(t-1\).
+
+If \(t\le1/3\), the latter is impossible since any such difference is
+strictly greater than \(-2/3\). The representatives themselves form
+a nondecreasing real progression. Thus
+\[
+ J=|x_0|+|x_4|-|x_0+x_4|\ge0.
+\]
+If its endpoints have opposite signs, this equals
+\(2\min(|x_0|,|x_4|)\ge2\eta\). Otherwise all the signs agree and
+\(y(x_i)=2x_i+\mathbf 1_{x_i<0}\) is affine in \(i\).
+
+For \(t>1/3\), both possible differences have magnitude greater than
+\(1/3\). Hence signs alternate. A step from negative to positive has
+difference \(t\) and one from positive to negative has difference
+\(t-1\). The even subsequence has one sign and common difference
+\(2t-1\), so \(J=0\). The consecutive differences of \(y(x_i)\)
+are all \(2t-1\).
+\end{proof}
+
+\stephead{A limitation of this test}
+Suppose a measurable \(X\subset\T\) has measure greater than \(2/3\).
+Some \(u,u+1/3,u+2/3\) all lie in \(X\), by the union bound on the
+three translated complements. Take three rows of length five, each
+of step \(1/3\), starting at these three points. Each column has the
+same multiset of entries, so every sum of a fixed pointwise weight over
+the rows is constant across columns. Yet none of the doubled rows is
+a real progression, since each repeats after three steps and is
+nonconstant. Thus \(2/3\) is the supremum for a criterion that must
+work on \emph{all} arrays with equal column weight sums. This example
+does not impose a bound on arrays of compatible integer prefixes.
+
+\section{Lifting integer progressions}
+Let \(d\) be a large positive integer and \(q\ge d^2\) an odd integer.
+Take \(\eta=1/(10d)\). We work with \(d\) digits in base \(q\),
+including leading zeroes. For \(0\le j<d\) define
+\[
+ x_j(n)=\frac{n\bmod q^{j+1}}{q^{j+1}}\pmod 1,\qquad
+ V_j(n)=\left\lfloor\frac{2n}{q^j}\right\rfloor\bmod q .
+\]
+All integer residues are least nonnegative residues. Let
+\(V(n)=(V_0(n),\ldots,V_{d-1}(n))\).
+
+\begin{lemma}\label{lem:outer}
+There is a set \(A\subset[0,q^d)\cap\Z\) with
+\[
+ |A|\gg q^d(2/3)^d d^{-3/2}
+\]
+such that \(V\) is injective on \(A\) and carries every five-term
+progression in \(A\) to a real vector progression.
+\end{lemma}
+
+\begin{proof}
+Allow a digit \(b\) if \([b/q,(b+1)/q)\) is contained in \(X_\eta\)
+modulo one. Trimming both ends of each of two intervals leaves at least
+\(q(2/3-2\eta)-4\) digits. Hence the set of all words on these digits
+has size at least
+\[
+ q^d(2/3)^d(1-3\eta-6/q)^d\gg q^d(2/3)^d .
+\]
+For any such word \(n=\sum_{j<d} b_jq^j\), each \(x_j(n)\) belongs
+to the cell of \(b_j\), so lies in \(X_\eta\).
+
+Write \(W(n)=\sum_{j<d}w(x_j(n))\). For a uniformly random word
+the \(b_j\) are independent, and
+\[
+ \left|W(n)-\sum_{j<d}w(b_j/q)\right|\le d/q
+\]
+by the triangle inequality for the circle distance. The independent
+sum has variance at most \(d/4\). Chebyshev's inequality places at
+least three quarters of the \(W\)-values in an interval of length
+\(2\sqrt d+2d/q\), counting multiplicities. This interval meets
+\(O(d^{3/2})\) half-open bins \([h\eta,(h+1)\eta)\) with \(h\in\Z\).
+Choose the most populated bin and let \(A\) be its words.
+
+If \(n_0,\ldots,n_4\) is a progression in \(A\), then for each \(j\)
+the values \(x_j(n_i)\) form a circle progression. Their defects
+\(J_j\) from Lemma~\ref{lem:circle} satisfy
+\[
+ 0\le J_j\le\sum_{\ell<d} J_\ell
+   =W(n_0)+W(n_4)-2W(n_2)<2\eta .
+\]
+Consequently \(R_{j+1}(n_i)=q^{j+1}y(x_j(n_i))\) is affine in \(i\).
+Since \(R_{j+1}(n)=2n\bmod q^{j+1}\), setting \(R_0(n)=0\) gives
+\[
+ q^j V_j(n)=R_{j+1}(n)-R_j(n).
+\]
+Every digit is therefore affine along the progression. Finally, the
+digits recover \(2n\bmod q^d\), which determines \(n\) since \(q\)
+is odd and \(0\le n<q^d\).
+\end{proof}
+
+\section{An auxiliary set avoiding quadratic sequences}
+Write \(\df z_i=z_{i+1}-z_i\). A sequence of five numbers is
+quadratic if both third differences vanish. This includes affine
+sequences and permits repeated terms. We give a direct proof of the
+order of magnitude in O'Bryant's base case \cite[Proposition~1]{ob}
+for \(k=5\) and degree bound \(D=2\).
+
+\begin{lemma}\label{lem:inner}
+For all sufficiently large integers \(M\), set \(B=\lg M\) and
+\(t=\lceil\sqrt B\rceil\). There is a set \(Y\subset[0,M)\cap\Z\)
+such that every quadratic sequence in \(Y\) of length five is constant
+and
+\[
+ |Y|\gg M\sqrt t\,2^{-2t-2B/t}.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the distance to the nearest lattice point in \(\T^t\), denoted
+by \(\|\cdot\|_{\T^t}\), with Euclidean distance in \(\R^t\).
+Put \(R=\sqrt t\,M^{-1/t}/100\). There exists
+\(\alpha\in\T^t\) such that
+\begin{equation}\label{eq:avoid}
+ \|h\alpha\|_{\T^t}\ge R
+ \qquad( h\in\Z,\ 0<|h|\le 2M).
+\end{equation}
+Indeed, for uniform \(\alpha\) every nonzero multiple is uniform.
+The Haar measure of a ball of radius \(R\) is at most
+\((\sqrt{2\pi e}\,R/\sqrt t)^t\), by integrating the majorant
+\(\exp(t/2-t\|z\|_2^2/(2R^2))\) on \(\R^t\).
+The union of the exceptional events has measure at most
+\(4(\sqrt{2\pi e}/100)^t<1\).
+
+Under the uniform probability measure on \(\innerbox=[0,1/4)^t\),
+the squared norm is a sum of independent bounded variables and has
+variance \(O(t)\). A fixed positive proportion lies in some interval
+of length \(O(\sqrt t)\). Partitioning this interval into bins of width
+at most \(\delta=R^2/16=o(\sqrt t)\) gives a shell
+\[
+ S=\{z\in\innerbox:\ b\le\|z\|_2^2<b+\delta\}
+\]
+of Haar measure \(\gg4^{-t}\delta/\sqrt t\) in \(\T^t\).
+For uniform \(\theta\in\T^t\), the expected size of
+\[
+ Y=\{m\in[0,M)\cap\Z:\ m\alpha+\theta\in S\}
+\]
+is \(M\) times this measure. Choose a translate attaining at least
+the expectation. This gives the asserted size.
+
+Let \(m_0,\ldots,m_4\) be quadratic in \(Y\), and let \(z_i\in S\)
+represent \(m_i\alpha+\theta\). Each coordinate of each third
+difference of the \(z_i\) is integral. Its absolute value is strictly
+less than one, because the positive and negative coefficients each
+have total magnitude four and the coordinates lie in \([0,1/4)\).
+Thus \(z_i=z_0+i\df z_0+\binom i2\df^2z_0\) over \(\R^t\).
+Comparing fourth differences of the squared norms gives
+\[
+ 6\|\df^2 z_0\|_2^2
+ =\df^4(\|z_i\|_2^2)_{i=0}
+ \le 8\delta .
+\]
+The factor six is \(4!/4\) from the leading coefficient, and the
+positive coefficients \(1,6,1\) give the factor eight. Thus
+\(\|\df^2 z_0\|_2<R\). This vector represents
+\((\df^2 m_0)\alpha\) with \(|\df^2 m_0|\le2M\).
+By \eqref{eq:avoid}, \(\df^2m_0=0\), so \(\df^2z_0\) is integral
+and vanishes since all its coordinates have magnitude below one.
+Now \(z_i\) is affine and
+\[
+ 2\|\df z_0\|_2^2=\df^2(\|z_i\|_2^2)_{i=0}\le2\delta .
+\]
+Applying \eqref{eq:avoid} to \(\df m_0\) yields \(\df m_0=0\) as
+well. The quadratic sequence \(m_i\) is constant.
+\end{proof}
+
+\section{Combining the two sets}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take
+\[
+ T=(8aL)^{1/3},\qquad d=\lceil T/a\rceil,\qquad
+ q=\text{largest odd integer at most }N^{1/d}.
+\]
+Then \(q\ge d^2\) for large \(N\) and \(q^d=(1-o(1))N\), since
+\(d/N^{1/d}\to0\). Use \(A\) from Lemma~\ref{lem:outer} and set
+\[
+ E(n)=\sum_{j<d} V_j(n)^2,\qquad M=dq^2+1.
+\]
+The integers \(E(n)\) are in \([0,M)\). Along any five-term
+progression in \(A\), the energy is quadratic. Its second difference
+is twice the sum of the squared digit steps, which is positive for
+a nonconstant progression by injectivity.
+
+Choose \(Y\) as in Lemma~\ref{lem:inner}. The pairs \((n,m)\in A\times Y\)
+give fewer than \(2M\) possible values of \(E(n)-m\). In a largest
+class of common difference \(E(n)-m\), each \(n\) determines \(m\).
+A nonconstant five-term progression of these \(n\)'s would give a
+nonconstant quadratic sequence of \(m\)'s, a contradiction. Hence
+\[
+ r_5(N)\ \ge\ \frac{|A|\,|Y|}{2M}
+      \ \gg\ N d^{-3/2}\sqrt t\,2^{-ad-2t-2B/t}.
+\]
+Here \(B=2L/d+\lg d+o(1)\), and
+\[
+ 2t+2B/t=4\sqrt B+2(t-\sqrt B)^2/t
+         =4\sqrt{2L/d}+o(1).
+\]
+The last equality uses \(\lg d=o(\sqrt{L/d})\). Since \(ad=T+O(1)\)
+and \(T^3=8aL\), the total cost is \(3T+O(1)=6(aL)^{1/3}+O(1)\).
+Both \(t\) and \(d\) have order \(L^{1/3}\), so \(d^{-3/2}\sqrt t\)
+has order \(L^{-1/3}\). Every six-term progression begins with a
+five-term progression, giving the remaining inequality.
+\end{proof}
+
+\section*{AI assistance and verification}
+The author credits \textbf{GPT-6.3 Astra} (OpenAI) and
+\textbf{Claude Fable 5.2} (Anthropic) as AI assistants on this research
+project. The accompanying \texttt{Circle.lean} checks the signed
+integer version of Lemma~\ref{lem:circle} after denominators are cleared,
+and the inequality for one row inside a weight bin. This covers the
+rational inputs used in the construction. The passage to digit vectors,
+the torus argument and the optimization rely on the written proof.
+This is a research preprint awaiting expert review.
+
+\begin{thebibliography}{9}
+\bibitem{donahue} A. S. Donahue,
+\emph{A constant-weight construction for five-term progression-free sets},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex}{Erd\H{o}s 142 Atlas, research draft},
+12 December 2026.
+\bibitem{erdos} T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+\bibitem{hunter} Z. Hunter,
+\emph{New lower bounds for \(r_3(N)\)}, \arxivref{2401.16106v3}.
+\bibitem{ob} K. O'Bryant,
+\emph{Sets of integers that do not contain long arithmetic progressions},
+Electron. J. Combin. \textbf{18} (2011), P59, \arxivref{0811.3057v3}.
+\bibitem{rankin} R. A. Rankin,
+\emph{Sets of integers containing not more than a given number of
+terms in arithmetical progression},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{65} (1961), 332--344.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,76 @@
+# Comparing bounds for the interval problem
+
+[Research collection](README.md) · [Recalculate the table](coefficients.py) · [Numerical output](coefficients.txt)
+
+The reference is Alexander Stephen Donahue’s [Erdős 142 literature and attribution audit, edition 1.3.0](https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md), dated 12 December 2026. The commit is fixed so that later changes in either project can be tracked. These comparisons refer to the stated bounds at that revision. They do not establish worldwide priority or certify every external proof.
+
+## Upper bound for three terms
+
+The [reference table](https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md#L17-L39) cites [Raghavan, version 3, Theorem 1.4](https://arxiv.org/pdf/2603.27045v3#page=2) for the rate
+
+$$
+r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
+$$
+
+[Repeated smoothing, Theorem 1](repeated-smoothing/repeated-smoothing.pdf) gives, for each fixed $0<\epsilon<1/4$,
+
+$$
+r_3(N)/N\le \exp\left(-c_\epsilon(\log N)^{1/4-\epsilon}\right).
+$$
+
+For $\epsilon<1/12$, the power here is strictly greater than $1/6$. This comparison is asymptotic. The manuscript neither reaches the endpoint $1/4$ nor specifies an effective finite crossover. Its almost-periodicity argument in Lemma 5 uses differences of shifts. That distinction matters for the [single-shift issue](https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md#L31-L35) raised in the audit. The comparison takes the cited sixth-root conclusion at face value.
+
+The all-length manuscripts listed in the audit use length-dependent exponents. We make no general comparison with an unspecified exponent. This repository makes no claim of a new upper bound for the interval extremum at lengths four and above.
+
+## Lower bounds in common units
+
+Write $L=\log_2 N$ and compare estimates of the form
+
+$$
+r_k(N)\ge N\,2^{-(C+o(1))L^\beta}.
+$$
+
+At a given power $\beta$, a smaller coefficient $C$ gives a stronger asymptotic lower bound. The equivalent natural-log coefficient is $C(\ln 2)^{1-\beta}$. The percentages in the script refer to the coefficient. They do not measure the change in cardinality at any specified $N$.
+
+| Length | Power | Reference | This collection |
+|---:|---:|---:|---:|
+| 3 | 1/2 | 2.5053670797 | **2.5053379476** |
+| 4 | 1/2 | 2.5053670797 | **2.5053379476** |
+| 5 | 1/3 | 5.4195969293 | **5.0179607405** |
+| 6 | 1/3 | 5.4195969293 | **5.0179607405** |
+| 7 | 1/3 | 5.1637126353 | **5.0179607405** |
+| 8 | 1/3 | 5.0446516807 | **5.0179607405** |
+| 9 | 1/4 | 9.7483214266 | — |
+| 10 | 1/4 | 9.7295132906 | — |
+| 11 | 1/4 | 9.6346953402 | — |
+| 12 | 1/4 | 9.5739586280 | — |
+| 13 | 1/4 | 9.4906486014 | — |
+| 14 | 1/4 | 9.4518222550 | — |
+| 15 | 1/4 | 9.4258007087 | — |
+| 16 | 1/4 | 9.1531625063 | — |
+
+The entries at seven and eight use the five-term theorem by inclusion. A dash means this version makes no numerical comparison at that length.
+
+### Three and four terms
+
+The [signed displacement paper](signed-tower/manuscript.md) proves the bound with any fixed binary coefficient strictly above $\sqrt{8\log_2(1/0.580517)}$. The rounded number in the table describes this threshold. The benchmark uses $0.58050965794$, the lower end of the [volume enclosure](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/tower_envelope/Envelope.tex) for an earlier displacement. Even the upper end, $0.58050965873$, lies below the certified rate of the new operator. This is a comparison of two constructions. The bound on the earlier operator has no implication for the maximum possible size of arbitrary progression-free sets. Both four-term entries follow by inclusion from the corresponding three-term estimates.
+
+### Five through eight terms
+
+The [two-thirds alphabet](five-terms/five-terms.pdf) uses a real-valued weight and a narrow interval for the sum of the weights. The five-term benchmark is [Donahue’s constant-weight construction](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex). The respective limiting alphabet densities are $2/3$ and $3/5$. The exact binary coefficients are $6(\log_2(3/2))^{1/3}$ and $6(\log_2(5/3))^{1/3}$. Each five-term bound applies at length six as well.
+
+### Longer lengths
+
+The remaining reference entries come from the [audit table](https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md#L119-L138) and the [digit-lift paper](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/p11_staircase/paper.tex). With $n=\lceil\log_2 k\rceil$ and stage densities $\rho_j$, their numerical expression is
+
+$$
+C=n\left(2^{n-1}\prod_{j=1}^{n-1}\log_2(1/\rho_j)\right)^{1/n}.
+$$
+
+The [script](coefficients.py) takes the rational input densities and evaluates this expression at high precision. The [general Rankin manuscript](rankin-constants/manuscript.md) bounds growth with $k$ and does not assign practical numerical constants to individual small lengths.
+
+## What remains open
+
+A solution requires an independently specified, eventually positive $f_k(N)$ with $r_k(N)/f_k(N)\to1$ for every fixed $k\ge3$. A proposed formula $f_k(N)=N2^{-g_k(N)}$ requires $\log_2(N/r_k(N))=g_k(N)+o(1)$. Current upper and lower estimates do not even put the three-term loss at one common power of the logarithm.
+
+The interval question is distinct from comparisons concerning finite fields, exact finite optima, covering colorings, and variants of other Erdős problems. Those entries in the reference repository are outside the table.

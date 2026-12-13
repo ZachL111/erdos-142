@@ -1,0 +1,43 @@
+# Verification guide
+
+[Research collection](README.md) · [Comparison](COMPARISON.md) · [SHA-256 manifest](SHA256SUMS)
+
+## Reproduce the checks
+
+Run these commands from the repository root with Python 3.9 or later and Lean 4.33.1. No external Python packages or Mathlib checkout are needed. The Lean scripts can use `LEAN=/path/to/lean` or the toolchain file in their directory.
+
+```sh
+python3 -B signed-tower/verify.py
+python3 -B five-terms/finite.py
+python3 -B coefficients.py
+sh repeated-smoothing/lean/check.sh
+sh five-terms/check.sh
+sh weighted-rectangles/check.sh
+```
+
+Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux to check the files in this revision. The top-level manifest omits itself. It describes the distributed files. Rebuilding a PDF may change its metadata.
+
+## What the tests establish
+
+| Work | Reproduced result | What still depends on the written proof |
+|---|---|---|
+| [Repeated smoothing](repeated-smoothing/lean/README.md) | The four files check selection, budget inequalities, moment choice and abstract iteration under stated hypotheses. [Output](repeated-smoothing/lean/check-output.txt) | Analytic estimates, Bohr sets, repeated smoothing, production of the iteration hypotheses, interval transfer |
+| [Signed displacements](signed-tower/) | The exact rational verifier checks 64,007 evaluations and the final logarithm estimate. [Output](signed-tower/verification.txt) | Geometry, control between the test points, induction on depth and transfer |
+| [Two-thirds alphabet](five-terms/) | [Lean](five-terms/check-output.txt) checks the local rational inequality after clearing denominators and the single-row bin estimate. [Finite tests](five-terms/finite-output.txt) check all relevant rows through modulus 120 and three digit examples. | General counting and lifting, quadratic avoidance and asymptotic optimization |
+| [Weighted rectangles](weighted-rectangles/) | [Lean](weighted-rectangles/check-output.txt) checks six algebraic implications or identities over an abstract ring. | Combinatorial, entropy and probabilistic arguments providing the hypotheses |
+| [Rankin constants](rankin-constants/) and [Fourier mixing](logarithmic-mixing/) | Model-assisted mathematical review of the arguments | The written proofs and their stated external inputs |
+| [Comparison](coefficients.txt) | The decimal calculation reproduces the table from the listed densities. | Validity, range and interpretation of each bound |
+
+The formal files print axiom reports for selected declarations. The reports contain only standard Lean foundational axioms. The checks neither replace expert review nor formalize the main asymptotic bounds in full.
+
+## Rebuild the PDFs
+
+Run the following in each of [repeated-smoothing](repeated-smoothing/) and [five-terms](five-terms/) with pdfLaTeX and Latin Modern fonts.
+
+```sh
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+pdflatex -no-shell-escape -halt-on-error main.tex
+```
+
+The result is `main.pdf`. The bibliography is embedded in each source. The distributed PDFs have names matching their directories.

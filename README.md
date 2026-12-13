@@ -1,0 +1,60 @@
+# Erdős 142 · Progression-free sets
+
+**Zachary J. Lewis** · Independent researcher · December 2026
+
+[zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
+
+[Upper bound](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
+
+Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
+
+**The problem remains open.** This collection presents research preprints on the upper bound for three terms, constructions of large sets, and the structure of near-maximal examples. The papers are offered for review. Each proof comes with a statement of what has been checked.
+
+## Main bounds
+
+### Three terms
+
+For every fixed $0<\epsilon<1/4$ and all sufficiently large $N$, the two manuscripts give
+
+$$
+N\exp\left(-2.085831\sqrt{\log N}\right)
+\le r_3(N)\le
+N\exp\left(-c_\epsilon(\log N)^{1/4-\epsilon}\right).
+$$
+
+The [upper-bound paper](repeated-smoothing/repeated-smoothing.pdf) uses repeated smoothing of a second-moment excess. Its endpoint $1/4$ remains open. The [lower-bound paper](signed-tower/manuscript.md) uses a signed displacement on a torus and an [exact rational certificate](signed-tower/verify.py) for the rate $0.580517$.
+
+### Five terms
+
+For $L=\log_2 N$ the [five-term paper](five-terms/five-terms.pdf) gives
+
+$$
+r_5(N)\gg N L^{-1/3}\,2^{-6(\log_2(3/2))^{1/3}L^{1/3}}.
+$$
+
+The coefficient of $L^{1/3}$ decreases from approximately **5.419597 to 5.017961** relative to [Alexander Stephen Donahue’s construction](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex). The idea is to give each prefix a weight equal to its distance to the nearest integer. The weight detects every failure of the doubled residues to form a real progression. The same lower bound applies to six terms by inclusion.
+
+### Every fixed length
+
+The [Rankin paper](rankin-constants/manuscript.md) gives a polylogarithmic bound in $k$ on the coefficients of the lower bounds with power $1/\lceil\log_2 k\rceil$. The large-$N$ limit is taken separately for each $k$.
+
+## Papers and supporting material
+
+| Paper | Main contribution | Supporting files |
+|---|---|---|
+| [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | Three-term upper bound for every exponent below one quarter | [Source and four Lean files](repeated-smoothing/) |
+| [Signed displacements](signed-tower/manuscript.md) | Three-term lower bound via a recursive torus construction | [Witness and exact verifier](signed-tower/) |
+| [A two-thirds alphabet](five-terms/five-terms.pdf) | A weighted circle lemma and the five-term lower bound | [Source, Lean and finite tests](five-terms/) |
+| [Constants in Rankin’s construction](rankin-constants/manuscript.md) | Dependence on progression length | [Reading guide](rankin-constants/) |
+| [Logarithmic Fourier mixing](logarithmic-mixing/manuscript.md) | Fourier moment estimates for near-extremal sets at every fixed length | [Scope](logarithmic-mixing/) |
+| [Weighted rectangles](weighted-rectangles/manuscript.md) | Small difference and sum sets from large additive energy | [Six Lean deductions](weighted-rectangles/) |
+
+## Reading and citing
+
+[Comparison notes](COMPARISON.md) give a versioned benchmark, logarithm conversions and links to prior work. [Verification notes](VERIFICATION.md) separate the written proofs, formal deductions, finite tests and numerical certificates. None of the main asymptotic theorems has been fully formalized here. The [dedicated repository for repeated smoothing](https://github.com/ZachL111/repeated-smoothing/tree/29afc11f829779b9bca3a8c6802ca752a184997c) contains the same paper and checks.
+
+For a particular result, please cite the individual manuscript, its author, and the Git commit identifying the version used. [CITATION.cff](CITATION.cff) identifies the collection.
+
+## Authorship and review
+
+Zachary J. Lewis is the human author. The author credits GPT-6.3 Astra (OpenAI) and Claude Fable 5.2 (Anthropic) as AI research assistants. The arguments have received model-assisted checks. Expert review remains open. The cited prior constructions and estimates belong to the authors identified in the individual manuscripts.

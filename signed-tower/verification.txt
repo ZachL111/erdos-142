@@ -1,0 +1,12 @@
+Witness SHA-256  3f34c65e578f7a1968203a4f238dcf487fe23076653844f511a3d028b20e7a83
+Subintervals per row  32000
+Cut indices  21311 and 21607
+Smallest ordinate  1167892998095
+First-row Lipschitz constant  20688325504000
+Interpolation allowance  161627543/1600
+Evaluations  64007
+Minimum after allowance at row 0, z = -5999/16000
+Minimum rounded down in trillionths  580517197887
+Certified rate  580517/1000000
+Natural-log coefficient strictly below  208583067/100000000
+PASS

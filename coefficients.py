@@ -1,0 +1,62 @@
+"""Recalculate binary lower-bound coefficients in the comparison table.
+
+No network or third-party libraries. The decimal figures are for comparison.
+Each assertion about a construction depends on its proof.
+"""
+from decimal import Decimal as D, getcontext
+
+getcontext().prec = 48
+LOG2 = D(2).ln()
+
+
+def loss(fraction):
+    a, b = fraction
+    return (D(b) / D(a)).ln() / LOG2
+
+
+def coefficient(densities, terminal=(1, 1)):
+    n = 1 + len(densities)
+    product = D(2)**(n-1) * D(terminal[0]) / D(terminal[1])
+    for rho in densities:
+        product *= loss(rho)
+    return n * (product.ln() / n).exp()
+
+
+# Input fractions from Alexander Stephen Donahue's comparative table,
+# pinned in COMPARISON.md. For k=3,4 this is the lower end of the
+# reported volume bracket. Length four follows by inclusion.
+reference = {
+    3: [(58050965794, 10**11)],
+    4: [(58050965794, 10**11)],
+    5: [(3, 5), (1, 4)],
+    6: [(3, 5), (1, 4)],
+    7: [(9, 14), (1, 4)],
+    8: [(31, 48), (13, 48)],
+    9: [(2, 3), (13, 48), (1, 16)],
+    10: [(107, 160), (13, 48), (1, 16)],
+    11: [(163, 240), (13, 48), (1, 16)],
+    12: [(491, 720), (53, 192), (1, 16)],
+    13: [(199, 288), (53, 192), (1, 16)],
+    14: [(1001, 1440), (53, 192), (1, 16)],
+    15: [(67, 96), (53, 192), (1, 16)],
+    16: [(57, 80), (19, 64), (1, 16)],
+}
+
+
+def here(k):
+    if k in (3, 4):
+        return coefficient([(580517, 10**6)])
+    if 5 <= k <= 8:
+        return coefficient([(2, 3), (1, 4)])
+    return None
+
+
+if __name__ == "__main__":
+    print(" k   power       benchmark             here    decrease")
+    for k, densities in reference.items():
+        n = len(densities) + 1
+        c = coefficient(densities)
+        a = here(k)
+        comparison = "               -" if a is None else (
+            f"{a:16.10f}  {100*(1-a/c):9.6f}%")
+        print(f"{k:2}     1/{n}  {c:15.10f} {comparison}")
