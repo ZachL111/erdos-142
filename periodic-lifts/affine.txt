@@ -1,0 +1,6 @@
+k=7, grid=12, multiplier=6, density=3/4, polygons=626, nonaffine=510
+k=10, grid=60, multiplier=12, density=4/5, polygons=41866, nonaffine=34522
+k=13, grid=60, multiplier=60, density=49/60, polygons=73312, nonaffine=72884
+k=14, grid=60, multiplier=60, density=5/6, polygons=95504, nonaffine=95048
+k=15, grid=60, multiplier=60, density=17/20, polygons=122886, nonaffine=122384
+PASS

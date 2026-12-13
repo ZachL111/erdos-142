@@ -38,34 +38,34 @@ At a given power $\beta$, a smaller coefficient $C$ gives a stronger asymptotic 
 | 4 | 1/2 | 2.5053670797 | **2.5053379476** |
 | 5 | 1/3 | 5.4195969293 | **5.0179607405** |
 | 6 | 1/3 | 5.4195969293 | **5.0179607405** |
-| 7 | 1/3 | 5.1637126353 | **5.0179607405** |
-| 8 | 1/3 | 5.0446516807 | **5.0179607405** |
-| 9 | 1/4 | 9.7483214266 | — |
-| 10 | 1/4 | 9.7295132906 | — |
-| 11 | 1/4 | 9.6346953402 | — |
-| 12 | 1/4 | 9.5739586280 | — |
-| 13 | 1/4 | 9.4906486014 | — |
-| 14 | 1/4 | 9.4518222550 | — |
-| 15 | 1/4 | 9.4258007087 | — |
-| 16 | 1/4 | 9.1531625063 | — |
-
-The entries at seven and eight use the five-term theorem by inclusion. A dash means this version makes no numerical comparison at that length.
+| 7 | 1/3 | 5.1637126353 | **3.8889860971** |
+| 8 | 1/3 | 5.0446516807 | **3.2872547607** |
+| 9 | 1/4 | 9.7483214266 | **8.5442443849** |
+| 10 | 1/4 | 9.7295132906 | **7.9948734305** |
+| 11 | 1/4 | 9.6346953402 | **7.5236502148** |
+| 12 | 1/4 | 9.5739586280 | **7.4823136338** |
+| 13 | 1/4 | 9.4906486014 | **6.9547826469** |
+| 14 | 1/4 | 9.4518222550 | **6.4099162819** |
+| 15 | 1/4 | 9.4258007087 | **5.9928325519** |
+| 16 | 1/4 | 9.1531625063 | **5.7960771328** |
 
 ### Three and four terms
 
 The [signed displacement paper](signed-tower/manuscript.md) proves the bound with any fixed binary coefficient strictly above $\sqrt{8\log_2(1/0.580517)}$. The rounded number in the table describes this threshold. The benchmark uses $0.58050965794$, the lower end of the [volume enclosure](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/tower_envelope/Envelope.tex) for an earlier displacement. Even the upper end, $0.58050965873$, lies below the certified rate of the new operator. This is a comparison of two constructions. The bound on the earlier operator has no implication for the maximum possible size of arbitrary progression-free sets. Both four-term entries follow by inclusion from the corresponding three-term estimates.
 
-### Five through eight terms
+### Five and six terms
 
 The [two-thirds alphabet](five-terms/five-terms.pdf) uses a real-valued weight and a narrow interval for the sum of the weights. The five-term benchmark is [Donahue’s constant-weight construction](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex). The respective limiting alphabet densities are $2/3$ and $3/5$. The exact binary coefficients are $6(\log_2(3/2))^{1/3}$ and $6(\log_2(5/3))^{1/3}$. Each five-term bound applies at length six as well.
 
-### Longer lengths
+### Seven through sixteen terms
 
 The remaining reference entries come from the [audit table](https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md#L119-L138) and the [digit-lift paper](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/p11_staircase/paper.tex). With $n=\lceil\log_2 k\rceil$ and stage densities $\rho_j$, their numerical expression is
 
 $$
 C=n\left(2^{n-1}\prod_{j=1}^{n-1}\log_2(1/\rho_j)\right)^{1/n}.
 $$
+
+In [Periodic components, Theorem 1](periodic-lifts/periodic-lifts.pdf) the expression inside the root also contains a factor $\gamma$ accounting for a sparse set at the final degree. The first two stages use tests for periodic components, including different weights for different positions. The third stage for $k\ge9$ uses quartic sequences. The most substantial reductions include 34.84% at eight terms and 36.68% at sixteen. The [four verifiers](periodic-lifts/README.md#reproduce-the-calculations) check the finite parts.
 
 The [script](coefficients.py) takes the rational input densities and evaluates this expression at high precision. The [general Rankin manuscript](rankin-constants/manuscript.md) bounds growth with $k$ and does not assign practical numerical constants to individual small lengths.
 

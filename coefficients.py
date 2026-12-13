@@ -43,12 +43,27 @@ reference = {
 }
 
 
+# Periodic components, Table 1. Display inputs are exact fractions.
+periodic = {
+    5: ([(2, 3), (1, 4)], (1, 1)),
+    6: ([(2, 3), (1, 4)], (1, 1)),
+    7: ([(3, 4), (23, 90)], (2, 3)),
+    8: ([(3, 4), (1, 3)], (1, 2)),
+    9: ([(3, 4), (583, 1728), (1, 16)], (1, 1)),
+    10: ([(4, 5), (49, 144), (84911, 1344000)], (1, 1)),
+    11: ([(4, 5), (295, 864), (2857, 43200)], (4, 5)),
+    12: ([(4, 5), (647, 1890), (105409, 1512000)], (4, 5)),
+    13: ([(49, 60), (437, 1260), (123, 1760)], (2, 3)),
+    14: ([(5, 6), (3, 8), (1, 10)], (2, 3)),
+    15: ([(17, 20), (3, 8), (1, 10)], (4, 7)),
+    16: ([(17, 20), (3, 8), (1, 10)], (1, 2)),
+}
+
+
 def here(k):
     if k in (3, 4):
         return coefficient([(580517, 10**6)])
-    if 5 <= k <= 8:
-        return coefficient([(2, 3), (1, 4)])
-    return None
+    return coefficient(*periodic[k])
 
 
 if __name__ == "__main__":
@@ -57,6 +72,6 @@ if __name__ == "__main__":
         n = len(densities) + 1
         c = coefficient(densities)
         a = here(k)
-        comparison = "               -" if a is None else (
+        comparison = (
             f"{a:16.10f}  {100*(1-a/c):9.6f}%")
         print(f"{k:2}     1/{n}  {c:15.10f} {comparison}")

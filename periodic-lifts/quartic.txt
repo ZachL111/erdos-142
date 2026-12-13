@@ -1,0 +1,5 @@
+k=10, words=512, tests=344, density=84911/1344000
+k=11, words=512, tests=800, density=2857/43200
+k=12, words=512, tests=1520, density=105409/1512000
+k=13, words=512, tests=2933, density=123/1760
+PASS

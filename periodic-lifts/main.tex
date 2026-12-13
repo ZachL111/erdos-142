@@ -1,0 +1,989 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Periodic components in constructions of progression-free sets},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={arithmetic progressions, digit lifts, Rankin construction}]{hyperref}
+\urlstyle{same}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\stephead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{Periodic components in progression-free sets}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\renewcommand{\lg}{\log_2}
+\newcommand{\df}{\Delta}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\mathrm{d}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Periodic components in constructions\\[3pt]
+      of progression-free sets\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+We give a criterion for lifting polynomial sequences on the circle
+to ordinary polynomials in a digit construction. On a sufficiently
+short interval each sequence consists of a polynomial and a periodic
+part. A single constraint on a sum of squares controls the
+polynomial parts, even when the periods differ. We combine this
+criterion with finite tests on larger alphabets and with sparse sets
+at the last stage of Rankin's iteration. This gives explicit
+coefficients in lower bounds for progression-free sets at lengths
+five through sixteen.
+\end{abstract}
+
+\section{Result and notation}
+Write \(r_k(N)\) for the largest size of a subset of
+\([0,N)\cap\Z\) containing no nonconstant \(k\)-term arithmetic
+progression. Put \(L=\lg N\) and
+\(n=\lceil\lg k\rceil\).
+For fixed \(k\), the lower bounds considered here have the form
+\begin{equation}\label{eq:target}
+ r_k(N)\ \ge\ N\,2^{-(C_k+o(1))L^{1/n}}\qquad(N\longrightarrow\infty).
+\end{equation}
+A smaller \(C_k\) gives a stronger lower bound. The power changes
+between lengths eight and nine.
+
+\begin{theorem}\label{thm:main}
+For \(5\le k\le16\), \eqref{eq:target} holds with
+\begin{equation}\label{eq:coefficient}
+ C_k=n\left(2^{n-1}\gamma
+       \prod_{j=0}^{n-2}\lg(1/\rho_{2^j})\right)^{1/n},
+\end{equation}
+using the rational inputs in Table~\ref{tab:coeff}.
+\end{theorem}
+
+Rankin \cite{rankin} obtained the powers in \eqref{eq:target}.
+O'Bryant \cite[Corollary~1]{ob} gives the coefficient
+\(n2^{(n-1)/2}\). For modular lifts using an integer multiplier and
+a Dirichlet approximation see Candido \cite[Theorem~3]{candido}.
+His Theorem~2 and Lemma~5 also treat a period-two component for
+even \(D\) at \(k\ge3D+2\), using a difference operator on squares.
+We retain this threshold when \(r=2\) in Section~\ref{sec:period}
+and allow many periods in a single array.
+Donahue \cite{staircase,five} uses digit prefixes and, for five
+terms, a common sum of binary labels. The distance weight in
+\cite{two} gives the entries at five and six with an additional
+explicit factor \(L^{-1/3}\). We give another proof of those leading
+coefficients as part of a general criterion.
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|ccc|c|rr}
+ \(k\)&\(\rho_1\)&\(\rho_2\)&\(\rho_4\)&\(\gamma\)&
+ \(C_k\)&Reference\\ \hline
+ 5&\(2/3\)&\(1/4\)&--&\(1\)&5.017961&5.419597\\
+ 6&\(2/3\)&\(1/4\)&--&\(1\)&5.017961&5.419597\\
+ 7&\(3/4\)&\(23/90\)&--&\(2/3\)&3.888986&5.163713\\
+ 8&\(3/4\)&\(1/3\)&--&\(1/2\)&3.287255&5.044652\\ \hline
+ 9&\(3/4\)&\(583/1728\)&\(1/16\)&\(1\)&8.544244&9.748321\\
+ 10&\(4/5\)&\(49/144\)&\(84911/1344000\)&\(1\)&7.994873&9.729513\\
+ 11&\(4/5\)&\(295/864\)&\(2857/43200\)&\(4/5\)&7.523650&9.634695\\
+ 12&\(4/5\)&\(647/1890\)&\(105409/1512000\)&\(4/5\)&7.482314&9.573959\\
+ 13&\(49/60\)&\(437/1260\)&\(123/1760\)&\(2/3\)&6.954783&9.490649\\
+ 14&\(5/6\)&\(3/8\)&\(1/10\)&\(2/3\)&6.409916&9.451822\\
+ 15&\(17/20\)&\(3/8\)&\(1/10\)&\(4/7\)&5.992833&9.425801\\
+ 16&\(17/20\)&\(3/8\)&\(1/10\)&\(1/2\)&5.796077&9.153163
+\end{tabular}
+\caption{Rational inputs to \eqref{eq:coefficient} and rounded binary
+coefficients. The final column uses Donahue's comparison
+\cite{audit} at the same power of \(\lg N\) in each row.}
+\label{tab:coeff}
+\end{table}
+
+Our alphabet densities \(\rho_D\) measure how much of one circle
+coordinate survives at degree \(D\). The exponent \(\gamma\)
+measures the density loss of a final set avoiding polynomial
+sequences. We prove the digit transfer first, then the criterion
+for periodic components, then the special alphabet and final-set
+estimates used in the table. Some of the sharper entries use small
+exact computations. All checks are specified below, with source
+files included. We make no claim that these constants are optimal.
+The asymptotic formula in Erd\H{o}s problem~142 \cite{erdos} is open.
+
+\section{From a circle test to a lower bound}\label{sec:transfer}
+All lengths and degrees are fixed. Use \(E\) for the shift on a
+sequence, \(\df=E-1\), and \(\T=\R/\Z\). Write \(\{x\}\) for the
+representative in \([0,1)\). A sequence has degree at most \(D\)
+if its \((D+1)\)-st differences vanish, with this condition taken
+modulo one for circle sequences. Over the reals this is equivalent
+to agreement with a polynomial, by interpolation at the first
+\(D+1\) positions and the difference recurrence. Repeated values
+are permitted. Let \(r_{k,D}(H)\) be the largest size of a subset
+of \([0,H)\cap\Z\) such that every length-\(k\) sequence of degree
+at most \(D\) in it is constant. Thus \(r_{k,1}=r_k\).
+
+\stephead{Admissible alphabets}
+For \(k>2D\), call a density \(\rho>0\) admissible at \((k,D)\)
+if the following objects exist for all sufficiently large \(d\).
+\begin{itemize}
+\item A set \(X_d\subset[0,1)\) of measure at least \(\rho-O(1/d)\),
+a union of a bounded number of intervals, and a fixed positive integer
+\(M\) independent of \(d\).
+\item A partition of \(X_d^d\) into \(d^{O(1)}\) classes. In any
+\(d\times k\) array with rows of circle degree at most \(D\) and
+columns in one class, applying \(x\mapsto\{Mx\}\) entrywise gives
+rows of real degree at most \(D\).
+\end{itemize}
+Here and below constants may depend on the fixed test. One way to
+form the classes is to bin finitely many sums of bounded functions
+of the entries in each column. Half-open bins of inverse polynomial
+width cost only a polynomial factor. A test for length \(k\)
+also works at any larger length by taking overlapping windows.
+
+\begin{lemma}\label{lem:step}
+If \(\rho\) is admissible at \((k,D)\), take \(d\) large and let
+\(q\) be the largest integer at most \(H^{1/d}\) congruent to
+\(1\bmod M\). When \(q\ge d^2\), putting \(H'=dq^2\) gives
+\begin{equation}\label{eq:step}
+ \frac{r_{k,D}(H)}H\ \gg\
+ \rho^d d^{-O(1)}\,\frac{r_{k,2D}(H')}{H'},\qquad
+ \lg H'=\frac{2\lg H}{d}+\lg d+O_M(1/q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Allow a digit \(b\) if its full cell \([b/q,(b+1)/q)\) lies
+in \(X_d\). There are at least \(q(\rho-O(1/d))-O(1)\)
+such digits. This gives \(\gg q^d\rho^d\) words of length \(d\),
+including leading zeroes. Also \(q^d/H\ge(1+M/q)^{-d}\gg1\).
+
+For the integer \(x=\sum_{j<d}b_j q^j\) encoded by a word, put
+\[
+ x_j=\frac{x\bmod q^{j+1}}{q^{j+1}}\in X_d,\qquad
+ R_j(x)=Mx\bmod q^j,\qquad
+ V_j(x)=\frac{R_{j+1}(x)-R_j(x)}{q^j}.
+\]
+The membership follows from the cell of \(b_j\).
+All residues are least nonnegative. Keep a largest class of columns
+\((x_j)_{j<d}\), getting a set \(A\) of size
+\(\gg H\rho^d d^{-O(1)}\).
+Along an integer sequence of degree at most \(D\) in \(A\), each
+row of prefixes \(x_j\) has that degree bound on the circle.
+Therefore \(R_{j+1}(x)=q^{j+1}\{Mx_j\}\) has this degree bound over
+the reals. Since \(R_0=0\), so do all digits \(V_j(x)\). They
+determine \(Mx\bmod q^d\), hence \(x\) by coprimality.
+
+The energy \(G(x)=\sum_{j<d}V_j(x)^2\) belongs to \([0,H')\).
+It has degree at most \(2D\) along the sequence and is nonconstant
+if the sequence is. Indeed the leading coefficient at twice the
+largest positive digit degree is a positive sum of squares, and
+\(k>2D\). Take a set \(B\) realizing \(r_{k,2D}(H')\). Among
+\((x,b)\in A\times B\) fix a most frequent value of \(G(x)-b\).
+There are fewer than \(2H'\) values and in each class \(x\)
+determines \(b\). A forbidden sequence of \(x\)'s in the chosen
+class would give a forbidden sequence in \(B\). This proves
+\eqref{eq:step}, including the scale relation by the choice of \(q\).
+\end{proof}
+
+\begin{proposition}[Composition]\label{prop:compose}
+Let \(n=\lceil\lg k\rceil\). For \(0\le j\le n-2\), let
+\(\rho_{2^j}\in(0,1)\) be admissible at \((k,2^j)\). If
+\(0<\gamma\le1\) and
+\[
+ r_{k,2^{n-1}}(H)\ge H^{1-\gamma-o(1)},
+\]
+then \eqref{eq:target} holds with \eqref{eq:coefficient}.
+\end{proposition}
+\begin{proof}
+Set \(a_j=\lg(1/\rho_{2^j})\) and
+\(T=(2^{n-1}\gamma L\prod_j a_j)^{1/n}\). Starting at \(H_0=N\),
+apply Lemma~\ref{lem:step} successively with
+\(d_j=\lceil T/a_j\rceil\) and \(H_{j+1}=d_j q_j^2\).
+The scale formula gives inductively
+\[
+ \lg H_j=\frac{2^j L}{\prod_{i<j} d_i}+O_k(\log T)
+              \asymp_k T^{n-j}\qquad(0\le j\le n-1).
+\]
+At each application the input satisfies
+\((\lg H_j)/d_j\gg_k T\), so the base exceeds \(d_j^2\)
+for large \(N\), validating the induction. Since \(2^{n-1}<k\),
+all the degree conditions on the steps hold. Adding the losses gives
+\[
+ \lg\frac{N}{r_k(N)}
+ \le \sum_{j=0}^{n-2} a_j d_j+O_k(\log T)
+           +(\gamma+o(1))\lg H_{n-1}
+ = nT+o(T).
+\]
+The last term contributes \(T+o(T)\) by the definition of \(T\).
+\end{proof}
+
+\section{A criterion using periodic components}\label{sec:period}
+For \(r,D\ge1\) define
+\[
+ A_r=\sum_{p=1}^r\varphi(p),\qquad
+ K(D,r)=2D+1+(D+1)(A_r-1),\qquad
+ M_r=\lcm(1,\ldots,r)^D .
+\]
+Here \(\varphi\) is Euler's totient function. The key feature is
+that the cost in length depends on the \emph{number} of distinct
+roots of unity of orders at most \(r\). The common period may be
+much larger.
+
+\begin{lemma}[Decomposition]\label{lem:period}
+Suppose \(k\ge D+r+1\) and \(x_i\in[0,1)\), \(0\le i<k\),
+are of degree at most \(D\) on the circle. If
+\[
+             0\le x_i<\frac{r}{(r+1)2^{D-1}},
+\]
+there are a real polynomial \(P\) of degree at most \(D\) and a
+mean-zero periodic sequence \(u\) of period \(p\le r\) with
+\(x_i=P(i)+u_i\). For any such decomposition of a circle sequence,
+even without the interval hypothesis, \(M_r(u_i-u_0)\in\Z\).
+\end{lemma}
+\begin{proof}
+Let \(t=\df^D x_i\bmod1\), independent of \(i\).
+Among \(0,t,\ldots,rt\) two have distance at most \(1/(r+1)\)
+on the circle by the shortest-gap principle. Let \(p\) be their
+positive index difference. The entries of
+\((E^p-1)\df^{D-1}x\) all represent \(pt\), and their real
+absolute values are strictly less than \(r/(r+1)\). Indeed the
+positive and negative coefficients of this operator each have
+total magnitude at most \(2^{D-1}\). Since \(\|pt\|_{\T}\le1/(r+1)\),
+there is at most one representative within that open range.
+Thus \((E^p-1)\df^D x=0\) over the reals.
+
+This recurrence has order \(p+D\). Its solutions include all
+sums of the stated form. They have dimension \(D+1+p-1=p+D\)
+on the first \(p+D\) entries. To see independence, if \(P(i)+u_i=0\)
+there, then \(P(i+p)-P(i)\) has degree at most \(D-1\) and vanishes
+at \(D\) points. Thus \(P\) is constant, hence zero by the mean
+of \(u\). This proves the decomposition.
+
+By hypothesis \(k\ge p+D+1\).
+The integrality of \(\df^{D+1}u=\df^{D+1}x\) is seen through at least
+one full period. For a mean-zero \(p\)-periodic \(v\), integrality of
+\(\df v\) implies integrality of \(pv_i=\sum_{j=0}^{p-1}(v_i-v_j)\).
+Apply this to \(\df^D u,p\df^{D-1}u,\ldots,p^{D-1}\df u\).
+It gives \(p^D\df u\) integral, which proves the claim.
+\end{proof}
+
+\begin{lemma}[A common sum of squares]\label{lem:bin}
+Let \(k\ge K(D,r)\). Suppose each row of a \(d\times k\) array in
+\([0,1)\) has circle degree at most \(D\) and a decomposition as
+in Lemma~\ref{lem:period}, allowing different periods up to \(r\).
+Assume \(\|M_r x_{j,0}\|_{\T}\ge 1/d\) for every row \(j\).
+If the column sums of squares are in one interval of length
+\(d^{-3D}\), then, for all sufficiently large \(d\), every row
+\((\{M_r x_{j,i}\})_{0\le i<k}\) has real degree at most \(D\).
+\end{lemma}
+\begin{proof}
+Write \(x_{j,i}=P_j(i)+u_{j,i}\) with period \(p_j\) and let
+\(\mathcal U_r\) be the set of nonidentity complex roots of unity
+of order at most \(r\). Expanding the periodic sequences in finite
+Fourier series gives
+\begin{align*}
+ W_i=\sum_j x_{j,i}^2
+   &=C(i)+\sum_{\xi\in\mathcal U_r}\xi^i Q_\xi(i),\\
+ C(v)&=\sum_j P_j(v)^2+
+            \sum_j\frac1{p_j}\sum_{\ell=0}^{p_j-1}u_{j,\ell}^2 .
+\end{align*}
+The mean-zero condition removes the cross term from \(C\).
+We have \(\deg C\le 2D\) and \(\deg Q_\xi\le D\).
+
+The \(K(D,r)\) coefficients are determined by the first \(K(D,r)\)
+values of \(W\). In fact the expression extends to all nonnegative
+indices and satisfies the recurrence with polynomial
+\[
+ (z-1)^{2D+1}\prod_{\xi\in\mathcal U_r}(z-\xi)^{D+1}.
+\]
+Zero initial values imply that the expression vanishes identically.
+Applying the factors for all frequencies except one isolates that
+frequency. On \(\xi^i Q(i)\), the operator \(E-\xi'\) with
+\(\xi'\ne\xi\) is triangular with nonzero diagonal \(\xi-\xi'\)
+on the polynomial coefficients. Thus the remaining component
+vanishes, proving invertibility.
+
+Subtract \(W_0\) and apply this fixed inverse. Each nonconstant
+coefficient of \(C\) is \(O(d^{-3D})\), and \(C(0)=O(d)\).
+For \(R=d^{(3D+1)/(2D)}\), this gives
+\[
+             0\le P_j(v)^2\le C(v)\ll d\qquad(0\le v\le R).
+\]
+Interpolating the polynomial \(P_j(Rs)\) at
+\(s=0,1/D,\ldots,1\) bounds each coefficient by \(O(\sqrt d)\).
+Consequently
+\[
+ \max_{0\le i<k}|P_j(i)-P_j(0)|\ll_k\sqrt d/R=o(1/d).
+\]
+By the last assertion of Lemma~\ref{lem:period} and the separation
+at position zero, the fractional parts are exactly
+\[
+ \{M_r x_{j,i}\}=\{M_r x_{j,0}\}+M_r(P_j(i)-P_j(0)).
+\]
+This is a polynomial in \(i\) of the required degree.
+\end{proof}
+
+\begin{theorem}\label{thm:general}
+If \(k\ge K(D,r)\), the density
+\(\rho=r/((r+1)2^{D-1})\) is admissible at \((k,D)\).
+Also \(1/10\) is admissible at \((k,4)\) for \(k\ge14\).
+\end{theorem}
+\begin{proof}
+Since \(A_r\ge r\), we have \(K(D,r)\ge D+r+1\).
+Take \([0,\rho)\) and discard the points with
+\(\|M_r x\|_{\T}<1/d\). This loses at most \(2/d\) in measure and
+leaves a bounded number of intervals. Bin the sum of squares as in
+Lemma~\ref{lem:bin}; Lemma~\ref{lem:period} gives its hypotheses.
+
+For the extra assertion take \([0,1/10)\) and \(r=2\).
+The entries of \((E+1)\df^5x\) are integers. The coefficients
+\((-1,4,-5,0,5,-4,1)\) give absolute value below one, so the entries
+vanish. Thus \((E^2-1)\df^4x=0\), and the same decomposition and
+bin argument apply since \(K(4,2)=14\).
+\end{proof}
+
+For \(D=1\) the theorem gives densities \(2/3,3/4,4/5\)
+at lengths \(5,9,13\) respectively. For \(D=2\) we get
+\(1/4,1/3,3/8\) at lengths \(5,8,14\). At any degree \(D\),
+\(r=1\) gives \(2^{-D}\) as soon as \(k>2D\).
+
+\subsection{A length constraint for one convex test}
+The threshold \(K(1,r)\) has a restricted converse. It explains
+the use of several distinct functions in the shorter linear tests
+below. For \(D=1\) the square argument has a particularly direct
+version. Put \(F(z)=\prod_{p=1}^r\Phi_p(z)\), where \(\Phi_p\)
+is the \(p\)-th cyclotomic polynomial. For \(x_i=b i+u_i\) with
+\(u\) of period \(p\le r\), one has
+\[
+ (E^p-1)^2(x_i^2)=2p^2 b^2,\qquad F(E)^2(x_i^2)=2F'(1)^2 b^2 .
+\]
+Indeed \(F(z)/(z^p-1)\) is a polynomial taking the value
+\(F'(1)/p\) at one. This test uses \(2A_r+1\) positions.
+
+\begin{proposition}\label{prop:convex}
+Suppose \(w\) is convex and nonaffine on \(I=(0,r/(r+1))\)
+and \(B(z)=\sum_{i=0}^{k-1}b_i z^i\) is a nonzero real polynomial
+with \(B(1)=0\). If \(\sum_i b_iw(x_i)\ge0\) on every circle
+progression in \(I\), then \(F^2\) divides \(B\).
+In particular \(k\ge2A_r+1\).
+\end{proposition}
+\begin{proof}
+For \(1\le p\le r\) let \(0<a<r/(r+1)-(p-1)/p\).
+For each \(0\le h<p\), consider
+\(x_i=a+\{(i+h)/p\}+it\) for real \(t\) near zero.
+At \(t=0\) the \(p\) costs sum to zero and are nonnegative,
+so each is zero. Choose \(a\) where \(w\) is differentiable at
+all \(a+j/p\), \(0\le j<p\). Differentiating the equality in \(a\)
+and the minimum in \(t\) gives
+\[
+ \sum_i b_i v_{i+h}=0,\qquad \sum_i i b_i v_{i+h}=0,\qquad
+ v_j=w'(a+j/p)\quad(0\le j<p)
+\]
+with the \(v_j\) extended periodically.
+For \(p=1\) take a nonzero derivative to obtain \(B'(1)=0\).
+For \(p\ge2\) choose \(a\) so that the nondecreasing list \(v_j\)
+is nonconstant. Otherwise \(w\) would be affine on each interval
+\((a,a+(p-1)/p)\) with the differentiability condition. They cover
+\(I\) and overlap pairwise, since only countably many \(a\) are
+excluded by nondifferentiability. This contradicts the hypothesis.
+
+For any primitive \(p\)-th root \(\xi\),
+\[
+ (1-\xi)\sum_{j=0}^{p-1}v_j\xi^j
+   =\sum_{j=1}^{p-1}(v_j-v_{j-1})(\xi^j-1)
+\]
+has strictly negative real part. Multiply the two identities by
+\(\xi^h\) and sum in \(h\). The nonvanishing gives
+\(B(\xi^{-1})=B'(\xi^{-1})=0\). These double roots prove the claim.
+\end{proof}
+
+\section{Linear tests at shorter lengths}\label{sec:linear}
+Several functions in place of one allow larger alphabets. The finite
+certificates in this section use only integer and rational arithmetic.
+The source \texttt{affine.py} includes all the numerical inputs.
+Use the following parameter sets, with density \(a/B\).
+\[
+ \begin{array}{c|rrrrr}
+ k&7&10&13&14&15\\\hline
+ B&12&60&60&60&60\\
+ a&9&48&49&50&51\\
+ M&6&12&60&60&60\\
+ a/B&3/4&4/5&49/60&5/6&17/20
+ \end{array}
+\]
+
+\stephead{The functions}
+Use the integer array \(T\) in \texttt{affine.py} named after the
+length, for example \texttt{SEVEN}. For \(0\le i<k\) define
+\(f_i\) on \([0,a]\) by its values at the integers,
+\[
+ f_i(v)=T_{\min(i,k-1-i),\,\min(v,a-v)} ,
+\]
+with indices starting at zero. Interpolate linearly between consecutive
+integers. For example, at length seven the full input is
+\[
+ T=\begin{pmatrix}10&6&3&1&0\\8&8&6&2&0\\
+ -8&-8&-5&1&0\\-20&-12&-8&-8&0\end{pmatrix}.
+\]
+In every case \(\sum_i f_i(v)=0\) identically, as checked at the
+integer grid points. A linear program suggested the weights, but
+only the following verification is used.
+
+\begin{lemma}\label{lem:linear}
+If \(x_0,\ldots,x_{k-1}\) is a circle progression in
+\([0,a/B)\) and \(\|Bx_i\|_{\T}\ge\eta>0\) at all positions,
+then
+\[
+ \cost=\sum_i f_i(Bx_i)\ge0 .
+\]
+Unless \(\{Mx_i\}\) is a real progression, \(\cost\ge\eta/(k-1)\).
+\end{lemma}
+\begin{proof}
+Take \(U=Bx_0\) and \(V\in[0,B)\) equal to \(B\) times the step
+in \([0,1)\). Put \(h_i=\lfloor U+iV\rfloor\). Thus \(h_i\bmod B<a\)
+and
+\[
+ Bx_i=U+iV-B\lfloor h_i/B\rfloor,\qquad
+ \{Mx_i\}=\frac{M}{B}(U+iV)-\lfloor h_i/(B/M)\rfloor.
+\]
+For fixed \(h\), take the closed polygon
+\[
+ \mathcal P_h=\{(u,v):h_i\le u+iv\le h_i+1\text{ for every }i\}.
+\]
+It has interior by the margins at \((U,V)\).
+The cost extends to an affine function there by keeping each
+specified unit cell even at a boundary. The second displayed
+identity detects failure precisely when the integer sequence
+\(\lfloor h_i/(B/M)\rfloor\) is nonaffine.
+
+The check enumerates the integer parts of \(U,V\) in
+\([0,a)\) and \([0,B)\) respectively. Split the fractional part
+of \(V\) at all reduced fractions of denominator at most \(k-1\).
+Inside each open gap, the residues \(\{-iV\}\) have fixed order
+and the individual integer parts of \(iV\) are fixed. Use the
+midpoint of the gap. For the fractional part of \(U\) take the
+midpoints of the successive gaps between these ordered residues
+and the endpoint one. This samples every possible word \(h\)
+after removal of duplicates and of words with \(h_i\bmod B\ge a\).
+An actual point on a splitting line can be perturbed off it without
+changing \(h\), since all the constraints have positive margins.
+
+Every vertex of \(\mathcal P_h\) occurs by setting
+\(u+iv=h_i+b,\ u+jv=h_j+c\) with \(i<j\) and \(b,c\in\{0,1\}\).
+Test all these intersections satisfying the constraints, using
+denominator \(j-i\). The program caches vertex lists after subtracting
+the integer affine sequence \(h_0+i(h_1-h_0)\) from \(h_i\).
+This only translates the polygon, and the translation is undone
+when evaluating the cost. The counts are
+\[
+ \begin{array}{c|rrrrr}
+ k&7&10&13&14&15\\\hline
+ \text{polygons}&626&41866&73312&95504&122886\\
+ \text{nonaffine cases}&510&34522&72884&95048&122384
+ \end{array}
+\]
+In all five cases every value is nonnegative, and in every nonaffine
+case some vertex \(z\) has positive value, hence value at least
+\(1/(k-1)\). These are exactly the assertions checked by the script.
+Since \(((U,V)-\eta z)/(1-\eta)\in\mathcal P_h\) by the
+coordinate margins, affinity gives the asserted lower bound.
+\end{proof}
+
+To conclude, take \(X_d=[0,a/B)\) trimmed by
+\(\|Bx\|_{\T}\ge1/d\). For a column of entries \(x_j\), bin each
+of the \(k\) sums \(\sum_j f_i(Bx_j)\), using width \(1/(2k^2d)\).
+The number of classes is polynomial in \(d\). Along an array of
+columns in one class the total cost is at most \(1/(2kd)\)
+by comparison with the first column and \(\sum_i f_i=0\).
+By Lemma~\ref{lem:linear} no row can fail to lift.
+
+\section{Unequal intervals for quadratic rows}\label{sec:quadratic}
+Donahue's quadratic construction \cite{staircase} assigns different
+widths to different labels. Here we also allow some sequences to
+survive an initial test. They are eliminated by comparing column
+sums. We use a common form for both calculations. For an integer
+\(m\), let
+\[
+ p(x)=\lfloor mx\rfloor,\qquad y(x)=\{mx\},\qquad
+ X=\{x\in[0,1): y(x)<U_{p(x)}\}.
+\]
+Its measure is \(m^{-1}\sum_{p=0}^{m-1}U_p\).
+For a row of circle degree at most two abbreviate these quantities
+by \(p_i,y_i\). Then \(\df^3 y_i\) is integral and
+\(\df^3(p_i+y_i)\) is divisible by \(m\).
+
+\subsection{Seven positions}
+Take \(m=4\) and
+\[
+ (U_0,U_1,U_2,U_3)=
+ \left(\frac13,\frac14-\frac1{36},\frac14-\frac1{180},
+                  \frac14-\frac1{36}\right).
+\]
+This gives measure \(23/90\). The third differences of \(y_i\)
+are in \(\{-1,0,1\}\) since their absolute values are below \(4/3\).
+The sum of two consecutive third differences has coefficients
+\((-1,2,0,-2,1)\) and hence absolute value below one.
+Thus \(\df^3y_i=(-1)^i s\).
+
+We exclude \(s=1\). In this case
+\(z_i=y_i-\mathbf 1_{i\ {\rm odd}}/4\) is a real quadratic.
+We have
+\begin{equation}\label{eq:seven}
+                  p_1-2p_3+p_5\equiv2\pmod4.
+\end{equation}
+Indeed, on \(p_i+y_i\) the second difference of step two at
+one equals four times the second difference of step one there
+modulo four, by expanding the former with coefficients \(1,2,1\)
+on consecutive second differences. The \(z_i\) terms cancel.
+The odd indicator divided by four contributes zero at step two
+and \(1/2\) at step one.
+
+Some odd \(i\) has \(p_i\ne0\), so \(z_i=-v<0\). Since both
+neighbors are nonnegative, writing
+\(z_{i+t}=-v+bt+ct^2\) gives \(c\ge v+|b|\). Thus
+\(z_{i+t}\ge(t^2-1)v\) for \(|t|\ge1\). All other odd labels
+must be zero. If \(i=3\), \eqref{eq:seven} gives \(p_i=1\) or
+\(3\), so \(v>1/36\) and \(z_1>1/12\). If \(i=1\) or \(5\),
+then \(p_i=2\), so \(v>1/180\) and the odd point at distance
+four has \(z\)-value greater than \(1/12\). Both contradict
+\(z_j<1/12\) at odd \(j\).
+
+Bin the sum of the \(y\)-values over each column in intervals of
+width \(1/4\). Its first third difference has magnitude below
+one and is a sum of nonpositive integers. They must all vanish.
+Consequently each \(y\)-row is a real quadratic, giving
+admissibility with \(M=4\).
+
+\subsection{Nine through thirteen positions}
+Use \(m=9\), with \(U_p=1/3+s_p/24\). In the table \(a=-1/8\),
+\(b=-1/35\), and \(s_6=s_7=s_8=0\). The set \(J\) specifies a
+choice of signs in the exclusion below.
+\[
+\begin{array}{c|c|rrrrrr|c}
+ k&J&s_0&s_1&s_2&s_3&s_4&s_5&\text{measure}\\\hline
+ 9&\{1\}&1&0&0&a&0&0&583/1728\\
+10&\{1,2\}&1&1&-1/5&a&a&-1/20&49/144\\
+11&\{1,2\}&1&1&0&a&a&0&295/864\\
+12&\{1,2\}&1&1&0&b&b&0&647/1890\\
+13&\{1,2\}&1&1&1&b&b&b&437/1260
+\end{array}
+\]
+
+Since \(y_i<3/8\), Lemma~\ref{lem:period} with \(D=2,r=3\)
+writes the row as a quadratic plus a periodic sequence \(u_i\)
+of period at most three. We have \(\df^3u_i=\df^3y_i\in\{-1,0,1\}\).
+At period two this equals \(4(u_{i+1}-u_i)\). At period three it
+equals \(3(u_{i+1}-u_{i+2})\). We see every residue, so in the
+nonconstant period-three case the row has the form
+\[
+ y_i=z_i/24+e_i/3,\qquad
+ e_i=\mathbf 1_{i\equiv r'\bmod 3}\quad\text{or}\quad
+ e_i=1-\mathbf 1_{i\equiv r'\bmod 3},
+\]
+where \(z_i\) is a real quadratic. Call these two forms single
+and double respectively. We claim that the single form is impossible
+for \(r'\in J\) and the double form is impossible for \(r'\notin J\).
+
+Here are the complete finite checks for the claim. For each of the
+three excluded masks \(e\) enumerate the \(9^3\) possible first
+labels and generate the others by
+\[
+ p_{i+3}\equiv p_i-3p_{i+1}+3p_{i+2}-e_{i+1}+e_{i+2}
+                         \pmod9 ,
+\]
+as follows from \(\df^3(p_i+y_i)\equiv0\bmod9\).
+At a low position \(e_i=0\) we have \(z_i\ge0\). At a high
+position \(e_i=1\) we have \(z_i<s_{p_i}\).
+For each of the \(2187\) cases per length the program
+\texttt{quadratic.py} finds two low positions \(l,h\) and two
+high positions \(i,j\) with \(l<i<h,\ j\notin[l,h]\) and
+\[
+ (j-l)(j-h)s_{p_i}+(i-l)(h-i)s_{p_j}\le0 .
+\]
+Indeed it tests all such index choices until one satisfies this
+inequality. Interpolating \(z\) at \(l,i,h\) and evaluating at
+\(j\), the terms with \(z_l,z_h\) have positive coefficients. Thus
+\[
+ (j-l)(j-h)z_i+(i-l)(h-i)z_j\ge0 ,
+\]
+contradicting the strict upper bounds. This proves the claim.
+
+Bin the column sums of \(y\) and \(y^2\) in widths \(1/4\) and
+\(d^{-6}\), respectively. The third differences of the first
+sum are integers of magnitude below one. Hence the sum is
+quadratic. Its period-two and period-three components must each be
+constant. For example, take third differences and use four or more
+successive zeros to separate the three distinct nontrivial frequencies
+of orders two and three by the Vandermonde determinant.
+
+The sum of the period-three terms is a constant plus a function
+whose value at residue \(r'\) is one third of the number of singles
+there minus one third of the number of doubles there.
+This function is nonpositive on \(J\) and nonnegative off \(J\),
+and both sets are nonempty. It must vanish identically. The exclusion
+of one sign at each residue eliminates every period-three term.
+
+We are left with quadratic rows plus period at most two. Trim \(X\)
+by \(\|4y(x)\|_{\T}\ge1/d\), losing at most \(2/d\) in measure.
+Lemma~\ref{lem:bin} with \(D=2,r=2\) now applies to the \(y\)-array.
+This gives the required real quadratic rows for \(\{4y(x)\}=\{36x\}\).
+
+\section{Quartic rows at lengths ten to thirteen}\label{sec:quartic}
+Use \(m=8\), \(p_i=\lfloor 8x_i\rfloor\), \(y_i=\{8x_i\}\) and
+\[
+ 0\le y_i<U_{p_i},\qquad U_p=\frac1{16}+\frac3{80}s_p .
+\]
+The following choices use \(a=-91/405,\ b=-1/175,\ c=-7/33\)
+and \(e=-5/48\).
+\[
+\begin{array}{c|rrrrrrrr|c}
+ k&s_0&s_1&s_2&s_3&s_4&s_5&s_6&s_7&\text{measure}\\\hline
+ 10&1&e&-10/63&e&-7/25&e&0&e&84911/1344000\\
+ 11&1&0&0&0&a&0&0&0&2857/43200\\
+ 12&1&0&1&b&a&0&a&b&105409/1512000\\
+ 13&1&0&1&0&c&0&c&0&123/1760
+\end{array}
+\]
+For a row of circle degree at most four, \(\df^5 y_i\) is integral
+and has absolute value below \(16/10\). Since \(y_i<1/10\),
+\((E+1)\df^5 y=0\) as in Theorem~\ref{thm:general}. Therefore
+the fifth differences are zero or alternate between \(1\) and
+\(-1\). We exclude the latter case starting with \(-1\). Put
+\(e_i=\mathbf 1_{i\ {\rm even}}\). In this case
+\[
+      z_i=\frac{80}{3}(y_i-e_i/16)
+\]
+is a real quartic, since \(\df^5 e_i=-16(-1)^i\).
+At even positions \(-5/3\le z_i<s_{p_i}\), and at odd positions
+\(0\le z_i<8/3\).
+
+\stephead{Enumerating the even labels}
+Write
+\[
+ v_i=1-\binom i1+2\binom i2-4\binom i3+8\binom i4 .
+\]
+These are the values of a quartic agreeing with \(e_i\) on the
+first five positions. Hence \(e_i-v_i\) is divisible by \(16\)
+at every position by the recurrence for its fifth differences.
+The integer sequence
+\(p_i+(e_i-v_i)/16\) has fifth differences divisible by eight
+since \(\df^5(p_i+y_i)\equiv0\bmod8\). By Newton interpolation
+using successive differences at zero, the possible even labels
+are therefore contained in the list
+\[
+ p_i\equiv\frac{v_i-1}{16}+\sum_{j=0}^4 c_j\binom ij\pmod8,
+       \qquad i\text{ even},\quad 0\le c_j<8 .
+\]
+This uses no division in the residue ring. Binomial coefficients
+are evaluated as integers.
+
+\stephead{A divided-difference test}
+For every set \(I\) of six indices, either common choice of
+sign in
+\[
+ w_i=\frac{\pm1}{\prod_{h\in I,\ h\ne i}(i-h)},\qquad i\in I,
+\]
+gives \(\sum_{i\in I} w_i z_i=0\) by interpolation and vanishing
+of the fifth-degree coefficient. Take \(w_i=0\) off \(I\).
+For each candidate label word \texttt{quartic.py} finds a test
+with some \(w_i>0\) at an even position and
+\[
+ \sum_{\substack{i\ {\rm even}\\ w_i>0}} w_i s_{p_i}
+ +\frac83\sum_{\substack{i\ {\rm odd}\\w_i>0}} w_i
+ -\frac53\sum_{\substack{i\ {\rm even}\\w_i<0}} w_i\le0 .
+\]
+But the left side is strictly greater than \(\sum_iw_i z_i\),
+a contradiction. The script enumerates the Newton list, removes
+duplicates, and tests the six-element subsets with both orientations
+using integer coefficients after clearing denominators.
+There are \(512\) distinct words at each length. For each
+orientation having a positive coefficient at an even position,
+the coefficients are scaled by three times the least common multiple
+of their absolute denominators. The numbers of distinct resulting
+tests (constant and coefficients on even labels) at lengths
+\(10,11,12,13\) are \(344,800,1520,2933\), respectively.
+
+Finally bin the sum of the \(y\)-values in width \(1/16\).
+Its first fifth difference has magnitude below one and is a sum of
+nonnegative integers by the exclusion just proved. All vanish,
+and the alternating rule gives \(y\) of degree at most four in
+every row. This proves the four admissibility assertions with
+\(M=8\).
+
+\section{Sparse sets at the last degree}\label{sec:last}
+In Proposition~\ref{prop:compose} the last degree \(D=2^{n-1}\)
+satisfies \(D<k\le2D\). A singleton always gives \(\gamma=1\).
+To improve this exponent we must address polynomial sequences
+having repeated terms. We give two methods.
+
+\subsection{Counting equality patterns}
+Consider the space of rational sequences of length \(k\).
+Let \(\pi\) be a partition of the positions into \(r\ge2\) blocks.
+Write \(s\) for the dimension of the space of sequences of degree
+at most \(D\) constant on each block. We need only \(s\ge2\)
+because the one-dimensional case consists of constants.
+The indicator columns of the blocks, after applying \(\df^{D+1}\),
+have rank \(t=r-s\le k-D-1\).
+
+\begin{lemma}\label{lem:thin}
+If \((s-1)/(r-1)\le\gamma\) for every such partition, then
+\(r_{k,D}(H)\gg_k H^{1-\gamma}\).
+\end{lemma}
+\begin{proof}
+Retain each of the \(H\) integers independently with probability
+\(p=\varepsilon H^{-\gamma}\). For a sequence with exact equality
+partition \(\pi\) the survival probability is \(p^r\).
+There are at most \(H^s\) such sequences since some \(s\)
+coordinates determine every element of the space.
+Thus their expected count is at most
+\(\varepsilon^r H^{s-\gamma r}\le\varepsilon^2 H^{1-\gamma}\)
+for \(0<\varepsilon<1\).
+There are finitely many partitions depending on \(k\) alone.
+Choosing \(\varepsilon\) small enough, the expected number of
+surviving nonconstant sequences is at most half the expected
+set size. Delete one element from each such sequence.
+\end{proof}
+
+\begin{proposition}\label{prop:thin}
+One may take the following exponents in Lemma~\ref{lem:thin}.
+\[
+ \begin{array}{c|cccc}
+  (k,D)&(7,4)&(11,8)&(13,8)&(15,8)\\\hline
+  \gamma&2/3&4/5&2/3&4/7
+ \end{array}
+\]
+\end{proposition}
+\begin{proof}
+First \(t\ge1\). Indeed, choose a prime \(D+2\le p\le k\),
+taking \(7\) or \(11\). If \(t=0\), a nontrivial block indicator
+is a polynomial of degree at most \(D\). Its Newton coefficients
+are integral. Reducing the polynomial modulo \(p\) is legitimate
+since \(D<p\). The sum over the first \(p\) positions vanishes
+modulo \(p\), since the sum over \(\mathbb F_p\) of each monomial
+of degree at most \(p-2\) is zero. The indicator is therefore
+constant on those \(p\) positions, making the original polynomial
+constant as well.
+
+Any \(t+1\) indicator columns after differencing are dependent.
+This yields a nonzero sequence of degree at most \(D\) supported
+on the union of the corresponding blocks. It has at least \(k-D\)
+nonzero entries by the root bound. Thus the \(t+1\) smallest
+blocks together have size at least \(k-D\). Each remaining block
+has size at least \(\lceil(k-D)/(t+1)\rceil\) and their total
+size is at most \(D\). In particular
+\[
+ t+2\le r\le t+1+\left\lfloor
+            \frac{D}{\lceil(k-D)/(t+1)\rceil}\right\rfloor .
+\]
+For \(1\le t\le k-D-1\) these bounds give
+\((r-t-1)/(r-1)\le\gamma\), with just one exception,
+\((k,D,t,r)=(15,8,1,4)\).
+
+In the exception the block sizes must be \(3,4,4,4\), by the same
+support bound. But the ninth differences of indicators of distinct
+four-element subsets of \(\{0,\ldots,14\}\) are never proportional.
+For completeness \texttt{verify.py} checks the displayed bounds
+and this last finite assertion. For each four-element subset \(S\)
+form the six integers
+\[
+  c_i=\sum_{\substack{0\le j\le9\\i+j\in S}}
+                  (-1)^{9-j}\binom9j,\qquad 0\le i\le5.
+\]
+Divide the vector by the gcd of its entries and choose the sign
+making its first nonzero entry positive. All \(1365\) resulting
+vectors are distinct, excluding rank one.
+\end{proof}
+
+The bounds at \(11\) and \(13\) give the same final exponents
+at \(12\) and \(14\) respectively. A degree-\(D\) polynomial
+constant on more than \(D\) initial positions is constant throughout.
+
+\subsection{A graph at the two endpoints}
+\begin{proposition}\label{prop:graph}
+Let \(D\ge4\) be even.
+Then
+\[
+                  r_{2D,D}(H)\ge H^{1/2-o(1)}.
+\]
+In particular this gives \(\gamma=1/2\) at \((8,4)\) and
+\((16,8)\).
+\end{proposition}
+\begin{proof}
+Put \(G(z)=\prod_{i=0}^{2D-1}(z-i)\).
+There is a monic rational polynomial \(S\) of degree \(D\)
+with constant term zero and \(\deg(S^2-G)\le D\).
+Determine its remaining coefficients from highest to lowest,
+matching at degrees \(2D-1,\ldots,D+1\). Each new coefficient
+enters linearly with multiplier two.
+
+The values \(S(0),\ldots,S(2D-1)\) include at least three distinct
+numbers. Constancy is impossible by the degree. If there were two
+values, each would occur exactly \(D\) times by the root bound.
+Rolle's theorem on the preimages of either value yields
+the same \(D-1\) distinct critical points, which exhaust the
+roots of \(S'\). They cut the real line into \(D\) monotonicity
+intervals, each containing one preimage of each value. The
+derivative has simple roots, hence the order of the two values
+alternates from pair to pair. It follows that \(S(i+2)+S(i)\)
+equals the sum of the two values at \(2D-2>D\) positions, impossible
+for a polynomial of degree \(D\). Fix indices \(u,v,w\) with
+\(S(u)<S(v)<S(w)\). The values are rational, so choose
+positive integers \(a,b\) proportional to \(S(w)-S(v),S(v)-S(u)\),
+respectively. Then
+\begin{equation}\label{eq:triple}
+       aS(u)+bS(w)=(a+b)S(v).
+\end{equation}
+
+\stephead{A parameter set}
+For large \(h\) there is \(T\subset[0,h)\cap\Z\) of size
+\(h^{1-o(1)}\) avoiding nonconstant solutions of
+\(a x+b z=(a+b)y\) and nonconstant sequences of degree at most
+\(D/2\) of length \(2D\).
+Indeed, let \(d=\lceil\sqrt{\lg h}\rceil\),
+\(q=\lfloor h^{1/d}\rfloor\) and use digits
+\(0\le j<q/C\) for an integer \(C>\max(2^{D/2},a+b)\).
+Keep a largest class of common sum of digit squares.
+This has size at least \((q/C)^d/(dq^2+1)=h^{1-o(1)}\).
+Each forbidden relation lifts to the digit vectors. For the weighted
+triple and for each \((D/2+1)\)-st difference the absolute digit
+combination is below \(q\), so reducing modulo \(q\) and stripping
+digits successively proves the assertion. Strict convexity excludes
+a nonconstant weighted triple on a sphere. A nonconstant polynomial
+vector of degree at most \(D/2\) has squared norm a nonconstant
+polynomial of degree at most \(D\), which cannot be constant
+on all \(2D\) positions.
+
+\stephead{Encoding the graph}
+By Bertrand's postulate take a prime \(p\asymp\sqrt H\) with
+\(p^2\le H\). We may assume \(p>2D\), that all coefficients of
+\(S\) reduce modulo \(p\), and that its three chosen values remain
+distinct. Put \(h=\lfloor p/C'\rfloor\) with a fixed integer
+\(C'>\max(2^D,a+b)\). Use the set \(T\) just constructed and put
+\[
+       A=\{x+p\,y_x:x\in T,\ y_x=x^2\bmod p\}\subset[0,H).
+\]
+This has size \(H^{1/2-o(1)}\).
+
+Suppose \(x_i+p\,y_{x_i}\) is of degree at most \(D\).
+Reducing the \((D+1)\)-st differences modulo \(p\) gives zero
+differences for the integers \(x_i\) by the bound \(2^D h<p\).
+It follows that \(y_{x_i}\) also has degree at most \(D\).
+Their reductions are represented by polynomials \(X,Y\) of degree
+at most \(D\) over \(\mathbb F_p\), with \(X(i)^2=Y(i)\) at
+all \(2D\) positions.
+
+If \(\deg X<D\), then \(X^2-Y\) vanishes identically, so
+\(X\) has degree at most \(D/2\), including the zero case.
+The corresponding differences of \(x_i\) vanish over the integers,
+again by size. The choice of \(T\) forces constancy.
+If \(X\) has degree \(D\) with leading coefficient \(c\ne0\),
+then \(X^2-Y=c^2G\). Hence
+\[
+        (X-cS)(X+cS)=Y-c^2(S^2-G)
+\]
+has degree at most \(D\). Since \(X+cS\) has degree \(D\),
+we get \(X=cS+e\) for a constant \(e\).
+By \eqref{eq:triple}, \(x_u,x_v,x_w\) are distinct and solve
+the weighted relation modulo \(p\), hence over the integers since
+\((a+b)h<p\). This is impossible in \(T\).
+\end{proof}
+
+\section{Assembly and verification}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For \(\rho_1\), Theorem~\ref{thm:general} gives the first two
+entries. The five tests in Section~\ref{sec:linear} give the
+remaining entries at their stated lengths and by inclusion at
+eight, nine, eleven, twelve and sixteen.
+For \(\rho_2\), Theorem~\ref{thm:general} gives the entries at
+five, six, eight and fourteen through sixteen.
+Section~\ref{sec:quadratic} gives the remaining entries.
+For \(\rho_4\) use Theorem~\ref{thm:general} at nine and
+fourteen through sixteen, and Section~\ref{sec:quartic} otherwise.
+
+A singleton suffices at the last degree for lengths five, six,
+nine and ten. Use Proposition~\ref{prop:graph} for eight and sixteen
+and Proposition~\ref{prop:thin} with Lemma~\ref{lem:thin} for all
+remaining lengths. This supplies each value of \(\gamma\).
+Proposition~\ref{prop:compose} proves the theorem.
+\end{proof}
+
+\stephead{Finite checks}
+The tests in \texttt{affine.py}, \texttt{quadratic.py},
+\texttt{quartic.py} and \texttt{verify.py} use the Python standard
+library. All inequalities needed from them use exact arithmetic.
+The decimal evaluation at the end of \texttt{verify.py} is for
+display alone. The first test is used at lengths seven and above,
+the second at nine through thirteen, the third at ten through
+thirteen, and the distinct-column check at fifteen. The general
+theorem on periodic components and the construction at length
+\(2D\) require no computation.
+
+\stephead{AI assistance}
+The author credits \textbf{GPT-6.3 Astra} (OpenAI) and
+\textbf{Claude Fable 5.2} (Anthropic) as AI research assistants
+on this project. This is a research preprint for expert review.
+The finite checks accompany a written proof. There is no complete
+formalization of the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{candido} J. Candido,
+\emph{Improved Behrend--Rankin lower bounds for \(r_k(N)\) for all
+\(k\ge4\)}, November 2026,
+\href{https://doi.org/10.5281/zenodo.24666488}{doi:10.5281/zenodo.24666488}.
+\bibitem{staircase} A. S. Donahue,
+\emph{Digit lifts for long progression-free sets},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/p11_staircase/paper.tex}{Erd\H{o}s 142 Atlas, research draft},
+11 December 2026.
+\bibitem{five} A. S. Donahue,
+\emph{A constant-weight construction for five-term progression-free sets},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex}{Erd\H{o}s 142 Atlas, research draft},
+12 December 2026.
+\bibitem{audit} A. S. Donahue, \emph{Where the interval bounds stand},
+\href{https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md}{Erd\H{o}s 142 literature and attribution audit},
+edition 1.3.0, 12 December 2026.
+\bibitem{erdos} T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+\bibitem{two} Z. J. Lewis,
+\href{https://github.com/ZachL111/erdos-142/blob/dc667f61a2e989ef78614d9cdd39870755c26dce/five-terms/five-terms.pdf}{\emph{A two-thirds alphabet for five-term progression-free sets}},
+research preprint, December 2026.
+\bibitem{ob} K. O'Bryant,
+\emph{Sets of integers that do not contain long arithmetic progressions},
+Electron. J. Combin. \textbf{18} (2011), P59, \arxivref{0811.3057v3}.
+\bibitem{rankin} R. A. Rankin,
+\emph{Sets of integers containing not more than a given number of
+terms in arithmetical progression},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{65} (1961), 332--344.
+\end{thebibliography}
+\end{document}

@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
+[Upper bound](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -34,6 +34,10 @@ $$
 
 The coefficient of $L^{1/3}$ decreases from approximately **5.419597 to 5.017961** relative to [Alexander Stephen Donahue’s construction](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex). The idea is to give each prefix a weight equal to its distance to the nearest integer. The weight detects every failure of the doubled residues to form a real progression. The same lower bound applies to six terms by inclusion.
 
+### Seven through sixteen terms
+
+[Periodic components](periodic-lifts/periodic-lifts.pdf) separates a periodic carry from an ordinary polynomial and combines the resulting digit constructions with sparse sets at the final degree. At the same power of the binary logarithm, the coefficient drops from 5.044652 to **3.287255** at eight terms and from 9.153163 to **5.796077** at sixteen, relative to the [fixed reference table](COMPARISON.md). See the [exact checks](periodic-lifts/) for the finite computations behind the paper.
+
 ### Every fixed length
 
 The [Rankin paper](rankin-constants/manuscript.md) gives a polylogarithmic bound in $k$ on the coefficients of the lower bounds with power $1/\lceil\log_2 k\rceil$. The large-$N$ limit is taken separately for each $k$.
@@ -45,6 +49,7 @@ The [Rankin paper](rankin-constants/manuscript.md) gives a polylogarithmic bound
 | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | Three-term upper bound for every exponent below one quarter | [Source and four Lean files](repeated-smoothing/) |
 | [Signed displacements](signed-tower/manuscript.md) | Three-term lower bound via a recursive torus construction | [Witness and exact verifier](signed-tower/) |
 | [A two-thirds alphabet](five-terms/five-terms.pdf) | A weighted circle lemma and the five-term lower bound | [Source, Lean and finite tests](five-terms/) |
+| [Periodic components](periodic-lifts/periodic-lifts.pdf) | Explicit lower-bound coefficients at lengths 5–16 and a general lifting criterion | [Source and four exact checks](periodic-lifts/) |
 | [Constants in Rankin’s construction](rankin-constants/manuscript.md) | Dependence on progression length | [Reading guide](rankin-constants/) |
 | [Logarithmic Fourier mixing](logarithmic-mixing/manuscript.md) | Fourier moment estimates for near-extremal sets at every fixed length | [Scope](logarithmic-mixing/) |
 | [Weighted rectangles](weighted-rectangles/manuscript.md) | Small difference and sum sets from large additive energy | [Six Lean deductions](weighted-rectangles/) |
