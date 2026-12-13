@@ -1,0 +1,11 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Cubic.lean
+'Cubic.replaceVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.secondSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.secondDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.signedPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cubic.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.

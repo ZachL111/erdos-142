@@ -1,0 +1,545 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={A cubic bound in the Balog-Szemeredi-Gowers theorem},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={additive energy, sumsets, entropy, arithmetic progressions}]{hyperref}
+\urlstyle{same}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\stephead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{A cubic bound in the BSG theorem}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Dkl}{\mathrm D}
+\newcommand{\law}{\mathcal L}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries A cubic bound in the\\[3pt]
+      Balog--Szemer\'edi--Gowers theorem\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+Suppose that a set of \(m\) elements in an abelian group has
+additive energy at least \(m^3/K\). We find a subset \(D\) of size at
+least \((1-\eps)m/\sqrt K\) for which both \(|D+D|\) and \(|D-D|\)
+are \(O(\eps^{-9}K^3|D|)\). The proof couples two elements in
+a way that spreads either their sum or their difference, then inserts a
+third element by scaling a positive semidefinite kernel. The same three
+difference entropies bound the spread for either sign. We deduce an
+energy bound for subsets of near-extremal sets without long arithmetic
+progressions.
+\end{abstract}
+
+\section{Introduction}
+
+For a nonempty finite subset \(B\) of an abelian group write
+\(m=|B|\) and
+\[
+ E(B)=|\{(x,y,v,w)\in B^4:x+y=v+w\}|.
+\]
+Throughout, a logarithm without a subscript is natural.
+
+\begin{theorem}\label{thm:main}
+Let \(K\ge1\), \(0<\eps<1/2\), and \(E(B)\ge m^3/K\).
+There is a single set \(D\subseteq B\) such that
+\[
+  |D|\ge(1-\eps)\frac{m}{\sqrt K},\qquad
+  \max\{|D+D|,|D-D|\}\le e^4(8/\eps)^9 K^3|D|.
+\]
+\end{theorem}
+
+Reiher and Schoen \cite[Theorem~1.2]{rs} obtained this size with
+\(|D-D|\le 2^{33}\eps^{-9}K^4|D|\). Their Lemma~3.1 gives a
+cubic estimate in the case of large difference multiplicities,
+and they asked after Theorem~1.2 whether the other case admits
+the same power. We treat the latter by an entropy argument. Our
+modification of the large multiplicity case includes sums on the
+same set. An earlier note \cite{rect} obtained \(K^{32/9}\)
+for differences at this size by counting weighted rectangles.
+
+The size scale is important. In the example of \cite{rs},
+take the union of the \(n\) coordinate axes of \(F^n\), with \(F\) a
+finite abelian group of order \(q\) and \(n\ge2\) fixed.
+Here \(m=nq+O_n(1)\) and \(E(B)=nq^3+O_n(q^2)\). Indeed a quadruple
+using nonzero entries on distinct axes has to use each such axis at
+least twice, with its signed coordinates summing to zero. Thus
+\(m/\sqrt K\sim q\) for \(K=m^3/E(B)\). For fixed \(\delta>0\),
+any subset of size at least \((1+\delta)q\) has \(\gg_{n,\delta} q\)
+nonzero elements on each of two axes, giving \(\gg_{n,\delta}q^2\)
+distinct differences. A fixed factor above one is therefore
+impossible even with an arbitrary bound depending only on an upper
+bound for \(K\).
+
+\stephead{Application to progression-free sets}
+Write \(r_k(N)\) for the largest size of a subset of
+\([N]=\{1,\ldots,N\}\) without a nonconstant arithmetic progression
+of length \(k\). We count progressions as sets in the degree condition
+below. Put \(a_k=1/\lceil\log_2 k\rceil\).
+
+\begin{corollary}\label{cor:progressions}
+Fix \(k\ge3\), \(0<c\le1\), and a nonnegative integer \(\Delta\).
+Suppose \(A\subseteq[N]\), \(M=|A|\ge c\,r_k(N)\), and each point
+of \(A\) belongs to at most \(\Delta\) nonconstant \(k\)-term
+progressions in \(A\). Write \(G=\log(N/M)\). For every nonempty
+\(B\subseteq A\) of size \(m\),
+\begin{equation}\label{eq:energy}
+ \frac{E(B)}{m^3}\le
+ \exp\!\left(-\frac G3+
+ O_{k,c,\Delta}\big((1+G+\log(M/m))^{a_k}\big)\right).
+\end{equation}
+\end{corollary}
+
+In particular, a progression-free \(A\) of size at least
+\(c\,r_k(N)\) has \(E(A)/M^3\le (M/N)^{1/3-o(1)}\) as
+\(G\to\infty\). This constrains the structure of such sets. The
+asymptotic formula for \(r_k(N)\) requested in \cite{erdos} remains
+open.
+
+\section{Large multiplicities and the reduction to entropy}
+
+We may decrease \(K\) to \(m^3/E(B)\), which strengthens both
+requirements of Theorem~\ref{thm:main}. For \(\sigma=\pm1\) set
+\[
+ r_\sigma(t)=|\{(x,y)\in B^2:x+\sigma y=t\}|,\qquad
+ \sum_t r_\sigma(t)^2=E(B)=m^3/K .
+\]
+Use the signs \(+,-\) as subscripts. Set
+\[
+  T=\sqrt K,\quad m_0=(1-\eps)m/T,\quad
+  \eta=\eps/8,\quad \xi=\eta\eps/16 .
+\]
+Suppose first that
+\begin{equation}\label{eq:large}
+       \sum_{t:r_-(t)\ge m/T}r_-(t)^2\ge \eta E(B).
+\end{equation}
+For \(P_t=B\cap(B+t)\), call \((x,y)\in P_t^2\) bad if
+\[
+        r_-(x-y)<\xi m/K \qquad\text{or}\qquad
+        r_+(x+y-t)<\xi m/K .
+\]
+The number of bad pairs, summed over all \(t\), is at most
+\(2\xi E(B)\). In fact the first count is the sum of \(r_-(u)^2\)
+over \(u\) with \(r_-(u)<\xi m/K\), since \((x,y)\) belongs to
+exactly \(r_-(x-y)\) slices. The second count is the analogous sum
+of \(r_+(u)^2\), since
+\[
+ (t,x,y)\longmapsto \big((x,y-t),(y,x-t)\big)
+\]
+is a bijection onto pairs of ordered representations of a common
+sum. Each count is at most \((\xi m/K)m^2\).
+
+By \eqref{eq:large} some \(P=P_t\) of size at least \(m/T\) has
+at most \((\eps/8)|P|^2\) bad pairs. Remove the elements with
+more than \(|P|/4\) bad partners. The remaining \(D\) has size at
+least \((1-\eps/2)|P|\), and each \(x,y\in D\) has at least
+\(|P|/2\) common good partners \(z\in P\). Put
+\(Q_\sigma=\{u:r_\sigma(u)\ge\xi m/K\}\). Then
+\[
+ x-y=(x-z)-(y-z)\in Q_--Q_-,\qquad
+ x+y-t=(x-z)+(y+z-t)\in Q_-+Q_+ .
+\]
+Different \(z\) give distinct decompositions in each display.
+Since \(|Q_\sigma|\le mK/\xi\), both ratios in the theorem are
+at most \(2(mK/\xi)^2/(|P||D|)\le4\xi^{-2}K^3\), as required.
+
+For the rest of the proof suppose \eqref{eq:large} fails. Define
+\begin{equation}\label{eq:g}
+  g=\min_{\substack{D\subseteq B\\ |D|\ge m_0}}
+   \log\frac{\max\{|D+D|,|D-D|\}}{|D|},\qquad
+  \ell=\log m,\quad u=\log K,\quad d=\log(8/\eps).
+\end{equation}
+It suffices to show \(g\le3u+9d+4\). Our basic kernel on \(B^2\) is
+\begin{equation}\label{eq:kernel}
+   \kappa(x,v)=\frac K m r_-(x-v),\qquad
+   \kappa_1(x)=\frac1m\sum_{v\in B}\kappa(x,v).
+\end{equation}
+It has strictly positive entries, mean one by the energy identity,
+and is positive semidefinite by
+\(r_-(x-v)=\sum_z 1_B(z+x)1_B(z+v)\).
+We use its mean to construct a coupling and its positive
+semidefiniteness to extend that coupling.
+
+\section{A coupling that spreads one signed output}
+
+All random variables have finite support. For a law \(P=(p_i)\)
+we use \(H(P)=-\sum_i p_i\log p_i\) and
+\(\Dkl(P\Vert Q)=\sum_i p_i\log(p_i/q_i)\), omitting zero terms
+of \(P\). Conditional entropy is averaged over the conditioning
+variable. We use the chain rule, reduction of entropy under
+conditioning, and nonnegativity of relative entropy. In particular
+\(H(P)\le -\sum_i p_i\log q_i\), and projecting two laws cannot
+increase their relative entropy, by the chain rule for relative
+entropy. All reference measures below are positive on the support
+being tested.
+
+\begin{lemma}\label{lem:outer}
+There exist a sign \(\sigma\) and a law of \(S,X,Y\) in \(B^3\)
+with \(X,Y\) exchangeable given \(S\), such that, writing
+\[
+  \rho=\Dkl\big(\law(S,X)\,\Vert\,\kappa/m^2\big),\qquad
+  v_2=\E\log\kappa(S,X),
+\]
+we have \(0\le\rho\le d\) and
+\begin{equation}\label{eq:spread}
+  H(X+\sigma Y\mid S)-H(X\mid S)\ge g-2d+\rho-4 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write \(w(s,x)=\kappa(s,x)1_{\{\kappa(s,x)< T\}}\).
+The failure of \eqref{eq:large} gives
+\(\sum_{s,x}w(s,x)>(1-\eta)m^2\). For each \(s\), partition the
+\(x\) with positive weight by the interval containing \(w(s,x)\).
+Use first \((\eps T/8,T]\), then \((t/2,t]\) with
+\(t=(\eps T/8)2^{-j}\), \(j=0,1,\ldots\). The upper endpoints,
+including \(T\), sum to \((1+\eps/4)T\). Writing \(t(s,x)\) for the
+corresponding upper endpoint, we have
+\begin{equation}\label{eq:bin}
+      w(s,x)\le t(s,x)\le e^d w(s,x).
+\end{equation}
+
+\stephead{Filling two matrices}
+Fix \(s\) and one nonempty class \(U\) with upper endpoint \(t\).
+On \(U^2\) choose two nonnegative symmetric matrices \(R_+,R_-\)
+of maximum combined total mass subject to
+\[
+ \sum_{\tau=\pm1}\sum_{y\in U} R_\tau(x,y)\le w(s,x),\qquad
+ \sum_{\substack{x,y\in U\\x+\tau y=z}}R_\tau(x,y)\le t e^{-g}
+ \quad(\tau=\pm1,\ z\text{ arbitrary}).
+\]
+The constraints give a nonempty compact feasible set. Write
+\(Q=\sum_{x\in U}w(s,x)\), \(F\) for the mass placed, and \(C\)
+for the rows with positive capacity remaining in the first inequality.
+
+For each sign every output in \(C+\tau C\) is saturated. Otherwise
+one could increase an entry with that output and its transpose by a
+sufficiently small amount. The transpose has either the same output
+or its negative in the difference matrix, where opposite outputs
+have equal mass. When the outputs agree we can use half the slack,
+and on the diagonal we increase just one entry. Thus this argument
+also covers groups with \(2\)-torsion.
+
+If \(|C|\ge m_0\), one of the two output sets has at least
+\(e^g|C|\) elements by \eqref{eq:g}. Its saturated entries give
+\(F\ge t|C|\ge Q-F\). If \(|C|<m_0\), then \(Q-F\le m_0t\).
+In either case \(F\ge(Q-m_0t)/2\). Summing over all \(s\) and
+classes yields combined mass at least
+\[
+ \frac{m^2}2\left(1-\eta-(1-\eps)(1+\eps/4)\right)
+       \ge \frac{5\eps}{16}m^2.
+\]
+Choose the sign \(\sigma\) with larger total mass. Denote its
+assembled array by \(R(s,x,y)\), zero between classes, and its
+mass by \(Z\). Then \(Z\ge \eps m^2/8=e^{-d}m^2\). Normalize \(R\)
+by \(Z\) to define \(S,X,Y\). Symmetry gives exchangeability and
+\(\Pr(S=s,X=x)\le e^d\kappa(s,x)/m^2\), so \(\rho\le d\). Also
+\begin{equation}\label{eq:sx}
+     H(S,X)=2\ell-v_2-\rho.
+\end{equation}
+
+\stephead{Combining multiplicity classes}
+Let \(O=X+\sigma Y\). For fixed \(s,z\) write \(a_t\) for the
+unnormalized mass at \(S=s,O=z\) from the class with upper endpoint
+\(t\). We have \(a_t\le b_t=t e^{-g}\). For \(a=\sum_t a_t>0\),
+\[
+  \sum_t a_t\log(a/b_t)
+  \le \sum_{b_t<a} b_t\log(a/b_t)
+  \le a\sum_{b_t<a}\sqrt{b_t/a}
+  \le 4a .
+\]
+Here \(z'\log(1/z')\le\sqrt{z'}\) on \(0<z'<1\), and successive
+caps \(b_t\) decrease at least by a factor of two. Summing this
+estimate over occupied \(s,z\) and using \eqref{eq:bin} gives
+\[
+ \begin{aligned}
+ H(S,O)&\ge\log Z+g-\E\log t(S,X)-4\\
+       &\ge 2\ell+g-v_2-2d-4 .
+ \end{aligned}
+\]
+Subtracting \eqref{eq:sx} proves \eqref{eq:spread}.
+\end{proof}
+
+\section{Inserting a third element}
+
+Write \(I(X;V)=H(X)+H(V)-H(X,V)\) for mutual information.
+The following scaling argument keeps the marginal distribution
+from Lemma~\ref{lem:outer}.
+
+\begin{lemma}\label{lem:scale}
+For any probability law \(\lambda\) on \(B\) there is an
+exchangeable pair \(X,V\) with marginal \(\lambda\) such that
+\begin{equation}\label{eq:scale}
+   \E\log\kappa(X,V)-I(X;V)\ge 2\E\log\kappa_1(X).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Work on the support of \(\lambda\). Choose a joint law \(\pi\)
+with both marginals \(\lambda\) maximizing the left side. A
+maximizer exists by compactness and is unique by strict concavity
+of joint entropy. It is symmetric, since transposition preserves
+the objective. It has no zero entry. Otherwise mixing in
+\(\lambda\otimes\lambda\) with weight \(h\) gains a positive
+multiple of \(h\log(1/h)\) from the zero entries, with all other
+changes \(O(h)\) as \(h\downarrow0\).
+
+For \(x\ne v\) increase the entries \((x,v),(v,x)\) by the same
+infinitesimal amount while decreasing \((x,x),(v,v)\) accordingly.
+Differentiating at the maximum gives \(2c_{xv}=c_{xx}+c_{vv}\), where
+\[
+ c_{xv}=\log\frac{\pi(x,v)}{\lambda(x)\lambda(v)\kappa(x,v)} .
+\]
+Hence with \(f(x)=e^{c_{xx}/2}\) we have
+\(\pi(x,v)=\lambda(x)f(x)\kappa(x,v)\lambda(v)f(v)\).
+Extend \(\lambda f\) by zero outside the support. In the
+positive semidefinite form with matrix \(\kappa\), the vectors
+\(\lambda f\) and \(\mathbf1/m\) both have squared length one,
+by normalization of \(\pi\) and the mean of \(\kappa\). Their
+inner product is therefore at most one, so
+\(\E[f(X)\kappa_1(X)]\le1\).
+Jensen's inequality now gives
+\[
+ \E\log\kappa(X,V)-I(X;V)
+    =-2\E\log f(X)\ge 2\E\log\kappa_1(X).
+ \qedhere
+\]
+\end{proof}
+
+Apply Lemma~\ref{lem:scale} to the law of \(X\) given each
+occupied value of \(S\) in Lemma~\ref{lem:outer}. Draw \(V\)
+according to the resulting conditional law given \(S,X\),
+independently of \(Y\) given \(S,X\). In particular \(X,Y,V\)
+all have the same marginal given \(S\). Put
+\[
+ J=H(S,X,V),\qquad L=H(X),\qquad L_S=H(S),\qquad
+ v_1=\E\log\kappa(X,V).
+\]
+Projecting the relative entropy defining \(\rho\) onto \(X\)
+gives \(\ell-L-\E\log\kappa_1(X)\le\rho\), so
+\(\E\log\kappa_1(X)\ge-\rho\). Averaging \eqref{eq:scale},
+then using \eqref{eq:sx}, gives
+\begin{equation}\label{eq:joint}
+ \begin{aligned}
+ J&=2H(S,X)-L_S-I(X;V\mid S)\\
+  &\ge 2(2\ell-v_2-\rho)-L_S-v_1+2\E\log\kappa_1(X)\\
+  &\ge 3\ell-v_1-2v_2-4\rho .
+ \end{aligned}
+\end{equation}
+Also \(H(S,Y,V)\ge J\), since \(H(S,Y)=H(S,X)\) and
+\[
+  H(V\mid S,Y)\ge H(V\mid S,X,Y)=H(V\mid S,X).
+\]
+
+
+\section{Controlling both signs by three differences}
+
+Put \(p=H(X-V)\) and \(b=H(X-S)\). For either sign the pair
+\((X-V,V+\sigma Y)\) reveals \(X+\sigma Y\) and, given \(X,Y\),
+recovers \(V\). Thus
+\begin{equation}\label{eq:path}
+ \begin{aligned}
+ H(X+\sigma Y\mid S)+H(V\mid S,X)
+ &\le H(X-V,V+\sigma Y\mid S)\\
+ &\le p+H(V+\sigma Y\mid S).
+ \end{aligned}
+\end{equation}
+Indeed after revealing the signed output, conditioning further
+on \(X,Y\) leaves entropy \(H(V\mid S,X,Y)=H(V\mid S,X)\).
+
+We claim for both signs that
+\begin{equation}\label{eq:second}
+      H(V+\sigma Y\mid S)\le 2L+2b-J.
+\end{equation}
+For the difference, \((V-S,Y-S)\) determines \(V-Y\) and
+recovers \(S\) given \(V,Y\). Consequently
+\[
+ \begin{aligned}
+ H(V-Y\mid S)&\le H(V-Y)\le H(V-S,Y-S)-H(S\mid V,Y)\\
+             &\le 2b-H(S,V,Y)+H(V,Y)\le 2b-J+2L .
+ \end{aligned}
+\]
+For the sum, each of the pairs \((Y,V-S)\), \((V,Y-S)\) determines
+\(V+Y-S\), and jointly they recover \(S,V,Y\). If two variables
+each determine a common output, their mutual information is at
+least the entropy of that output, by the chain rule. Therefore
+\[
+ \begin{aligned}
+ H(V+Y\mid S)&=H(V+Y-S\mid S)\le H(V+Y-S)\\
+  &\le H(Y,V-S)+H(V,Y-S)-H(S,V,Y)\le 2L+2b-J .
+ \end{aligned}
+\]
+This proves \eqref{eq:second} using only difference entropies on
+the right, even for the sum.
+
+Substitute \(H(V\mid S,X)=J-L_S-H(X\mid S)\) into
+\eqref{eq:path} and use \eqref{eq:spread} and \eqref{eq:second}.
+We obtain
+\begin{equation}\label{eq:assemble}
+ g-2d+\rho-4\le p+2b-2J+2L+L_S .
+\end{equation}
+The probability measure \(r_-(t)^2/E(B)\) on differences has
+negative log mass \(\ell+u-2\log\kappa(x,v)\) at \(t=x-v\).
+Cross entropy with this measure gives
+\[
+       p\le\ell+u-2v_1,\qquad b\le\ell+u-2v_2 .
+\]
+In \eqref{eq:assemble} the \(v_1,v_2\) terms cancel exactly
+against those in \eqref{eq:joint}. Since \(L,L_S\le\ell\),
+\[
+       g\le3u+7\rho+2d+4\le3u+9d+4 .
+\]
+By \eqref{eq:g} this proves Theorem~\ref{thm:main}.
+\hfill\(\square\)
+
+\section{Application to sets with few progressions}
+
+We first record how sumset size is constrained by the size of a
+progression-free set. In this section constants may depend on
+\(k,c,\Delta\). We use the classical lower bound of Rankin type
+\cite{rankin,ob}, in the form of \cite[Theorem~1, \(D=1\)]{ob},
+\begin{equation}\label{eq:rankin}
+        r_k(n)\ge n \exp\big(-C_k(\log(2n))^{a_k}\big).
+\end{equation}
+
+\begin{lemma}\label{lem:compress}
+Under the hypotheses of Corollary~\ref{cor:progressions}, each
+nonempty \(D\subseteq A\) with \(\beta=|D|/M\) satisfies
+\begin{equation}\label{eq:sumlower}
+     \log\frac{|D+D|}{|D|}\ge G-C(\log(2/\beta))^{a_k}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Color the elements of \(D\) greedily with \(\Delta+1\) colors,
+avoiding monochromatic \(k\)-term progressions. At a given step at
+most \(\Delta\) colors are forbidden by progressions whose other
+terms have already been colored. There is a progression-free class
+\(D'\) of size \(m'\ge \beta M/(\Delta+1)\).
+
+Choose an integer \(q\) with
+\[
+ r_k(q)\ge\frac{8(\Delta+1)}{c\beta},\qquad
+ q\le C\beta^{-1}\exp\big(C(\log(2/\beta))^{a_k}\big).
+\]
+Indeed take \(q=\lceil\beta^{-1}\exp(C_1(\log(2/\beta))^{a_k})\rceil\)
+in \eqref{eq:rankin}. As \(a_k<1\), the cost in the exponent there
+is at most \(O_k((1+C_1)^{a_k}(\log(2/\beta))^{a_k})\), so a large
+enough \(C_1\) suffices uniformly.
+
+Let \(h=\lfloor N/(2q)\rfloor\). If \(h\ge1\), then
+\(r_k(h)r_k(q)\le r_k(N)\). To see this, use the numbers
+\(1+x+2h y\) with \(x,y\) from progression-free sets in
+\(\{0,\ldots,h-1\}\) and \(\{0,\ldots,q-1\}\), respectively.
+Every consecutive second difference of the \(x\)'s has absolute
+value less than \(2h\), so a progression forces progressions
+in both coordinates and must be constant. This gives \(m'\ge8r_k(h)\).
+
+We show that \(|D'+D'|\ge h/100\). Otherwise \(h>100\).
+Choose a prime \(p_0>4N\) and a uniform nonzero multiplier
+\(z\bmod p_0\). Map \(x\) first to the representative of \(zx\)
+in \(\{0,\ldots,p_0-1\}\), then reduce it modulo \(h\). Delete
+\(y\in D'\) if for any \(s\in D'+D'\) and integer \(j\) one has
+\[
+ z(s-2y)\equiv jh\pmod {p_0},
+      \qquad 0<|j|<2p_0/h .
+\]
+For \(s=2y\) this is impossible, as \(h<p_0\) and \(0<|j|<p_0\).
+Otherwise the left side is uniform over nonzero residues. The
+deletion probability is at most
+\((4p_0/h)|D'+D'|/(p_0-1)\le 8|D'+D'|/h<8/100\).
+Fix a multiplier keeping at least \(3m'/4\) elements.
+
+Any triple of surviving elements whose images have second
+difference zero modulo \(h\) has second difference \(jh\) before
+the last reduction, with \(|j|<2p_0/h\). The deletion rule forces
+\(j=0\). Undoing the multiplier modulo \(p_0\), and using
+\(p_0>4N\), shows that the original triple has second difference
+zero over the integers. No three distinct survivors can share a
+label, since all orders would then form progressions. Choosing one
+survivor per label gives at least \(3m'/8>r_k(h)\) distinct
+labels in \(\{0,\ldots,h-1\}\). Any nonconstant \(k\)-term
+progression among them would lift, triple by triple, to one in
+\(D'\), a contradiction.
+
+Thus \(|D+D|\ge N/(400q)\) when \(h\ge1\), since then
+\(h\ge N/(4q)\). For \(h=0\) the same estimate follows from
+\(|D+D|\ge1\). Divide by \(\beta M\) and use the upper bound for
+\(q\) to obtain \eqref{eq:sumlower}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:progressions}]
+Put \(K=m^3/E(B)\). If \(\log K\ge G\) the conclusion is
+immediate. Otherwise Theorem~\ref{thm:main} with \(\eps=1/4\)
+gives \(D\subseteq B\) such that
+\[
+  \log\frac M{|D|}\le\log\frac M m+\frac G2+\log(4/3),\qquad
+  \log\frac{|D+D|}{|D|}\le3\log K+O(1).
+\]
+Combining these inequalities with \eqref{eq:sumlower} gives
+\(3\log K\ge G-O_{k,c,\Delta}((1+G+\log(M/m))^{a_k})\).
+This is \eqref{eq:energy}.
+\end{proof}
+
+\stephead{AI assistance}
+The author credits \textbf{GPT-6.3 Astra} (OpenAI) and
+\textbf{Claude Fable 5.2} (Anthropic) as AI research assistants
+on the Erd\H{o}s 142 project. This is a research preprint for
+expert review. There is no complete formalization of the proof.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+\bibitem{rect} Z. J. Lewis,
+\href{https://github.com/ZachL111/erdos-142/blob/8b9114848f55e3c4c28f25fb777609e7b489ed52/weighted-rectangles/manuscript.md}{\emph{Quantitative extraction from large additive energy via weighted rectangles}},
+research note, December 2026.
+\bibitem{ob} K. O'Bryant,
+\emph{Sets of integers that do not contain long arithmetic progressions},
+Electron. J. Combin. \textbf{18} (2011), P59, \arxivref{0811.3057v3}.
+\bibitem{rankin} R. A. Rankin,
+\emph{Sets of integers containing not more than a given number of
+terms in arithmetical progression},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{65} (1961), 332--344.
+\bibitem{rs} C. Reiher and T. Schoen,
+\emph{Note on the theorem of Balog, Szemer\'edi, and Gowers},
+Combinatorica \textbf{44} (2024), 691--698,
+\href{https://doi.org/10.1007/s00493-024-00092-5}{doi:10.1007/s00493-024-00092-5},
+\arxivref{2308.10245v2}.
+\end{thebibliography}
+\end{document}

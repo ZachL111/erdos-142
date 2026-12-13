@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
+[Upper bound](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -42,6 +42,10 @@ The coefficient of $L^{1/3}$ decreases from approximately **5.419597 to 5.017961
 
 The [Rankin paper](rankin-constants/manuscript.md) gives a polylogarithmic bound in $k$ on the coefficients of the lower bounds with power $1/\lceil\log_2 k\rceil$. The large-$N$ limit is taken separately for each $k$.
 
+### Additive structure
+
+The [cubic Balog–Szemerédi–Gowers bound](cubic-bsg/cubic-bsg.pdf) finds a single subset of size at least $(1-\varepsilon)m/\sqrt K$ whose sum and difference sets each have size at most $O_\varepsilon(K^3)$ times the subset size, given energy at least $m^3/K$. It addresses the cubic case raised by [Reiher and Schoen](https://arxiv.org/pdf/2308.10245#page=2). For every fixed length $k$, a progression-free set $A$ of density $\alpha$ and size comparable to $r_k(N)$ therefore has normalized energy $E(A)/|A|^3\le\alpha^{1/3-o(1)}$ as $\alpha\to0$. The paper also treats every subset of $A$.
+
 ## Papers and supporting material
 
 | Paper | Main contribution | Supporting files |
@@ -53,7 +57,8 @@ The [Rankin paper](rankin-constants/manuscript.md) gives a polylogarithmic bound
 | [Periodic components](periodic-lifts/periodic-lifts.pdf) | Explicit lower-bound coefficients at lengths 5–16 and a general lifting criterion | [Source and four exact checks](periodic-lifts/) |
 | [Constants in Rankin’s construction](rankin-constants/manuscript.md) | Dependence on progression length | [Reading guide](rankin-constants/) |
 | [Logarithmic Fourier mixing](logarithmic-mixing/manuscript.md) | Fourier moment estimates for near-extremal sets at every fixed length | [Scope](logarithmic-mixing/) |
-| [Weighted rectangles](weighted-rectangles/manuscript.md) | Small difference and sum sets from large additive energy | [Six Lean deductions](weighted-rectangles/) |
+| [A cubic bound in BSG](cubic-bsg/cubic-bsg.pdf) | Simultaneous sum and difference bounds and an energy estimate for all lengths | [Source and Lean entropy deductions](cubic-bsg/) |
+| [Weighted rectangles](weighted-rectangles/manuscript.md) | Earlier estimates using weighted rectangles | [Six Lean deductions](weighted-rectangles/) |
 
 ## Reading and citing
 

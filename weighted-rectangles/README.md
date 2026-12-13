@@ -6,6 +6,8 @@
 
 [Read the proof](manuscript.md) · [Lean supplement](Rectangle.lean) · [Compiler output](check-output.txt)
 
+The subsequent [cubic bound](../cubic-bsg/) improves both estimates and finds a single subset for sums and differences. This page retains the earlier method and checks.
+
 Let $B$ be a nonempty finite subset of an abelian group of any torsion. Put $m=|B|$ and suppose that the number of solutions in $B$ to $x+y=z+w$ is at least $m^3/K$, with $K\ge1$.
 
 * For every $0<\epsilon<1/2$ there is $D\subseteq B$ with $|D|\ge(1-\epsilon)m/\sqrt K$ and $|D-D|\ll_\epsilon K^{32/9}|D|$.
