@@ -58,11 +58,11 @@ At a given power $\beta$, a smaller coefficient $C$ gives a stronger asymptotic 
 | 6 | 1/3 | 5.4195969293 | **5.0179607405** |
 | 7 | 1/3 | 5.1637126353 | **3.8889860971** |
 | 8 | 1/3 | 5.0446516807 | **3.2872547607** |
-| 9 | 1/4 | 9.7483214266 | **8.5442443849** |
-| 10 | 1/4 | 9.7295132906 | **7.9948734305** |
-| 11 | 1/4 | 9.6346953402 | **7.5236502148** |
-| 12 | 1/4 | 9.5739586280 | **7.4062362568** |
-| 13 | 1/4 | 9.4906486014 | **6.9547826469** |
+| 9 | 1/4 | 9.7483214266 | **8.3622849327** |
+| 10 | 1/4 | 9.7295132906 | **7.9655842992** |
+| 11 | 1/4 | 9.6346953402 | **7.4642802731** |
+| 12 | 1/4 | 9.5739586280 | **7.4004692924** |
+| 13 | 1/4 | 9.4906486014 | **6.6794825554** |
 | 14 | 1/4 | 9.4518222550 | **6.0368117378** |
 | 15 | 1/4 | 9.4258007087 | **5.5946187981** |
 | 16 | 1/4 | 9.1531625063 | **5.3340657204** |
@@ -83,7 +83,7 @@ $$
 C=n\left(2^{n-1}\prod_{j=1}^{n-1}\log_2(1/\rho_j)\right)^{1/n}.
 $$
 
-In [Periodic components, Theorem 1](periodic-lifts/periodic-lifts.pdf) and [Higher-k lifts, Theorem 1.1](higher-k-lifts/higher-k-lifts.pdf), the expression inside the root also contains a factor $\gamma$ accounting for a sparse set at the final degree. Relative to the pinned 12 December 2026 table, the collection now achieves reductions of 34.84% at eight terms, 36.13% at fourteen, 40.65% at fifteen, and **41.72% at sixteen** ($C_{16} < 5.334066$). Extending to Tier 5 ($n = 5$, lengths $17 \le k \le 32$, beyond the 12 December 2026 table), [Higher-k lifts](higher-k-lifts/higher-k-lifts.pdf) further certifies strict improvements over Donahue's 16 December 2026 `erdos-142-cyclotomic-spectral-cascade` at all 20 lengths $k = 12$ and $k = 14, \dots, 32$, including all 16 Tier-5 lengths down to $C_{26} < 9.643014$, $C_{31} < 9.292149$, and $C_{32} < 9.098392$ ($54.51\%$ below O'Bryant's $20.000000$). See the [zero-float verifier](higher-k-lifts/verify.py) and [Lean 4 checks](higher-k-lifts/lean/README.md) for the complete 28-row exact certification across $k = 5, \dots, 32$.
+In [Periodic components, Theorem 1](periodic-lifts/periodic-lifts.pdf), [Tier-4 lifts, Theorem 1.1](tier-four-lifts/tier-four-lifts.pdf), and [Higher-k lifts, Theorem 1.1](higher-k-lifts/higher-k-lifts.pdf), the expression inside the root also contains a factor $\gamma$ accounting for a sparse set at the final degree. Relative to the pinned 12 December 2026 table, the collection now achieves reductions of 34.84% at eight terms, 14.22% at nine, 18.13% at ten, 22.53% at eleven, 22.70% at twelve, 29.62% at thirteen, 36.13% at fourteen, 40.65% at fifteen, and **41.72% at sixteen** ($C_{16} < 5.334066$). Together, [Tier-4 lifts](tier-four-lifts/tier-four-lifts.pdf) ($k = 9, \dots, 13$, including $C_9 < 8.362285$, $C_{10} < 7.965585$, $C_{11} < 7.464281$, $C_{12} < 7.400470$, and $C_{13} < 6.679483$) and [Higher-k lifts](higher-k-lifts/higher-k-lifts.pdf) ($k = 14, \dots, 32$, including all 16 Tier-5 lengths down to $C_{26} < 9.643014$, $C_{31} < 9.292149$, and $C_{32} < 9.098392$, $54.51\%$ below O'Bryant's $20.000000$) certify strict improvements over Donahue's 16 December 2026 `erdos-142-cyclotomic-spectral-cascade` and period-exclusion preprints across all 24 lengths $k = 9, \dots, 32$, completing a 30/30 sweep across $k = 3, \dots, 32$. See the zero-float verifiers ([tier-four-lifts/verify.py](tier-four-lifts/verify.py), [higher-k-lifts/verify.py](higher-k-lifts/verify.py)) and choice-free Lean 4 checks ([tier-four-lifts/lean/README.md](tier-four-lifts/lean/README.md), [higher-k-lifts/lean/README.md](higher-k-lifts/lean/README.md)) for the exact certifications.
 
 The [script](coefficients.py) takes the rational input densities and evaluates this expression at high precision. The [general Rankin manuscript](rankin-constants/manuscript.md) bounds growth with $k$ and does not assign practical numerical constants to individual small lengths.
 

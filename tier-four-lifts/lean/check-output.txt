@@ -1,0 +1,32 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+TierFourLifts.lean
+'TierFourLifts.onesided_dual_strict_bound' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.three_point_delta2_annihilator' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.stage1_k9_parameters_and_all_32_words' does not depend on any axioms
+'TierFourLifts.stage1_k12_step1_unique_delta' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.stage1_k12_step1_bands_and_mean' does not depend on any axioms
+'TierFourLifts.stage1_quad_expansion' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.stage1_exact_affine_theta1' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.stage1_symmetric_first_moment' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.stage1_box_energy_bound' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.stage1_k13_witness_invariants' does not depend on any axioms
+'TierFourLifts.strict_cone_zero_forcing' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.stage2_k13_62node_tree_and_leaves' does not depend on any axioms
+'TierFourLifts.stage2_k13_envelope_and_crt' does not depend on any axioms
+'TierFourLifts.stage2_k13_strict_cones_and_jumps' does not depend on any axioms
+'TierFourLifts.stage3_even_odd_high_delta5_sign' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.stage3_sign_range_and_binning_kill' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.operator_norms_and_peeling_certified' does not depend on any axioms
+'TierFourLifts.howell_pivot_order_reduction' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.stage3_howell_m8_all_four_certified' depends on axioms: [propext]
+'TierFourLifts.stage3_m8_means_and_strict_gains' does not depend on any axioms
+'TierFourLifts.terminal_palindromic_obstructions' depends on axioms: [propext, Quot.sound]
+'TierFourLifts.terminal_gamma_zero_violating_pairs' does not depend on any axioms
+'TierFourLifts.oddLcm24_divisible' does not depend on any axioms
+'TierFourLifts.enclosures_24term_well_formed' does not depend on any axioms
+'TierFourLifts.rankin_monotone_transfer_n4' depends on axioms: [propext]
+'TierFourLifts.certify_all_five_tier4_world_records' does not depend on any axioms
+'TierFourLifts.certify_tier3_baselines_k5_to_k8' does not depend on any axioms
+
+All selected deductions checked.

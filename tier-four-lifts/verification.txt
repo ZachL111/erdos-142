@@ -1,0 +1,35 @@
+=== TIER-4 LIFTS ZERO-FLOAT PURE-STDLIB VERIFICATION SUITE (k = 5..13) ===
+  [PASS] AST zero-float self-audit: 0 float literals, 0 float() calls, 0 '/' (ast.Div) across verify.py & witness_data.py
+  [PASS] Stage 1 baselines k=7 (626 polys -> 3/4) & k=10 (41866 polys -> 4/5) independently verified
+  [PASS] Stage 1 k= 9 (m=2 unequal intervals, p=4 killed): 32 words -> rho_1 = 23/30 (M = 12)
+  [PASS] Stage 1 k=12 (m=5 p=5 kill: 500 words + restricted lem:linear: 70,966 polys, 57,578 nonaffine) -> rho_1 = 1441/1800 (M = 60)
+  [PASS] Stage 1 k=13 (matched-knot quadratic test div=20, N=37): rho_1 = 5/6 (b=0: 225 verts, b>0: 18,085 verts, M = 60)
+  -> Stage 1 complete in 3.31s
+  [PASS] Stage 2 k= 8 p=4 peeling: 8 exact duals certify cap = 1/2 > 2/5 (self-contains k=9..12!)
+  [PASS] Stage 2 baselines k=7 (23/90), k=9..11 (m=9), k=12 (higher-k-lifts m=3 2-sided: 247/700) verified
+  [PASS] Stage 2 k=13 U_max=17/35 binary tree: 62 exact duals, 10 pure periodic leaves (p in {1,2,3,5}, unique u_5)
+  [PASS] Stage 2 k=13 composite m=45 one-sided lift: 2,187 u_3 words + 33 surv9 x 125 = 4,125 u_5 words -> rho_2 = 12559/34650 (M = 180)
+  -> Stage 2 complete in 3.64s
+  [PASS] Stage 3 k= 9 p=3 peeling: 3 exact duals certify cap = 1/9 (self-contains k=10..13!)
+  [PASS] Stage 3 k=10 m=8 (even-high, Howell orders=[8, 8, 8], 512 words): rho_4 = 3610141/56620800
+  [PASS] Stage 3 k=11 m=8 (odd-high , Howell orders=[8, 8, 8], 512 words): rho_4 = 3923/57600
+  [PASS] Stage 3 k=12 m=8 (even-high, Howell orders=[8, 8, 8], 512 words): rho_4 = 34217/475200
+  [PASS] Stage 3 k=13 m=8 (odd-high , Howell orders=[8, 8, 8], 512 words): rho_4 = 30629/422400
+  -> Stage 3 complete in 0.63s
+  [PASS] Terminal gamma_{k,D} verified via valid_shapes for 3 thin-set lengths (k=7 -> 2/3, k=11 -> 4/5, k=13 -> 2/3)
+  [PASS] All 13 adversarial negative controls rejected tampered certificates at exact target checks (2.53s)
+
+=== EXACT ZERO-FLOAT RANKIN COMPOSITION CERTIFICATION (k = 5..13) ===
+   k n |    C_prior (holder   ) |      C_cert |      Delta | Status
+  --------------------------------------------------------------------------
+   5 3 |   5.017961 (Lewis    ) |    5.017961 |   0.000000 | baseline (held)
+   6 3 |   5.017961 (Lewis    ) |    5.017961 |   0.000000 | baseline (held)
+   7 3 |   3.888986 (Lewis    ) |    3.888987 |  +0.000001 | baseline (held)
+   8 3 |   3.287255 (Lewis    ) |    3.287255 |   0.000000 | baseline (held)
+   9 4 |   8.530097 (Donahue  ) |    8.362285 |  -0.167812 | NEW WORLD RECORD!!
+  10 4 |   7.965588 (Donahue  ) |    7.965585 |  -0.000003 | NEW WORLD RECORD!!
+  11 4 |   7.472658 (Donahue  ) |    7.464281 |  -0.008377 | NEW WORLD RECORD!!
+  12 4 |   7.406237 (higher-k ) |    7.400470 |  -0.005767 | NEW WORLD RECORD!!
+  13 4 |   6.896460 (Donahue  ) |    6.679483 |  -0.216977 | NEW WORLD RECORD!!
+
+ALL CHECKS PASSED IN 10.15s (ZERO FLOATS, PURE STDLIB)! Strictly beat ALL 5 targets (k=9,10,11,12,13 -> 30/30 world records across k=3..32)!
