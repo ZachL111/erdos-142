@@ -1,0 +1,22 @@
+============================================================================
+EXACT RATIONAL VERIFICATION FOR r_3(N) <= N exp(-c (log N)^{1/3.7351 - eps})
+============================================================================
+[PASS] Main physical theorem (A_0 = 1.7351, exponent < 1/3.7351)
+       A_0=1.7351 (1/(2+A_0)=0.2677304), t=1.132455, c=1.867548, nu<=0.132452
+       H_bar=2.0035348... | hi=2.0036000 (+0.0000651) | inf Psi_bar=2.0036000 (+0.0000651) | inf G_bar>=2.0035402 (+0.0000054) | tail(4)>=2.36627 (slope>=0.33674)
+[PASS] Main contact assembly (A_0 = 1.7351)
+       t+4*delta=1.662455 < R=1.7300 < A_0=1.7351
+       bounded LHS>=2.0000016 > c_0=2.0000005 | growing LHS>=2.0000026 > c_0=2.0000005
+[PASS] Companion high-margin showcase (A_0 = 1.7352, exponent < 1/3.7352)
+       A_0=1.7352 (1/(2+A_0)=0.2677232), t=1.132430, c=1.867600, nu<=0.132410
+       H_bar=2.0035791... | hi=2.0037000 (+0.0001208) | inf Psi_bar=2.0037000 (+0.0001208) | inf G_bar>=2.0036808 (+0.0001017) | tail(4)>=2.36572 (slope>=0.33634)
+[PASS] Companion contact assembly (A_0 = 1.7352)
+       t+4*delta=1.662430 < R=1.7300 < A_0=1.7352
+       bounded LHS>=2.0000160 > c_0=2.0000010 | growing LHS>=2.0000260 > c_0=2.0000010
+
+--- Exact 12/7 Physical List-Price Theorem (c = 2, theta = 0) ---
+[PASS] Universal 12/7 boundary certificate: c0=0.4628, c0*M=2.3140 > 2, ceff*(M/xi-1)=0.38665 < c0
+[PASS] Showcase A_0 = 1.7145: H*=2.0001000 | hi>=2.0002142 | c0*M=2.3140 | inf G>=2.0003214 | tail(4)>=2.50016
+[PASS] Near-boundary A_0 = 12/7 + 10^-6: H*=2.0000004 | hi>=2.0000010 | c0*M=2.3140 | inf G>=2.0000015 | tail(4)>=2.49994
+
+PASS

@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) · [Fourier coefficients](half-circle/half-circle.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
+[Upper bound (1/3.7351)](coupled-skipping/coupled-skipping.pdf) · [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) · [Fourier coefficients](half-circle/half-circle.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -14,15 +14,15 @@ Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ w
 
 ### Three terms
 
-For every fixed $0<\epsilon<1/4$ and all sufficiently large $N$, the two manuscripts give
+For every fixed $0<\epsilon<1/3.7351$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
 
 $$
 N\exp\left(-2.085831\sqrt{\log N}\right)
 \le r_3(N)\le
-N\exp\left(-c_\epsilon(\log N)^{1/4-\epsilon}\right).
+N\exp\left(-c_\epsilon(\log N)^{1/3.7351-\epsilon}\right).
 $$
 
-The [upper-bound paper](repeated-smoothing/repeated-smoothing.pdf) uses repeated smoothing of a second-moment excess. Its endpoint $1/4$ remains open. The [lower-bound paper](signed-tower/manuscript.md) uses a signed displacement on a torus and an [exact rational certificate](signed-tower/verify.py) for the rate $0.580517$.
+The [multi-slot shuffling and coupled skipping paper](coupled-skipping/coupled-skipping.pdf) improves the upper-bound exponent past $1/4$ to every exponent strictly below $1/3.7351 \approx 0.2677304$, pairing an exact Gibbs posterior decomposition of multi-slot column shuffling with multi-cutoff coupled skipping over count-group interpolation; it also proves the exact $12/7$ physical list-price theorem at entropy coefficient $2$, and includes an [exact rational verifier](coupled-skipping/verify.py) and four [Lean 4 checks](coupled-skipping/lean/README.md). Its endpoint $1/3.7351$ remains open. The earlier [repeated smoothing paper](repeated-smoothing/repeated-smoothing.pdf) obtains every exponent below $1/4$ by repeated smoothing of a second-moment excess. The [lower-bound paper](signed-tower/manuscript.md) uses a signed displacement on a torus and an [exact rational certificate](signed-tower/verify.py) for the rate $0.580517$.
 
 ### Five terms
 
@@ -52,6 +52,7 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 
 | Paper | Main contribution | Supporting files |
 |---|---|---|
+| [Multi-slot shuffling and coupled skipping](coupled-skipping/coupled-skipping.pdf) | Three-term upper bound for every exponent below $1/3.7351$ and exact $12/7$ physical list-price bound | [Source, exact verifier and four Lean files](coupled-skipping/) |
 | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | Three-term upper bound for every exponent below one quarter | [Source and four Lean files](repeated-smoothing/) |
 | [A logarithmic saving](rank-saving/manuscript.md) | A separate sixth-root proof without the iterated logarithm | [Argument and earlier work](rank-saving/) |
 | [Signed displacements](signed-tower/manuscript.md) | Three-term lower bound via a recursive torus construction | [Witness and exact verifier](signed-tower/) |
@@ -65,10 +66,10 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 
 ## Reading and citing
 
-[Comparison notes](COMPARISON.md) give a versioned benchmark, logarithm conversions and links to prior work. [Verification notes](VERIFICATION.md) separate the written proofs, formal deductions, finite tests and numerical certificates. None of the main asymptotic theorems has been fully formalized here. The [dedicated repository for repeated smoothing](https://github.com/ZachL111/repeated-smoothing/tree/29afc11f829779b9bca3a8c6802ca752a184997c) contains the same paper and checks.
+[Comparison notes](COMPARISON.md) give a versioned benchmark, logarithm conversions and links to prior work. [Verification notes](VERIFICATION.md) separate the written proofs, formal deductions, finite tests and numerical certificates. None of the main asymptotic theorems has been fully formalized here. Dedicated standalone repositories contain identical copies of the [multi-slot shuffling and coupled skipping paper](https://github.com/ZachL111/coupled-skipping/tree/27340c7036088022dcb040d859e50594a6aa6116) and the [repeated smoothing paper](https://github.com/ZachL111/repeated-smoothing/tree/29afc11f829779b9bca3a8c6802ca752a184997c) together with their checks.
 
 For a particular result, please cite the individual manuscript, its author, and the Git commit identifying the version used. [CITATION.cff](CITATION.cff) identifies the collection.
 
 ## Authorship and review
 
-Zachary J. Lewis is the human author. The author credits GPT-6.3 Astra (OpenAI) and Claude Fable 5.2 (Anthropic) as AI research assistants. The arguments have received model-assisted checks. Expert review remains open. The cited prior constructions and estimates belong to the authors identified in the individual manuscripts.
+Zachary J. Lewis is the human author. The author credits GPT-6.3 Astra (OpenAI), Claude Fable 5.2 (Anthropic), and Gemini 4 Neon (Google) as AI research assistants. The arguments have received model-assisted checks. Expert review remains open. The cited prior constructions and estimates belong to the authors identified in the individual manuscripts.

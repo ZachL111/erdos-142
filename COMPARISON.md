@@ -12,6 +12,14 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
+[Multi-slot shuffling and coupled skipping, Theorem 1.1](coupled-skipping/coupled-skipping.pdf) gives, for each fixed $0<\epsilon<1/3.7351$,
+
+$$
+r_3(N)/N\le \exp\left(-c_\epsilon(\log N)^{1/3.7351-\epsilon}\right).
+$$
+
+Note that $1/3.7351 \approx 0.2677304 > 1/4 > 1/6$. A companion parameter tuple in Section 6 gives every exponent below $1/3.7352$ with minimum rational margin exceeding $10^{-4}$ across all high, skipping, and low objective checks, and Theorem 6.2 proves the exact $12/7$ physical list-price bound at entropy coefficient $2$. This comparison is asymptotic. The manuscript neither reaches the endpoint $1/3.7351$ nor specifies an effective finite crossover.
+
 [Repeated smoothing, Theorem 1](repeated-smoothing/repeated-smoothing.pdf) gives, for each fixed $0<\epsilon<1/4$,
 
 $$

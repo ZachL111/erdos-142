@@ -7,6 +7,7 @@
 Run these commands from the repository root with Python 3.9 or later and Lean 4.33.1. No external Python packages or Mathlib checkout are needed. The Lean scripts can use `LEAN=/path/to/lean` or the toolchain file in their directory.
 
 ```sh
+python3 -B coupled-skipping/verify.py
 python3 -B signed-tower/verify.py
 python3 -B five-terms/finite.py
 python3 -B periodic-lifts/affine.py
@@ -14,6 +15,7 @@ python3 -B periodic-lifts/quadratic.py
 python3 -B periodic-lifts/quartic.py
 python3 -B periodic-lifts/verify.py
 python3 -B coefficients.py
+sh coupled-skipping/lean/check.sh
 sh repeated-smoothing/lean/check.sh
 sh five-terms/check.sh
 sh cubic-bsg/check.sh
@@ -27,6 +29,7 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 
 | Work | Reproduced result | What still depends on the written proof |
 |---|---|---|
+| [Multi-slot shuffling and coupled skipping](coupled-skipping/) | The [exact rational verifier](coupled-skipping/verification.txt) certifies all finite rational margins for $A_0=1.7351$, $A_0=1.7352$, and $12/7$ with zero float tolerances. The four [Lean files](coupled-skipping/lean/README.md) check Gibbs-shuffle elimination, coupled-skipping rearrangement and monotonicity, three-way blend identities, and abstract plus exact-integer contact assembly. [Lean output](coupled-skipping/lean/check-output.txt) | Analytic estimates, Bohr hosts, entropy transport, contact extraction, count-group interpolation, probabilistic skipping, interval transfer |
 | [Repeated smoothing](repeated-smoothing/lean/README.md) | The four files check selection, budget inequalities, moment choice and abstract iteration under stated hypotheses. [Output](repeated-smoothing/lean/check-output.txt) | Analytic estimates, Bohr sets, repeated smoothing, production of the iteration hypotheses, interval transfer |
 | [A logarithmic saving](rank-saving/) | Model-assisted mathematical review of the separate sixth-root argument | All analytic and counting steps, including the energy split in Section A6 |
 | [Signed displacements](signed-tower/) | The exact rational verifier checks 64,007 evaluations and the final logarithm estimate. [Output](signed-tower/verification.txt) | Geometry, control between the test points, induction on depth and transfer |
@@ -42,7 +45,7 @@ The formal files print axiom reports for selected declarations. The reports cont
 
 ## Rebuild the PDFs
 
-Run the following in each of [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX and Latin Modern fonts.
+Run the following in each of [coupled-skipping](coupled-skipping/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `coupled-skipping`) and Latin Modern fonts.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
