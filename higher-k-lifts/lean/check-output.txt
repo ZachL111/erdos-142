@@ -1,0 +1,29 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+HigherKLifts.lean
+'HigherKLifts.stage1_quad_expansion' depends on axioms: [propext, Quot.sound]
+'HigherKLifts.stage1_exact_affine_theta1' depends on axioms: [propext, Quot.sound]
+'HigherKLifts.stage1_symmetric_first_moment' depends on axioms: [propext, Quot.sound]
+'HigherKLifts.stage1_box_energy_bound' depends on axioms: [propext, Quot.sound]
+'HigherKLifts.twosided_dual_strict_bound' depends on axioms: [propext, Quot.sound]
+'HigherKLifts.monotone_mixed_exclusion_linearity' depends on axioms: [propext, Quot.sound]
+'HigherKLifts.operator_half_l1_norms_exact' does not depend on any axioms
+'HigherKLifts.lifting_thresholds_and_moduli_exact' does not depend on any axioms
+'HigherKLifts.stage4_m16_excludes_higher_m2' depends on axioms: [propext, Quot.sound]
+'HigherKLifts.howell_pivot_order_reduction' depends on axioms: [propext, Quot.sound]
+'HigherKLifts.stage4_howell_m16_certified' depends on axioms: [propext]
+'HigherKLifts.stage4_howell_m27_k29_certified' depends on axioms: [propext]
+'HigherKLifts.stage4_howell_m27_k30_k31_certified' depends on axioms: [propext]
+'HigherKLifts.mod17_frobenius_binomials' does not depend on any axioms
+'HigherKLifts.mod17_delta17_congruence' depends on axioms: [propext, Quot.sound]
+'HigherKLifts.stage5_component_rank_and_symmetry' depends on axioms: [propext, Quot.sound]
+'HigherKLifts.stage5_violating_pairs_complete' does not depend on any axioms
+'HigherKLifts.oddLcm12_divisible' does not depend on any axioms
+'HigherKLifts.enclosures_well_formed' does not depend on any axioms
+'HigherKLifts.rankin_monotone_transfer_n4' depends on axioms: [propext]
+'HigherKLifts.rankin_monotone_transfer_n5' depends on axioms: [propext]
+'HigherKLifts.certify_tier4_new_records' does not depend on any axioms
+'HigherKLifts.certify_tier5_new_records_17_to_24' does not depend on any axioms
+'HigherKLifts.certify_tier5_new_records_25_to_32' does not depend on any axioms
+
+All selected deductions checked.

@@ -1,0 +1,1465 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Higher-k Progression-Free Lower Bounds via Matched-Knot Linear Tests, Binary-Tree Decompositions, Howell Reductions, and Mod-17 Factorization},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={Erdos problem 142, arithmetic progressions, Rankin construction, periodic lifts, Howell normal form, exact rational certification}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{#1}}
+\DeclareMathOperator{\lgb}{lg}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spanop}{span}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{Higher-$k$ progression-free lower bounds}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Higher-$k$ Progression-Free Lower Bounds via\\[3pt]
+      Matched-Knot Linear Tests, Binary-Tree Decompositions,\\[3pt]
+      Howell Reductions, and Mod-$17$ Factorization\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+For $k \ge 3$, let $r_k(N)$ denote the maximum cardinality of a subset of
+$\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression, and
+write $n = \lceil \lgb k \rceil$ with $\lgb = \log_2$. In Rankin's
+iterative lifting framework, one establishes asymptotic lower bounds of the
+form $r_k(N) \ge N \cdot 2^{-(C_k + o(1))(\lgb N)^{1/n}}$. We establish
+$20$ new certified lower-bound exponent records across $k = 12$ and
+$k = 14,\dots,32$, including all $16$ Tier-$5$ lengths $k = 17,\dots,32$.
+In particular, we prove $C_{12} < 7.406237$, $C_{14} < 6.036812$,
+$C_{15} < 5.594619$, $C_{16} < 5.334066$ ($52.85\%$ below O'Bryant's
+$11.313708$), $C_{31} < 9.292149$ (improving on Donahue's live
+16~December~2026 cyclotomic spectral cascade record $10.419738$ by
+$1.127589$ units), and $C_{32} < 9.098392$ ($54.51\%$ below O'Bryant's
+$20.000000$).
+
+Five new ingredients drive these records: (1) matched-knot
+quadratic-augmented Stage-$1$ linear tests with exact $\theta = 1$, which
+cancel all quadratic terms identically on every cell of the knot arrangement
+and certify $\rho_1 = 6/7$ at $k = 16$, $7/8$ at $k = 22$, and $8/9$ at
+$k = 26$; (2) a $79$-node integer Farkas-dual binary-tree decomposition of
+Stage-$2$ circle quadratics on $[0, 1/2)$ at $k = 14$, yielding direct
+admissibility of $\rho_2 = 1/2$ for $k \ge 26$ and enabling two-sided
+unequal-interval lifts across $k = 12$ and $k = 14,\dots,25$; (3) compact
+$27$- and $29$-node binary-tree decompositions for
+$Q_4 = \Phi_2 \Phi_3 \Delta^4$ paired with monotone mixed-$(u_2 + u_3)$
+exclusions and $\bmod\, u_2$ two-sided $m = 3$ lifts across
+$k = 14,\dots,23$; (4) Stage-$4$ peeling, higher-$u_3$ exclusion via
+$\Phi_2 \Delta^9$, and exact Howell normal form modular reductions over
+$\Z/16\Z$ ($16^9 \to 16^5$) and $\Z/27\Z$ ($27^9 \to 59{,}049$ per residue
+family with alternating zero-on-third-residue duals), breaking both octic
+barriers $1/256$ ($k = 23, 24, 25$) and $1/81$ ($k = 29, 30, 31, 32$); and
+(5) a mod-$17$ connected-component factorization theorem for $\Delta^{17}$
+equality partitions that sharpens $\gamma_{k, 16}$ at $k = 25, 27, 28, 29,
+30, 31$ and closes the $(1, 5)$ partition case at $k = 23$. Every finite
+certificate and all $28$ composition rows for $k = 5,\dots,32$ are verified
+from first principles in zero-float pure standard-library Python
+(\code{verify.py}, rejecting $10/10$ adversarial negative controls), and
+selected structural identities, exact Howell bases, mod-$17$ congruences,
+and all $20$ master-table $\operatorname{atanh}$ enclosures are
+independently machine-checked in standalone Mathlib-free Lean~4.33.1 with
+zero \code{Classical.choice}. Erd\H{o}s Problem~\#142 remains open.
+\end{abstract}
+
+\section{Main Theorem and Master Comparison Table}\label{sec:intro}
+
+For $k \ge 3$, let $r_k(N)$ denote the maximum cardinality of a subset of
+$\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression,
+and write $n = \lceil \lgb k \rceil$, where $\lgb = \log_2$ throughout.
+Following Behrend~\cite{behrend1946}, Rankin~\cite{rankin},
+Elkin~\cite{elkin2011}, Green and Wolf~\cite{greenwolf2010},
+O'Bryant~\cite{obryant2011}, Elsholtz, Hunter, Proske, and
+Sauermann~\cite{ehps2024}, Lewis~\cite{lewis5,lewispl}, and
+Donahue~\cite{donahuehk,donahuecascade}, asymptotic lower bounds on
+$r_k(N)$ are organized through Rankin's iterative lifting composition.
+
+For an integer degree $D \ge 1$ and length $k \ge 3$, a density
+$\rho \in (0, 1)$ is \emph{admissible at $(k, D)$} (in the sense of
+\cite{lewispl}, Section~2) if there exist a lift modulus $M \ge 1$ and, for
+every dimension $d \ge 1$, a subset $B_d \subset [0, 1)^d$ of measure at
+least $d^{-O(1)} \rho^d$ (with a bounded union-of-intervals alphabet
+factor) such that every $k$-term degree-$D$ circle progression
+$(x_{j, 0}, \dots, x_{j, k-1})_{j=1}^d$ in $B_d$ lifts coordinatewise via
+$x \mapsto \{M x\}$ to a genuine real degree-$D$ polynomial progression in
+$[0, 1)^k$ (no wraparound modulo~$1$). At the terminal degree
+$D_{\mathrm{term}} = 2^{n-1}$, let $r_{k, D_{\mathrm{term}}}(H)$ denote the
+maximum cardinality of a subset of $\{1,\dots,H\}$ containing no
+nonconstant $k$-term degree-$D_{\mathrm{term}}$ polynomial progression. By
+Rankin's composition theorem (\cite{lewispl}, Proposition~3), if
+$\rho_{2^j} \in (0, 1)$ is admissible at $(k, 2^j)$ for each
+$0 \le j \le n - 2$ and $r_{k, 2^{n-1}}(H) \ge H^{1 - \gamma - o(1)}$, then
+\begin{equation}\label{eq:rankin-compose}
+  r_k(N) \;\ge\; N \cdot 2^{-(C_k + o(1)) (\lgb N)^{1/n}},
+  \qquad
+  C_k \;=\; n \left( 2^{n-1} \gamma \prod_{j=0}^{n-2}
+      \lgb\!\left(\frac{1}{\rho_{2^j}}\right) \right)^{1/n}.
+\end{equation}
+
+We compare our certified constants against three baselines:
+\begin{itemize}
+  \item \textbf{O'Bryant (2011) \cite{obryant2011}:}
+    $C_k^{\mathrm{OB}} = 6.000000$ ($n = 3$, $5 \le k \le 8$),
+    $11.313708$ ($n = 4$, $9 \le k \le 16$), and
+    $20.000000$ ($n = 5$, $17 \le k \le 32$).
+  \item \textbf{Lewis (\code{five-terms} \cite{lewis5} and
+    \code{periodic-lifts} \cite{lewispl}):}
+    Tier-$3$ records $k = 5,\dots,8$ and earlier Tier-$4$ records
+    $k = 9,\dots,16$.
+  \item \textbf{Donahue (December 2026):}
+    period-exclusion archive \cite{donahuehk} (holding $k = 9, 13$) and
+    live 16~December~2026 cyclotomic spectral cascade
+    \cite{donahuecascade} (holding $k = 10, 11, 12$ and $k = 14,\dots,32$).
+\end{itemize}
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every integer $5 \le k \le 32$ with $n = \lceil \lgb k \rceil$, the
+rational stage densities $(\rho_1, \rho_2, \rho_4, \rho_8)$ and terminal
+exponent $\gamma$ recorded in Table~\ref{tab:inputs} are admissible at
+length $k$, establishing the asymptotic lower bound
+\[
+  r_k(N) \;\ge\; N \cdot 2^{-(C_k^{\mathrm{cert}} + o(1)) (\lgb N)^{1/n}}
+\]
+with the provable strict rational upper bounds $C_k^{\mathrm{cert}}$ listed
+in Table~\ref{tab:master}. In particular, $20$ of the $28$ lengths
+($k = 12$ and all $19$ consecutive lengths $k = 14,\dots,32$, including all
+$16$ Tier-$5$ lengths $k = 17,\dots,32$) strictly improve the prior world
+records, reaching $C_{16} < 5.334066$, $C_{31} < 9.292149$ (an improvement
+of $1.127589$ over $10.419738$), and $C_{32} < 9.098392$ ($54.51\%$ below
+O'Bryant's $20.000000$).
+\end{theorem}
+
+Every value $C_k^{\mathrm{cert}}$ in Table~\ref{tab:master} is a provable
+strict rational upper bound satisfying
+\begin{equation}\label{eq:exact-ceil}
+  \bigl(C_k^{\mathrm{cert}}\bigr)^n \;>\;
+  n^n \cdot 2^{n-1} \gamma \prod_{j=0}^{n-2}
+  \overline{\lgb}\!\left(\frac{1}{\rho_{2^j}}\right),
+\end{equation}
+where $\overline{\lgb}(x)$ is the provable rational upper bound produced by
+the $24$-term exact $\operatorname{atanh}$ series in \code{verify.py} (and
+independently checked for all $20$ new records via the $12$-term exact
+$\operatorname{atanh}$ series in \code{lean/HigherKLifts.lean}).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete certified master comparison table for $k = 5,\dots,32$.
+  Here OB denotes O'Bryant's constant ($6.000000$ for $n = 3$,
+  $11.313708$ for $n = 4$, $20.000000$ for $n = 5$). Prior sources are
+  Lewis \cite{lewispl}, Donahue~PE \cite{donahuehk}, and Donahue~CSC
+  \cite{donahuecascade}. Notes~1 and~2 explain rounding and classification
+  at $k = 7, 9, 11$.}\label{tab:master}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrrlrrrrl@{}}
+\toprule
+$k$ & $n$ & Prior & Prior source & Certified $C_k$ & Delta & vs.\ OB & Status \\
+\midrule
+ 5 & 3 & 5.017961 & Lewis \cite{lewispl}        & 5.017961 &  0.000000 & $-16.37\%$ & baseline \\
+ 6 & 3 & 5.017961 & Lewis \cite{lewispl}        & 5.017961 &  0.000000 & $-16.37\%$ & baseline \\
+ 7 & 3 & 3.888986 & Lewis \cite{lewispl}        & 3.888987 & $+0.000001$ & $-35.18\%$ & baseline (Note 1) \\
+ 8 & 3 & 3.287255 & Lewis \cite{lewispl}        & 3.287255 &  0.000000 & $-45.21\%$ & baseline \\
+\addlinespace[2pt]
+ 9 & 4 & 8.530097 & Donahue PE \cite{donahuehk} & 8.530098 & $+0.000001$ & $-24.60\%$ & baseline (Note 1) \\
+10 & 4 & 7.965588 & Donahue CSC \cite{donahuecascade} & 7.965588 &  0.000000 & $-29.59\%$ & baseline \\
+11 & 4 & 7.472658 & Donahue CSC \cite{donahuecascade} & 7.472657 & $-0.000001$ & $-33.95\%$ & baseline (Note 2) \\
+\textbf{12} & \textbf{4} & 7.414505 & Donahue CSC \cite{donahuecascade} & \textbf{7.406237} & \textbf{$-0.008268$} & \textbf{$-34.54\%$} & \textbf{NEW RECORD} \\
+13 & 4 & 6.896460 & Donahue PE \cite{donahuehk} & 6.896460 &  0.000000 & $-39.04\%$ & baseline \\
+\textbf{14} & \textbf{4} & 6.110737 & Donahue CSC \cite{donahuecascade} & \textbf{6.036812} & \textbf{$-0.073925$} & \textbf{$-46.64\%$} & \textbf{NEW RECORD} \\
+\textbf{15} & \textbf{4} & 5.661571 & Donahue CSC \cite{donahuecascade} & \textbf{5.594619} & \textbf{$-0.066952$} & \textbf{$-50.55\%$} & \textbf{NEW RECORD} \\
+\textbf{16} & \textbf{4} & 5.469280 & Donahue CSC \cite{donahuecascade} & \textbf{5.334066} & \textbf{$-0.135214$} & \textbf{$-52.85\%$} & \textbf{NEW RECORD} \\
+\addlinespace[2pt]
+\textbf{17} & \textbf{5} & 12.809294 & Donahue CSC \cite{donahuecascade} & \textbf{12.584409} & \textbf{$-0.224885$} & \textbf{$-37.08\%$} & \textbf{NEW RECORD} \\
+\textbf{18} & \textbf{5} & 12.780491 & Donahue CSC \cite{donahuecascade} & \textbf{12.456994} & \textbf{$-0.323497$} & \textbf{$-37.72\%$} & \textbf{NEW RECORD} \\
+\textbf{19} & \textbf{5} & 12.450038 & Donahue CSC \cite{donahuecascade} & \textbf{12.109147} & \textbf{$-0.340891$} & \textbf{$-39.45\%$} & \textbf{NEW RECORD} \\
+\textbf{20} & \textbf{5} & 12.416064 & Donahue CSC \cite{donahuecascade} & \textbf{12.056545} & \textbf{$-0.359519$} & \textbf{$-39.72\%$} & \textbf{NEW RECORD} \\
+\textbf{21} & \textbf{5} & 12.142960 & Donahue CSC \cite{donahuecascade} & \textbf{11.781818} & \textbf{$-0.361142$} & \textbf{$-41.09\%$} & \textbf{NEW RECORD} \\
+\textbf{22} & \textbf{5} & 12.142403 & Donahue CSC \cite{donahuecascade} & \textbf{11.448271} & \textbf{$-0.694132$} & \textbf{$-42.76\%$} & \textbf{NEW RECORD} \\
+\textbf{23} & \textbf{5} & 11.904405 & Donahue CSC \cite{donahuecascade} & \textbf{11.209186} & \textbf{$-0.695219$} & \textbf{$-43.95\%$} & \textbf{NEW RECORD} \\
+\textbf{24} & \textbf{5} & 11.506644 & Donahue CSC \cite{donahuecascade} & \textbf{10.832848} & \textbf{$-0.673796$} & \textbf{$-45.84\%$} & \textbf{NEW RECORD} \\
+\textbf{25} & \textbf{5} & 11.344053 & Donahue CSC \cite{donahuecascade} & \textbf{10.644904} & \textbf{$-0.699149$} & \textbf{$-46.78\%$} & \textbf{NEW RECORD} \\
+\textbf{26} & \textbf{5} & 10.419738 & Donahue CSC \cite{donahuecascade} &  \textbf{9.643014} & \textbf{$-0.776724$} & \textbf{$-51.78\%$} & \textbf{NEW RECORD} \\
+\textbf{27} & \textbf{5} & 10.419738 & Donahue CSC \cite{donahuecascade} &  \textbf{9.489872} & \textbf{$-0.929866$} & \textbf{$-52.55\%$} & \textbf{NEW RECORD} \\
+\textbf{28} & \textbf{5} & 10.419738 & Donahue CSC \cite{donahuecascade} &  \textbf{9.489872} & \textbf{$-0.929866$} & \textbf{$-52.55\%$} & \textbf{NEW RECORD} \\
+\textbf{29} & \textbf{5} & 10.419738 & Donahue CSC \cite{donahuecascade} &  \textbf{9.349003} & \textbf{$-1.070735$} & \textbf{$-53.25\%$} & \textbf{NEW RECORD} \\
+\textbf{30} & \textbf{5} & 10.419738 & Donahue CSC \cite{donahuecascade} &  \textbf{9.349000} & \textbf{$-1.070738$} & \textbf{$-53.25\%$} & \textbf{NEW RECORD} \\
+\textbf{31} & \textbf{5} & 10.419738 & Donahue CSC \cite{donahuecascade} &  \textbf{9.292149} & \textbf{$-1.127589$} & \textbf{$-53.54\%$} & \textbf{NEW RECORD} \\
+\textbf{32} & \textbf{5} &  9.837145 & Donahue CSC \cite{donahuecascade} &  \textbf{9.098392} & \textbf{$-0.738753$} & \textbf{$-54.51\%$} & \textbf{NEW RECORD} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact certified rational stage densities $\rho_1, \rho_2, \rho_4,
+  \rho_8$ and terminal exponents $\gamma$ for $k = 5,\dots,32$. Boldface
+  entries denote values newly established in this paper (or improved over
+  prior records).}\label{tab:inputs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlllll@{}}
+\toprule
+$k$ & $\rho_1$ & $\rho_2$ & $\rho_4$ & $\rho_8$ & $\gamma$ \\
+\midrule
+ 5 & $2/3$ & $1/4$ & -- & -- & $1$ \\
+ 6 & $2/3$ & $1/4$ & -- & -- & $1$ \\
+ 7 & $3/4$ & $23/90$ & -- & -- & $2/3$ \\
+ 8 & $3/4$ & $1/3$ & -- & -- & $1/2$ \\
+\addlinespace[2pt]
+ 9 & $3/4$ & $367/1080$ & $1/16$ & -- & $1$ \\
+10 & $4/5$ & $31/90$ & $146468989/2297203200$ & -- & $1$ \\
+11 & $4/5$ & $377/1080$ & $83868934241/1246383388224$ & -- & $4/5$ \\
+12 & $4/5$ & $\mathbf{247/700}$ & $34217/475200$ & -- & $4/5$ \\
+13 & $49/60$ & $559/1575$ & $685/9504$ & -- & $2/3$ \\
+14 & $5/6$ & $\mathbf{2059/4800}$ & $\mathbf{4657/38000}$ & -- & $2/3$ \\
+15 & $17/20$ & $\mathbf{18911/43200}$ & $\mathbf{1191/9500}$ & -- & $4/7$ \\
+16 & $\mathbf{6/7}$ & $\mathbf{18911/43200}$ & $\mathbf{27658/218625}$ & -- & $1/2$ \\
+\addlinespace[2pt]
+17 & $\mathbf{6/7}$ & $\mathbf{18911/43200}$ & $\mathbf{444277/3498000}$ & $1/256$ & $1$ \\
+18 & $\mathbf{6/7}$ & $\mathbf{347/770}$ & $\mathbf{131/1000}$ & $1/256$ & $1$ \\
+19 & $\mathbf{6/7}$ & $\mathbf{18317/40320}$ & $\mathbf{101/750}$ & $1/256$ & $8/9$ \\
+20 & $\mathbf{6/7}$ & $\mathbf{884/1925}$ & $\mathbf{821/6000}$ & $1/256$ & $8/9$ \\
+21 & $\mathbf{6/7}$ & $\mathbf{448/975}$ & $\mathbf{209/1500}$ & $1/256$ & $4/5$ \\
+22 & $\mathbf{7/8}$ & $\mathbf{448/975}$ & $\mathbf{209/1500}$ & $1/256$ & $4/5$ \\
+23 & $\mathbf{7/8}$ & $\mathbf{97/210}$ & $\mathbf{209/1500}$ & $\mathbf{4077/1024000}$ & $8/11$ \\
+24 & $\mathbf{7/8}$ & $\mathbf{157/330}$ & $25/144$ & $\mathbf{8777/2048000}$ & $8/11$ \\
+25 & $\mathbf{7/8}$ & $\mathbf{257/540}$ & $25/144$ & $\mathbf{4389/1024000}$ & $\mathbf{2/3}$ \\
+26 & $\mathbf{8/9}$ & $\mathbf{1/2}$ & $1/5$ & $1/81$ & $2/3$ \\
+27 & $\mathbf{8/9}$ & $\mathbf{1/2}$ & $1/5$ & $1/81$ & $\mathbf{8/13}$ \\
+28 & $\mathbf{8/9}$ & $\mathbf{1/2}$ & $1/5$ & $1/81$ & $\mathbf{8/13}$ \\
+29 & $\mathbf{8/9}$ & $\mathbf{1/2}$ & $1/5$ & $\mathbf{9402601/759375000}$ & $\mathbf{4/7}$ \\
+30 & $\mathbf{8/9}$ & $\mathbf{1/2}$ & $1/5$ & $\mathbf{601771/48600000}$ & $\mathbf{4/7}$ \\
+31 & $\mathbf{8/9}$ & $\mathbf{1/2}$ & $1/5$ & $\mathbf{3039721/243000000}$ & $\mathbf{5/9}$ \\
+32 & $\mathbf{8/9}$ & $\mathbf{1/2}$ & $1/5$ & $\mathbf{3039721/243000000}$ & $1/2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Honest Classification Notes for $k = 7, 9, 11$]\label{rem:notes}
+Two rounding nuances appear in Table~\ref{tab:master}:
+\begin{enumerate}
+  \item \textbf{Note~1 ($k = 7$ and $k = 9$):} Our rational inputs are
+    identical to Lewis~\cite{lewispl} ($k = 7$) and
+    Donahue~\cite{donahuehk} ($k = 9$). Those papers displayed values
+    rounded to the nearest $10^{-6}$, whereas \code{verify.py} outputs
+    strict provable upper ceilings via \code{exact\_ceil\_micro}, which
+    adds $+10^{-6}$ on identical inputs.
+  \item \textbf{Note~2 ($k = 11$):} Our rational inputs are identical to
+    Donahue~\cite{donahuecascade} ($7.472658$). Because our $24$-term exact
+    $\operatorname{atanh}$ bound on $\lgb$ is slightly tighter in the sixth
+    decimal place ($7.472657$), $k = 11$ is classified honestly as
+    \code{baseline} and is not counted among the $20$ new records.
+\end{enumerate}
+\end{remark}
+
+\subsection{Overview of the Five New Mechanisms}
+
+\begin{enumerate}
+  \item \textbf{Stage 1 ($D = 1$) matched-knot quadratic-augmented tests
+    (Section~\ref{sec:stage1}):} Using symmetric test functions
+    $f_i(x) = w_i(x - \rho/2)^2 + g_i(x)$ on matched rational knot grids
+    with exact $\theta = 1$, all quadratic terms in $(a, b)$ cancel
+    identically from $H_{\mathrm{lin}}(a, b) = \sum f_i(a + bi + u_i) - \eta b^2$,
+    leaving a strictly affine function on every cell of the line
+    arrangement. Exact integer vertex verification certifies
+    $\rho_1 = 6/7$ at $k = 16$, $7/8$ at $k = 22$, and $8/9$ at $k = 26$
+    (beating the general threshold $K(1, r)$ by $9$, $15$, and $19$ lengths
+    respectively, and cutting $\lgb(1/\rho_1)$ by $23.6\%$ for $k \ge 26$).
+  \item \textbf{Stage 2 ($D = 2$) binary-tree decomposition at
+    $U_{\max} = 1/2$ and two-sided unequal intervals
+    (Section~\ref{sec:stage2}):} A $79$-node exact integer Farkas-dual
+    binary tree at $k = 14$ prunes every non-periodic bit word of
+    $\Delta^2 x_i = \tau - b_i$ on $[0, 1/2)$, leaving $10$ pure periodic
+    leaves of period $p \in \{1, 2, 3, 5\}$ with a unique $p = 5$ orbit
+    $u_5 = (1, 0, 2, 2, 0)/5$ and zero mixed cross-terms. This yields
+    $\rho_2 = 1/2$ directly for $k \ge 26$ ($M = 60$), improves all $12$
+    lengths $k = 14,\dots,25$ via two-sided $m = 5$ lifts, and paired with
+    a self-contained $k = 8$ period-$4$ exclusion improves $k = 12$ to
+    $247/700$.
+  \item \textbf{Stage 3 ($D = 4$) $Q_4$ binary trees and $\bmod\, u_2$
+    two-sided lifts (Section~\ref{sec:stage3}):} Because
+    $Q_4(z) = \Phi_2(z)\Phi_3(z)(z - 1)^4$ has half-$L^1$ norm $4$, exact
+    $27$- and $29$-node binary trees at $k = 14$ ($U_{\max} = 7/36$) and
+    $k = 15$ ($U_{\max} = 1/5$) force $x = P + u_2 + u_3$. Pairing monotone
+    mixed-$(u_2 + u_3)$ exclusions with two-sided $m = 3$ lifts
+    (\code{pure\_d5} for $k = 14,\dots,17$ and \code{mod\_u2} via
+    $\Phi_2 \Delta^5$ for $k = 18,\dots,21$, inherited by $k = 22, 23$)
+    improves all $10$ lengths $k = 14,\dots,23$.
+  \item \textbf{Stage 4 ($D = 8$) peeling, higher-$u_3$ exclusion, and
+    exact Howell modular reductions (Section~\ref{sec:stage4}):} Compact
+    peeling duals, $6$ exact $\Phi_2 \Delta^9$ duals ruling out all
+    non-minimal $u_3$ at $k = 26$, and monotone mixed-$(u_2 + u_3)$ duals
+    isolate minimal periodic modes. Exact Howell normal forms over
+    $\Z/16\Z$ ($16^9 \to 16^5 = 1{,}048{,}576$ words at $U_{\max} = 1/128$)
+    and $\Z/27\Z$ ($27^9 \to 59{,}049$ words per residue family using
+    alternating zero-on-third-residue duals) break both octic barriers:
+    $1/256$ at $k = 23, 24, 25$ (up to $+9.7\%$) and $1/81$ at
+    $k = 29, 30, 31, 32$.
+  \item \textbf{Stage 5 ($D = 16$) mod-$17$ connected-component theorem
+    (Section~\ref{sec:stage5}):} Prime reduction modulo~$17$ identifies
+    $A(\pi) \bmod 17$ with the signed incidence matrix of a graph on $r$
+    vertices with $k - 17$ edges, forcing $c \ge r - t$ connected
+    components of $17$-symmetric unions whenever $\rank_{\Q} \le t$.
+    Exhaustive shape-and-component coverage paired with
+    degenerate-key-guarded $\F_{1000003}$ rank elimination establishes
+    $\gamma_{25,16} = 2/3$, $\gamma_{27,16} = \gamma_{28,16} = 8/13$,
+    $\gamma_{29,16} = \gamma_{30,16} = 4/7$, and $\gamma_{31,16} = 5/9$,
+    while also certifying the previously unchecked $(1, 5)$ case at
+    $k = 23$.
+\end{enumerate}
+
+\section{Stage 1 (\texorpdfstring{$D = 1$}{D = 1}): Matched-Knot Quadratic-Augmented Linear Tests}\label{sec:stage1}
+
+The Stage-$1$ lifting threshold of \cite{lewispl} reaches $\rho_1 = r/(r+1)$
+without computation only at length $K(1, r) = 2\sum_{p \le r} \varphi(p) + 1$
+($K(1, 6) = 25$, $K(1, 7) = 37$, $K(1, 8) = 45$). To reach $6/7$, $7/8$, and
+$8/9$ much earlier, we introduce quadratic-augmented piecewise-linear test
+functions whose quadratic term is canceled \emph{identically} at $\theta = 1$.
+
+\begin{theorem}[Exact Affine Matched-Knot Admissibility Criterion]\label{thm:stage1}
+Let $r \ge 2$, $\rho = r/(r + 1)$, $k \ge 2r$, and
+$M_r = \lcm(1, \dots, r)$. Let $0 = t_0 < t_1 < \dots < t_{N-1} = \rho$ be
+a rational knot grid symmetric about $\rho/2$ ($t_{N-1-g} = \rho - t_g$)
+containing $\{j/p,\, \rho - j/p : 2 \le p \le r,\ 1 \le j < p,\ j/p \le \rho\}$.
+Suppose $w_0, \dots, w_{k-1} \in \Q$ and continuous piecewise-linear
+functions $g_0, \dots, g_{k-1} : [0, \rho] \to \Q$ with knots in
+$\{t_0, \dots, t_{N-1}\}$ satisfy:
+\begin{enumerate}
+  \item \textbf{Position and reflection symmetry:}
+    $w_i = w_{k-1-i}$, $g_i(x) = g_{k-1-i}(x)$, and
+    $g_i(\rho - x) = g_i(x)$ for all $0 \le i < k$ and $x \in [0, \rho]$.
+  \item \textbf{Column cancellation:}
+    $\sum_{i=0}^{k-1} w_i = 0$ and $\sum_{i=0}^{k-1} g_i(t_g) = 0$ for all
+    $0 \le g < N$.
+  \item \textbf{Positive curvature:}
+    $\eta := \sum_{i=0}^{k-1} i^2 w_i > 0$.
+  \item \textbf{Exact affine vertex nonnegativity ($\theta = 1$):}
+    Set $f_i(x) := w_i (x - \rho/2)^2 + g_i(x)$ and
+    \[
+      H_{\mathrm{lin}}(a, b) \;:=\; \sum_{i=0}^{k-1} f_i(a + bi + u_i) - \eta b^2.
+    \]
+    For every $1 \le p \le r$ with $(p - 1)/p < \rho$, every
+    $c \in \{0, \dots, p - 1\}$ with $\gcd(c, p) = 1$ (taking $c = 0$ when
+    $p = 1$), and every $0 \le s < p$, define
+    $u_i = ((ci + s) \bmod p)/p$ ($0 \le i < k$) and the bounded convex
+    polygon
+    \[
+      \Omega_{p, c, s} \;:=\;
+      \{(a, b) \in \R^2 : b \ge 0,\ 0 \le a + bi + u_i \le \rho
+      \text{ for all } 0 \le i < k\}.
+    \]
+    Suppose every vertex $(a, b)$ of the line arrangement
+    $\{a + bi + u_i = t_g : 0 \le i < k,\ 0 \le g < N\} \cup \{b = 0\}$
+    lying in $\Omega_{p, c, s}$ satisfies $H_{\mathrm{lin}}(a, b) = 0$
+    when $b = 0$ and $H_{\mathrm{lin}}(a, b) \ge 0$ when $b > 0$.
+\end{enumerate}
+Then $\rho = r/(r + 1)$ is admissible at $(k, 1)$ with lift modulus $M_r$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Step 1 (Exact periodic representation without extra wraps).}
+Let $x_0, \dots, x_{k-1} \in [0, \rho)$ be a circle degree-$1$ progression,
+so $x_i \equiv x_0 + it \pmod 1$ for some $t \in \T$. By the shortest-gap
+argument (\cite{lewispl}, Lemma~4), among $0, t, 2t, \dots, rt$ two lie at
+circle distance at most $1/(r+1)$. Let $p \in \{1, \dots, r\}$ be their
+positive index difference, so $\|pt\|_{\T} \le 1/(r+1) < \rho$. Because
+$|x_{i+p} - x_i| < \rho = 1 - 1/(r+1)$, there is a unique real
+representative $\delta_p \in [-1/(r+1), 1/(r+1)]$ of $pt \bmod 1$ inside
+$(-\rho, \rho)$, forcing $x_{i+p} - x_i = \delta_p$ identically in $\R$ for
+all $0 \le i < k - p$. Setting $b := \delta_p / p$ and
+$\tilde{u}_i := x_i - bi$, the sequence $\tilde{u}$ is $p$-periodic in $\R$
+with $\tilde{u}_{i+1} - \tilde{u}_i \equiv c/p \pmod 1$ for an integer $c$.
+Reducing $c/p = c'/p'$ to lowest terms gives $p' \mid p$ with
+$1 \le p' \le r$ and $\tilde{u}_i - \tilde{u}_0 \equiv c' i / p' \pmod 1$.
+Moreover, $p' t \equiv p' b \pmod 1$ with
+$|p' b| = (p'/p)|\delta_p| \le 1/(r+1) < \rho$, so uniqueness of the
+representative of $p' t \bmod 1$ inside $(-\rho, \rho)$ forces
+$x_{i+p'} - x_i = p' b$ and hence $\tilde{u}_{i+p'} = \tilde{u}_i$
+identically in $\R$ for all $0 \le i < k - p'$.
+
+If $b < 0$, replace $(x_0, \dots, x_{k-1})$ by the reversed progression
+$(x_{k-1}, \dots, x_0)$. This preserves membership in $[0, \rho)$, leaves
+$\sum_{i=0}^{k-1} f_i(x_i)$ invariant by position symmetry
+$f_{k-1-i} = f_i$, and replaces $b$ by $|b| > 0$. Assume therefore
+$b \ge 0$. Choose $i_{\min} \in \{0, \dots, p' - 1\}$ minimizing
+$\tilde{u}_i$ and $j_{\max} \in \{k - p', \dots, k - 1\}$ maximizing
+$\tilde{u}_i$. Because $k \ge 2r \ge 2p'$ and $\tilde{u}$ is $p'$-periodic
+in $\R$, we have $i_{\min} < p' \le k - p' \le j_{\max}$, hence
+$b(j_{\max} - i_{\min}) \ge 0$ and
+\[
+  0 \;\le\; \tilde{u}_{\max} - \tilde{u}_{\min}
+  \;=\; (x_{j_{\max}} - x_{i_{\min}}) - b(j_{\max} - i_{\min})
+  \;\le\; x_{j_{\max}} - x_{i_{\min}}
+  \;<\; \rho \;<\; 1.
+\]
+Since the $p'$ residues $\{\tilde{u}_i \bmod 1\}$ are equally spaced by
+$1/p'$ inside an open interval of length strictly below $1$, no integer
+wrap occurs among them. Setting $a = \tilde{u}_{\min}$, there is a unique
+$s \in \{0, \dots, p' - 1\}$ with
+$\tilde{u}_i = a + ((c' i + s) \bmod p')/p' = a + u_i$ for all
+$0 \le i < k$, giving $(p' - 1)/p' = \tilde{u}_{\max} - \tilde{u}_{\min} < \rho$
+and $(a, b) \in \Omega_{p', c', s}$.
+
+\textbf{Step 2 (Exact piecewise affineness of $H_{\mathrm{lin}}$ on every cell).}
+By position symmetry $w_{k-1-i} = w_i$ and $\sum_{i=0}^{k-1} w_i = 0$, we
+have $\sum_{i=0}^{k-1} i w_i = \frac{k-1}{2} \sum_{i=0}^{k-1} w_i = 0$.
+Expanding the quadratic part of $H_{\mathrm{lin}}(a, b)$ gives
+\begin{align*}
+  \sum_{i=0}^{k-1} w_i \biggl(a + bi + u_i - \frac{\rho}{2}\biggr)^2 - \eta b^2
+  &= \biggl(\sum_{i=0}^{k-1} w_i\biggr) a^2
+   + 2\biggl(\sum_{i=0}^{k-1} i w_i\biggr) ab
+   + \biggl(\sum_{i=0}^{k-1} i^2 w_i - \eta\biggr) b^2 \\
+  &\quad + 2\biggl(\sum_{i=0}^{k-1} w_i \Bigl(u_i - \frac{\rho}{2}\Bigr)\biggr) a
+   + 2\biggl(\sum_{i=0}^{k-1} i w_i \Bigl(u_i - \frac{\rho}{2}\Bigr)\biggr) b \\
+  &\quad + \sum_{i=0}^{k-1} w_i \Bigl(u_i - \frac{\rho}{2}\Bigr)^2,
+\end{align*}
+where all three quadratic terms vanish identically. On each convex
+polygonal cell $C \subset \Omega_{p', c', s}$ cut out by the arrangement
+lines $\{a + bi + u_i = t_g : 0 \le i < k,\ 0 \le g < N\}$, every
+$g_i(a + bi + u_i)$ is affine in $(a, b)$, so $H_{\mathrm{lin}}(a, b)$ is
+strictly affine on $C$ with zero convexity gap. Because
+$\Omega_{p', c', s}$ is bounded ($0 \le a + u_0 \le \rho$ and
+$0 \le b \le \rho/(k - 1)$), every cell $C$ is the convex hull of its
+vertices, each of which is the intersection of two non-parallel arrangement
+lines ($b = 0$ with $a + u_i = t_g$, or $a + bi + u_i = t_{g_1}$ with
+$a + bj + u_j = t_{g_2}$ for $0 \le i < j < k$). By Hypothesis~4,
+$H_{\mathrm{lin}} \ge 0$ at every vertex of $C$, hence
+$H_{\mathrm{lin}}(a, b) \ge 0$ throughout $\Omega_{p', c', s}$, giving
+\begin{equation}\label{eq:stage1-curv}
+  \sum_{i=0}^{k-1} f_i(x_i) \;\ge\; \eta b^2.
+\end{equation}
+
+\textbf{Step 3 (Column binning and lifting with modulus $M_r$).}
+Fix dimension $d \ge 1$ and trim $X = [0, \rho)$ to
+$X_d = \{x \in [0, \rho) : \|M_r x\|_{\T} \ge 1/d\}$, losing measure at
+most $2/d = O(1/d)$ while leaving a bounded union of intervals. For each
+$x = (x_1, \dots, x_d) \in X_d^d$, record the $\lceil k/2 \rceil$
+symmetric coordinate sums
+\[
+  S_i(x) \;:=\; \sum_{j=1}^d f_i(x_j), \qquad 0 \le i < \lceil k/2 \rceil.
+\]
+Each $S_i(x)$ lies in $[-Cd, Cd]$ for $C = \max_{i, x} |f_i(x)|$.
+Partitioning $[-Cd, Cd]^{\lceil k/2 \rceil}$ into axis-aligned boxes of
+side length $d^{-3}$ uses $O(d^{4\lceil k/2 \rceil}) = d^{O(1)}$ boxes
+(subexponential in $d$, contributing $o(1)$ to $C_k$). By pigeonhole, one
+box $B$ retains density at least $d^{-O(1)}$ inside $X_d^d$. Let
+$(x_{j, 0}, \dots, x_{j, k-1})_{j=1}^d$ be any $k$-term circle progression
+in $B$, with slopes $b_1, \dots, b_d$. Because $f_{k-1-i} = f_i$ and
+$\sum_{i=0}^{k-1} f_i(x) \equiv 0$ identically (Hypothesis~2), we have
+$\sum_{i=0}^{k-1} S_i(x^{(0)}) = 0$, and therefore by \eqref{eq:stage1-curv},
+\[
+  \eta \sum_{j=1}^d b_j^2
+  \;\le\; \sum_{j=1}^d \sum_{i=0}^{k-1} f_i(x_{j, i})
+  \;=\; \sum_{i=0}^{k-1} S_i(x^{(i)})
+  \;=\; \sum_{i=0}^{k-1} \bigl(S_i(x^{(i)}) - S_i(x^{(0)})\bigr)
+  \;\le\; k d^{-3}.
+\]
+Thus $|b_j| \le (k/\eta)^{1/2} d^{-3/2}$ for every $1 \le j \le d$. Since
+$M_r u_{j, i} \equiv M_r u_{j, 0} \pmod 1$, the lifted coordinates
+$y_{j, i} := \{M_r x_{j, i}\} \in [1/d, 1 - 1/d]$ satisfy
+$y_{j, i+1} - y_{j, i} \equiv M_r b_j \pmod 1$ with
+$|M_r b_j| \le M_r (k/\eta)^{1/2} d^{-3/2} < 1/d$ for all sufficiently
+large $d$. Hence no wrap occurs across $0 \le i < k$, and every row
+$\{M_r x_{j, i}\}$ is a real affine progression.
+\end{proof}
+
+\subsection{Certified Stage-1 Improvements}
+
+Position symmetry $f_{k-1-i} = f_i$ together with $H_{\mathrm{lin}}(a, 0) = 0$
+and $H_{\mathrm{lin}}(a, b) \ge 0$ forces $b = 0$ to be a local minimum and
+hence $\partial_b H_{\mathrm{lin}}(a, 0; u) = 0$ on every open $b = 0$
+interval. Solving the exact rational nullspace of all $b = 0$ value and
+derivative equations and selecting an interior Chebyshev center yields
+exact integer certificates verified by \code{verify\_stage1\_cert} in
+\code{verify.py}, summarized in Table~\ref{tab:stage1}.
+
+\begin{table}[htbp]
+\centering
+\caption{Certified Stage-$1$ matched-knot quadratic-augmented certificates
+  (exact $\theta = 1$, pure integer vertex arithmetic).}\label{tab:stage1}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrrrc@{}}
+\toprule
+$k$ & $r$ & $\rho_1$ & $M_r$ & Grid $N$ & $L_{\mathrm{den}}$ & $b = 0$ verts & $b > 0$ verts & Prior $\rho_1$ \cite{donahuecascade} \\
+\midrule
+16 & 6 & $6/7$ &  60 & 24 &   420 &   320 &  15,802 & $17/20$ ($k = 16$--$21$) \\
+22 & 7 & $7/8$ & 420 & 36 & 1,680 &   712 &  71,951 & $17/20$ ($k = 22$--$24$), $6/7$ ($k = 25$) \\
+26 & 8 & $8/9$ & 840 & 44 & 2,520 & 1,264 & 172,724 & $6/7$ ($k = 26$--$32$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Stage 2 (\texorpdfstring{$D = 2$}{D = 2}): Binary-Tree Decomposition at \texorpdfstring{$U_{\max} = 1/2$}{U\_max = 1/2} and Two-Sided Unequal Intervals}\label{sec:stage2}
+
+\begin{theorem}[$D = 2$ Binary-Tree Decomposition at $k = 14$ and Direct Admissibility of $\rho_2 = 1/2$]\label{thm:stage2-tree}
+Let $k \ge 14$ and let $x_0, \dots, x_{k-1} \in [0, 1/2)$ be a quadratic
+circle progression ($\Delta^2 x_i \equiv \tau \pmod 1$ for some
+$\tau \in [0, 1)$). Then $x_i = P(i) + u(i)$ for a real quadratic
+polynomial $P$ and a strictly periodic sequence $u$ of period
+$p \in \{1, 2, 3, 5\}$ (with zero mixed cross-terms). Moreover, whenever
+$p = 5$, up to constant shift, cyclic index shift, and negation, $u$ lies
+in the unique orbit
+\[
+  u_5 \;=\; \frac{1}{5}(1, 0, 2, 2, 0),
+  \qquad \operatorname{span}(u_5) \;=\; \frac{2}{5}.
+\]
+Consequently, $\rho_2 = 1/2$ is directly admissible at $(k, 2)$ for all
+$k \ge 26$ with lift modulus $M = 60$.
+\end{theorem}
+
+\begin{proof}
+Since $x_i \in [0, 1/2)$, we have
+$\Delta^2 x_i = x_{i+2} - 2x_{i+1} + x_i \in (-1, 1)$. Congruence to
+$\tau \in [0, 1)$ modulo~$1$ forces $\Delta^2 x_i = \tau - b_i$ with
+$b_i \in \{0, 1\}$ for all $0 \le i < k - 2$. Replacing $x_i$ by
+$(\frac{1}{2} - \eps) - x_i$ (for sufficiently small $\eps > 0$ so that the
+reflected points remain in $[0, 1/2)$) maps
+$\Delta^2 x_i \mapsto (1 - \tau) - (1 - b_i)$, complementing every bit
+$b_i \mapsto 1 - b_i$. On any $14$-term window we may therefore assume
+$b_0 = 0$.
+
+For any binary prefix $(b_0, \dots, b_{L-1}) \in \{0, 1\}^L$
+($k_n = L + 2 \le 14$), define the particular solution $v_0 = v_1 = 0$,
+$v_{i+2} = 2v_{i+1} - v_i - b_i$, so $\Delta^2(x - v)_i = \tau$ is constant
+and $\Delta^3(x - v) = 0$. For any integer multiplier
+$h \in \Z^{k_n - 3}$, the convolution $w = h * \Delta^3 \in \Z^{k_n}$
+annihilates all quadratics and sums to zero. Writing
+$W_+ := \sum_{w_i > 0} w_i > 0$, membership $x_i \in [0, 1/2)$ gives
+$\sum_{i=0}^{k_n - 1} w_i x_i < \frac{1}{2} W_+$, whereas
+$\sum_{i=0}^{k_n - 1} w_i x_i = \sum_{i=0}^{k_n - 1} w_i v_i$. Any prefix
+admitting $h$ with $2\sum w_i v_i \ge W_+$ is therefore impossible.
+
+In \code{verify.py} (\code{verify\_d2\_tree\_k14}), depth-first search from
+$(0,)$ over $\{0, 1\}^{12}$ prunes $79$ prefixes via exact integer vectors
+$h$ in \code{witness\_data.py} (\code{D2\_TREE\_K14}), leaving exactly $10$
+surviving words of length $L = 12$. Direct inspection confirms every
+surviving word is strictly periodic of period $p \in \{1, 2, 3, 5\}$, and
+exact Gaussian elimination over $\Q$ solving $\Delta^2 u = \bar{b} - b$ on
+each $p = 5$ leaf proves that $u$ equals $u_5 = (1, 0, 2, 2, 0)/5$ up to
+shift, additive constant, and negation.
+
+For $k > 14$, every contiguous $12$-bit window of $(b_0, \dots, b_{k-3})$
+is strictly periodic of some period $p \in \{1, 2, 3, 5\}$. Adjacent
+$12$-bit windows overlap in $11$ positions, and
+$11 \ge 3 + 5 - 1 = \max_{p_1, p_2 \in \{1, 2, 3, 5\}} (p_1 + p_2 - \gcd(p_1, p_2))$,
+so by the Fine--Wilf periodicity theorem~\cite{finewilf1965} the entire
+sequence $(b_0, \dots, b_{k-3})$ is strictly periodic of a single period
+$p \in \{1, 2, 3, 5\}$. Solving $\Delta^2 u = \bar{b} - b$ yields
+$x_i = P(i) + u(i)$ with no mixed cross-terms and $4u_2 \in \Z$,
+$3u_3 \in \Z$, $5u_5 \in \Z$ up to additive constants, giving lift modulus
+$M = \lcm(4, 3, 5) = 60$.
+
+Finally, for $k \ge 26$, the disjoint-period sum-of-squares lifting
+threshold (\cite{donahuecascade}, Lemma~1) is
+\[
+  K_{\mathrm{disj}}(2, \{2, 3, 5\})
+  \;=\; (2 \cdot 2 + 1) + (\varphi(2) + \varphi(3) + \varphi(5))(2 + 1)
+  \;=\; 5 + 7 \cdot 3 \;=\; 26.
+\]
+Hence $\rho_2 = 1/2$ is directly admissible for all $k \ge 26$ with
+modulus $M = 60$, improving Donahue's $11/24$ by $+9.1\%$ and lowering
+$\lgb(1/\rho_2)$ from $1.1255$ to $1.0000$.
+\end{proof}
+
+\begin{theorem}[General Two-Sided Unequal-Interval Lift Criterion]\label{thm:twosided}
+Let $D \ge 2$, $m \ge 2$, and $0 < U_{\max} \le 1/2$. Given rational lower
+and upper bucket bounds $0 \le L_p < U_p \le U_{\max}$ ($0 \le p < m$),
+define the alphabet
+\[
+  X \;:=\; \bigcup_{p=0}^{m-1} \left(\frac{p}{m} + \frac{1}{m}[L_p, U_p)\right) \subset [0, 1),
+  \qquad
+  \mu(X) \;=\; \rho \;=\; \frac{1}{m} \sum_{p=0}^{m-1} (U_p - L_p).
+\]
+Write every $x_i \in X$ uniquely as $x_i = (p_i + y_i)/m$ with
+$p_i \in \{0, \dots, m - 1\}$ and $y_i \in [L_{p_i}, U_{p_i}) \subset [0, U_{\max})$.
+Suppose:
+\begin{enumerate}
+  \item \textbf{Row decomposition:} On $[0, U_{\max})$, every degree-$D$
+    circle progression $y_0, \dots, y_{k-1}$ decomposes as
+    $y_i = P(i) + u_{\mathrm{lift}}(i) + u_{\mathrm{kill}}(i)$, where $P$
+    has degree at most $D$, $u_{\mathrm{lift}}$ lies in a periodic family
+    with sum-of-squares lifting threshold $K_{\mathrm{lift}} \le k$ and
+    denominator $M_{\mathrm{lift}}$ (\cite{lewispl}, Lemma~5;
+    \cite{donahuecascade}, Lemma~1), and $u_{\mathrm{kill}}$ is either
+    $0$ or lies in a single prime-period family
+    $\{\pm v(\cdot - r) : 0 \le r < q\}$ whose circulant matrix is
+    invertible on mean-zero vectors in $\R^q$.
+  \item \textbf{Annihilator or disjoint-frequency separation:} Let
+    $Q_{\mathrm{op}} \in \Z[E]$ be a monic polynomial divisible by
+    $\Delta^{D+1}$ such that $Q_{\mathrm{op}}(E) v \in \Z^q$ is nonzero and
+    $Q_{\mathrm{op}}(E)(u_{\mathrm{lift}} + u_{\mathrm{kill}}) \in \Z$ on
+    every row. Assume one of the following two regimes holds:
+    \begin{itemize}
+      \item \textbf{Regime~A ($Q_{\mathrm{op}}$-annihilated):}
+        $Q_{\mathrm{op}}$ annihilates both $P$ and $u_{\mathrm{lift}}$
+        identically (so $Q_{\mathrm{op}}(E) y = Q_{\mathrm{op}}(E) u_{\mathrm{kill}}$
+        even when $u_{\mathrm{lift}}$ and $u_{\mathrm{kill}}$ are
+        simultaneously nonzero in the same row).
+      \item \textbf{Regime~B (disjoint per row and Vandermonde separation):}
+        $u_{\mathrm{lift}}$ and $u_{\mathrm{kill}}$ are never both nonzero
+        in the same row, $Q_{\mathrm{op}} = \Delta^{D+1}$, and
+        $k - \deg(Q_{\mathrm{op}}) \ge |\mathcal{U}_{\mathrm{unann}}|$,
+        where $\mathcal{U}_{\mathrm{unann}}$ is the set of distinct
+        nonidentity roots of unity appearing across $u_{\mathrm{lift}}$ and
+        $u_{\mathrm{kill}}$.
+    \end{itemize}
+  \item \textbf{Finite modular dual exclusion:} Fix a nonempty proper sign
+    subset $J \subsetneq \{0, \dots, q - 1\}$ ($1 \le |J| < q$). For each
+    $r \in \{0, \dots, q - 1\}$, set $s_r = +1$ if $r \in J$ and
+    $s_r = -1$ if $r \notin J$, and let $e^{(r)}_i = s_r v(i - r)$.
+    Suppose for every $r \in \{0, \dots, q - 1\}$ and every mod-$m$ word
+    $(p_0, \dots, p_{k-1}) \in (\Z/m\Z)^k$ solving
+    \[
+      Q_{\mathrm{op}}(E) p_i \;\equiv\; -Q_{\mathrm{op}}(E) e^{(r)}_i \pmod m,
+    \]
+    there exists an exact integer dual $w \in \Z^k$ divisible by
+    $Q_{\mathrm{op}}$ with $\sum w_i e^{(r)}_i > 0$ such that
+    \[
+      \sum_{w_i > 0} w_i U_{p_i} - \sum_{w_i < 0} (-w_i) L_{p_i}
+      \;\le\; \sum_{i=0}^{k-1} w_i e^{(r)}_i.
+    \]
+\end{enumerate}
+Then $\rho = \frac{1}{m}\sum_{p=0}^{m-1}(U_p - L_p)$ is admissible at
+$(k, D)$ with lift modulus $m \cdot M_{\mathrm{lift}}$.
+\end{theorem}
+
+\begin{proof}
+Trim the alphabet to
+$X_d := \{x \in X : \|m M_{\mathrm{lift}} x\|_{\T} \ge 1/d\}$, losing
+measure at most $2/d = O(1/d)$ while retaining a bounded number of
+subintervals and preserving $y_i \in [L_{p_i}, U_{p_i})$ and
+$\|M_{\mathrm{lift}} y_i\|_{\T} = \|m M_{\mathrm{lift}} x_i\|_{\T} \ge 1/d$.
+
+Suppose a row $y_i = P(i) + u_{\mathrm{lift}}(i) + e^{(r)}_i$ occurred with
+$y_i \in [L_{p_i}, U_{p_i})$. In Regime~A, $Q_{\mathrm{op}}$ annihilates
+$P$ and $u_{\mathrm{lift}}$; in Regime~B, disjointness forces
+$u_{\mathrm{lift}} = 0$ on this row since $e^{(r)} \ne 0$. Hence in both
+regimes $Q_{\mathrm{op}}(E) y_i = Q_{\mathrm{op}}(E) e^{(r)}_i$ and
+$\sum w_i y_i = \sum w_i e^{(r)}_i$ for every $Q_{\mathrm{op}}$-divisible
+dual $w$. Applying $Q_{\mathrm{op}}$ to $m x_i = p_i + y_i$ gives
+$Q_{\mathrm{op}}(E) p_i + Q_{\mathrm{op}}(E) e^{(r)}_i = m Q_{\mathrm{op}}(E) x_i \equiv 0 \pmod m$,
+so $(p_0, \dots, p_{k-1})$ satisfies the modular recurrence. Applying the
+matching dual $w$ produces
+\[
+  \sum_{i=0}^{k-1} w_i e^{(r)}_i
+  \;=\; \sum_{i=0}^{k-1} w_i y_i
+  \;<\; \sum_{w_i > 0} w_i U_{p_i} - \sum_{w_i < 0} (-w_i) L_{p_i}
+  \;\le\; \sum_{i=0}^{k-1} w_i e^{(r)}_i,
+\]
+where the strict inequality holds because $\sum_{w_i > 0} w_i > 0$ and
+$y_i < U_{p_i}$ strictly while $y_i \ge L_{p_i}$. Therefore for each
+$r \in J$ the positive shift $+v(\cdot - r)$ is excluded, and for each
+$r \notin J$ the negative shift $-v(\cdot - r)$ is excluded.
+
+Now bin the column linear sum $S_i = \sum_{j=1}^d y_{j, i}$ into intervals
+of width $1/(4 L(Q_{\mathrm{op}}))$ ($O(d)$ bins) and the column sum of
+squares $W_i = \sum_{j=1}^d y_{j, i}^2$ into intervals of width $d^{-3D}$
+($O(d^{3D+1}) = d^{O(1)}$ bins, matching \cite{lewispl}, Lemma~5). Along
+any $k$-progression in a single bin pair,
+$Q_{\mathrm{op}}(E) S_i = Q_{\mathrm{op}}(E)\bigl(\sum_{j=1}^d (u_{\mathrm{lift}, j} + u_{\mathrm{kill}, j})\bigr)$
+is an integer of magnitude strictly below
+$L(Q_{\mathrm{op}}) \cdot 1/(4 L(Q_{\mathrm{op}})) < 1$, hence
+$Q_{\mathrm{op}}(E) S_i = 0$ for all $0 \le i < k - \deg(Q_{\mathrm{op}})$.
+\begin{itemize}
+  \item In Regime~A, $Q_{\mathrm{op}}(E) u_{\mathrm{lift}, j} = 0$,
+    leaving $Q_{\mathrm{op}}(E)\bigl(\sum_j u_{\mathrm{kill}, j}\bigr) = 0$.
+    Since $Q_{\mathrm{op}}(E) v \ne 0$ and $q$ is prime, $Q_{\mathrm{op}}$
+    is invertible on mean-zero $q$-periodic sequences, forcing
+    $\sum_j u_{\mathrm{kill}, j}$ to be constant.
+  \item In Regime~B,
+    $Q_{\mathrm{op}}(E)\bigl(\sum_j (u_{\mathrm{lift}, j} + u_{\mathrm{kill}, j})\bigr) = 0$
+    vanishes on $k - \deg(Q_{\mathrm{op}}) \ge |\mathcal{U}_{\mathrm{unann}}|$
+    consecutive indices. By Vandermonde invertibility across the distinct
+    nonidentity roots of unity in $\mathcal{U}_{\mathrm{unann}}$, every
+    Fourier component vanishes individually, so $\sum_j u_{\mathrm{kill}, j}$
+    is again constant.
+\end{itemize}
+Write $\sum_{j=1}^d u_{\mathrm{kill}, j}(i) = \sum_{r=0}^{q-1} c_r v(i - r)$
+modulo constants, where $c_r \le 0$ for $r \in J$ and $c_r \ge 0$ for
+$r \notin J$. By invertibility of the circulant matrix of $v$ on mean-zero
+vectors in $\R^q$, constancy forces $c_0 = c_1 = \dots = c_{q-1}$. Since
+both $J$ and $\{0, \dots, q - 1\} \setminus J$ are nonempty, this common
+value must be $0$, forcing $u_{\mathrm{kill}, j} \equiv 0$ in every row
+$j$. Every remaining row satisfies $y_{j, i} = P_j(i) + u_{\mathrm{lift}, j}(i)$
+with $\|M_{\mathrm{lift}} y_{j, 0}\|_{\T} \ge 1/d$ and $W_i$ confined to
+width $d^{-3D}$. Because $k \ge K_{\mathrm{lift}}$, sum-of-squares lifting
+(\cite{lewispl}, Lemma~5; \cite{donahuecascade}, Lemma~1) lifts every row
+$\{M_{\mathrm{lift}} y_{j, i}\} = \{m M_{\mathrm{lift}} x_{j, i}\}$ to a
+real degree-$D$ polynomial for all sufficiently large $d$.
+\end{proof}
+
+\subsection{Self-Contained \texorpdfstring{$p = 4$}{p = 4} Exclusion at \texorpdfstring{$k = 8$}{k = 8} and Stage-2 Certificates}
+
+\begin{itemize}
+  \item \textbf{Self-contained $k = 8$ period-$4$ exclusion on $[0, 2/5)$:}
+    By \cite{lewispl}, Lemma~4, with $D = 2, r = 4$ (threshold
+    $r/((r+1)2^{D-1}) = 2/5$), every quadratic progression of length
+    $k \ge 7$ in $[0, 2/5)$ decomposes as $P(i) + u(i)$ with a single
+    period $p \in \{1, 2, 3, 4\}$ and
+    $|\Delta^3 u_i| = |\Delta^3 x_i| < 4 \cdot \frac{2}{5} < 2$, so
+    $\Delta^3 u \in \{-1, 0, 1\}^p$ with zero sum. Up to negation there are
+    exactly $8$ primitive period-$4$ orbits. In \code{verify.py},
+    \code{verify\_peeling(D3, 4, 8, F(1, 2), DATA.D2\_PEEL\_K8\_P4, primitive\_only=True)}
+    certifies all $8$ via exact integer duals $w = h * \Delta^3$ of length
+    $8$ achieving cap $1/2 > 2/5$. Thus on $[0, 2/5)$ at $k \ge 8$, only
+    $p \in \{1, 2, 3\}$ occur (with $2/3 > 2/5$ forcing minimal
+    $u_3 = \pm \frac{1}{3}\1_{i \equiv r \pmod 3}$). This self-contains the
+    Stage-$2$ baseline at $k = 9, 10, 11, 13$ as well as our new $k = 12$
+    certificate.
+  \item \textbf{$k = 12$ ($m = 3, q = 3$, Regime~B, $Q_{\mathrm{op}} = \Delta^3$,
+    $U_{\max} = 2/5$, $J = \{1, 2\}$):} Here $K(2, \{2\}) = 8 \le 12$ and
+    $12 - 3 = 9 \ge 3 = |\mathcal{U}_{\mathrm{unann}}|$. With
+    $U = (2/5, 2/5, 33/100)$ and $L = (0, 1/14, 0)$,
+    \code{verify\_d2\_p3\_twosided} exhaustively checks all
+    $3 \cdot 3^3 = 81$ words, certifying $\rho_2 = 247/700 \approx 0.352857$
+    (beating Donahue's $9$-bucket one-sided $3319/9450 \approx 0.351217$).
+  \item \textbf{$k = 14,\dots,25$ ($m = 5, q = 5$, Regime~B,
+    $Q_{\mathrm{op}} = \Delta^3$, $U_{\max} = 1/2$, $J = \{0\}$):} By
+    Theorem~\ref{thm:stage2-tree}, every row on $[0, 1/2)$ is $P + u_p$ for
+    a single $p \in \{1, 2, 3, 5\}$, with unique $p = 5$ orbit
+    $v = u_5 = (1, 0, 2, 2, 0)/5$. Its DFT at every nonzero frequency
+    $a \in \{1, 2, 3, 4\}$ satisfies
+    $5\hat{v}(a) = 1 + 4\cos(4\pi a/5) = \pm\sqrt{5} \ne 0$, so its
+    circulant matrix is invertible on mean-zero vectors in $\R^5$. Here
+    $K_{\mathrm{disj}}(2, \{2, 3\}) = 5 + (1 + 2)\cdot 3 = 14 \le k$ and
+    $k - 3 \ge 11 \ge 7 = |\mathcal{U}_{\mathrm{unann}}|$. For each
+    $k = 14,\dots,25$, \code{verify\_d2\_p5\_twosided} exhaustively checks
+    all $5 \cdot 5^3 = 625$ words for the exact buckets in
+    Table~\ref{tab:stage2-buckets}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Stage-$2$ two-sided bucket bounds at $k = 12$ ($m = 3$,
+  $U_{\max} = 2/5$, $J = \{1, 2\}$) and $k = 14,\dots,25$ ($m = 5$,
+  $U_{\max} = 1/2$, $J = \{0\}$). Unlisted $L_p$ entries are $0$.}\label{tab:stage2-buckets}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rllll@{}}
+\toprule
+$k$ & Upper bounds $U$ & Nonzero lower bounds $L$ & Certified $\rho_2$ & Prior $\rho_2$ \cite{donahuecascade} \\
+\midrule
+12 & $(2/5, 2/5, 33/100)$ & $L_1 = 1/14$ & $247/700$ & $3319/9450$ \\
+14 & $(1/2, 1/2, 17/48, 25/64, 2/5)$ & none & $2059/4800$ & $218777/518400$ \\
+15--17 & $(1/2, 1/2, 2/5, 25/64, 43/108)$ & none & $18911/43200$ & $218777/518400$ \\
+18 & $(1/2, 1/2, 1/2, 5/14, 61/154)$ & none & $347/770$ & $22261/51840$ \\
+19 & $(1/2, 1/2, 1/2, 1/2, 1/2)$ & $L_0 = 8/63$, $L_2 = 13/128$ & $18317/40320$ & $18733/43200$ \\
+20 & $(1/2, 1/2, 1/2, 2/5, 61/154)$ & none & $884/1925$ & $7039/16200$ \\
+21--22 & $(1/2, 1/2, 1/2, 31/78, 2/5)$ & none & $448/975$ & $2845/6480$ \\
+23 & $(1/2, 1/2, 1/2, 13/42, 1/2)$ & none & $97/210$ & $2845/6480$ \\
+24 & $(1/2, 1/2, 1/2, 25/66, 1/2)$ & none & $157/330$ & $2879/6480$ \\
+25 & $(1/2, 1/2, 1/2, 41/108, 1/2)$ & none & $257/540$ & $2879/6480$ \\
+26--32 & direct lift ($M = 60$, Theorem~\ref{thm:stage2-tree}) & -- & $1/2$ & $11/24$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Stage 3 (\texorpdfstring{$D = 4$}{D = 4}): \texorpdfstring{$Q_4 = \Phi_2 \Phi_3 \Delta^4$}{Q4 = Phi2 Phi3 Delta4} Binary-Tree Decomposition and Two-Sided \texorpdfstring{$m = 3$}{m = 3} Lifts}\label{sec:stage3}
+
+\begin{theorem}[$Q_4$ Binary-Tree Decomposition, $k = 9$ Peeling, and Monotone Mixed-$(u_2 + u_3)$ Exclusions]\label{thm:stage3}
+Let $Q_4(z) := \Phi_2(z)\Phi_3(z)(z - 1)^4 = 1 - 2z + z^3 + z^4 - 2z^6 + z^7$
+(so $L(Q_4) = 4$), let $Q_4^{\Delta}(z) := (z - 1) Q_4(z) = \Phi_2(z)\Phi_3(z)(z - 1)^5$
+(with $L(Q_4^{\Delta}) = 7$), and note $L(\Phi_2 \Delta^5) = 10$.
+\begin{enumerate}
+  \item \textbf{Self-contained $k = 9$ peeling on $[0, 1/9)$:} At
+    $k \ge 9$, any quartic circle progression in
+    $[0, 1/9) \subset [0, 1/7)$ satisfies $Q_4^{\Delta}(E) x = 0$ and
+    $|\Phi_2(E)\Delta^5 u_3| < 10/9 < 2$, leaving $3$ signed-half $p = 3$
+    orbits; all $3$ are excluded on $[0, 1/9)$ by \code{D4\_PEEL\_K9\_P3},
+    leaving only $P + u_2$ with $|m_2| \le 1$ (since $2/16 > 1/9$). Paired
+    with \code{verify\_baseline\_d4\_m8}, this self-contains Stage~$3$ at
+    $k = 10,\dots,13$.
+  \item \textbf{Binary-tree decomposition at $k = 14, 15$:} For every
+    quartic circle progression $x_0, \dots, x_{k-1} \in [0, U_{\max})$
+    with $(k, U_{\max}) = (14, 7/36)$ or $(15, 1/5)$
+    (and hence for any larger $k$ at the same $U_{\max}$), we have
+    $Q_4^{\Delta}(E) x = 0$. Consequently $x_i = P(i) + u_2(i) + u_3(i)$
+    for a degree-$4$ polynomial $P$, a $2$-periodic $u_2$ satisfying
+    $16(u_2(i) - u_2(0)) \in \Z$, and a $3$-periodic $u_3$ equal up to an
+    additive constant to $0$ or $\pm\frac{1}{9}\1_{i \equiv r \pmod 3}$.
+  \item \textbf{Monotone mixed-$(u_2 + u_3)$ exclusion:} If moreover
+    $(k, U_{\max})$ lies below $(14, 13/76)$, $(16, 100/583)$, or
+    $(18, 25/144)$, then $u_2$ and $u_3$ cannot both be nonzero for any
+    nonzero integer amplitudes $(m_2, m_3)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~1 follows from $L(Q_4^{\Delta}) = 7$ (giving $|Q_4^{\Delta}(E) x| < 7/9 < 1$,
+so $Q_4^{\Delta}(E) x = 0$) and \code{verify\_peeling(PHI2\_D5, 3, 9, F(1, 9), DATA.D4\_PEEL\_K9\_P3)}.
+
+For Part~2, on any quartic circle progression $\Delta^4 x_i \equiv c_4 \pmod 1$
+is constant modulo~$1$, so
+$Q_4(E) x_i = \Phi_2(E)\Phi_3(E)\Delta^4 x_i \equiv 6c_4 \equiv \tau \pmod 1$
+for some $\tau \in [0, 1)$. Because $L(Q_4) = 4$ and
+$x_i \in [0, U_{\max}) \subset [0, 1/4)$, we have
+$|Q_4(E) x_i| < 4 \cdot \frac{1}{4} = 1$, forcing $Q_4(E) x_i = \tau - b_i$
+with $b_i \in \{0, 1\}$ for all $0 \le i < k - 7$. By reflection
+$x_i \mapsto (U_{\max} - \eps) - x_i$, assume $b_0 = 0$. For any prefix
+$(b_0, \dots, b_{L-1})$ ($k_n = L + 7$), solve $Q_4(E) v_i = -b_i$ with
+$v_0 = \dots = v_6 = 0$. Then $Q_4(E)(x - v)_i = \tau$ is constant, so
+$Q_4^{\Delta}(E)(x - v) = 0$. Every integer dual $w = h * Q_4^{\Delta}$
+satisfies $\sum w_i x_i = \sum w_i v_i$, pruning the prefix whenever
+$\sum w_i v_i \ge U_{\max} W_+$. In \code{verify.py}
+(\code{verify\_q4\_tree}), exact integer trees of size $27$ ($k = 14$,
+$U_{\max} = 7/36$) and size $29$ ($k = 15$, $U_{\max} = 1/5$, lowering
+Donahue's $1/5$ threshold from $k = 20$ to $k = 15$ and replacing $442$
+peeling duals) prune every branch except the all-zero leaf, proving
+$Q_4^{\Delta}(E) x = 0$. Decoupling $\Delta^5(u_2 + u_3) \in \Z$
+(\cite{donahuecascade}, Section~2.3) gives $16 u_2 \in \Z$ and
+$9 u_3 \in \Z$ up to additive constants. Since $L(\Phi_2 \Delta^5) = 10$
+and $U_{\max} \le 1/5$, we have
+$|\Phi_2(E)\Delta^5 u_3| = |\Phi_2(E)\Delta^5 x| < 10 \cdot \frac{1}{5} = 2$,
+restricting the zero-sum $3$-periodic vector $\Phi_2(E)\Delta^5 u_3$ to
+$\{-1, 0, 1\}^3$; its only nonzero solutions are the minimal binary modes
+$u_3 = \pm\frac{1}{9}\1_{i \equiv r \pmod 3}$ up to constant.
+
+For Part~3, \code{verify\_mixed\_duals} verifies $12$ exact integer duals
+$w = h * \Delta^5$ for each
+$(k, U_{\max}) \in \{(14, 13/76), (16, 100/583), (18, 25/144)\}$, one per
+$(s_2, s_3, r) \in \{\pm 1\}^2 \times \{0, 1, 2\}$, checking BOTH that
+$\alpha_2 := \sum w_i \frac{s_2 (i \bmod 2)}{16} \ge 0$ and
+$\alpha_3 := \sum w_i \frac{s_3 \1_{i \equiv r \pmod 3}}{9} \ge 0$
+individually, AND that $\alpha_2 + \alpha_3 \ge U_{\max} W_+$. By
+linearity, for every pair of nonzero integer amplitudes $(m_2, m_3)$
+matching signs $(s_2, s_3)$,
+\[
+  \sum_{i=0}^{k-1} w_i \bigl(|m_2| u_2^{(1)}(i) + |m_3| u_3^{(1)}(i)\bigr)
+  \;=\; |m_2|\alpha_2 + |m_3|\alpha_3
+  \;\ge\; \alpha_2 + \alpha_3
+  \;\ge\; U_{\max} W_+,
+\]
+contradicting $x_i \in [0, U_{\max})$.
+\end{proof}
+
+\begin{proposition}[Stage-3 Two-Sided $m = 3$ Lifts for $k = 14,\dots,23$]\label{prop:stage3-lifts}
+Applying Theorem~\ref{thm:twosided} at $D = 4$, $m = 3$, $q = 3$ with
+$K(4, \{2\}) = 9 + 1 \cdot 5 = 14 \le k$ certifies the Stage-$3$ densities
+in Table~\ref{tab:stage3-buckets}:
+\begin{enumerate}
+  \item For $k = 14, 15, 16, 17$ (Regime~B, \code{mode = pure\_d5},
+    $Q_{\mathrm{op}} = \Delta^5$, $k - 5 \ge 9 \ge 3$), Theorem~\ref{thm:stage3}
+    Part~3 excludes mixed $(u_2 + u_3)$ below $U_{\max} = 13/76$ ($k = 14, 15$)
+    and $100/583$ ($k = 16, 17$). Exhaustively checking all $3 \cdot 3^5 = 729$
+    mod-$3$ words via exact $\Delta^5$-divisible duals kills $u_3$, and
+    sum-of-squares binning (width $d^{-12}$) lifts $u_2$ on the trimmed
+    alphabet.
+  \item For $k = 18, 19, 20, 21$ (Regime~A, \code{mode = mod\_u2},
+    $Q_{\mathrm{op}} = \Phi_2 \Delta^5$, $U_{\max} = 1/5$),
+    Theorem~\ref{thm:stage3} Part~2 gives $y_i = P(i) + u_2(i) + u_3(i)$
+    with minimal binary $u_3$ even when $u_2$ and $u_3$ are both nonzero.
+    Because $Q_{\mathrm{op}} = \Phi_2 \Delta^5$ annihilates both $P$ and
+    every $2$-periodic $u_2$ simultaneously, both the mod-$3$ recurrence
+    $\Phi_2 \Delta^5 p_i \equiv -\Phi_2 \Delta^5 u_3(i) \pmod 3$ and every
+    dual $w = h * \Phi_2 \Delta^5$ are completely independent of $u_2$.
+    Exhaustively checking all $3 \cdot 3^6 = 2{,}187$ mod-$3$ words per
+    length yields the densities for $k = 18,\dots,21$; by monotonicity,
+    $k = 22$ and $k = 23$ inherit $\rho_4 = 209/1500$ from $k = 21$.
+  \item At $k = 24, 25$, $K_{\mathrm{disj}}(4, \{2, 3\}) = 24$ paired with
+    Theorem~\ref{thm:stage3} Part~3 ($k = 18$, cap $25/144$) yields
+    $\rho_4 = 25/144$; for $k \ge 26$, $K_{\mathrm{mixed}}(4, \{2, 3\}) = 26$
+    paired with Theorem~\ref{thm:stage3} Part~2 ($k = 15$, cap $1/5$)
+    yields $\rho_4 = 1/5$ ($M = 144$).
+\end{enumerate}
+\end{proposition}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact Stage-$3$ two-sided $m = 3$ lifts for $k = 14,\dots,23$,
+  verified by \code{verify\_\allowbreak d4\_\allowbreak m3\_\allowbreak twosided}
+  with explicit divisibility by $9$ on jumps and certified-cap
+  cross-checks.}\label{tab:stage3-buckets}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}rllllll@{}}
+\toprule
+$k$ & Mode & $J$ & $U$ & $L$ & Certified $\rho_4$ & Prior $\rho_4$ \cite{donahuecascade} \\
+\midrule
+14 & \code{pure\_d5} & $\{1, 2\}$ & $(13/76, 13/76, 13/76)$ & $(0, 133/2000, 79/1000)$ & $4657/38000$ & $3273/28000$ \\
+15 & \code{pure\_d5} & $\{0, 2\}$ & $(13/76, 341/2000, 13/76)$ & $(0, 133/2000, 7/100)$ & $1191/9500$ & $1027/8400$ \\
+16 & \code{pure\_d5} & $\{1, 2\}$ & $(100/583, 203/2000, 213/2000)$ & $(0, 0, 0)$ & $27658/218625$ & $5911/48000$ \\
+17 & \code{pure\_d5} & $\{0, 1\}$ & $(100/583, 103/1000, 213/2000)$ & $(0, 0, 0)$ & $444277/3498000$ & $5911/48000$ \\
+18 & \code{mod\_u2} & $\{0, 2\}$ & $(1/5, 1/5, 1/5)$ & $(223/2000, 0, 191/2000)$ & $131/1000$ & $5911/48000$ \\
+19 & \code{mod\_u2} & $\{1, 2\}$ & $(1/5, 51/500, 51/500)$ & $(0, 0, 0)$ & $101/750$ & $41/320$ \\
+20 & \code{mod\_u2} & $\{1, 2\}$ & $(1/5, 217/2000, 51/500)$ & $(0, 0, 0)$ & $821/6000$ & $13807/105600$ \\
+21--23 & \code{mod\_u2} & $\{0, 2\}$ & $(1/5, 1/5, 1/5)$ & $(0, 181/2000, 183/2000)$ & $209/1500$ & $63059/479808$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Stage 4 (\texorpdfstring{$D = 8$}{D = 8}): Peeling, Higher-\texorpdfstring{$u_3$}{u3} Exclusion, and Exact Howell Modular Reductions}\label{sec:stage4}
+
+In \cite{donahuecascade}, Stage~$4$ remained flat at $\rho_8 = 1/256$ for
+$17 \le k \le 25$ and at $\rho_8 = 1/81$ for $26 \le k \le 32$, because
+naive unequal-interval lifts at moduli $m = 16$ and $m = 27$ would appear
+to require $16^9$ and $27^9$ modular words respectively. We overcome both
+barriers by combining compact peeling and higher-$u_3$ exclusion duals with
+exact Howell normal form reductions over $\Z/16\Z$ and $\Z/27\Z$.
+
+\begin{theorem}[$D = 8$ Peeling, Higher-$u_3$ Exclusion, and Monotone Mixed Caps]\label{thm:stage4-peel}
+Let $Q_{2,3,5} = \Phi_2 \Phi_3 \Phi_5 \Delta^9$,
+$Q_{2,3} = \Phi_2 \Phi_3 \Delta^9$, and $Q_2 = \Phi_2 \Delta^9$. Their
+exact half-$L^1$ norms are $L(Q_{2,3,5}) = 57$, $L(Q_{2,3}) = 84$, and
+$L(Q_2) = 126$.
+\begin{enumerate}
+  \item At $k \ge 17$, any octic circle progression in $[0, 1/81)$
+    satisfies $Q_{2,3,5}(E) x = 0$, and peeling $p = 5$ ($25$ exact integer
+    duals in \code{D8\_PEEL\_K17\_P5}) followed by $p = 3$ ($3$ exact
+    integer duals in \code{D8\_PEEL\_K17\_P3}) forces $Q_2(E) x = 0$, so
+    $x_i = P(i) + \frac{m_2}{256}\1_{i \text{ even}}$ for an integer $m_2$.
+    On the smaller interval $[0, 1/128) \subset [0, 1/81)$, we further have
+    $|m_2| \le 1$, because $|\Delta^9 x_0| < 256/128 = 2$ and
+    $|\Delta^9(\frac{m_2}{256}\1_{i \text{ even}})| = |m_2|$.
+  \item At $k \ge 26$, any octic circle progression in $[0, 1/57)$
+    satisfies $Q_{2,3,5}(E) x = 0$, and peeling $p = 5$ ($25$ exact integer
+    duals in \code{D8\_PEEL\_K26\_P5}) forces $Q_{2,3}(E) x = 0$, so
+    $x_i = P(i) + u_2(i) + u_3(i)$ with $256(u_2(i) - u_2(0)) \in \Z$ and
+    $81(u_3(i) - u_3(0)) \in \Z$. Moreover,
+    $|\Phi_2(E)\Delta^9 u_3| = |\Phi_2(E)\Delta^9 x| < 126/57 < 3$,
+    restricting the zero-sum $3$-periodic vector $\Phi_2(E)\Delta^9 u_3$ to
+    $\{-2, -1, 0, 1, 2\}^3$. The only non-minimal nonzero solutions up to
+    shift and negation are $u_3 \in \{(0, 0, 2), (0, 1, 2)\}/81$, and all
+    $6$ shifts are excluded on $[0, 1/57)$ by the $6$ exact integer duals
+    $w = h * Q_2$ in \code{D8\_HIGHER\_U3\_K26}
+    (\code{verify\_d8\_higher\_u3\_k26}), annihilating $P$ and every $u_2$
+    simultaneously. Thus $u_3 \in \{0, \pm\frac{1}{81}\1_{i \equiv r \pmod 3}\}$
+    up to constant.
+  \item For $(k, U_{\max}) \in \{(29, 203/12500), (30, 13/800)\}$, the $12$
+    exact integer duals $w = h * \Delta^9$ in \code{D8\_MIXED[k]}
+    (\code{verify\_mixed\_duals}) each satisfy $\alpha_2 \ge 0$,
+    $\alpha_3 \ge 0$, and $\alpha_2 + \alpha_3 \ge U_{\max} W_+$, excluding
+    all mixed combinations $m_2 u_2 + u_3$ ($m_2 \ne 0$, $u_3 \ne 0$)
+    simultaneously.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact Howell Modular Basis Reduction over $\Z/16\Z$ and $\Z/27\Z$]\label{thm:howell}
+Let $m = q^e$ be a prime power, let $I \subset \{0, \dots, k - 1\}$ be a
+residue-class index subset, and let $H \subset (\Z/m\Z)^{|I|}$ be the
+$\Z/m\Z$-module generated by the $9$ binomial columns
+$\{(\binom{i}{d} \bmod m)_{i \in I} : 0 \le d \le 8\}$. For any list of
+nonzero rows $b_0, \dots, b_{s-1} \in (\Z/m\Z)^{|I|}$ with strictly
+increasing pivot columns $p_0 < \dots < p_{s-1}$, leading entries
+$v_r = b_r[p_r] \mid m$, and orders $o_r = m / v_r$, the Howell closure
+property~\cite{howell1986} (that $o_r b_r \bmod m$ reduces to $0$ using
+only subsequent rows $b_{r+1}, \dots, b_{s-1}$ for every $0 \le r < s$)
+together with span containment of all $9$ generators guarantees that
+\[
+  H \;=\; \left\{\sum_{r=0}^{s-1} c_r b_r \bmod m : 0 \le c_r < o_r\right\},
+  \qquad |H| \;=\; \prod_{r=0}^{s-1} o_r.
+\]
+All four Howell invariants are verified in both \code{verify.py}
+(\code{assert\_\allowbreak howell\_\allowbreak properties}) and
+\code{lean/HigherKLifts.lean}
+(\code{stage4\_\allowbreak howell\_\allowbreak m16\_\allowbreak certified},
+\code{stage4\_\allowbreak howell\_\allowbreak m27\_\allowbreak k29\_\allowbreak certified},
+\code{stage4\_\allowbreak howell\_\allowbreak m27\_\allowbreak k30\_\allowbreak k31\_\allowbreak certified}):
+\begin{enumerate}
+  \item \textbf{Period $p = 2$, $m = 16$, $I = \{2t < k\}$
+    ($k \in \{23, 24, 25\}$):} Because $\binom{2t}{d}$ carries increasing
+    $2$-adic valuation as $d$ grows, the exact Howell normal form of $H$
+    over $\Z/16\Z$ has $5$ generators with pivot columns $(0, 1, 2, 3, 4)$
+    and orders $(16, 16, 16, 16, 16)$, collapsing the affine coset
+    $W = b_{\mathrm{ev}} + H$ of all even-index bucket words solving
+    $\Delta^9 p_i \equiv (-1)^i \pmod{16}$ from $16^9$ down to exact
+    cardinality $16^5 = 1{,}048{,}576$.
+  \item \textbf{Period $p = 3$, $m = 27$, $I_r = \{i < k : i \equiv r \pmod 3\}$
+    ($k \in \{29, 30, 31\}$):} The exact Howell normal form of $H$ over
+    $\Z/27\Z$ has $4$ generators with pivot columns $(0, 1, 2, 3)$ and
+    orders $(27, 27, 27, 3)$, collapsing each residue-$r$ coset from
+    $27^9$ down to exact cardinality $27^3 \cdot 3 = 59{,}049$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because every pivot $v_r$ divides $m$, we have $o_r v_r = m$, so
+$o_r b_r \bmod m$ vanishes in column $p_r$ and (by Howell closure) equals a
+$\Z/m\Z$-linear combination of $b_{r+1}, \dots, b_{s-1}$. By downward
+induction on $r$, every $\Z/m\Z$-linear combination of $b_0, \dots, b_{s-1}$
+reduces modulo $o_r b_r$ to a unique canonical representation
+$\sum_{r=0}^{s-1} c_r b_r \bmod m$ with $0 \le c_r < o_r$ (uniqueness
+follows immediately from $c_r v_r \not\equiv 0 \pmod m$ for
+$0 < c_r < o_r$ at the first differing pivot column $p_r$). Span
+containment of the $9$ binomial columns forces $H$ to coincide with this
+canonical subgroup of size $\prod_{r=0}^{s-1} o_r$. The explicit Howell
+bases for $m = 16$ ($|I| \le 13$, prefix of length $12$ at $k = 23, 24$)
+and $m = 27$ ($|I_r| \le 11$, prefixes of length $9, 10$ at $k = 29, 30$)
+are verified directly in integer arithmetic.
+\end{proof}
+
+\begin{proposition}[Breaking Both Octic Barriers at $k = 23,\dots,25$ and $k = 29,\dots,32$]\label{prop:stage4-lifts}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{$k = 23, 24, 25$ ($p = 2$, $m = 16$, $U_{\max} = 1/128$):}
+    Take one-sided buckets
+    $U_p = \frac{1}{256} + \frac{1}{256} s_p \in (0, 1/128]$
+    ($s_p \in (-1, 1]$). By Theorem~\ref{thm:stage4-peel} Part~1, every row
+    $y_i \in [0, 1/128)$ has
+    $y_i = P(i) + \frac{m_2}{256}\1_{i \text{ even}}$ with
+    $m_2 \in \{-1, 0, 1\}$. When $m_2 = +1$,
+    $\Delta^9(\frac{1}{256}\1_{i \text{ even}}) = -(-1)^i$, forcing
+    $\Delta^9 p_i \equiv +(-1)^i \pmod{16}$. Using zero-charge duals
+    $w = h * \Delta^9$ with $w_i \ge 0$ on even $i$ and $w_i \le 0$ on odd
+    $i$, checking $\sum_{i \text{ even}} w_i s_{p_i} \le 0$ across all
+    $1{,}048{,}576$ words of the Howell space excludes $m_2 = +1$. Binning
+    the column linear sum $S_i = \sum_{j=1}^d y_{j, i}$ in width $1/1000$
+    forces the integer $\Delta^9 S_i = \sum_{j=1}^d (-m_{2, j})(-1)^i$ to
+    vanish; because every surviving coordinate has $m_{2, j} \in \{0, -1\}$,
+    vanishing of $\sum_j m_{2, j}$ forces $m_{2, j} = 0$ in every row $j$,
+    lifting $\{16 x_{j, i}\} = y_{j, i} = P_j(i)$ directly to a real
+    degree-$8$ polynomial (requiring neither alphabet trimming nor
+    sum-of-squares binning). In \code{verify.py},
+    \code{verify\_d8\_m16\_cert} exhaustively checks all $1{,}048{,}576$
+    words in pure integer arithmetic, certifying
+    \begin{align*}
+      \rho_8(23) &= \frac{4077}{1024000} \approx \frac{1}{251.17},\qquad
+      \rho_8(24) = \frac{8777}{2048000} \approx \frac{1}{233.34},\\
+      \rho_8(25) &= \frac{4389}{1024000} \approx \frac{1}{233.31},
+    \end{align*}
+    exceeding Donahue's $1/256$ barrier by up to $+9.7\%$.
+  \item \textbf{$k = 29, 30, 31, 32$ ($p = 3$, $m = 27$,
+    $U_{\max} = 203/12500$ at $k = 29$ and $13/800$ at $k = 30, 31$):}
+    Take $U_p = \frac{1}{81} + (U_{\max} - \frac{1}{81}) s_p$ (with
+    $U_{\max} > 1/81$) and trim the alphabet to
+    $X_d = \{x \in X : \|27 \cdot 256 x\|_{\T} \ge 1/d\}$. By
+    Theorem~\ref{thm:stage4-peel} Parts~2 and~3, every row on $[0, U_{\max})$
+    is either pure $P + u_2$ or pure $P + u_3$ with minimal binary
+    $u_3 = \pm\frac{1}{81}\1_{i \equiv r \pmod 3}$. Choose $J$ to exclude
+    the single form $+\frac{1}{81}\1_{i \equiv r \pmod 3}$ at the two
+    residues $r \in \{0, 1, 2\} \setminus \{r_{\mathrm{bad}}\}$ and the
+    double form $+\frac{1}{81}\1_{i \not\equiv r_{\mathrm{bad}} \pmod 3}$
+    at $r_{\mathrm{bad}}$. For the two single-form residues, zero-charge
+    duals $w = h * \Delta^9$ with $w \ge 0$ on $I_r$ and $w \le 0$ off
+    $I_r$ depend only on the $59{,}049$-word Howell space on $I_r$. For the
+    double-form residue $r_{\mathrm{bad}}$, choosing alternating
+    zero-charge duals $w = h * \Delta^9$ with $w \ge 0$ on a single
+    positive residue $I_{\mathrm{pos}}$, $w \le 0$ on $I_{r_{\mathrm{bad}}}$,
+    and $w = 0$ identically on the third residue $I_{\mathrm{zero}}$
+    likewise restricts the check to a single $59{,}049$-word Howell space
+    on $I_{\mathrm{pos}}$. All three residue families together therefore
+    contain only $3 \times 59{,}049 = 177{,}147$ words. Applying Regime~B
+    of Theorem~\ref{thm:twosided} ($k - 9 \ge 20 \ge 3$ for Vandermonde
+    separation, sum-of-squares bin width $d^{-24} = d^{-3D}$, and
+    $k \ge 29 \ge K(8, \{2\}) = 26$ on $X_d$) kills $u_3$ identically and
+    lifts $\{27 \cdot 256 x_{j, i}\}$ to a real degree-$8$ polynomial. In
+    \code{verify.py}, \code{verify\_d8\_m27\_cert} certifies
+    \begin{align*}
+      \rho_8(29) &= \frac{9402601}{759375000} \approx \frac{1}{80.762},\qquad
+      \rho_8(30) = \frac{601771}{48600000} \approx \frac{1}{80.762},\\
+      \rho_8(31) &= \frac{3039721}{243000000} \approx \frac{1}{79.942},
+    \end{align*}
+    breaking Donahue's $1/81$ barrier (with $k = 32$ inheriting $k = 31$ by
+    monotonicity).
+\end{enumerate}
+\end{proposition}
+
+\section{Stage 5 (\texorpdfstring{$D = 16$}{D = 16}): Mod-\texorpdfstring{$17$}{17} Connected-Component Theorem and \texorpdfstring{$\F_{1000003}$}{F\_1000003} Rank Exclusion}\label{sec:stage5}
+
+At the terminal degree $D = 16$ for Tier~$5$ ($17 \le k \le 32$), the
+thin-set equality-partition bound (\cite{lewispl}, Lemma~9 and
+Proposition~10, with prime $p = 19$ for $k \ge 19$) relates the exponent
+$\gamma_{k, 16}$ to the rational rank of the block-indicator matrix
+$A(\pi) \in \Z^{(k - 17) \times r}$ whose $a$-th column is
+$\Delta^{17} \1_{B_a}$ for a partition $\pi = (B_1, \dots, B_r)$ of
+$\{0, \dots, k - 1\}$. Prior checks at $k = 25,\dots,31$ stalled at
+$\gamma \ge 2/3$ because direct search over arbitrary partitions grows
+superexponentially in $k$. Reducing $A(\pi)$ modulo the prime $17$ solves
+this bottleneck completely.
+
+\begin{theorem}[Mod-$17$ Connected-Component Factorization]\label{thm:mod17}
+Let $D = 16$, $18 \le k \le 31$, and $m = k - 17$. Let
+$\pi = (B_1, \dots, B_r)$ be any partition of $\{0, \dots, k - 1\}$ into
+$r \ge 2$ nonempty blocks with block-indicator matrix
+$A(\pi) \in \Z^{m \times r}$ having $a$-th column $\Delta^{17}\1_{B_a}$,
+and let $t = \rank_{\Q}(A(\pi))$. Form the undirected multigraph $G(\pi)$
+on vertex set $\{1, \dots, r\}$ having one edge $\{b(i), b(i + 17)\}$ for
+each $0 \le i < m$, where $b(x) \in \{1, \dots, r\}$ is the unique block
+containing $x$. Then:
+\begin{enumerate}
+  \item $G(\pi)$ has at least $c \ge r - t$ connected components
+    $C_1, \dots, C_c$.
+  \item For each connected component $C_a$, the union of its blocks
+    $U_a := \bigcup_{u \in C_a} B_u \subset \{0, \dots, k - 1\}$ is a
+    \emph{$17$-symmetric subset}: for every $0 \le i < m$,
+    $i \in U_a \iff i + 17 \in U_a$.
+  \item Every collection of component unions $\{U_{a_1}, \dots, U_{a_s}\}$
+    satisfies, for every prime $p$,
+    \[
+      \rank_{\F_p}\bigl(\Delta^{17}\1_{U_{a_1}}, \dots, \Delta^{17}\1_{U_{a_s}}\bigr)
+      \;\le\; \rank_{\Q}(A(\pi)) \;=\; t.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $17$ is prime, $\binom{17}{j} \equiv 0 \pmod{17}$ for all
+$1 \le j \le 16$. Therefore, for any integer vector $v \in \Z^k$ and every
+$0 \le i < m$,
+\[
+  (\Delta^{17} v)_i
+  \;=\; \sum_{j=0}^{17} (-1)^{17 - j} \binom{17}{j} v_{i + j}
+  \;\equiv\; v_{i + 17} - v_i \pmod{17}.
+\]
+Thus $A(\pi) \bmod 17 \in \F_{17}^{m \times r}$ is precisely the signed
+vertex-edge incidence matrix of $G(\pi)$ over $\F_{17}$. By standard graph
+theory, the rank over any field of the signed incidence matrix of a graph
+on $r$ vertices with $c$ connected components equals $r - c$. Because
+modular reduction cannot increase rank,
+\[
+  r - c \;=\; \rank_{\F_{17}}(A(\pi) \bmod 17)
+  \;\le\; \rank_{\Q}(A(\pi)) \;=\; t,
+\]
+proving $c \ge r - t$. By definition of connected components of $G(\pi)$,
+for every $0 \le i < m$ the vertices $b(i)$ and $b(i + 17)$ are joined by
+an edge and thus lie in the same component $C_a$, so
+$i \in U_a \iff i + 17 \in U_a$. Finally,
+$\Delta^{17} \1_{U_a} = \sum_{u \in C_a} \Delta^{17} \1_{B_u}$ lies in the
+column space of $A(\pi)$, so any subset of component indicator vectors has
+$\F_p$-rank at most $\rank_{\Q}(A(\pi)) = t$.
+\end{proof}
+
+\begin{corollary}[Exhaustive Stage-5 Exponents $\gamma_{k, 16}$ for $k \in \{21, 23, 25, 27, 29, 31\}$]\label{cor:stage5}
+Every nontrivial equality partition with sorted block sizes
+$1 \le b_1 \le b_2 \le \dots \le b_r$ summing to $k$ and
+$\rank_{\Q}(A(\pi)) = t \ge 1$ satisfies the support bound
+\begin{equation}\label{eq:stage5-support}
+  b_1 + b_2 + \dots + b_{t+1} \;\ge\; k - 16
+\end{equation}
+and contributes exponent $(r - t - 1)/(r - 1)$ (\cite{lewispl}, Lemma~9
+and Proposition~10). Note that while \eqref{eq:stage5-support} forces
+$b_{t+1}, \dots, b_r \ge \lceil(k - 16)/(t + 1)\rceil$, the smallest $t$
+blocks $b_1, \dots, b_t$ may lie strictly below that average. Using
+Theorem~\ref{thm:mod17}, exhaustive enumeration of all valid partition
+shapes and all component groupings with $c \ge r - t$ together with exact
+$\F_{1000003}$ rank elimination establishes:
+\begin{align*}
+  \gamma_{21, 16} = \gamma_{22, 16} = \frac{4}{5},\qquad
+  \gamma_{23, 16} = \gamma_{24, 16} = \frac{8}{11},\qquad
+  \gamma_{25, 16} = \gamma_{26, 16} = \frac{2}{3}, \\
+  \gamma_{27, 16} = \gamma_{28, 16} = \frac{8}{13},\qquad
+  \gamma_{29, 16} = \gamma_{30, 16} = \frac{4}{7},\qquad
+  \gamma_{31, 16} = \frac{5}{9},
+\end{align*}
+while $\gamma_{32, 16} = 1/2$ holds by \cite{lewispl}, Proposition~11.
+\end{corollary}
+
+\begin{proof}
+In \code{verify.py} (\code{verify\_stage5\_gamma}), for each
+$k \in \{21, 23, 25, 27, 29, 31\}$ we enumerate every pair $(t, r)$ with
+$1 \le t < k - 16$, $t + 2 \le r \le k$, $(r - t - 1)/(r - 1) > \gamma_k$,
+and at least one valid partition shape satisfying \eqref{eq:stage5-support}
+(also independently kernel-checked by \code{stage5\_violating\_pairs\_complete}
+in \code{lean/HigherKLifts.lean}). This yields exactly $13$ violating
+triples $(k, t, r)$, listed in Table~\ref{tab:stage5}. Notably, at $k = 23$
+there are two violating pairs above $8/11$: $(1, 6)$ ($4/5 > 8/11$) and
+$(1, 5)$ ($3/4 > 8/11$, $9$ valid shapes including $(2, 5, 5, 5, 6)$,
+$(3, 5, 5, 5, 5)$, $(4, 4, 5, 5, 5)$), closing a gap where
+\cite{donahuecascade}'s script checked only $(1, 6)$.
+
+For every one of the $13$ triples, \code{assert\_stage5\_shape\_coverage}
+programmatically verifies that every valid partition shape and every set
+partition of its $r$ blocks into $c \ge r - t$ connected components
+contains $t + 1$ distinct components (with total size strictly below $k$,
+since $c \ge t + 2$) matching the checked size ranges in
+Table~\ref{tab:stage5}. Exact Gaussian elimination over $\F_{1000003}$
+(\code{verify\_sym17\_t1}, \code{verify\_sym17\_t2},
+\code{verify\_sym17\_t3}) with hard assertions forbidding any degenerate
+projected key (\code{key != -1} in $t = 2$, and both Pl\"ucker
+\code{a \^{} b != 0} and \code{a \^{} b \^{} x != 0} in $t = 3$) proves
+that zero rank-$\le t$ tuples exist in any range, completing the proof.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Stage-$5$ violating $(k, t, r)$ coverage across
+  $k \in \{21, 23, 25, 27, 29, 31\}$. All $13$ triples satisfy
+  $c_{\min} = r - t \ge t + 2$ and have $100\%$ shape-and-component
+  coverage verified by \code{assert\_stage5\_shape\_coverage}.}\label{tab:stage5}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrcclll@{}}
+\toprule
+$k$ & $\gamma_{k, 16}$ & Prior $\gamma$ \cite{donahuecascade} & $(t, r)$ & $c_{\min}$ & Checked sizes (\code{iso}; \code{comp}) & Notes \\
+\midrule
+21 & $4/5$  & $4/5$  & $(1, 7)$ & 6 & $\{3\}$ & self-verified \\
+23 & $8/11$ & $8/11$ & $(1, 5)$ & 4 & $\{3, 4, 5, 6\}$ & closes $(1, 5)$ gap \\
+23 & $8/11$ & $8/11$ & $(1, 6)$ & 5 & $\{3, 4, 5, 6\}$ & self-verified \\
+25 & $\mathbf{2/3}$ & $5/7$ & $(1, 5)$ & 4 & $\{3, 4, 5, 6, 7\}$ & NEW \\
+25 & $\mathbf{2/3}$ & $5/7$ & $(2, 8)$ & 6 & $\{3, 4\}$; $\{3, 4\}$ & NEW (shape $(3^7, 4)$) \\
+27 & $\mathbf{8/13}$ & $2/3$ & $(1, 4)$ & 3 & $\{3, 4, 5, 6, 7, 8, 9, 10\}$ & NEW \\
+27 & $\mathbf{8/13}$ & $2/3$ & $(2, 7)$ & 5 & $\{3, 4\}$; $\{3, 4\}$ & NEW (shape $(3, 4^6)$) \\
+27 & $\mathbf{8/13}$ & $2/3$ & $(3, 9)$ & 6 & $\{2, 3\}$; $\{2, 3, 4, 5, 6, 7\}$ & NEW \\
+29 & $\mathbf{4/7}$ & $2/3$ & $(1, 4)$ & 3 & $\{5, 6, 7, 8, 9\}$ & NEW \\
+29 & $\mathbf{4/7}$ & $2/3$ & $(2, 6)$ & 4 & $\{3, 4, 5, 6\}$; $\{3, 4, 5, 6, 8, 9, 10\}$ & NEW \\
+31 & $\mathbf{5/9}$ & $2/3$ & $(1, 4)$ & 3 & $\{7, 8\}$ & NEW \\
+31 & $\mathbf{5/9}$ & $2/3$ & $(2, 6)$ & 4 & $\{5, 6\}$; $\{5, 6, 10\}$ & NEW (shape $(5^5, 6)$) \\
+31 & $\mathbf{5/9}$ & $2/3$ & $(3, 8)$ & 5 & $\{3, 4\}$; $\{3, 4, 7, 8\}$ & NEW (shape $(3, 4^7)$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact Rational Certification, Negative Controls, Lean~4.33.1 Checks, and Disclosure}\label{sec:verify}
+
+\subsection{Proof of \texorpdfstring{Theorem~\ref{thm:main}}{Theorem 1.1} and Zero-Float Python Certification}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Stage~$1$ (Theorem~\ref{thm:stage1} and Table~\ref{tab:stage1} for
+$k \ge 16$, together with \cite{lewispl} for $k \le 15$), Stage~$2$
+(Theorem~\ref{thm:stage2-tree}, Theorem~\ref{thm:twosided}, and
+Table~\ref{tab:stage2-buckets}, plus the self-contained $k = 8$ period-$4$
+exclusion and baseline $m = 9$ checks for $k = 9, 10, 11, 13$), Stage~$3$
+(Theorem~\ref{thm:stage3}, Proposition~\ref{prop:stage3-lifts}, and
+Table~\ref{tab:stage3-buckets}, plus self-contained $k = 9$ peeling and
+$m = 8$ checks for $k = 10,\dots,13$), Stage~$4$
+(Theorem~\ref{thm:stage4-peel}, Theorem~\ref{thm:howell}, and
+Proposition~\ref{prop:stage4-lifts}), and Stage~$5$
+(Theorem~\ref{thm:mod17} and Corollary~\ref{cor:stage5}, plus
+\cite{lewispl}, Proposition~11 at $k = 32$). Inserting the exact rational
+entries of Table~\ref{tab:inputs} into \eqref{eq:rankin-compose} and
+verifying \eqref{eq:exact-ceil} via exact integer binary search completes
+the proof.
+\end{proof}
+
+All finite certificates are verified from first principles by
+\code{verify.py} using the witness data file \code{witness\_data.py} (pure
+Python~3 standard library only, zero floating-point literals, zero
+\code{float()} calls, zero \code{int/int} divisions, enforcing
+\code{assert \_\_debug\_\_}). Running \code{python3 -I -B verify.py}
+exits with status~$0$ in $35.46\text{s}$ (observed run recorded in
+\code{verification.txt}: Stage~$1$ in $4.20\text{s}$, Stage~$2$ in
+$1.35\text{s}$, Stage~$3$ in $0.35\text{s}$, Stage~$4$ in $2.94\text{s}$,
+and Stage~$5$ in $26.46\text{s}$), certifying all $28$ master-table rows
+and rejecting all $10$ built-in adversarial negative controls:
+\begin{enumerate}
+  \item Perturbing a Stage-$1$ weight $W_{\mathrm{half}}[0] \mapsto W_{\mathrm{half}}[0] + 1$ at $k = 16$ raises \code{AssertionError}.
+  \item Weakening Stage-$1$ $\theta$ from $(1, 1)$ to $(9, 10)$ at $k = 16$ raises \code{AssertionError} (convexity guard).
+  \item Negating a Stage-$2$ $k = 14$ binary-tree dual raises \code{AssertionError}.
+  \item Zeroing a Stage-$3$ $k = 15$ $Q_4$ binary-tree dual raises \code{AssertionError}.
+  \item Raising Stage-$2$ $k = 12$ bucket bound $U_2$ upward raises \code{AssertionError}.
+  \item Raising Stage-$4$ $k = 29$ $m = 27$ bucket heights upward raises \code{AssertionError}.
+  \item Raising Stage-$4$ $k = 23$ $m = 16$ $U_{\max}$ from $1/128$ to $1/81$ raises \code{AssertionError} ($|m_2| \ge 2$ safety guard).
+  \item Passing a non-Howell row-echelon basis \code{[[2, 1]]} over $\Z/16\Z$ to \code{assert\_\allowbreak howell\_\allowbreak properties} raises \code{AssertionError} (Howell closure guard).
+  \item Injecting a collinear vector into \code{verify\_\allowbreak sym17\_\allowbreak t2} raises \code{AssertionError} (degenerate cross-product guard).
+  \item Injecting a collinear vector into \code{verify\_\allowbreak sym17\_\allowbreak t3} raises \code{AssertionError} (degenerate Pl\"ucker guard).
+\end{enumerate}
+
+\subsection{Standalone Mathlib-Free Lean~4.33.1 Checks}
+
+The companion file \code{lean/HigherKLifts.lean}, checked via
+\code{sh lean/check.sh} under Lean~4.33.1 with \code{-j1 -M512}, emits zero
+warnings, forbids \code{sorry}, \code{admit}, \code{axiom}, \code{unsafe},
+and \code{native\_decide}, and verifies $24$ formal declarations with
+\textbf{zero \code{Classical.choice} across the entire file}:
+{\raggedright
+\begin{itemize}
+  \item \textbf{Zero axioms (\code{[]}, $9$ declarations):}
+    \code{operator\_\allowbreak half\_\allowbreak l1\_\allowbreak norms\_\allowbreak exact},
+    \code{lifting\_\allowbreak thresholds\_\allowbreak and\_\allowbreak moduli\_\allowbreak exact},
+    \code{mod17\_\allowbreak frobenius\_\allowbreak binomials},
+    \code{stage5\_\allowbreak violating\_\allowbreak pairs\_\allowbreak complete},
+    \code{oddLcm12\_\allowbreak divisible},
+    \code{enclosures\_\allowbreak well\_\allowbreak formed},
+    \code{certify\_\allowbreak tier4\_\allowbreak new\_\allowbreak records},
+    \code{certify\_\allowbreak tier5\_\allowbreak new\_\allowbreak records\_\allowbreak 17\_\allowbreak to\_\allowbreak 24}, and
+    \code{certify\_\allowbreak tier5\_\allowbreak new\_\allowbreak records\_\allowbreak 25\_\allowbreak to\_\allowbreak 32}
+    (certifying all $20$ new records and strict improvement over all $20$
+    prior Donahue 16~December~2026 records).
+  \item \textbf{\code{[propext]} only ($5$ declarations):}
+    \code{stage4\_\allowbreak howell\_\allowbreak m16\_\allowbreak certified},
+    \code{stage4\_\allowbreak howell\_\allowbreak m27\_\allowbreak k29\_\allowbreak certified},
+    \code{stage4\_\allowbreak howell\_\allowbreak m27\_\allowbreak k30\_\allowbreak k31\_\allowbreak certified}
+    (kernel-checking all four Howell invariants and span containment of all
+    $9$ binomial columns across $m = 16$ at $k = 23, 24, 25$ and $m = 27$
+    across all $3$ residues at $k = 29, 30, 31$),
+    \code{rankin\_\allowbreak monotone\_\allowbreak transfer\_\allowbreak n4}, and
+    \code{rankin\_\allowbreak monotone\_\allowbreak transfer\_\allowbreak n5}.
+  \item \textbf{\code{[propext, Quot.sound]} only ($10$ declarations):}
+    \code{stage1\_\allowbreak quad\_\allowbreak expansion},
+    \code{stage1\_\allowbreak exact\_\allowbreak affine\_\allowbreak theta1},
+    \code{stage1\_\allowbreak symmetric\_\allowbreak first\_\allowbreak moment},
+    \code{stage1\_\allowbreak box\_\allowbreak energy\_\allowbreak bound},
+    \code{twosided\_\allowbreak dual\_\allowbreak strict\_\allowbreak bound},
+    \code{monotone\_\allowbreak mixed\_\allowbreak exclusion\_\allowbreak linearity},
+    \code{stage4\_\allowbreak m16\_\allowbreak excludes\_\allowbreak higher\_\allowbreak m2},
+    \code{howell\_\allowbreak pivot\_\allowbreak order\_\allowbreak reduction},
+    \code{mod17\_\allowbreak delta17\_\allowbreak congruence}, and
+    \code{stage5\_\allowbreak component\_\allowbreak rank\_\allowbreak and\_\allowbreak symmetry}.
+\end{itemize}
+}
+
+\begin{remark}[Honest Verification Scope and Disclosure]\label{rem:disclosure}
+This manuscript is an unrefereed preprint and has not undergone human peer
+review. The written proof has undergone model-assisted adversarial audit.
+Human peer review and an end-to-end Lean~4 formalization of
+Theorem~\ref{thm:main} remain outstanding.
+
+Each verification layer covers an explicit, distinct scope:
+\begin{itemize}
+  \item \code{verify.py} (with \code{witness\_data.py}) certifies in exact
+    zero-float Python arithmetic all Stage-$1$ arrangement vertices, the
+    $79$-node Stage-$2$ binary tree, the $27$- and $29$-node Stage-$3$
+    $Q_4$ trees, all peeling, higher-$u_3$, and mixed duals, all two-sided
+    unequal-interval word tables, all $1{,}048{,}576$ ($m = 16$) and
+    $177{,}147$ ($m = 27$) Stage-$4$ Howell words, the automated Stage-$5$
+    shape-and-component coverage and $\F_{1000003}$ rank exclusions, all
+    $28$ composition table rows, and all $10$ adversarial negative controls.
+  \item Lean~4.33.1 (\code{lean/HigherKLifts.lean}) machine-checks the $24$
+    listed algebraic identities, operator norms, lifting thresholds,
+    $|m_2| \le 1$ exclusion, exact Howell normal form bases, mod-$17$
+    Frobenius congruence and violating-pair enumeration, constructive
+    Rankin monotone transfers, and exact rational $\operatorname{atanh}$
+    master-table bounds for all $20$ new records with zero
+    \code{Classical.choice}.
+  \item The written proof (Sections~\ref{sec:intro}--\ref{sec:stage5} and
+    cited references \cite{rankin,lewispl,donahuecascade}) establishes the
+    Rankin composition transfer, alphabet trimming, column binning,
+    sum-of-squares lifting, and thin-set random construction.
+\end{itemize}
+Erd\H{o}s Problem~\#142 remains open.
+
+Zachary J. Lewis is the sole human author. The author credits GPT-6.3 Astra
+(OpenAI), Claude Fable 5.2 (Anthropic), and Gemini 4 Neon (Google) as AI
+research assistants. AI tools assisted with developing the five
+constructions, searching for integer duals and Howell reductions, running
+adversarial proof audits, drafting the manuscript, and writing the exact
+rational and Lean~4 checks.
+\end{remark}
+
+{\raggedright
+\begin{thebibliography}{15}
+\setlength{\itemsep}{.35em}
+
+\bibitem{behrend1946}
+F.~A.~Behrend,
+\emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+
+\bibitem{bloom142}
+T.~F.~Bloom, ed.,
+\emph{Erd\H{o}s Problems, Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+
+\bibitem{donahuehk}
+A.~S.~Donahue,
+\emph{Exhaustive Period Exclusion and Unequal-Interval Certificates for Higher-$k$ Progression-Free Lower Bounds ($9 \le k \le 16$)},
+research preprint archive, 14~December~2026,
+\url{https://github.com/0thernes/0thernes-research-archive}.
+
+\bibitem{donahuecascade}
+A.~S.~Donahue,
+\emph{The Cyclotomic $L^1$ Spectral Cascade for Rankin-Type Progression-Free Lower Bounds on Erd\H{o}s Problem \#142},
+preprint, 16~December~2026,
+Zenodo \href{https://doi.org/10.5281/zenodo.25276688}{doi:10.5281/zenodo.25276688},
+\url{https://github.com/0thernes/erdos-142-cyclotomic-spectral-cascade}.
+
+\bibitem{elkin2011}
+M.~Elkin,
+\emph{An improved construction of progression-free sets},
+Israel J.\ Math.\ \textbf{184} (2011), 93--128.
+
+\bibitem{ehps2024}
+C.~Elsholtz, Z.~Hunter, L.~Proske, and L.~Sauermann,
+\emph{Improving Behrend's construction},
+\arxivref{2406.12290v1} (2024).
+
+\bibitem{finewilf1965}
+N.~J.~Fine and H.~S.~Wilf,
+\emph{Uniqueness theorems for periodic functions},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{16} (1965), 109--114.
+
+\bibitem{greenwolf2010}
+B.~Green and J.~Wolf,
+\emph{A note on Elkin's improvement of Behrend's construction},
+in \emph{Additive Number Theory}, Springer (2010), 141--144.
+
+\bibitem{howell1986}
+J.~A.~Howell,
+\emph{Spans in the module $(\mathbb{Z}_m)^s$},
+Linear Multilinear Algebra \textbf{19} (1986), 67--77.
+
+\bibitem{lewis5}
+Z.~J.~Lewis,
+\emph{A two-thirds alphabet for five-term progression-free sets},
+preprint, December 2026,
+\url{https://github.com/ZachL111/erdos-142}.
+
+\bibitem{lewispl}
+Z.~J.~Lewis,
+\emph{Periodic components in constructions of progression-free sets},
+preprint, December 2026,
+\url{https://github.com/ZachL111/erdos-142}.
+
+\bibitem{obryant2011}
+K.~O'Bryant,
+\emph{Sets of integers that do not contain long arithmetic progressions},
+Electron.\ J.\ Combin.\ \textbf{18} (2011), P59,
+\arxivref{0811.3057v3}.
+
+\bibitem{rankin}
+R.~A.~Rankin,
+\emph{Sets of integers containing not more than a given number of terms in arithmetical progression},
+Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{65} (1961), 332--344.
+
+\end{thebibliography}
+}
+
+\end{document}

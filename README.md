@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound (1/3.7351)](coupled-skipping/coupled-skipping.pdf) · [Pre-marked tower (2.505332040)](premarked-tower/premarked-tower.pdf) · [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) · [Fourier coefficients](half-circle/half-circle.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
+[Upper bound (1/3.7351)](coupled-skipping/coupled-skipping.pdf) · [Pre-marked tower (2.505332040)](premarked-tower/premarked-tower.pdf) · [Higher-k lifts (lengths 12, 14–32)](higher-k-lifts/higher-k-lifts.pdf) · [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) · [Fourier coefficients](half-circle/half-circle.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -34,9 +34,9 @@ $$
 
 The coefficient of $L^{1/3}$ decreases from approximately **5.419597 to 5.017961** relative to [Alexander Stephen Donahue’s construction](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex). The idea is to give each prefix a weight equal to its distance to the nearest integer. The weight detects every failure of the doubled residues to form a real progression. The same lower bound applies to six terms by inclusion.
 
-### Seven through sixteen terms
+### Seven through thirty-two terms
 
-[Periodic components](periodic-lifts/periodic-lifts.pdf) separates a periodic carry from an ordinary polynomial and combines the resulting digit constructions with sparse sets at the final degree. At the same power of the binary logarithm, the coefficient drops from 5.044652 to **3.287255** at eight terms and from 9.153163 to **5.796077** at sixteen, relative to the [fixed reference table](COMPARISON.md). See the [exact checks](periodic-lifts/) for the finite computations behind the paper.
+The [higher-k lifts paper](higher-k-lifts/higher-k-lifts.pdf) combines matched-knot exact-affine linear tests ($\rho_1 = 6/7, 7/8, 8/9$), binary-tree decompositions at $U_{\max} = 1/2$ ($\rho_2 = 1/2$ for $k \ge 26$) and $Q_4 = \Phi_2 \Phi_3 \Delta^4$, exact Howell modular reductions over $\mathbb{Z}/16\mathbb{Z}$ and $\mathbb{Z}/27\mathbb{Z}$, and a mod-17 connected-component factorization to establish 20 new certified lower-bound records at $k = 12$ and $k = 14, \dots, 32$ (including all 16 Tier-5 lengths $k = 17, \dots, 32$), reaching **5.334066** at sixteen terms ($41.72\%$ below the [fixed reference table](COMPARISON.md) and $52.85\%$ below O'Bryant), **9.292149** at thirty-one terms, and **9.098392** at thirty-two terms ($54.51\%$ below O'Bryant), backed by a zero-float [exact verifier](higher-k-lifts/verify.py) and 24 zero-`Classical.choice` [Lean 4 checks](higher-k-lifts/lean/README.md). The earlier [periodic components paper](periodic-lifts/periodic-lifts.pdf) separates a periodic carry from an ordinary polynomial and combines the resulting digit constructions with sparse sets at the final degree, dropping the coefficient from 5.044652 to **3.287255** at eight terms and from 9.153163 to 5.796077 at sixteen relative to the [fixed reference table](COMPARISON.md). See the [exact checks](periodic-lifts/) for the finite computations behind that paper.
 
 ### Every fixed length
 
@@ -54,6 +54,7 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 |---|---|---|
 | [Multi-slot shuffling and coupled skipping](coupled-skipping/coupled-skipping.pdf) | Three-term upper bound for every exponent below $1/3.7351$ and exact $12/7$ physical list-price bound | [Source, exact verifier and four Lean files](coupled-skipping/) |
 | [Pre-marked sigma-asymmetric torus towers](premarked-tower/premarked-tower.pdf) | Three-term lower bound at certified rate $\lambda = 0.580518489$ ($C_{4c} < 2.505332040$, $C_{\mathrm{nat}} < 2.085825742$) | [Source, exact verifier and two Lean files](premarked-tower/) |
+| [Higher-k lifts via matched-knot tests, Howell reductions and mod-17 factorization](higher-k-lifts/higher-k-lifts.pdf) | 20 new certified lower-bound records at $k = 12$ and $k = 14\text{--}32$ ($C_{16} < 5.334066$, $C_{31} < 9.292149$, $C_{32} < 9.098392$) | [Source, zero-float verifier and Lean file](higher-k-lifts/) |
 | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | Three-term upper bound for every exponent below one quarter | [Source and four Lean files](repeated-smoothing/) |
 | [A logarithmic saving](rank-saving/manuscript.md) | A separate sixth-root proof without the iterated logarithm | [Argument and earlier work](rank-saving/) |
 | [Signed displacements](signed-tower/manuscript.md) | Three-term lower bound via a recursive torus construction | [Witness and exact verifier](signed-tower/) |
@@ -67,7 +68,7 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 
 ## Reading and citing
 
-[Comparison notes](COMPARISON.md) give a versioned benchmark, logarithm conversions and links to prior work. [Verification notes](VERIFICATION.md) separate the written proofs, formal deductions, finite tests and numerical certificates. None of the main asymptotic theorems has been fully formalized here. Dedicated standalone repositories contain identical copies of the [multi-slot shuffling and coupled skipping paper](https://github.com/ZachL111/coupled-skipping/tree/27340c7036088022dcb040d859e50594a6aa6116), the [pre-marked sigma-asymmetric torus tower paper](https://github.com/ZachL111/premarked-tower/tree/a1c42290fcbda49491bda2f9296933f7817220b5) and the [repeated smoothing paper](https://github.com/ZachL111/repeated-smoothing/tree/29afc11f829779b9bca3a8c6802ca752a184997c) together with their checks.
+[Comparison notes](COMPARISON.md) give a versioned benchmark, logarithm conversions and links to prior work. [Verification notes](VERIFICATION.md) separate the written proofs, formal deductions, finite tests and numerical certificates. None of the main asymptotic theorems has been fully formalized here. Dedicated standalone repositories contain identical copies of the [multi-slot shuffling and coupled skipping paper](https://github.com/ZachL111/coupled-skipping/tree/27340c7036088022dcb040d859e50594a6aa6116), the [pre-marked sigma-asymmetric torus tower paper](https://github.com/ZachL111/premarked-tower/tree/a1c42290fcbda49491bda2f9296933f7817220b5), the [higher-k lifts paper](https://github.com/ZachL111/higher-k-lifts/tree/34af0031f17c42945e39a3a80728c0950bd2d694) and the [repeated smoothing paper](https://github.com/ZachL111/repeated-smoothing/tree/29afc11f829779b9bca3a8c6802ca752a184997c) together with their checks.
 
 For a particular result, please cite the individual manuscript, its author, and the Git commit identifying the version used. [CITATION.cff](CITATION.cff) identifies the collection.
 

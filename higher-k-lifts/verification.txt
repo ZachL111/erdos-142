@@ -1,0 +1,61 @@
+=== HIGHER-K LIFTS ZERO-FLOAT PURE-STDLIB VERIFICATION SUITE ===
+  [PASS] Stage 1 k=16: rho_1 = 6/7 (exact b=0: 320 verts, b>0: 15,802 verts)
+  [PASS] Stage 1 k=22: rho_1 = 7/8 (exact b=0: 712 verts, b>0: 71,951 verts)
+  [PASS] Stage 1 k=26: rho_1 = 8/9 (exact b=0: 1,264 verts, b>0: 172,724 verts)
+  -> Stage 1 complete in 4.20s
+  [PASS] Stage 2 k=8 p=4 exclusion: 8 exact duals certify cap = 1/2 > 2/5 (self-contains k=9..13!)
+  [PASS] Stage 2 k=14 U_max=1/2 binary tree: 79 exact duals, 10 pure periodic leaves -> rho_2 = 1/2 for k >= 26!
+  [PASS] Stage 2 k=12 (m=3 two-sided): rho_2 = 247/700
+  [PASS] Stage 2 k=14..25 (m=5 two-sided on [0, 1/2)): ALL 12 certified (1.35s)
+  [PASS] Stage 2 baseline m=9 (k=9,10,11,13) independently verified
+  [PASS] Stage 3 k=9 p=3 peeling: 3 exact duals certify cap = 1/9 (self-contains k=10..13!)
+  [PASS] Stage 3 Q_4 binary trees: k=14 (7/36, 27 duals), k=15 (1/5, 29 duals) -> x = P + u_2 + u_3!
+  [PASS] Stage 3 mixed-(u_2+u_3) k=14: 12 exact duals certify cap = 13/76
+  [PASS] Stage 3 mixed-(u_2+u_3) k=16: 12 exact duals certify cap = 100/583
+  [PASS] Stage 3 mixed-(u_2+u_3) k=18: 12 exact duals certify cap = 25/144
+  [PASS] Stage 3 m=8 (k=10..13) independently verified
+  [PASS] Stage 3 k=14..21 (m=3 two-sided pure_d5 & mod_u2; k=22,23 inherit k=21): ALL 8 certified (0.35s)
+  [PASS] Stage 4 D=8 peeling (k=17 cap 1/81; k=26 cap 1/57), higher-u_3 (6 duals), & mixed duals (k=29,30) certified!
+  [PASS] Stage 4 D=8 p=2 m=16 k=23: 1,048,576 words checked -> rho_8 = 4077/1024000
+  [PASS] Stage 4 D=8 p=2 m=16 k=24: 1,048,576 words checked -> rho_8 = 8777/2048000
+  [PASS] Stage 4 D=8 p=2 m=16 k=25: 1,048,576 words checked -> rho_8 = 4389/1024000
+  [PASS] Stage 4 D=8 p=3 m=27 k=29: 177,147 words checked -> rho_8 = 9402601/759375000
+  [PASS] Stage 4 D=8 p=3 m=27 k=30: 177,147 words checked -> rho_8 = 601771/48600000
+  [PASS] Stage 4 D=8 p=3 m=27 k=31: 177,147 words checked -> rho_8 = 3039721/243000000
+  -> Stage 4 complete in 2.94s
+  [PASS] Stage 5 gamma_{k,16} (k=21,23,25,27,29,31) certified via Mod-17 Theorem + 100% shape coverage in 26.46s
+  [PASS] All 10 adversarial negative controls rejected tampered/degenerate certificates!
+
+=== EXACT ZERO-FLOAT RANKIN COMPOSITION CERTIFICATION (k = 5..32) ===
+   k n |    C_prior |      C_cert |      Delta | Status
+  --------------------------------------------------------------
+   5 3 |   5.017961 |    5.017961 |   0.000000 | baseline
+   6 3 |   5.017961 |    5.017961 |   0.000000 | baseline
+   7 3 |   3.888986 |    3.888987 |  +0.000001 | baseline
+   8 3 |   3.287255 |    3.287255 |   0.000000 | baseline
+   9 4 |   8.530097 |    8.530098 |  +0.000001 | baseline
+  10 4 |   7.965588 |    7.965588 |   0.000000 | baseline
+  11 4 |   7.472658 |    7.472657 |  -0.000001 | baseline
+  12 4 |   7.414505 |    7.406237 |  -0.008268 | NEW WORLD RECORD!!
+  13 4 |   6.896460 |    6.896460 |   0.000000 | baseline
+  14 4 |   6.110737 |    6.036812 |  -0.073925 | NEW WORLD RECORD!!
+  15 4 |   5.661571 |    5.594619 |  -0.066952 | NEW WORLD RECORD!!
+  16 4 |   5.469280 |    5.334066 |  -0.135214 | NEW WORLD RECORD!!
+  17 5 |  12.809294 |   12.584409 |  -0.224885 | NEW WORLD RECORD!!
+  18 5 |  12.780491 |   12.456994 |  -0.323497 | NEW WORLD RECORD!!
+  19 5 |  12.450038 |   12.109147 |  -0.340891 | NEW WORLD RECORD!!
+  20 5 |  12.416064 |   12.056545 |  -0.359519 | NEW WORLD RECORD!!
+  21 5 |  12.142960 |   11.781818 |  -0.361142 | NEW WORLD RECORD!!
+  22 5 |  12.142403 |   11.448271 |  -0.694132 | NEW WORLD RECORD!!
+  23 5 |  11.904405 |   11.209186 |  -0.695219 | NEW WORLD RECORD!!
+  24 5 |  11.506644 |   10.832848 |  -0.673796 | NEW WORLD RECORD!!
+  25 5 |  11.344053 |   10.644904 |  -0.699149 | NEW WORLD RECORD!!
+  26 5 |  10.419738 |    9.643014 |  -0.776724 | NEW WORLD RECORD!!
+  27 5 |  10.419738 |    9.489872 |  -0.929866 | NEW WORLD RECORD!!
+  28 5 |  10.419738 |    9.489872 |  -0.929866 | NEW WORLD RECORD!!
+  29 5 |  10.419738 |    9.349003 |  -1.070735 | NEW WORLD RECORD!!
+  30 5 |  10.419738 |    9.349000 |  -1.070738 | NEW WORLD RECORD!!
+  31 5 |  10.419738 |    9.292149 |  -1.127589 | NEW WORLD RECORD!!
+  32 5 |   9.837145 |    9.098392 |  -0.738753 | NEW WORLD RECORD!!
+
+ALL CHECKS PASSED IN 35.46s (ZERO FLOATS, PURE STDLIB)! Strictly beat 20/28 records (20 new world records)!

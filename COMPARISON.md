@@ -53,11 +53,11 @@ At a given power $\beta$, a smaller coefficient $C$ gives a stronger asymptotic 
 | 9 | 1/4 | 9.7483214266 | **8.5442443849** |
 | 10 | 1/4 | 9.7295132906 | **7.9948734305** |
 | 11 | 1/4 | 9.6346953402 | **7.5236502148** |
-| 12 | 1/4 | 9.5739586280 | **7.4823136338** |
+| 12 | 1/4 | 9.5739586280 | **7.4062362568** |
 | 13 | 1/4 | 9.4906486014 | **6.9547826469** |
-| 14 | 1/4 | 9.4518222550 | **6.4099162819** |
-| 15 | 1/4 | 9.4258007087 | **5.9928325519** |
-| 16 | 1/4 | 9.1531625063 | **5.7960771328** |
+| 14 | 1/4 | 9.4518222550 | **6.0368117378** |
+| 15 | 1/4 | 9.4258007087 | **5.5946187981** |
+| 16 | 1/4 | 9.1531625063 | **5.3340657204** |
 
 ### Three and four terms
 
@@ -67,15 +67,15 @@ The [pre-marked sigma-asymmetric torus tower paper](premarked-tower/premarked-to
 
 The [two-thirds alphabet](five-terms/five-terms.pdf) uses a real-valued weight and a narrow interval for the sum of the weights. The five-term benchmark is [Donahue’s constant-weight construction](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex). The respective limiting alphabet densities are $2/3$ and $3/5$. The exact binary coefficients are $6(\log_2(3/2))^{1/3}$ and $6(\log_2(5/3))^{1/3}$. Each five-term bound applies at length six as well.
 
-### Seven through sixteen terms
+### Seven through thirty-two terms
 
-The remaining reference entries come from the [audit table](https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md#L119-L138) and the [digit-lift paper](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/p11_staircase/paper.tex). With $n=\lceil\log_2 k\rceil$ and stage densities $\rho_j$, their numerical expression is
+The remaining reference entries for $k \le 16$ come from the [audit table](https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md#L119-L138) and the [digit-lift paper](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/p11_staircase/paper.tex). With $n=\lceil\log_2 k\rceil$ and stage densities $\rho_j$, their numerical expression is
 
 $$
 C=n\left(2^{n-1}\prod_{j=1}^{n-1}\log_2(1/\rho_j)\right)^{1/n}.
 $$
 
-In [Periodic components, Theorem 1](periodic-lifts/periodic-lifts.pdf) the expression inside the root also contains a factor $\gamma$ accounting for a sparse set at the final degree. The first two stages use tests for periodic components, including different weights for different positions. The third stage for $k\ge9$ uses quartic sequences. The most substantial reductions include 34.84% at eight terms and 36.68% at sixteen. The [four verifiers](periodic-lifts/README.md#reproduce-the-calculations) check the finite parts.
+In [Periodic components, Theorem 1](periodic-lifts/periodic-lifts.pdf) and [Higher-k lifts, Theorem 1.1](higher-k-lifts/higher-k-lifts.pdf), the expression inside the root also contains a factor $\gamma$ accounting for a sparse set at the final degree. Relative to the pinned 12 December 2026 table, the collection now achieves reductions of 34.84% at eight terms, 36.13% at fourteen, 40.65% at fifteen, and **41.72% at sixteen** ($C_{16} < 5.334066$). Extending to Tier 5 ($n = 5$, lengths $17 \le k \le 32$, beyond the 12 December 2026 table), [Higher-k lifts](higher-k-lifts/higher-k-lifts.pdf) further certifies strict improvements over Donahue's 16 December 2026 `erdos-142-cyclotomic-spectral-cascade` at all 20 lengths $k = 12$ and $k = 14, \dots, 32$, including all 16 Tier-5 lengths down to $C_{26} < 9.643014$, $C_{31} < 9.292149$, and $C_{32} < 9.098392$ ($54.51\%$ below O'Bryant's $20.000000$). See the [zero-float verifier](higher-k-lifts/verify.py) and [Lean 4 checks](higher-k-lifts/lean/README.md) for the complete 28-row exact certification across $k = 5, \dots, 32$.
 
 The [script](coefficients.py) takes the rational input densities and evaluates this expression at high precision. The [general Rankin manuscript](rankin-constants/manuscript.md) bounds growth with $k$ and does not assign practical numerical constants to individual small lengths.
 
