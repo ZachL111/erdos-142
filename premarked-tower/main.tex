@@ -720,14 +720,14 @@ non-circular stages:
     ansatz
     \begin{align*}
       f_h(s) &:= W_{\mathrm{ord}}(s) - \1_{s\le r}\bigl(h S(s) + Q_+(s) h^2 + \eps_+\kappa|s|h\bigr) - \Psi_{\chi,+}(s, h) && (h \ge 0), \\
-      f_h(s) &:= W_{\mathrm{ord}}(s) - \1_{s\le r}\bigl(h S(s) + Q_-(s) h^2 + \eps_-\kappa|s||h| + c_{\mathrm{cub}}\kappa^2 s^2|h|\bigr) \\
+      f_h(s) &:= W_{\mathrm{ord}}(s) - \1_{s < r}\bigl(h S(s) + Q_-(s) h^2 + \eps_-\kappa|s||h| + c_{\mathrm{cub}}\kappa^2 s^2|h|\bigr) \\
              &\qquad\qquad - \Psi_{\chi,-}(s, h) && (h < 0),
     \end{align*}
     where $M(u) = b_0 + b_1 u + b_2 u^2$ ($b_0 = 1.08545$, $b_1 = -0.4335$,
     $b_2 = -1.9735$),
     $S(s) = (W_{\mathrm{ord}}(gs - 1/3) + \kappa s(p_1 + p_2 s))/(2\lambda)$
     ($\alpha_0 = 0.267574$, $\alpha_1 = -0.151780$, $p_1 = \alpha_0 - \alpha_1/3$,
-    $p_2 = \alpha_1 g$), $\eps_+ = \eps_- = 25\times 10^{-6}$,
+    $p_2 = \alpha_1 g$), $\eps_+ = 25\times 10^{-6}$, $\eps_- = 28\times 10^{-6}$,
     $c_{\chi,0,+} = c_{\chi,0,-} = 0.216552$, $c_{\chi,1,+} = 0.4114$,
     $c_{\chi,1,-} = 0.4046$, $c_{\mathrm{cub}} = Q_{\max}/(2\lambda)$ with
     $Q_{\max} = \max_{s\in[A_{\mathrm{lo}}, A_{\mathrm{hi}}]} Q_+(s)$, and
@@ -831,7 +831,7 @@ verified in \code{verify.py}:
   \item \textbf{Exact continuum $S$-proxy:}
     $\sup_{u\in[A_{\mathrm{lo}}, A_{\mathrm{hi}}]} |S(u) - (\alpha_0 + \alpha_1 u)| \le \rho_S$
     with $\rho_S/(2\lambda)\le \eps_+$ and
-    $(\rho_S + \kappa(\max(\eps_+,\eps_-)|A_{\mathrm{lo}}| + c_{\mathrm{cub}}\kappa^2 A_{\mathrm{lo}}^2))/(2\lambda)\le \eps_-$;
+    $(\rho_S + \kappa(\max(\eps_+,\eps_-)|A_{\mathrm{lo}}| + c_{\mathrm{cub}}\kappa A_{\mathrm{lo}}^2))/(2\lambda)\le \eps_-$;
   \item \textbf{Signed linear-density $\chi$-envelopes:}
     $W_{\mathrm{ord}}'(u)\le 4\lambda c_{\chi,1,+}$ on $[A_r, A_r + \kappa]$,
     $W_{\mathrm{ord}}'(u)\ge 4\lambda c_{\chi,1,-}$ on $[A_r - \kappa, A_r]$,
@@ -1282,7 +1282,7 @@ machine-checked components alongside the written proof:
       \item \emph{Exact fixed-point certificate at $n = 73{,}728$ ($100$ turns):}
         $\lambda = 580{,}518{,}489/10^9$, $\Lambda = 580{,}518{,}489{,}25/10^{11}$
         ($\Lambda - \lambda = 2.5\times 10^{-10}$),
-        $\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}489{,}480$ (minimum
+        $\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}489{,}475$ (minimum
         marked knot ratio $1.000000000724$ across all $19$ marked knots,
         minimum pre-marked knot ratio $1.000000000722$ across all $54$
         pre-marked knots); all $19$ jump discontinuities satisfy
@@ -1290,8 +1290,8 @@ machine-checked components alongside the written proof:
         $\Delta_H = 5.18\times 10^{-8}$; quadratic slope envelope verified on
         every cell of $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$; continuum
         $S$-proxy residual $\rho_S = 2.8258\times 10^{-5}$ giving
-        $\eps_+^{\mathrm{need}} = 2.4339\times 10^{-5}$ and
-        $\eps_-^{\mathrm{need}} = 2.4419\times 10^{-5}\le 2.5\times 10^{-5}$;
+        $\eps_+^{\mathrm{need}} = 2.4339\times 10^{-5}\le 2.5\times 10^{-5}$
+        and $\eps_-^{\mathrm{need}} = 2.7108\times 10^{-5}\le 2.8\times 10^{-5}$;
         signed $\chi$ bounds ($c_{\chi,0,+}^{\mathrm{need}} = 0.2165491\le 0.216552$,
         $c_{\chi,1,+}^{\mathrm{need}} = 0.4113439\le 0.4114$,
         $c_{\chi,0,-}^{\mathrm{need}} = 0.2165389\le 0.216552$,
@@ -1300,13 +1300,14 @@ machine-checked components alongside the written proof:
         $H'\le 0.008143\le 1/64$, all $40$ jump cells distinct, all $36$
         pre-marked strict concavity checks $V'(u; k, \sigma) > 0$ passed, and
         marked concavity $\Phi''(t) < 0$ passed. Canonical JSON witness SHA-256:
-        \code{d2cc31158568c420ce86f1c9ac641ba31aad7bb1cd9a11fba3f19abb5029eeeb}.
+        \code{14606e47f64d62e608953bb68508ceb60fe7d07ecf09ef0ac8c0ff775ff1d5bf}.
       \item \emph{Independent uncached direct replay:} Re-evaluates all $19$
         marked knots and all $54$ pre-marked knots with zero subinterval
         caching and confirms bit-identical equality in exact \code{Fraction}.
-      \item \emph{Adversarial negative controls ($10/10$ rejected):} Full
+      \item \emph{Adversarial negative controls ($11/11$ rejected):} Full
         $100$-turn rebuild at $\lambda + 10^{-9}$, overly tight slope
         $b_0 - 2\times 10^{-4}$, overly small $\eps_+$, overly small
+        $\eps_- = 25\times 10^{-6}$, overly small
         $c_{\chi,0,+}$, overly large $c_{\chi,1,-}$, illegal marked memory
         $c_0 = -2/1000$, illegal pre-marked memory $c_1 = -2/1000$, and
         single-entry tampers to $W_{\mathrm{ord}}$, $P_k$, and $H$ are all

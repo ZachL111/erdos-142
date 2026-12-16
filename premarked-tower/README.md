@@ -61,7 +61,7 @@ $+3.82 \times 10^{-8}$. Erdős Problem 142 remains open.
 3. **Section 3.** Proves generalized triple-sum exclusion across arbitrary heterogeneous mixtures of unmarked, pre-marked, and marked states (Lemma 3.1), Carry $-1$ elimination (Lemma 3.2), and compact trimming with a quantitative quadratic height function (Lemma 3.3).
 4. **Section 4.** Defines the positive volume operator and the non-circular two-stage test function $f$, reduces $\mathcal{R} f \ge \lambda f$ to three one-dimensional inequalities, proves the quadratic concave slope envelope and signed linear-density chi bounds (Proposition 4.1), strict concavity of all 18 pre-marked profiles $G_k$ (Proposition 4.2), and the two-region chord allowance and marked concavity (Proposition 4.3), yielding $|K_d(0, 0, +1, 0, 0)| \ge \frac{1}{10}\lambda^{d-1}$.
 5. **Section 5.** Transfers the torus bound to three-term progression-free subsets of $\{1, \dots, N\}$ via random affine maps modulo an odd base $Q > N^{1/h}$ and converts $\lambda$ to $C_{4c}$ and $C_{\mathrm{nat}}$ using the exact 24-term $\operatorname{atanh}$ series.
-6. **Section 6.** Summarizes the exact rational certification, independent uncached replay, 10/10 negative controls, finite-depth sanity tests, and Lean 4.33.1 checks.
+6. **Section 6.** Summarizes the exact rational certification, independent uncached replay, 11/11 negative controls, finite-depth sanity tests, and Lean 4.33.1 checks.
 
 ## Reproduction
 
@@ -96,7 +96,7 @@ python3 -I -B verify.py --controls --sanity
 
 This runs the 100-turn exact fixed-point certifier at $n = 73{,}728$ (including
 independent uncached direct replay of all 19 marked knots and all 54 pre-marked
-knots), rejects all 10 adversarial negative controls, and executes the
+knots), rejects all 11 adversarial negative controls, and executes the
 exact-rational finite-depth 3-AP-freeness sanity tests across $d = 1, 2, 3, 4$.
 Expected output (aside from wall-clock elapsed seconds) is recorded in
 [verification.txt](verification.txt).
@@ -127,7 +127,7 @@ Scope of each verification layer:
   integrals (verified by independent uncached direct replay), all geometry and
   concavity checks, the quadratic concave slope envelope, the continuum
   `S`-proxy residual, the signed linear-density chi bounds, the 24-term `atanh`
-  logarithm conversion, 10/10 adversarial negative controls, and exact-rational
+  logarithm conversion, 11/11 adversarial negative controls, and exact-rational
   finite-depth 3-AP-freeness sanity tests for $d = 1, 2, 3, 4$.
 - Lean 4.33.1 (`lean/`) machine-checks the pre-marked and marked surplus
   identities, Case 1 cancellation, Carry $-1$ conservation, memory-reset

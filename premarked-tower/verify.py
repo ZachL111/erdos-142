@@ -99,7 +99,7 @@ alpha1 = Q(-151780, 10**6)
 p1 = alpha0 - alpha1 / 3
 p2 = alpha1 * g
 eps_pos = Q(25, 10**6)
-eps_neg = Q(25, 10**6)
+eps_neg = Q(28, 10**6)
 
 # Signed linear-density localized chi-triangle parameters
 c_chi0_p = Q(216552, 10**6)
@@ -1160,7 +1160,7 @@ def verify_witness_full(
 
     eps_pos_needed = res_S_exact / (2 * lam_v)
     eps_max = max(eps_p_v, eps_n_v)
-    eps_neg_needed = (res_S_exact + kappa * (eps_max * abs(A_lo) + c_cub * kappa * kappa * A_lo * A_lo)) / (2 * lam_v)
+    eps_neg_needed = (res_S_exact + kappa * (eps_max * abs(A_lo) + c_cub * kappa * A_lo * A_lo)) / (2 * lam_v)
     need(eps_pos_needed <= eps_p_v, "signed eps_pos bound failed")
     need(eps_neg_needed <= eps_n_v, "signed eps_neg bound failed")
 
@@ -1333,7 +1333,7 @@ def verify_witness_full(
         print(f"CERTIFIED lambda = {lam_v} = {result['lam_dec']}  (aux = {aux_v}, elapsed = {elapsed:.2f}s)")
         print(f"  floor(10^12 * G_hat(T)) = {result['floor_1e12_G_hat_T']}  (min mark ratio = {result['min_mark_ratio']}, min pre ratio = {result['min_pre_ratio']})")
         print(f"  max |Delta_k| (all 19 jumps) = {result['max_abs_jump']} <= 0.0000005000  |  Delta_H = {result['delta_H']}  |  max H' = {result['max_H_slope']} <= 0.015625")
-        print(f"  S-proxy residual = {result['res_S_exact']}  (eps_pos_need = {result['eps_pos_needed']}, eps_neg_need = {result['eps_neg_needed']} <= 0.000025)")
+        print(f"  S-proxy residual = {result['res_S_exact']}  (eps_pos_need = {result['eps_pos_needed']} <= {fmt_q(eps_p_v, 6)}, eps_neg_need = {result['eps_neg_needed']} <= {fmt_q(eps_n_v, 6)})")
         print(f"  chi bounds: c0p={result['c0p_need']}<=0.216552, c1p={result['c1p_need']}<=0.4114, c0m={result['c0m_need']}<=0.216552, c1m=0.4046<={result['c1m_need']}")
         print(f"  x_* jump ELIMINATED (f_h(r^-) >= f_h(r^+))  |  x_dagger jump = {result['dag_jump']} <= 0.000001")
         print(f"  C_4c  <= sqrt(8*log_2(1/lam)) < {result['c4c_ub_12']} < {result['c4c_ub_9']}  (beats Donahue v3 2.505332199 by -1.59e-7!)")
@@ -1344,7 +1344,7 @@ def verify_witness_full(
 
 
 def run_controls(w_ord: list[int], pre_knots: list[list[int]], h_knots: list[int]) -> None:
-    print("\n=== RUNNING 10 ADVERSARIAL NEGATIVE CONTROLS (ALL MUST FAIL!) ===")
+    print("\n=== RUNNING 11 ADVERSARIAL NEGATIVE CONTROLS (ALL MUST FAIL!) ===")
     # C1: full 100-turn rebuild at inflated lam (+1e-9 = 0.580518490)
     try:
         build_and_verify(verbose=False, lam_v=lam + Q(1, 10**9), aux_v=aux + Q(1, 10**9))
@@ -1367,6 +1367,7 @@ def run_controls(w_ord: list[int], pre_knots: list[list[int]], h_knots: list[int
     cases = [
         ("C2: overly tight quadratic slope b0_sl (-2e-4)", w_ord, pre_knots, h_knots, dict(b0_v=b0_sl - Q(2, 10000))),
         ("C3: overly small eps_pos (2e-5 < need)", w_ord, pre_knots, h_knots, dict(eps_p_v=Q(2, 10**5))),
+        ("C3b: overly small eps_neg (25e-6 < true kappa^2 need)", w_ord, pre_knots, h_knots, dict(eps_n_v=Q(25, 10**6))),
         ("C4: overly small c_chi0_p (0.2164 < need)", w_ord, pre_knots, h_knots, dict(c0p_v=Q(2164, 10000))),
         ("C5: overly large c_chi1_m (0.4060 > m_min)", w_ord, pre_knots, h_knots, dict(c1m_v=Q(4060, 10000))),
         ("C6: illegal marked memory c0_m = -2/1000 (< -kappa*x_min/2)", w_ord, pre_knots, h_knots, dict(c0_v=Q(-2, 1000))),
@@ -1382,7 +1383,7 @@ def run_controls(w_ord: list[int], pre_knots: list[list[int]], h_knots: list[int
             print(f"  [PASS REJECTED] {label} -> {exc}")
         else:
             raise RuntimeError(f"CONTROL FAILED TO REJECT: {label}")
-    print("ALL 10/10 ADVERSARIAL NEGATIVE CONTROLS CLEANLY REJECTED!")
+    print("ALL 11/11 ADVERSARIAL NEGATIVE CONTROLS CLEANLY REJECTED!")
 
 
 def run_finite_depth_3ap_sanity() -> None:
