@@ -12,6 +12,14 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
+[Replica-permutation shuffling and coupled skipping, Theorem 1.1](replica-permutation/replica-permutation.pdf) gives, for each fixed $0<\epsilon<1/3.7338$,
+
+$$
+r_3(N)/N\le \exp\left(-c_\epsilon(\log N)^{1/3.7338-\epsilon}\right).
+$$
+
+Note that $1/3.7338 \approx 0.2678237 > 1/3.7351 > 1/4 > 1/6$. A companion parameter tuple in Section 6 gives every exponent below $1/3.7339$ under standard contact constants ($c_0 = 2.000001$, $c_1 = 10^7$, $t_{\mathrm{bdd}} = 1.00001$), and Theorem 1.2 / Theorem 6.2 extends the exact $12/7$ physical list-price bound from $u = 1$ ($\rho = 0$) to all $u \le 36/35$ ($\rho \in [0, 1/5]$) with zero histogram weight. This comparison is asymptotic. The manuscript neither reaches the endpoint $1/3.7338$ nor specifies an effective finite crossover.
+
 [Multi-slot shuffling and coupled skipping, Theorem 1.1](coupled-skipping/coupled-skipping.pdf) gives, for each fixed $0<\epsilon<1/3.7351$,
 
 $$

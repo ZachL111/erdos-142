@@ -7,6 +7,7 @@
 Run these commands from the repository root with Python 3.9 or later and Lean 4.33.1. No external Python packages or Mathlib checkout are needed. The Lean scripts can use `LEAN=/path/to/lean` or the toolchain file in their directory.
 
 ```sh
+python3 -I -B replica-permutation/verify.py
 python3 -B coupled-skipping/verify.py
 python3 -I -B slope-memory-tower/verify.py --controls --sanity
 python3 -B premarked-tower/verify.py --controls --sanity
@@ -18,6 +19,7 @@ python3 -B periodic-lifts/quadratic.py
 python3 -B periodic-lifts/quartic.py
 python3 -B periodic-lifts/verify.py
 python3 -B coefficients.py
+sh replica-permutation/lean/check.sh
 sh coupled-skipping/lean/check.sh
 sh slope-memory-tower/lean/check.sh
 sh premarked-tower/lean/check.sh
@@ -35,6 +37,7 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 
 | Work | Reproduced result | What still depends on the written proof |
 |---|---|---|
+| [Replica-permutation shuffling and coupled skipping](replica-permutation/) | The zero-float [exact rational verifier](replica-permutation/verification.txt) certifies the replica-permutation $\lambda_2$ upgrade, finite-state (B1)/(B2) and coupling identities, all rational margins for $A_0=1.7338$, $A_0=1.7339$, the $\rho \in \{3/4, 1/2, 1/4\}$ curve, and the universal $12/7$ theorem up to $u \le 36/35$ ($\rho \in [0, 1/5]$), plus 7 tagged negative controls. The four [Lean files](replica-permutation/lean/README.md) check 22 declarations including `(B1)+(B2)` elimination, coupled skipping, three-way blend identities, contact assembly, and 5 zero-axiom kernel `decide` margin certificates. [Lean output](replica-permutation/lean/check-output.txt) | Analytic estimates, Bohr hosts, entropy transport, contact extraction, count-group interpolation, probabilistic replica-permutation shuffling and skipping, interval transfer |
 | [Multi-slot shuffling and coupled skipping](coupled-skipping/) | The [exact rational verifier](coupled-skipping/verification.txt) certifies all finite rational margins for $A_0=1.7351$, $A_0=1.7352$, and $12/7$ with zero float tolerances. The four [Lean files](coupled-skipping/lean/README.md) check Gibbs-shuffle elimination, coupled-skipping rearrangement and monotonicity, three-way blend identities, and abstract plus exact-integer contact assembly. [Lean output](coupled-skipping/lean/check-output.txt) | Analytic estimates, Bohr hosts, entropy transport, contact extraction, count-group interpolation, probabilistic skipping, interval transfer |
 | [Linear-slope lower-floor memory towers](slope-memory-tower/) | The zero-float [exact rational verifier](slope-memory-tower/verification.txt) certifies the 67,297-node fixed-point operator inequality at $n=73{,}728$ for $\lambda=0.580518525$, independent uncached replay of all 19 marked and 93 pre-marked knots (112/112), continuous all-$t$ marked domain bounds, LP-optimal quadratic slope envelope and unified signed cubic memory bounds, 24-term `atanh` logarithm conversion ($C_{4c} < 2.505331897$), 13/13 negative controls, and finite-depth 3-AP-freeness sanity tests. The two [Lean files](slope-memory-tower/lean/README.md) check 26 declarations covering linear-$x$ lower-floor surplus identities, Case-1 cancellation, $b(0)$-tightened parent monotonicity, affine-vs-convex marked legality, all 31 dual-phase tiers across all 33 parent classes, and the exact 24-term `atanh` logarithm bounds (zero `Classical.choice` in `ExactLogBounds.lean`). [Lean output](slope-memory-tower/lean/check-output.txt) | Continuous Fubini and Lebesgue operator reduction, compact trimming (Lemma 3.3), and the random affine map transfer to $\{1,\dots,N\}$ |
 | [Pre-marked sigma-asymmetric torus towers](premarked-tower/) | The [exact rational verifier](premarked-tower/verification.txt) certifies the 67,555-node fixed-point operator inequality at $n=73{,}728$ for $\lambda=0.580518489$, independent uncached replay of all 19 marked and 54 pre-marked knots, quadratic slope envelope and chi bounds, 24-term `atanh` logarithm conversion, 11/11 negative controls, and finite-depth 3-AP-freeness sanity tests. The two [Lean files](premarked-tower/lean/README.md) check the generalized pre-marked/marked surplus identities, Carry $-1$ conservation, memory-reset invariance, Case-2 positivity, all 18 tier and four chord inequalities, and the exact 24-term `atanh` logarithm bounds (zero `Classical.choice` in `ExactLogBounds.lean`). [Lean output](premarked-tower/lean/check-output.txt) | Continuous Fubini and Lebesgue operator reduction, compact trimming (Lemma 3.3), and the random affine map transfer to $\{1,\dots,N\}$ |
@@ -54,7 +57,7 @@ The formal files print axiom reports for selected declarations. The reports cont
 
 ## Rebuild the PDFs
 
-Run the following in each of [coupled-skipping](coupled-skipping/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `coupled-skipping`, `slope-memory-tower`, `premarked-tower` and `higher-k-lifts`) and Latin Modern fonts.
+Run the following in each of [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `slope-memory-tower`, `premarked-tower` and `higher-k-lifts`) and Latin Modern fonts.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
