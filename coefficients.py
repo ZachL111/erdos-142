@@ -62,7 +62,7 @@ periodic = {
 
 def here(k):
     if k in (3, 4):
-        return coefficient([(580517, 10**6)])
+        return coefficient([(580518489, 10**9)])
     return coefficient(*periodic[k])
 
 

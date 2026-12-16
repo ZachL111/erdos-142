@@ -1,0 +1,28 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+PreMarkedGeometry.lean
+'PreMarkedGeometry.premarked_surplus_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.marked_surplus_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.premarked_case1_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.marked_case1_cancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.carry_minus_one_z_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.memory_reset_case1_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.square_defect_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.premarked_case2_strict_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.marked_case2_strict_positivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.heterogeneous_case2_H3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.memory_safety_case2_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PreMarkedGeometry.all_18_tiers_memory_and_geometry' does not depend on any axioms
+'PreMarkedGeometry.marked_selector_and_chord_geometry' does not depend on any axioms
+
+ExactLogBounds.lean
+'ExactLogBounds.oddLcm24_divisible' does not depend on any axioms
+'ExactLogBounds.enclosures_well_formed' does not depend on any axioms
+'ExactLogBounds.cnat_monotone_transfer' depends on axioms: [propext]
+'ExactLogBounds.c4c_monotone_transfer' depends on axioms: [propext]
+'ExactLogBounds.certify_C4c_bounds' does not depend on any axioms
+'ExactLogBounds.certify_Cnat_bounds' does not depend on any axioms
+'ExactLogBounds.sharpness_12_dec_bounds' does not depend on any axioms
+'ExactLogBounds.beats_donahue_v3_and_continuum_ceiling' does not depend on any axioms
+
+All selected deductions checked.

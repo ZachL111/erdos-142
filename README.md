@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound (1/3.7351)](coupled-skipping/coupled-skipping.pdf) · [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) · [Fourier coefficients](half-circle/half-circle.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
+[Upper bound (1/3.7351)](coupled-skipping/coupled-skipping.pdf) · [Pre-marked tower (2.505332040)](premarked-tower/premarked-tower.pdf) · [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) · [Five-term construction](five-terms/five-terms.pdf) · [Lengths 5–16](periodic-lifts/periodic-lifts.pdf) · [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) · [Fourier coefficients](half-circle/half-circle.pdf) · [Compare the bounds](COMPARISON.md) · [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdős problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -17,12 +17,12 @@ Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ w
 For every fixed $0<\epsilon<1/3.7351$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
 
 $$
-N\exp\left(-2.085831\sqrt{\log N}\right)
+N\exp\left(-2.085826\sqrt{\log N}\right)
 \le r_3(N)\le
 N\exp\left(-c_\epsilon(\log N)^{1/3.7351-\epsilon}\right).
 $$
 
-The [multi-slot shuffling and coupled skipping paper](coupled-skipping/coupled-skipping.pdf) improves the upper-bound exponent past $1/4$ to every exponent strictly below $1/3.7351 \approx 0.2677304$, pairing an exact Gibbs posterior decomposition of multi-slot column shuffling with multi-cutoff coupled skipping over count-group interpolation; it also proves the exact $12/7$ physical list-price theorem at entropy coefficient $2$, and includes an [exact rational verifier](coupled-skipping/verify.py) and four [Lean 4 checks](coupled-skipping/lean/README.md). Its endpoint $1/3.7351$ remains open. The earlier [repeated smoothing paper](repeated-smoothing/repeated-smoothing.pdf) obtains every exponent below $1/4$ by repeated smoothing of a second-moment excess. The [lower-bound paper](signed-tower/manuscript.md) uses a signed displacement on a torus and an [exact rational certificate](signed-tower/verify.py) for the rate $0.580517$.
+The [multi-slot shuffling and coupled skipping paper](coupled-skipping/coupled-skipping.pdf) improves the upper-bound exponent past $1/4$ to every exponent strictly below $1/3.7351 \approx 0.2677304$, pairing an exact Gibbs posterior decomposition of multi-slot column shuffling with multi-cutoff coupled skipping over count-group interpolation; it also proves the exact $12/7$ physical list-price theorem at entropy coefficient $2$, and includes an [exact rational verifier](coupled-skipping/verify.py) and four [Lean 4 checks](coupled-skipping/lean/README.md). Its endpoint $1/3.7351$ remains open. The earlier [repeated smoothing paper](repeated-smoothing/repeated-smoothing.pdf) obtains every exponent below $1/4$ by repeated smoothing of a second-moment excess. The [pre-marked sigma-asymmetric torus tower paper](premarked-tower/premarked-tower.pdf) improves the three-term lower bound to certified rate $\lambda = 580{,}518{,}489 / 10^9 = 0.580518489$ ($C_{4c} < 2.505332040$, $C_{\mathrm{nat}} < 2.085825742$), breaking past the 2D marked continuum ceiling via an 18-tier pre-marked slope-reduction and memory ladder, with a pure-stdlib [exact rational verifier](premarked-tower/verify.py) and two [Lean 4 checks](premarked-tower/lean/README.md). The earlier [signed displacement paper](signed-tower/manuscript.md) establishes the rate $0.580517$ with an [exact rational certificate](signed-tower/verify.py).
 
 ### Five terms
 
@@ -53,6 +53,7 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 | Paper | Main contribution | Supporting files |
 |---|---|---|
 | [Multi-slot shuffling and coupled skipping](coupled-skipping/coupled-skipping.pdf) | Three-term upper bound for every exponent below $1/3.7351$ and exact $12/7$ physical list-price bound | [Source, exact verifier and four Lean files](coupled-skipping/) |
+| [Pre-marked sigma-asymmetric torus towers](premarked-tower/premarked-tower.pdf) | Three-term lower bound at certified rate $\lambda = 0.580518489$ ($C_{4c} < 2.505332040$, $C_{\mathrm{nat}} < 2.085825742$) | [Source, exact verifier and two Lean files](premarked-tower/) |
 | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | Three-term upper bound for every exponent below one quarter | [Source and four Lean files](repeated-smoothing/) |
 | [A logarithmic saving](rank-saving/manuscript.md) | A separate sixth-root proof without the iterated logarithm | [Argument and earlier work](rank-saving/) |
 | [Signed displacements](signed-tower/manuscript.md) | Three-term lower bound via a recursive torus construction | [Witness and exact verifier](signed-tower/) |
@@ -66,7 +67,7 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 
 ## Reading and citing
 
-[Comparison notes](COMPARISON.md) give a versioned benchmark, logarithm conversions and links to prior work. [Verification notes](VERIFICATION.md) separate the written proofs, formal deductions, finite tests and numerical certificates. None of the main asymptotic theorems has been fully formalized here. Dedicated standalone repositories contain identical copies of the [multi-slot shuffling and coupled skipping paper](https://github.com/ZachL111/coupled-skipping/tree/27340c7036088022dcb040d859e50594a6aa6116) and the [repeated smoothing paper](https://github.com/ZachL111/repeated-smoothing/tree/29afc11f829779b9bca3a8c6802ca752a184997c) together with their checks.
+[Comparison notes](COMPARISON.md) give a versioned benchmark, logarithm conversions and links to prior work. [Verification notes](VERIFICATION.md) separate the written proofs, formal deductions, finite tests and numerical certificates. None of the main asymptotic theorems has been fully formalized here. Dedicated standalone repositories contain identical copies of the [multi-slot shuffling and coupled skipping paper](https://github.com/ZachL111/coupled-skipping/tree/27340c7036088022dcb040d859e50594a6aa6116), the [pre-marked sigma-asymmetric torus tower paper](https://github.com/ZachL111/premarked-tower/tree/a1c42290fcbda49491bda2f9296933f7817220b5) and the [repeated smoothing paper](https://github.com/ZachL111/repeated-smoothing/tree/29afc11f829779b9bca3a8c6802ca752a184997c) together with their checks.
 
 For a particular result, please cite the individual manuscript, its author, and the Git commit identifying the version used. [CITATION.cff](CITATION.cff) identifies the collection.
 

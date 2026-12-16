@@ -1,0 +1,1455 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Pre-marked sigma-asymmetric torus towers for Behrend's constant},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={Behrend constant, three-term arithmetic progressions, Erd\H{o}s problem 142, torus tower, exact rational certification}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Prb}{\mathbf{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{Pre-marked $\sigma$-asymmetric torus towers for Behrend's constant}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Pre-Marked $\sigma$-Asymmetric Torus Towers for\\[3pt]
+      Behrend's Constant: Breaking the 2D Marked Continuum Ceiling\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+Let $r_3(N)$ denote the maximum size of a subset of $\{1,\dots,N\}$ containing
+no nonconstant three-term arithmetic progression, and write
+$C_{4c} := \limsup_{N\to\infty}\allowbreak \log_2(N/r_3(N))/\sqrt{\log_2 N}$
+and $C_{\mathrm{nat}} := C_{4c}\sqrt{\ln 2}$ for the binary- and
+natural-logarithm Behrend constants. We construct an explicit family of
+recursive torus sets $K_d(0,0,+1,0,0)\subset\T^d$ with volume growth rate
+$\lambda = 580{,}518{,}489/10^9 = 0.580518489$, establishing the certified
+asymptotic bounds
+\begin{align*}
+  C_{4c} &\le \sqrt{8\log_2(1/\lambda)} < 2.505332039479 < 2.505332040, \\
+  C_{\mathrm{nat}} &\le \sqrt{8\ln(1/\lambda)} < 2.085825741950 < 2.085825742.
+\end{align*}
+This improves on Donahue's nonzero marked-memory construction
+($\lambda = 0.580518449$, $C_{4c} < 2.505332199$) by
+$\Delta\lambda = +4.00\times 10^{-8}$ ($\Delta C_{4c} = -1.587\times 10^{-7}$)
+and clears the two-dimensional $(x,h)$ marked continuum eigenvalue ceiling
+($\approx 0.5805184508$) by $+3.82\times 10^{-8}$.
+
+The mechanism is a \emph{pre-marked $\sigma$-asymmetric slope reduction and
+nonzero memory ladder} of $K = 18$ tiers partitioning the strip
+$z_{\mathrm{eff}}\in[z_1,1/2]$. On tier $k$ ($z_k = 5/6 - 1/m_k < 1/2$),
+direct children satisfy $x' > -1/m_k$, permitting a generalized surplus
+identity $2az - (2q_{\mathrm{shift}} + 2u_\sigma) = 2d_k(\sigma + m_k x)$
+paired with a controlled memory reset $h' = 2\sigma' c_k$. This preserves
+carry exclusion and triple-sum elimination across arbitrary heterogeneous
+mixtures of unmarked, pre-marked, and marked states, collapses every
+pre-marked profile to a strictly concave one-dimensional curve $G_k(A)$, and
+reduces the boundary jump at $1/(2B)$ by more than $600\times$. The complete
+certificate is checked in zero-float exact rational arithmetic by
+\code{verify.py} (including independent uncached direct replay, $10/10$
+adversarial negative controls, and exact-rational finite-depth sanity tests)
+and accompanied by standalone Mathlib-free Lean~4.33.1 checks of the
+algebraic identities, all $18$ pre-marked tier inequalities, and the exact
+$24$-term $\operatorname{atanh}$ logarithm conversion. Erd\H{o}s
+Problem~\#142 remains open.
+\end{abstract}
+
+\section{Main Theorem and Comparison with Prior Records}\label{sec:intro}
+
+Let $r_3(N)$ denote the maximum cardinality of a subset of $\{1,\dots,N\}$
+containing no three distinct integers in arithmetic progression. The Behrend
+exponent constants (Entry~4c of Tao's optimization constants table
+\cite{tao4c}) are governed by the asymptotic lower bounds
+\[
+  r_3(N) \ge N \cdot 2^{-(C_{4c} + o(1))\sqrt{\log_2 N}}
+  = N \exp\bigl(-(C_{\mathrm{nat}} + o(1))\sqrt{\ln N}\bigr),
+\]
+so that $C_{\mathrm{nat}} = C_{4c}\sqrt{\ln 2}$.
+
+\begin{theorem}[Main Result]\label{thm:main}
+Set $\lambda = 580{,}518{,}489 / 10^9 = 0.580518489$. There exists an explicit
+family of recursive torus sets $K_d(0,0,+1,0,0)\subset\T^d$ ($d\ge 1$) with
+uniform probability measure
+\[
+  |K_d(0,0,+1,0,0)| \ge \frac{1}{10}\,\lambda^{d-1} \qquad (d\ge 1),
+\]
+such that for every $d\ge 1$ and every $\eps > 0$ there is a compact subset
+$S\subset K_d(0,0,+1,0,0)$ of measure $|S|\ge (1-\eps)|K_d(0,0,+1,0,0)|$
+admitting a bounded measurable height function $F:S\to\R$ satisfying the
+quantitative progression-avoidance inequality of Lemma~\ref{lem:height}.
+Consequently, for every fixed $C > \sqrt{8\ln(1/\lambda)}$ and all
+sufficiently large $N$, $r_3(N)\ge N\exp(-C\sqrt{\ln N})$, and in particular
+\begin{align*}
+  C_{4c} &\le \sqrt{8\log_2(1/\lambda)} < 2.505332039479 < 2.505332040, \\
+  C_{\mathrm{nat}} &\le \sqrt{8\ln(1/\lambda)} < 2.085825741950 < 2.085825742.
+\end{align*}
+\end{theorem}
+
+\subsection{Historical Context and Comparison with Prior Bounds}
+
+Behrend \cite{behrend1946} proved $C_{4c}\le 2\sqrt{2}\approx 2.82843$ using
+integer spheres, later refined in lower-order factors by Elkin \cite{elkin2011}
+and Green--Wolf \cite{greenwolf2010}. Elsholtz, Hunter, Proske, and Sauermann
+\cite{ehps2024} lowered the leading constant to $2.66654$, and Elsholtz and
+Roth \cite{elsholtzroth2026} introduced a recursive torus tower achieving
+$2.60685$, subsequently improved by depth-$5$ variable-slope notched towers
+\cite{bendkule2026}.
+
+The torus geometry developed here descends from the clipped moving-window and
+two-state torus constructions of Deldor14 \cite{deldor14} (who supplied the
+clipped angular window, the direct and reflected tail maps, the triple-sum
+test, and geometric height weights, reporting $\lambda\ge 0.580509532383$),
+refined by Pokulevskii \cite{pokulevskii2026}. Lewis \cite{lewis2026}
+introduced signed displacements separating the two branches onto a common
+normalized state interval ($\lambda = 0.580517000$, $C_{4c} < 2.505337948$).
+Subsequent December~2026 advances added previous-row memory and
+$\sigma$-asymmetric marked states: Gu \cite{gu2026} (PR~\#840), Donahue
+\cite{donahue2026pr860} (PR~\#860), Kawane \cite{kawane2026b} (PR~\#865),
+Donahue \cite{donahue2026pr932} (PR~\#932), and Donahue's nonzero marked-memory
+construction \cite{donahue2026v3} ($\lambda = 0.580518449$,
+$C_{4c} < 2.505332199$). Table~\ref{tab:records} summarizes these bounds.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Comparison of upper bounds on the Behrend constants $C_{4c}$
+(Entry~4c) and $C_{\mathrm{nat}} = C_{4c}\sqrt{\ln 2}$.}
+\label{tab:records}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Construction & Certified $\lambda$ & Certified $C_{4c}$ & Certified $C_{\mathrm{nat}}$ \\
+\midrule
+Behrend (1946) \cite{behrend1946} & -- & $2\sqrt{2}\approx 2.82843$ & $2.35482$ \\
+Elsholtz--Hunter--Proske--Sauermann (2024) \cite{ehps2024} & -- & $2.66654$ & $2.22004$ \\
+Elsholtz--Roth (Nov 2026) \cite{elsholtzroth2026} & -- & $2.60685$ & $2.17035$ \\
+Bendkule $K=5$ (Dec 13, 2026) \cite{bendkule2026} & $0.560302979$ & $2.585685104$ & $2.152724056$ \\
+Lewis signed-displacement tower (Dec 14, 2026) \cite{lewis2026} & $0.580517000$ & $2.505337948$ & $2.085830749$ \\
+Gu row-memory (PR~\#840, Dec 15, 2026) \cite{gu2026} & $0.580518040$ & $2.505333822$ & $2.085827314$ \\
+Donahue PR~\#860 (Dec 15, 2026) \cite{donahue2026pr860} & $0.580518344$ & $2.505332615$ & $2.085826309$ \\
+Kawane $\sigma$-asymmetric (PR~\#865, Dec 15, 2026) \cite{kawane2026b} & $0.580518375$ & $2.505332492$ & $2.085826118$ \\
+Donahue signed memory (PR~\#932, Dec 16, 2026) \cite{donahue2026pr932} & $0.580518412$ & $2.505332346$ & $2.085825997$ \\
+Donahue v3 marked memory (Dec 16, 2026) \cite{donahue2026v3} & $0.580518449$ & $2.505332199$ & $2.085825875$ \\
+Donahue v3 2D $(x,h)$ continuum ceiling \cite{donahue2026v3} & $\approx 0.5805184508$ & $\approx 2.505332191$ & $\approx 2.085825868$ \\
+\midrule
+\textbf{This work (Pre-marked tower, $K=18$)} & $\mathbf{0.580518489}$ & $\mathbf{< 2.505332040}$ & $\mathbf{< 2.085825742}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Relative to Donahue v3 ($\lambda = 0.580518449$, $C_{4c} < 2.505332199$),
+Theorem~\ref{thm:main} improves $\lambda$ by $\Delta\lambda = +4.00\times 10^{-8}$
+(exceeding Donahue v3's own gain of $+3.70\times 10^{-8}$ over PR~\#932),
+lowers $C_{4c}$ by $\Delta C_{4c} = -1.587\times 10^{-7}$ (12-decimal:
+$2.505332198192$ down to $2.505332039479$), lowers $C_{\mathrm{nat}}$ by
+$\Delta C_{\mathrm{nat}} = -1.321\times 10^{-7}$, and clears Donahue v3's 2D
+$(x,h)$ continuum eigenvalue ceiling ($\approx 0.5805184508$) by
+$+3.82\times 10^{-8}$.
+
+\subsection{Why the Prior 2D Continuum Saturated and How Pre-Marking Breaks Out}
+
+In the Kawane PR~\#865 \cite{kawane2026b} and Donahue v1--v3
+\cite{donahue2026pr932,donahue2026v3} towers, $\sigma$-asymmetric slope
+reduction $\delta(t) > 0$ and marked memory $h_m(t) = 2c(t)$ are enabled only
+when $z_{\mathrm{eff}} > 1/2$ (producing a marked child
+$t' = \min(T, z_{\mathrm{eff}} - 1/2) > 0$), because the marked surplus
+identity $(Bt + 2\delta)(\sigma + 3x) \ge 0$ requires $x' \ge -1/3$ on direct
+children. Turning $\delta$ and $c$ on discontinuously at $z_{\mathrm{eff}} = 1/2$
+creates an upward jump discontinuity
+$\Delta_H = H(0^+) - W(1/(2B)^-) = 3.1623\times 10^{-5}$, leaving untapped
+volume on the pre-marked strip $z_{\mathrm{eff}}\in[z_1,1/2]$
+($x\in[x_{\mathrm{pre},1}, 1/(2B)]$).
+
+Our structural mechanism is the \emph{pre-marked $\sigma$-asymmetric slope
+reduction and nonzero pre-marked memory ladder}. Whenever
+$z_{\mathrm{eff}}\in[z_k, z_{k+1})$ with $z_k = 5/6 - 1/m_k < 1/2$
+($m_k\in(2.948,3)$), every direct child ($\sigma' = +1$) satisfies
+$x' > A = z_{\mathrm{eff}} - 5/6 \ge -1/m_k$. Replacing the marked surplus
+factor $3$ by $m_k$ yields the exact \emph{pre-marked surplus identity}
+\[
+  2az - (2q_{\mathrm{shift}} + 2u_\sigma) = 2d_k(\sigma + m_k x)
+  \qquad (t = 0,\ b_k = B - 2m_k d_k),
+\]
+which vanishes identically in Lemma~\ref{lem:triple} Case~1 and
+Lemma~\ref{lem:carry} (same parent, hence same tier $k$, with
+$\sum\sigma_i = \sum x_i = 0$) and is strictly positive termwise in
+Lemma~\ref{lem:triple} Case~2 ($\sigma = +1$, $x > -1/m_k$), even across
+arbitrary heterogeneous mixtures of unmarked, pre-marked, and marked states.
+Pairing each pre-marked tier with a controlled nonzero memory reset
+$h' = 2\sigma' c_k$ ($2c_k\ge -\kappa x_{\min,k}$) reduces the quadratic
+memory penalty near $z_{\mathrm{eff}} = 1/2^-$ while keeping all pre-marked
+profiles strictly one-dimensional and strictly concave ($G_k''(A) < 0$),
+slashing the boundary jump at $1/(2B)$ by over $600\times$ (from
+$3.16\times 10^{-5}$ to $5.18\times 10^{-8}$, with all $19$ jumps bounded by
+$|\Delta_k|\le 1.60\times 10^{-7}$).
+
+\section{Exact Rational Parameters and Recursive Torus Construction}\label{sec:params}
+
+Write $\T = \R/\Z$ with uniform probability measure, and let
+$\tau = (1/2,\dots,1/2)\in\T^d$. Fix the exact rational grid and base
+parameters at resolution $n = 73{,}728$:
+\begin{align*}
+  j_0 &= 27{,}172, & j_1 &= 31{,}050, & \mathrm{pieces} &= 18,\; \mathrm{step} = 37,\; q = 18\cdot 37 = 666, \\
+  I &= \left[-\frac{1}{2}, \frac{5}{6}\right], & J &= \left[-\frac{1}{3}, \frac{2}{3}\right], & L &= -\frac{1}{2},\quad R = \frac{5}{6}, \\
+  a &= \frac{n}{4j_0} = \frac{4{,}608}{6{,}793}, & B &= \frac{n}{2j_1} = \frac{2{,}048}{1{,}725}, & g &= B - 2a = -\frac{1{,}985{,}536}{11{,}717{,}925}, \\
+  r &= \frac{j_0}{n} = \frac{1}{2(B - g)}, & \beta &= B - g = 2a, & T &= \frac{qB}{n} = \frac{37}{3{,}450}, \\
+  \kappa &= \frac{7}{1{,}000}, & d_0 &= \frac{27}{12{,}500}, & c_0 &= -\frac{9}{20{,}000}.
+\end{align*}
+Fix $K = 18$ pre-marked tiers partitioning the grid indices
+$[j_{\mathrm{pre},1}, j_1] = [30{,}690, 31{,}050]$ into $18$ equal
+subintervals of width $20$ cells each ($\mathrm{pre\_pieces} = 2$,
+$\mathrm{pre\_step} = 10$): for $k = 1,\dots,18$,
+\begin{align*}
+  j_{\mathrm{pre},k} &:= 30{,}690 + 20(k - 1), & j_{\mathrm{pre},19} &:= j_1 = 31{,}050, & x_{\mathrm{pre},k} &:= \frac{j_{\mathrm{pre},k}}{n}, \\
+  z_k &:= B x_{\mathrm{pre},k} = \frac{j_{\mathrm{pre},k}}{2j_1}, & z_{19} &:= \frac{1}{2}, & m_k &:= \frac{1}{\frac{5}{6} - z_k} \in (2.948, 3), \\
+  d_k &:= d_0\cdot\frac{2k - 1}{36} = \frac{3(2k - 1)}{50{,}000}, & c_k &:= \frac{4k - 119}{100{,}000}, & b_k &:= B - 2m_k d_k.
+\end{align*}
+On marked states ($t\in(0,T]$), define
+\[
+  \delta(t) := d_0\left(1 - \frac{t}{T}\right), \qquad
+  c(t) := c_0\left(1 - \frac{t}{T}\right), \qquad
+  h_m(t) := 2c(t), \qquad
+  b(t) := B(1 - 3t) - 6\delta(t).
+\]
+
+\subsection{State Space and One-Step Recursion}
+
+A reachable state is a $5$-tuple $s = (x, t, \sigma, h, k)$ with
+$\sigma\in\{+1,-2\}$, taking one of three mutually exclusive forms:
+\begin{enumerate}
+  \item \textbf{Ordinary unmarked state} ($t = 0$, $k = 0$): $x\in I$,
+    $|h|\le\kappa$. Set $z = x$, $q_{\mathrm{shift}} = 0$, $b = B$,
+    $\delta = 0$, $u_\sigma = \frac{B-g}{2}x$, $z_{\mathrm{eff}} = Bx$,
+    $p_{\min} = h/2$.
+  \item \textbf{Pre-marked state} ($t = 0$, $k\in\{1,\dots,18\}$, with
+    $m_{19} := 3$): exact reachable range
+    $x\in(-1/m_k, 1 - 1/m_{k+1})\subset(-1/m_k, 2/3)$ when $\sigma = +1$ and
+    $x\in(2/m_{k+1} - 1, 2/m_k)\subset(-1/3, 2/m_k)$ when $\sigma = -2$, with
+    $h = 2\sigma c_k$. Set $z = x$, $q_{\mathrm{shift}} = 0$, $b = b_k$,
+    $\delta = d_k$, $u_\sigma = \frac{b_k - g}{2}x - \sigma d_k$,
+    $z_{\mathrm{eff}} = b_k x - 2\sigma d_k$, $p_{\min} = \sigma c_k = h/2$.
+  \item \textbf{Marked state} ($t\in(0,T]$, $k = 0$): $x\in J = (-1/3,2/3)$,
+    $h = 2\sigma c(t) = \sigma h_m(t)$. Set $z = x + \sigma t$,
+    $q_{\mathrm{shift}} = -\frac{g}{2}\sigma t$, $b = b(t)$,
+    $\delta = \delta(t)$, $u_\sigma = \frac{b(t)-g}{2}x - \sigma\delta(t)$,
+    $z_{\mathrm{eff}} = b(t)x - 2\sigma\delta(t)$,
+    $p_{\min} = \sigma c(t) = h/2$.
+\end{enumerate}
+
+Define the recursive sets $K_d(s)\subset\T^d$ as follows:
+\begin{itemize}
+  \item \textbf{Base depth $d = 1$:} For every state $s$,
+    $K_1(s) := (1/6, 1/2)\bmod 1 \subset \T$.
+  \item \textbf{Recursive step $d\ge 2$:} Write a point in $\T^d$ as
+    $(w\bmod 1, X)$ with unique real representative $w\in[-1/10, 9/10)$ and
+    tail $X\in\T^{d-1}$. Set $y := w - q_{\mathrm{shift}}$ and
+    \[
+      p := \max\!\left(p_{\min},\ \min\!\left(u_\sigma - \frac{1}{4},\ \frac{T - gx}{2}\right)\right).
+    \]
+    The first coordinate is accepted if and only if
+    \[
+      p < y < \min\!\left(\frac{3}{4} + p,\ \frac{1}{2} + u_\sigma\right)
+      \qquad\text{and}\qquad
+      y \ne \frac{1}{2} + p.
+    \]
+    The child type $(t', k')$ is determined solely by the unified
+    $z_{\mathrm{eff}}$-ladder:
+    \[
+      (t', k') := \begin{cases}
+        (\min(T, z_{\mathrm{eff}} - 1/2),\ 0), & z_{\mathrm{eff}} > 1/2, \\
+        (0,\ \max\{j\in\{1,\dots,18\} : z_{\mathrm{eff}} \ge z_j\}), & z_1 \le z_{\mathrm{eff}} \le 1/2, \\
+        (0,\ 0), & z_{\mathrm{eff}} < z_1.
+      \end{cases}
+    \]
+    The two branches and their child states $s' = (x', t', \sigma', h', k')$
+    and tails $X'$ are:
+    \begin{itemize}
+      \item \textbf{Direct branch} ($p < y < 1/2 + p$): $\sigma' = +1$,
+        $x' = gx + 2y - 1/3 - t'$, $X' = X$.
+      \item \textbf{Reflected branch} ($1/2 + p < y < \min(3/4 + p, 1/2 + u_\sigma)$):
+        $\sigma' = -2$, $x' = -2gx + 8/3 - 4y + 2t'$,
+        $X' = \tau - 2X \pmod{\Z^{d-1}}$.
+    \end{itemize}
+    In both branches, the outgoing memory is
+    \[
+      h' := \begin{cases}
+        2\sigma' c(t'), & t' > 0, \\
+        2\sigma' c_{k'}, & t' = 0,\ k' > 0, \\
+        -\kappa\sigma' x, & t' = 0,\ k' = 0.
+      \end{cases}
+    \]
+    Then $(w\bmod 1, X)\in K_d(s)$ if and only if $w$ is accepted and
+    $X'\in K_{d-1}(s')$.
+\end{itemize}
+
+\subsection{Exact Domain Preservation and Representative Containment}
+
+The verifier \code{verify.py} certifies in exact
+\code{fractions.\allowbreak Fraction} arithmetic (via \code{geometry()}, with
+the $18$-tier and global bounds independently kernel-checked in
+\code{lean/\allowbreak PreMarkedGeometry.lean}) that for every reachable state
+(unmarked, pre-marked tiers $1,\dots,18$, and marked):
+\begin{enumerate}
+  \item Every child state $s'$ lies strictly inside the stated domain:
+    $x'\in(-1/2, 5/6)$ for unmarked children;
+    $x'\in(-1/m_{k'}, 1 - 1/m_{k'+1})\subset(-1/m_{k'}, 2/3)$ ($\sigma'=+1$)
+    or $(2/m_{k'+1} - 1, 2/m_{k'})\subset(-1/3, 2/m_{k'})$ ($\sigma'=-2$) for
+    pre-marked children (with $U(u_{\mathrm{lo}}) < 5/6$ checked at both the
+    exact reachable lower endpoint $u_{\mathrm{lo}}$ and at $-1/3$); and
+    $x'\in(-1/3, 2/3)$ for marked children.
+  \item Whenever $z_{\mathrm{eff}} < z_1$, every parent satisfies
+    $x\in[-1/2, 1/2]$ (for unmarked states $x < x_{\mathrm{pre},1} < 1/2$; for
+    pre-marked and marked states, $(z_1 + 2\sigma\delta)/b \le 1/2$, while
+    $x > -1/m_1 > -1/2$). Hence every ordinary unmarked child has
+    $|h'| = \kappa|x| \le \kappa/2$ on the direct branch ($\sigma'=+1$) and
+    $|h'| = 2\kappa|x| \le \kappa$ on the reflected branch ($\sigma'=-2$).
+  \item Every accepted representative $w = y + q_{\mathrm{shift}}$ satisfies
+    $-1/10 < w < 9/10$ across both branches of
+    $p = \max(p_{\min}, \min(u_\sigma - 1/4, (T - gx)/2))$ (verified via
+    $3/4 + (T - gR)/2 + |g|T < 9/10$ for the $\min$-branch and
+    $3/4 + \max(\kappa/2, 2\max|c|) + |g|T < 9/10$ for the $p_{\min}$-branch,
+    together with $q_{\mathrm{shift}} + p_{\min} > -1/10$). In particular,
+    $w > -1/4$ strictly and the range of $w$ has width strictly less than $1$,
+    so for any three accepted representatives $w_1, w_2, w_3$ satisfying
+    $w_1 + w_3 \equiv 2w_2 \pmod{1}$, the integer carry
+    $m := w_1 + w_3 - 2w_2$ can lie only in $\{-1, 0, +1\}$.
+  \item Whenever $z_{\mathrm{eff}}\in[z_1, 1/2]$, every parent (unmarked,
+    pre-marked, or marked) satisfies
+    $\mathrm{shift} = z_{\mathrm{eff}} - gx - 2p_{\min} > 1/2$ (verified via
+    $z_1 - g x_{\min,1} - \kappa > 1/2$ and
+    $z_1 - g x_{\min,1} - 4\max|c| > 1/2$). Hence $p = u_\sigma - 1/4$
+    independently of $h$, giving exact child intervals $(A, A+1)$ (direct) and
+    $(-2A-1, -2A)$ (reflected) where
+    $A = z_{\mathrm{eff}} - 5/6 \in [-1/m_{k'}, -1/m_{k'+1}]$ depends only on
+    $z_{\mathrm{eff}}$.
+\end{enumerate}
+
+\section{Generalized Carry Exclusion, Triple-Sum Elimination, and Height Function}\label{sec:geometry}
+
+\begin{lemma}[Generalized Triple-Sum Exclusion Across Heterogeneous States]\label{lem:triple}
+Let $d\ge 1$, and let $s_i = (x_i, t_i, \sigma_i, h_i, k_i)$ ($i=1,2,3$) be
+three reachable states satisfying:
+\begin{itemize}
+  \item[\textbf{(H1)}] $\sum_{i=1}^3 z_i = 0$ (where $z_i = x_i + \sigma_i t_i$);
+  \item[\textbf{(H2)}] $\sum_{i=1}^3 (2q_{\mathrm{shift},i} + h_i) \ge 0$;
+  \item[\textbf{(H3)}] $\sum_{i=1}^3 (2q_{\mathrm{shift},i} + 2u_{\sigma,i}) \le 0$;
+  \item[\textbf{(H4)}] Either (Case~1) all three states share the same $(t, k)$
+    with $\sum_{i=1}^3 \sigma_i = 0$ and $\sum_{i=1}^3 x_i = 0$, or (Case~2)
+    $\sigma_1 = \sigma_2 = \sigma_3 = +1$.
+\end{itemize}
+Then there exist no points $X_i\in K_d(s_i)$ ($i=1,2,3$) with
+$X_1 + X_2 + X_3 = \tau$ in $\T^d$.
+\end{lemma}
+
+\begin{proof}
+We induct on $d\ge 1$. For $d = 1$, each $X_i\in(1/6, 1/2)$, so
+$w_1 + w_2 + w_3\in(1/2, 3/2)$, which cannot equal $1/2\pmod{1}$.
+
+For $d\ge 2$, suppose $X_i = (w_i\bmod 1, \tilde{X}_i)\in K_d(s_i)$ satisfy
+$X_1 + X_2 + X_3 = \tau$. Since $p_{\min,i} = h_i/2 \le p_i < y_i < 1/2 + u_{\sigma,i}$
+and $w_i = y_i + q_{\mathrm{shift},i}$, hypotheses (H2) and (H3) give
+\[
+  0 \le \frac{1}{2}\sum_{i=1}^3 (2q_{\mathrm{shift},i} + h_i)
+  < \sum_{i=1}^3 w_i
+  < \frac{3}{2} + \frac{1}{2}\sum_{i=1}^3 (2q_{\mathrm{shift},i} + 2u_{\sigma,i})
+  \le \frac{3}{2}.
+\]
+Because $w_1 + w_2 + w_3 \equiv 1/2\pmod{1}$, this forces
+$w_1 + w_2 + w_3 = 1/2$.
+
+Next, all three points must take the direct branch. Indeed, if some
+$y_j > 1/2 + p_j$ while the other two satisfy $y_i > p_i$, then
+\[
+  \sum_{i=1}^3 w_i
+  > \frac{1}{2} + \sum_{i=1}^3 (p_i + q_{\mathrm{shift},i})
+  \ge \frac{1}{2} + \frac{1}{2}\sum_{i=1}^3 (2q_{\mathrm{shift},i} + h_i)
+  \ge \frac{1}{2},
+\]
+contradicting $\sum_{i=1}^3 w_i = 1/2$. Hence $\sigma'_1 = \sigma'_2 = \sigma'_3 = +1$
+(so the children satisfy Case~2 of (H4)), and the tails satisfy
+$\tilde{X}_1 + \tilde{X}_2 + \tilde{X}_3 = \tau$ in $\T^{d-1}$. We verify
+(H1)--(H3) for the three child states $s'_i = (x'_i, t'_i, +1, h'_i, k'_i)$:
+
+\medskip\noindent\textbf{1. Verification of (H1).}
+On the direct branch, $2q_{\mathrm{shift},i} = -g\sigma_i t_i$ yields
+\[
+  z'_i = x'_i + t'_i = g x_i + 2y_i - \frac{1}{3}
+  = g(x_i + \sigma_i t_i) + 2w_i - \frac{1}{3}
+  = g z_i + 2w_i - \frac{1}{3}.
+\]
+Summing over $i=1,2,3$ gives
+$\sum_{i=1}^3 z'_i = g\sum_{i=1}^3 z_i + 2(\sum_{i=1}^3 w_i - 1/2) = 0$.
+
+\medskip\noindent\textbf{2. Verification of (H2) (Unified Memory Safety).}
+First note that $\sum_{i=1}^3 x_i \le 0$: in Case~1 we have $\sum x_i = 0$,
+while in Case~2 we have $\sigma_i = +1$ and $t_i\ge 0$, so
+$\sum x_i = \sum(z_i - t_i) = -\sum t_i \le 0$. We verify $h'_i \ge -\kappa x_i$
+for each child type:
+\begin{itemize}
+  \item If $t'_i = 0, k'_i = 0$ (ordinary unmarked child): $h'_i = -\kappa x_i$
+    with equality.
+  \item If $t'_i = 0, k'_i > 0$ (pre-marked child of tier $k'_i$): the parent
+    had $z_{\mathrm{eff},i} = b_i x_i - 2\sigma_i\delta_i \ge z_{k'_i}$. Since
+    $b_i \le B$ and $\delta_i \le d_{\max} := \max(d_0, d_1, \dots, d_{18}) = d_0$
+    with $z_{k'_i} - 4d_{\max} > 0$, we have
+    $x_i \ge (z_{k'_i} - 4d_{\max})/B =: x_{\min,k'_i}$. The exact rational
+    check $2c_{k'_i}\ge -\kappa x_{\min,k'_i}$ therefore implies
+    $h'_i = 2c_{k'_i} \ge -\kappa x_i$.
+  \item If $t'_i > 0$ (marked child): the parent had $z_{\mathrm{eff},i} > 1/2$,
+    so $x_i \ge (1/2 - 4d_{\max})/B =: x_{\min,\mathrm{mark}}$, and the exact
+    rational check $2c_0 \ge -\kappa x_{\min,\mathrm{mark}}$ implies
+    $h'_i = 2c(t'_i) \ge 2c_0 \ge -\kappa x_i$.
+\end{itemize}
+Since $2q_{\mathrm{shift},i}' = -g t'_i \ge 0$ (as $g < 0$ and $t'_i \ge 0$),
+summing gives
+\[
+  \sum_{i=1}^3 (2q_{\mathrm{shift},i}' + h'_i)
+  \ge \sum_{i=1}^3 (-g t'_i) - \kappa\sum_{i=1}^3 x_i \ge 0.
+\]
+
+\medskip\noindent\textbf{3. Verification of (H3) (Generalized Pre-Marked and Marked Surplus Identity).}
+Recall $2a = B - g$. We compute $2a z'_i - (2q_{\mathrm{shift},i}' + 2u_{+,i}')$
+for each child type ($\sigma'_i = +1$):
+\begin{itemize}
+  \item \textbf{Unmarked child ($t'_i = 0, k'_i = 0$):}
+    $(B - g)x'_i - (B - g)x'_i = 0$.
+  \item \textbf{Pre-marked child ($t'_i = 0, k'_i > 0$):} Here $z'_i = x'_i$,
+    $q_{\mathrm{shift},i}' = 0$, $b_{k'_i} = B - 2m_{k'_i}d_{k'_i}$, and
+    $2u_{+,i}' = (b_{k'_i} - g)x'_i - 2d_{k'_i}$, so
+    \[
+      2a z'_i - (2q_{\mathrm{shift},i}' + 2u_{+,i}')
+      = 2m_{k'_i}d_{k'_i}x'_i + 2d_{k'_i}
+      = 2d_{k'_i}(1 + m_{k'_i}x'_i) > 0,
+    \]
+    because $d_{k'_i} > 0$ and every direct child of a parent with
+    $z_{\mathrm{eff},i}\ge z_{k'_i} = 5/6 - 1/m_{k'_i}$ satisfies
+    $x'_i > A_i = z_{\mathrm{eff},i} - 5/6 \ge -1/m_{k'_i}$.
+  \item \textbf{Marked child ($t'_i > 0, k'_i = 0$):} Here
+    $z'_i = x'_i + t'_i$, $2q_{\mathrm{shift},i}' = -g t'_i$,
+    $b(t'_i) = B(1 - 3t'_i) - 6\delta(t'_i)$, and
+    $2u_{+,i}' = (b(t'_i) - g)x'_i - 2\delta(t'_i)$, so
+    \[
+      2a z'_i - (2q_{\mathrm{shift},i}' + 2u_{+,i}')
+      = \bigl(B t'_i + 2\delta(t'_i)\bigr)(1 + 3x'_i) > 0,
+    \]
+    because $B, t'_i, \delta(t'_i)\ge 0$ (not all zero) and $x'_i > -1/3$.
+\end{itemize}
+Because the surplus is nonnegative termwise for every child type independently
+(allowing arbitrary heterogeneous mixtures across $i=1,2,3$), summing gives
+\[
+  \sum_{i=1}^3 (2q_{\mathrm{shift},i}' + 2u_{+,i}')
+  \le 2a\sum_{i=1}^3 z'_i = 0.
+\]
+By the induction hypothesis at depth $d - 1$, $\tilde{X}_1 + \tilde{X}_2 + \tilde{X}_3 = \tau$
+is impossible.
+\end{proof}
+
+\begin{lemma}[Carry $-1$ Elimination]\label{lem:carry}
+At depth $d\ge 2$, fix a single reachable parent state
+$s = (x, t, \sigma, h, k)$. There exist no three points
+$P_1, P_2, P_3\in K_d(s)$ with $P_1 + P_3 = 2P_2$ in $\T^d$ whose
+first-coordinate real representatives satisfy $w_1 + w_3 - 2w_2 = -1$.
+\end{lemma}
+
+\begin{proof}
+Because all three points enter the same parent state $s$, they share the exact
+same $q_{\mathrm{shift}}, p, u_\sigma, z_{\mathrm{eff}}$, and therefore the
+exact same child type $(t', k')$. Writing $y_i = w_i - q_{\mathrm{shift}}$, we
+have $y_1 + y_3 = 2y_2 - 1$. Since $p < y_i < 3/4 + p$, we obtain
+\[
+  2p < y_1 + y_3 = 2y_2 - 1 < 2\!\left(\frac{3}{4} + p\right) - 1 = \frac{1}{2} + 2p,
+\]
+which forces $y_2 > 1/2 + p$ (reflected branch, $\sigma'_2 = -2$) and
+$y_1, y_3 < 1/2 + p$ (direct branch, $\sigma'_1 = \sigma'_3 = +1$).
+
+Order the three child states as $s'_1, s'_3, s'_2$ for Lemma~\ref{lem:triple}.
+Their tails satisfy $X'_1 + X'_3 + X'_2 = X_1 + X_3 + (\tau - 2X_2) = \tau$ in
+$\T^{d-1}$. We check hypotheses (H1)--(H4) (Case~1):
+\begin{itemize}
+  \item \textbf{Common $(t', k')$ and zero sign sum:} All three share $(t', k')$
+    and $\sigma'_1 + \sigma'_3 + \sigma'_2 = 1 + 1 - 2 = 0$.
+  \item \textbf{(H1):} On direct branches $z'_i = gz + 2w_i - 1/3$ ($i=1,3$),
+    while on the reflected branch
+    \[
+      z'_2 = x'_2 - 2t' = -2gx + \frac{8}{3} - 4y_2
+      = -2g(x + \sigma t) + \frac{8}{3} - 4w_2
+      = -2gz + \frac{8}{3} - 4w_2.
+    \]
+    Summing gives $z'_1 + z'_3 + z'_2 = 2(w_1 + w_3 - 2w_2 + 1) = 0$.
+  \item \textbf{Zero $x'$-sum:} Because $t'$ is common and $\sum\sigma' = 0$,
+    $\sum x' = \sum z' - t'\sum\sigma' = 0$.
+  \item \textbf{(H2):} Because $t'$ is common and $\sum\sigma' = 0$,
+    $\sum 2q_{\mathrm{shift}}' = -gt'\sum\sigma' = 0$. Moreover, $h'_i$ equals
+    $\sigma'_i$ times a common factor ($2c(t')$, $2c_{k'}$, or $-\kappa x$), so
+    $\sum h'_i = (\sum\sigma'_i)\cdot(\text{common factor}) = 0$.
+  \item \textbf{(H3):} Using the exact surplus identities with common $(t', k')$:
+    \begin{itemize}
+      \item Marked ($t' > 0$):
+        $\sum(Bt' + 2\delta(t'))(\sigma'_i + 3x'_i) = (Bt' + 2\delta(t'))(0 + 3\cdot 0) = 0$.
+      \item Pre-marked ($t' = 0, k' > 0$):
+        $\sum 2d_{k'}(\sigma'_i + m_{k'}x'_i) = 2d_{k'}(0 + m_{k'}\cdot 0) = 0$.
+      \item Unmarked ($t' = 0, k' = 0$): $0$.
+    \end{itemize}
+    Thus $\sum(2q_{\mathrm{shift}}' + 2u_{\sigma'}') = 2a\sum z' = 0$.
+\end{itemize}
+By Lemma~\ref{lem:triple} at depth $d - 1$, $X'_1 + X'_3 + X'_2 = \tau$ is
+impossible.
+\end{proof}
+
+\begin{lemma}[Compact Trimming and Quantitative Height Function]\label{lem:height}
+Fix $d\ge 1$ and set $K_{\mathrm{pow}} := 2^d$. For every $\eps > 0$ there
+exist a compact subset $S\subset K_d(0,0,+1,0,0)$ with
+$|S|\ge (1-\eps)|K_d(0,0,+1,0,0)|$, a bounded measurable function $F:S\to\R$,
+and a constant $c_S > 0$ such that for every $X_1, X_2, X_3\in S$ satisfying
+$X_1 + X_3 = 2X_2$ in $\T^d$,
+\begin{equation}\label{eq:height-defect}
+  F(X_1) + F(X_3) - 2F(X_2)
+  \ge c_S \sum_{j=1}^d \bigl\|K_{\mathrm{pow}}(X_{1,j} - X_{3,j})\bigr\|_{\T}^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $\delta > 0$, define $S^{(\delta)}\subset K_d(0,0,+1,0,0)$ by imposing a
+closed margin of at least $\delta$ from:
+\begin{enumerate}
+  \item the endpoints of the acceptance window
+    $(p, \min(3/4 + p, 1/2 + u_\sigma))$ and the branch split $y = 1/2 + p$ at
+    every step $1\le j\le d - 1$;
+  \item the endpoints of the terminal interval $(1/6, 1/2)$ at step $j = d$;
+  \item every $z_{\mathrm{eff}}$-ladder threshold
+    $z_{\mathrm{eff}}\in\{z_1,\dots,z_{18}, 1/2, 1/2 + T\}$ at every step
+    $1\le j\le d - 1$.
+\end{enumerate}
+At step $j$, conditional on earlier coordinates and branch choices, the active
+torus angle is uniform on $\T$ and the map $y\mapsto x'$ has nonzero slope
+($2$ or $-4$), so every boundary equality has Lebesgue measure zero. Hence
+$|S^{(\delta)}|\to|K_d(0,0,+1,0,0)|$ as $\delta\to 0^+$. For fixed $\delta > 0$,
+partitioning by the finitely many discrete signatures (branch choices
+$b_j\in\{0,1\}$ and ladder regimes
+$r_j\in\{0,1,\dots,18,\mathrm{mark},\mathrm{cap}\}$ for $1\le j\le d - 1$)
+writes $S^{(\delta)}$ as a finite union of compact pieces on each of which all
+state variables $(x, t, \sigma, h, k, q_{\mathrm{shift}}, p, u_\sigma, z_{\mathrm{eff}})$
+and all represented angles $w_j(X)\in(-1/10, 9/10)$ are continuous functions of
+$X$. Fix $\delta > 0$ small enough that
+$|S|\ge(1-\eps)|K_d(0,0,+1,0,0)|$ for $S := S^{(\delta)}$.
+
+For any $X_1, X_2, X_3\in S$ with $X_1 + X_3 = 2X_2$ in $\T^d$, follow their
+three paths for $j = 1,\dots,d$. Call step $j$ \emph{common-ordinary} if the
+three points take the same branch $b_j$ (for $j < d$) and satisfy
+$w_j(X_1) + w_j(X_3) - 2w_j(X_2) = 0$. Whenever steps $1,\dots,j-1$ are
+common-ordinary, the transformed tails at step $j$ still satisfy
+$X_1^{(j)} + X_3^{(j)} = 2X_2^{(j)}$ in $\T^{d-j+1}$, so the integer carry
+$m_j := w_j(X_1) + w_j(X_3) - 2w_j(X_2)$ lies in $\{-1,0,+1\}$, and the square
+defect satisfies
+\[
+  D_j := w_j(X_1)^2 + w_j(X_3)^2 - 2w_j(X_2)^2
+  = \frac{1}{2}\bigl(w_j(X_1) - w_j(X_3)\bigr)^2 + 2m_j w_j(X_2) + \frac{1}{2}m_j^2.
+\]
+Suppose not all $d$ steps are common-ordinary, and let $j_0\in\{1,\dots,d\}$ be
+the first step that fails to be common-ordinary. For all $1\le j < j_0$,
+$m_j = 0$ gives $D_j = \frac{1}{2}(w_j(X_1) - w_j(X_3))^2 \ge 0$. Consider the
+three mutually exclusive cases at step $j_0$:
+\begin{itemize}
+  \item \textbf{Case~A ($m_{j_0} = +1$):} Since $w_{j_0}(X_2) > -1/10$, we
+    immediately get $D_{j_0} \ge 1/2 - 2/10 = 3/10 > 0$.
+  \item \textbf{Case~B ($m_{j_0} = 0$, branches split at $j_0$):} We claim
+    $\max_{1\le j\le j_0}|w_j(X_1) - w_j(X_3)| > 0$. Indeed, if
+    $w_j(X_1) = w_j(X_3)$ for all $1\le j\le j_0$, then $m_j = 0$ forces
+    $w_j(X_1) = w_j(X_2) = w_j(X_3)$ for all $1\le j\le j_0$. By determinism of
+    the recursion, all three points enter step $j_0$ with the exact same state
+    $s$, the exact same $y_{j_0}$, and the exact same $p$, so they cannot take
+    different branches at step $j_0$, a contradiction.
+  \item \textbf{Case~C ($m_{j_0} = -1$):} We claim
+    $\max_{1\le j < j_0}|w_j(X_1) - w_j(X_3)| > 0$. Indeed, if
+    $w_j(X_1) = w_j(X_3)$ for all $1\le j < j_0$, then
+    $w_j(X_1) = w_j(X_2) = w_j(X_3)$ for all $1\le j < j_0$, so all three
+    points enter step $j_0$ with the exact same incoming state $s$. At
+    $j_0 = d$ (terminal interval $(1/6, 1/2)$ of width $1/3$), $m_d = -1$ is
+    impossible; at $j_0 < d$, Lemma~\ref{lem:carry} forbids $m_{j_0} = -1$ from
+    a single parent state $s$, a contradiction.
+\end{itemize}
+For each choice of $j_0$, exception type (Case~A, B, or C), and triple of
+compact signature pieces of $S$, the conditions $X_1 + X_3 = 2X_2$,
+common-ordinary steps $1,\dots,j_0-1$, and the indicated carry $m_{j_0}$ form a
+closed (hence compact) subset of $S^3$. In Cases~B and~C, the continuous
+function $\max_{j\le j_0} D_j$ (Case~B) or $\max_{j < j_0} D_j$ (Case~C) is
+strictly positive everywhere on this compact set, hence attains a positive
+minimum. Taking the minimum over the finitely many nonempty compact
+configurations yields a uniform constant $b > 0$ such that every exceptional
+triple satisfies $D_{j^*} \ge b$ for some $j^*\le j_0$ while $D_j\ge 0$ for all
+$j < j^*$.
+
+Since $|w_j(X)| < 9/10$, every square defect satisfies $|D_j|\le 4$. Choose
+$\rho\in(0,1)$ small enough that $4\rho/(1-\rho) < b/2$, and define
+\[
+  F(X) := \sum_{j=1}^d \rho^j w_j(X)^2.
+\]
+\begin{itemize}
+  \item For every \textbf{exceptional} triple,
+    \[
+      F(X_1) + F(X_3) - 2F(X_2)
+      \ge \rho^{j^*} b - \sum_{j = j^* + 1}^d 4\rho^j
+      \ge \rho^d\left(b - \frac{4\rho}{1 - \rho}\right) > \frac{\rho^d b}{2},
+    \]
+    whereas $\sum_{j=1}^d \|K_{\mathrm{pow}}(X_{1,j} - X_{3,j})\|_{\T}^2 \le d/4$.
+  \item For every \textbf{all-common-ordinary} triple, the three points follow
+    the exact same sequence of branch maps ($x\mapsto x$ and
+    $x\mapsto \tau - 2x$) across all steps $1,\dots,d$. Therefore at each step
+    $j$, $w_j(X_1) - w_j(X_3) \equiv (-2)^{r_j}(X_{1,j} - X_{3,j})\pmod{1}$
+    with $0\le r_j < d$, so multiplying by $2^{d - r_j}$ gives
+    $\|K_{\mathrm{pow}}(X_{1,j} - X_{3,j})\|_{\T} \le K_{\mathrm{pow}}|w_j(X_1) - w_j(X_3)|$.
+    Hence
+    \[
+      F(X_1) + F(X_3) - 2F(X_2)
+      = \sum_{j=1}^d \frac{\rho^j}{2}\bigl(w_j(X_1) - w_j(X_3)\bigr)^2
+      \ge \frac{\rho^d}{2K_{\mathrm{pow}}^2}\sum_{j=1}^d \bigl\|K_{\mathrm{pow}}(X_{1,j} - X_{3,j})\bigr\|_{\T}^2.
+    \]
+\end{itemize}
+Setting $c_S := \min(2\rho^d b / d,\ \rho^d / (2K_{\mathrm{pow}}^2)) > 0$
+establishes \eqref{eq:height-defect}.
+\end{proof}
+
+\section{Operator Eigenvalue Inequality and Exact 1D Profile Reduction}\label{sec:operator}
+
+Because both tail maps $X\mapsto X$ and $X\mapsto \tau - 2X\pmod{\Z^{d-1}}$
+preserve uniform probability measure on $\T^{d-1}$, and the changes of
+variables $y\mapsto x'$ have constant Jacobian magnitudes $1/2$ (direct) and
+$1/4$ (reflected), the exact measure $V_d(s) := |K_d(s)|$ satisfies
+$V_1(s) = 1/3$ for all $s$ and $V_{d+1} = \mathcal{R} V_d$, where the positive
+linear operator $\mathcal{R}$ is
+\[
+  (\mathcal{R}\phi)(x, t, \sigma, h, k)
+  := \frac{1}{2}\int_A^U \phi(u, t', +1, h'_+, k')\,du
+   + \frac{1}{4}\int_E^D \phi(u, t', -2, h'_-, k')\,du.
+\]
+Here the integration endpoints $(A, U, D, E)$ for state $(x, t, \sigma, h, k)$
+are:
+\begin{itemize}
+  \item $A = \max(gx + h,\ z_{\mathrm{eff}} - 1/2) - 1/3$ when
+    $z_{\mathrm{eff}}\le 1/2$, and $A = -1/3$ when $z_{\mathrm{eff}} > 1/2$
+    (subtracting $t' = \min(T, z_{\mathrm{eff}} - 1/2)$ sends both
+    $z_{\mathrm{eff}}\in(1/2, 1/2 + T]$ and $z_{\mathrm{eff}} > 1/2 + T$ to
+    the exact marked lower endpoint $A = -1/3$);
+  \item $\mathrm{shift} = (b - g)x - 2\sigma\delta - h$;
+  \item $U = A + 1 + \min(0, \mathrm{shift})$, $D = -2A$,
+    $E = D - 2\min(1/2, \max(0, \mathrm{shift}))$.
+\end{itemize}
+
+\subsection{Non-Circular Two-Stage Definition of the Test Function $f$}
+
+Let $\widetilde{W} : I \to [3/20, 1]$ be the piecewise-linear profile specified
+by:
+\begin{itemize}
+  \item $W_{\mathrm{ord}}$ on $[-1/2, x_{\mathrm{pre},1}]$ ($67{,}555$ nodes,
+    $i = 0,\dots,67{,}554$);
+  \item $P_k(z) = W_{\mathrm{pre},k}(z/B)$ on $[z_k, z_{k+1}]$ for each
+    pre-marked tier $k = 1,\dots,18$ ($2$ linear pieces of width $10$ grid
+    cells per tier, $54$ knots total);
+  \item $H(t)$ on $[0, T]$ with $H(T) = 1$ ($18$ linear pieces of width $37$
+    grid cells, $19$ knots total), placed on $(1/(2B), (1/2 + T)/B]$ via
+    $t = Bx - 1/2$;
+  \item constant $1$ on $((1/2 + T)/B, 5/6]$.
+\end{itemize}
+The profile $\widetilde{W}$ has $19$ potential jump discontinuities $\Delta_k$
+at $x_{\mathrm{pre},1},\dots,x_{\mathrm{pre},18}, 1/(2B)$, all certified to
+satisfy $|\Delta_k|\le 5\times 10^{-7}$ (actual maximum $1.597\times 10^{-7}$,
+with $\Delta_H = H(0^+) - P_{18}(1/2) = 5.18\times 10^{-8}$).
+
+Define the global test function $f(x, t, \sigma, h, k)$ in two strictly
+non-circular stages:
+
+\medskip\noindent\textbf{Stage~1 (Unmarked states $t = 0, k = 0$, $|h|\le\kappa$).}
+\begin{itemize}
+  \item For $Bx < z_1$ (that is, $x < x_{\mathrm{pre},1}$): set
+    $f(x, 0, \sigma, h, 0) := f_h(x)$, the quadratic signed localized-$\chi$
+    ansatz
+    \begin{align*}
+      f_h(s) &:= W_{\mathrm{ord}}(s) - \1_{s\le r}\bigl(h S(s) + Q_+(s) h^2 + \eps_+\kappa|s|h\bigr) - \Psi_{\chi,+}(s, h) && (h \ge 0), \\
+      f_h(s) &:= W_{\mathrm{ord}}(s) - \1_{s\le r}\bigl(h S(s) + Q_-(s) h^2 + \eps_-\kappa|s||h| + c_{\mathrm{cub}}\kappa^2 s^2|h|\bigr) \\
+             &\qquad\qquad - \Psi_{\chi,-}(s, h) && (h < 0),
+    \end{align*}
+    where $M(u) = b_0 + b_1 u + b_2 u^2$ ($b_0 = 1.08545$, $b_1 = -0.4335$,
+    $b_2 = -1.9735$),
+    $S(s) = (W_{\mathrm{ord}}(gs - 1/3) + \kappa s(p_1 + p_2 s))/(2\lambda)$
+    ($\alpha_0 = 0.267574$, $\alpha_1 = -0.151780$, $p_1 = \alpha_0 - \alpha_1/3$,
+    $p_2 = \alpha_1 g$), $\eps_+ = \eps_- = 25\times 10^{-6}$,
+    $c_{\chi,0,+} = c_{\chi,0,-} = 0.216552$, $c_{\chi,1,+} = 0.4114$,
+    $c_{\chi,1,-} = 0.4046$, $c_{\mathrm{cub}} = Q_{\max}/(2\lambda)$ with
+    $Q_{\max} = \max_{s\in[A_{\mathrm{lo}}, A_{\mathrm{hi}}]} Q_+(s)$, and
+    \begin{align*}
+      Q_+(s) &:= \frac{M(gs - 1/3) + \frac{\kappa}{3}M'(gs - 1/3)}{4\lambda} + \1_{s < 0}\frac{\kappa\alpha_1}{4\lambda} s, \\
+      Q_-(s) &:= \frac{M(gs - 1/3)}{4\lambda} + \1_{s < 0}\frac{\kappa\alpha_1}{4\lambda} s, \\
+      \Psi_{\chi,+}(s, h) &:= \1_{s\in(r,\ r + h/\beta)}\bigl[c_{\chi,0,+} + c_{\chi,1,+}\bigl(h + (B + g)(s - r)\bigr)\bigr]\bigl(h - \beta(s - r)\bigr), \\
+      \Psi_{\chi,-}(s, -t) &:= \1_{s\in(r - t/\beta,\ r)}\bigl[c_{\chi,0,-} - c_{\chi,1,-}\bigl(t + (B + g)(r - s)\bigr)\bigr]\bigl(t - \beta(r - s)\bigr).
+    \end{align*}
+    Because $r + \kappa/\beta \approx 0.3737 < x_{\mathrm{pre},1} \approx 0.4163$,
+    every $h$-dependent term vanishes identically near and above
+    $x_{\mathrm{pre},1}$.
+  \item For $z_k \le Bx < z_{k+1}$ ($1\le k\le 17$) or
+    $z_{18}\le Bx\le 1/2$ ($k=18$): set $f(x, 0, \sigma, h, 0) := P_k(Bx)$.
+  \item For $1/2 < Bx \le 1/2 + T$: set
+    $f(x, 0, \sigma, h, 0) := H(Bx - 1/2)$.
+  \item For $Bx > 1/2 + T$: set $f(x, 0, \sigma, h, 0) := 1$.
+\end{itemize}
+
+\medskip\noindent\textbf{Stage~2 (Pre-marked states $t=0, k\in\{1,\dots,18\}, h=2\sigma c_k$ and Marked states $t\in(0,T], k=0, h=2\sigma c(t)$).}
+Define $f(x, t, \sigma, h, k)$ explicitly in terms of Stage~1 and the 1D
+profiles $(P_j, H, 1)$ by
+\[
+  f(x, t, \sigma, h, k) := \begin{cases}
+    \begin{aligned}
+      \frac{1}{\lambda}\biggl[&\frac{1}{2}\int_A^U f(u, 0, +1, -\kappa x, 0)\,du \\
+      &+ \frac{1}{4}\int_E^D f(u, 0, -2, 2\kappa x, 0)\,du\biggr],
+    \end{aligned} & z_{\mathrm{eff}} < z_1, \\[14pt]
+    P_j(z_{\mathrm{eff}}), & z_j \le z_{\mathrm{eff}} < z_{j+1}, \\
+    H(z_{\mathrm{eff}} - 1/2), & 1/2 < z_{\mathrm{eff}} \le 1/2 + T, \\
+    1, & z_{\mathrm{eff}} > 1/2 + T,
+  \end{cases}
+\]
+with the endpoint $z_{\mathrm{eff}} = 1/2$ included in tier $j = 18$.
+Because Stage~2 invokes only Stage~1 (in the $z_{\mathrm{eff}} < z_1$ branch)
+and the fixed 1D profiles $(P_j, H, 1)$, the function $f$ is defined with zero
+circularity. Moreover, Stage~1 satisfies $f \le 1 + \kappa/2 < 1.01$ (since
+$S < 1/2$, $Q_\pm > 0$, $\Psi_{\chi,\pm}\ge 0$), so Stage~2 satisfies
+$f \le \max(1, \frac{3}{4\lambda}\cdot 1.01) < 2$; thus $f(s)\le 2$ globally on
+all reachable states.
+
+\subsection{Reduction of $\mathcal{R}f \ge \lambda f$ to Three 1D Inequalities}
+
+Let $R_B^*\widetilde{W}(x) := (\mathcal{R}f)(x, 0, +1, 0, 0)$ for
+$x\in[-1/2, x_{\mathrm{pre},1}]$ (noting that at $h = 0$, the unmarked operator
+depends only on $x$). Check all four regimes of $z_{\mathrm{eff}}$ for any
+reachable state $s = (x, t, \sigma, h, k)$:
+\begin{enumerate}
+  \item \textbf{Regime $z_{\mathrm{eff}} < z_1$:} If $s$ is pre-marked or
+    marked, Stage~2 defines $f(s) = \frac{1}{\lambda}(\mathcal{R}f)(s)$, so
+    $(\mathcal{R}f)(s) = \lambda f(s)$ holds with exact equality. If $s$ is
+    unmarked ($Bx = z_{\mathrm{eff}} < z_1$), we need
+    $(\mathcal{R}f)(x, 0, \sigma, h, 0) \ge \lambda f_h(x)$, which by
+    Proposition~\ref{prop:quad-chi} follows from the 1D ordinary inequality
+    $R_B^*\widetilde{W}(x) \ge \lambda W_{\mathrm{ord}}(x)$ on
+    $[-1/2, x_{\mathrm{pre},1}]$.
+  \item \textbf{Regime $z_j \le z_{\mathrm{eff}} < z_{j+1}$ ($j\in\{1,\dots,18\}$, including $z_{\mathrm{eff}} = 1/2$ in $j = 18$):}
+    Regardless of whether $s$ is unmarked, pre-marked, or marked,
+    $p = u_\sigma - 1/4$ is independent of $h$, $A = z_{\mathrm{eff}} - 5/6$,
+    $U = A + 1$, $D = -2A$, $E = -2A - 1$, and the child is pre-marked tier $j$
+    with $h' = 2\sigma' c_j$. Hence
+    \[
+      (\mathcal{R}f)(s)
+      = \frac{1}{2}\int_A^{A+1} f(u, 0, +1, 2c_j, j)\,du
+      + \frac{1}{4}\int_{-2A-1}^{-2A} f(u, 0, -2, -4c_j, j)\,du
+      =: G_j(z_{\mathrm{eff}}),
+    \]
+    while $\lambda f(s) = \lambda P_j(z_{\mathrm{eff}})$. Thus
+    $(\mathcal{R}f)(s) \ge \lambda f(s)$ reduces to
+    $G_j(z)\ge \lambda P_j(z)$ for all $z\in[z_j, z_{j+1}]$.
+  \item \textbf{Regime $1/2 < z_{\mathrm{eff}} \le 1/2 + T$:} With
+    $t' = z_{\mathrm{eff}} - 1/2 \in (0, T]$, both branches traverse
+    $J = (-1/3, 2/3)$ and emit marked child $h' = 2\sigma' c(t')$, giving
+    $(\mathcal{R}f)(s) = \widehat{G}(t')$ and $\lambda f(s) = \lambda H(t')$.
+    This reduces to $\widehat{G}(t) \ge \lambda H(t)$ for all $t\in(0, T]$.
+  \item \textbf{Regime $z_{\mathrm{eff}} > 1/2 + T$:} Here $t' = T$,
+    $p = (T - gx)/2$, both branches traverse $J = (-1/3, 2/3)$, so
+    $(\mathcal{R}f)(s) = \widehat{G}(T) \ge \lambda H(T) = \lambda = \lambda f(s)$.
+\end{enumerate}
+
+\subsection{Continuous Certification of All Three 1D Inequalities}
+
+Let $A_r := gr - 1/3$, $A_{\mathrm{lo}} := A_r - \kappa$, and
+$A_{\mathrm{hi}} := gL - 1/3 + \kappa$. Notice that
+$[A_{\mathrm{lo}}, A_{\mathrm{hi}}]\subset[-0.41, -0.24]\subset[-1/2, r + \kappa/\beta]\subset[-1/2, x_{\mathrm{pre},1})$.
+
+\begin{proposition}[Quadratic Concave Slope Envelope, Signed $\chi$-Support, and $x_*$-Jump Elimination]\label{prop:quad-chi}
+Suppose $W_{\mathrm{ord}}$ is continuous piecewise-linear on
+$[-1/2, x_{\mathrm{pre},1}]$ and satisfies the five exact rational conditions
+verified in \code{verify.py}:
+\begin{enumerate}
+  \item $3/20\le W_{\mathrm{ord}}\le 1$, $W_{\mathrm{ord}}\le 42/100$ on
+    $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$, and the five plateau cancellation
+    inequalities hold (so whenever $s\in[0, r]$ or $s\in[-\kappa/\beta, 0]$
+    with $h\in[-\kappa, \kappa]$, the upper endpoints $U(s,h), D(s,h)$ lie in
+    the flat $1$ plateau where $\widetilde{W} = 1$);
+  \item \textbf{Quadratic concave slope envelope:}
+    $0 \le W_{\mathrm{ord}}'(u) \le M(u) := b_0 + b_1 u + b_2 u^2$ on every
+    grid cell hitting $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$, with $b_2 < 0$ and
+    $M'(u) > 0$ throughout those cells;
+  \item \textbf{Exact continuum $S$-proxy:}
+    $\sup_{u\in[A_{\mathrm{lo}}, A_{\mathrm{hi}}]} |S(u) - (\alpha_0 + \alpha_1 u)| \le \rho_S$
+    with $\rho_S/(2\lambda)\le \eps_+$ and
+    $(\rho_S + \kappa(\max(\eps_+,\eps_-)|A_{\mathrm{lo}}| + c_{\mathrm{cub}}\kappa^2 A_{\mathrm{lo}}^2))/(2\lambda)\le \eps_-$;
+  \item \textbf{Signed linear-density $\chi$-envelopes:}
+    $W_{\mathrm{ord}}'(u)\le 4\lambda c_{\chi,1,+}$ on $[A_r, A_r + \kappa]$,
+    $W_{\mathrm{ord}}'(u)\ge 4\lambda c_{\chi,1,-}$ on $[A_r - \kappa, A_r]$,
+    $(W_{\mathrm{ord}}(A_r) + \kappa(r + \kappa/\beta)S_{\chi,\max})/(2\lambda)\le c_{\chi,0,+}$,
+    $(W_{\mathrm{ord}}(A_r) + \kappa r S_{\chi,\max})/(2\lambda)\le c_{\chi,0,-}$
+    (where $S_{\chi,\max} := \sup_{[A_r-\kappa, A_r+\kappa]} S$), and
+    $\Psi_{\chi,-}(s, -t) > 0$ on $(r - t/\beta, r)$;
+  \item \textbf{Exact $x_*$-jump elimination:}
+    $c_{\chi,0,+} \ge S(r) + \eps_+\kappa r$ and $c_{\chi,1,+} \ge Q_+(r)$.
+\end{enumerate}
+Then for every $s\in[-1/2, x_{\mathrm{pre},1})$ and every $|h|\le\kappa$,
+\[
+  (\mathcal{R}f)(s, 0, \sigma, h, 0) - (\mathcal{R}f)(s, 0, \sigma, 0, 0)
+  \ge \lambda\bigl(f_h(s) - W_{\mathrm{ord}}(s)\bigr).
+\]
+Moreover, integrating $\Psi_{\chi,\pm}(u, h')$ over $[A(x), U(x)]$ and
+$[E(x), D(x)]$ vanishes identically on $x\le x_* = (r - 2/3)/B$ (low branch)
+and $0 < x\le x_{\dagger,+} = (2/3 - r)/(2(B + \kappa/\beta))$ (high branch),
+and the derivative jump of $R_B^*\widetilde{W}$ at $x_*$ is nonpositive
+(concave).
+\end{proposition}
+
+\begin{proof}
+Fix $s\in[-1/2, x_{\mathrm{pre},1})$ and $|h|\le\kappa$. Let
+$(A_0, U_0, D_0, E_0)$ and $(A_h, U_h, D_h, E_h)$ denote the integration
+endpoints of $\mathcal{R}$ at $(s, 0, \sigma, 0, 0)$ and
+$(s, 0, \sigma, h, 0)$, respectively. Because $z_{\mathrm{eff}} = Bs < z_1$,
+both states emit ordinary unmarked children with the exact same outgoing memory
+$h'_+ = -\kappa s$ and $h'_- = 2\kappa s$. Thus the difference
+$\Delta\mathcal{R}(s, h) := (\mathcal{R}f)(s,0,\sigma,h,0) - (\mathcal{R}f)(s,0,\sigma,0,0)$
+arises solely from the endpoint shifts. Recall
+$A_h = \max(gs + h, Bs - 1/2) - 1/3$. Since $Bs - 1/2 = gs + \beta(s - r)$ with
+$\beta = B - g$, we compare $h$ against $\beta(s - r)$:
+
+\medskip\noindent\textbf{Case~1: $h\ge 0$.}
+\begin{itemize}
+  \item If $s \ge r + h/\beta$, then $gs + h \le Bs - 1/2$, so
+    $A_h = A_0$, $U_h = U_0$, $D_h = D_0$, $E_h = E_0$, giving
+    $\Delta\mathcal{R}(s, h) = 0 = \lambda(f_h(s) - W_{\mathrm{ord}}(s))$.
+  \item If $s \le r$, then $A_0 = gs - 1/3$, $A_h = A_0 + h$, and by
+    hypothesis~(1) the upper-endpoint shifts at $U, D, E$ cancel identically on
+    the flat $1$ plateau whenever the high branch is active (for $s\le 0$ the
+    high branch is empty at both $0$ and $h$, while $U_h = U_0 = Bs + 2/3$; for
+    $s\in(0, r]$, $U_h - U_0 = h$, $D_h - D_0 = -2h$, $E_h = E_0$, so
+    $\frac{1}{2}h + \frac{1}{4}(-2h) = 0$). Hence
+    \[
+      \Delta\mathcal{R}(s, h) = -\frac{1}{2}\int_{A_0}^{A_0 + h} f_{-\kappa s}(u)\,du.
+    \]
+    Since $A_0, A_0 + h\in[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$ and
+    $M'(u) > 0, b_2 < 0$ on that interval, hypothesis~(2) gives
+    $W_{\mathrm{ord}}'(A_0 + \tau) \le M(A_0) + M'(A_0)\tau + b_2\tau^2$,
+    so integrating twice over $\tau\in[0, h]$ yields
+    \begin{align*}
+      \int_{A_0}^{A_0 + h} \bigl(W_{\mathrm{ord}}(u) - W_{\mathrm{ord}}(A_0)\bigr)\,du
+      &\le \frac{M(A_0)}{2}h^2 + \frac{M'(A_0)}{6}h^3 + \frac{b_2}{12}h^4 \\
+      &\le \frac{M(A_0) + (\kappa/3)M'(A_0)}{2}h^2.
+    \end{align*}
+    For the memory terms inside $f_{-\kappa s}(u)$, note that $\Psi_{\chi,\pm} = 0$
+    on $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$ (since $A_{\mathrm{hi}} < r - \kappa/\beta$).
+    When $s\ge 0$, $-\kappa s \le 0$ so
+    $f_{-\kappa s}(u) \le W_{\mathrm{ord}}(u) + \kappa s S(u)$, and by
+    hypothesis~(3), $S(u) \le \alpha_0 + \alpha_1 u + \rho_S$. Integrating
+    $\alpha_0 + \alpha_1(gs - 1/3 + \tau)$ over $\tau\in[0, h]$ gives
+    $(p_1 + p_2 s)h + \frac{\alpha_1}{2}h^2 \le (p_1 + p_2 s)h$ (as $\alpha_1 < 0$).
+    When $s < 0$, $-\kappa s > 0$ so
+    $f_{-\kappa s}(u) \le W_{\mathrm{ord}}(u) + \kappa s S(u)$ still holds
+    (dropping the negative $Q_+, \eps_+$ terms), and
+    $S(u)\ge \alpha_0 + \alpha_1 u - \rho_S$ gives
+    $\kappa s\int_{A_0}^{A_0+h} S(u)\,du \le \kappa s(p_1 + p_2 s)h + \frac{\kappa\alpha_1 s}{2}h^2 + \kappa|s|\rho_S h$.
+    Dividing by $2$ and applying $\rho_S/(2\lambda)\le \eps_+$ yields
+    $-\frac{1}{2}\int_{A_0}^{A_0+h} f_{-\kappa s}(u)\,du \ge -\lambda(hS(s) + Q_+(s)h^2 + \eps_+\kappa|s|h) = \lambda(f_h(s) - W_{\mathrm{ord}}(s))$.
+  \item If $s = r + \Delta\in(r, r + h/\beta)$, then
+    $A_0 = A_r + B\Delta$, $A_h = A_r + g\Delta + h$, and
+    $A_h - A_0 = h - \beta\Delta > 0$, with both endpoints in
+    $[A_r, A_r + \kappa]$ and midpoint
+    $(A_0 + A_h)/2 = A_r + \frac{h + (B+g)\Delta}{2}$. Since $s > 0$,
+    $f_{-\kappa s}(u) \le W_{\mathrm{ord}}(u) + \kappa s S_{\chi,\max}$, and
+    hypothesis~(4) gives
+    $W_{\mathrm{ord}}(u) \le W_{\mathrm{ord}}(A_r) + 4\lambda c_{\chi,1,+}(u - A_r)$.
+    Integrating over $[A_0, A_h]$ yields
+    \[
+      \frac{1}{2}\int_{A_0}^{A_h} f_{-\kappa s}(u)\,du
+      \le \lambda\bigl[c_{\chi,0,+} + c_{\chi,1,+}\bigl(h + (B+g)\Delta\bigr)\bigr](h - \beta\Delta)
+      = \lambda\Psi_{\chi,+}(s, h).
+    \]
+\end{itemize}
+
+\medskip\noindent\textbf{Case~2: $h = -t < 0$.}
+\begin{itemize}
+  \item If $s\ge r$, then $A_h = A_0 = Bs - 1/2 - 1/3$ and all endpoints are
+    unchanged, giving $\Delta\mathcal{R}(s, -t) = 0 = \lambda(f_{-t}(s) - W_{\mathrm{ord}}(s))$.
+  \item If $s\le r - t/\beta$, then $A_h = A_0 - t$, and again the upper
+    endpoints cancel on the flat $1$ plateau, leaving
+    $\Delta\mathcal{R}(s, -t) = +\frac{1}{2}\int_{A_0 - t}^{A_0} f_{-\kappa s}(u)\,du$.
+    By hypothesis~(2) with $b_2 < 0$ and $M'(A_0) > 0$,
+    $W_{\mathrm{ord}}'(A_0 - \tau) \le M(A_0) - M'(A_0)\tau + b_2\tau^2$
+    integrates twice over $\tau\in[0, t]$ to
+    \[
+      \int_{A_0 - t}^{A_0} \bigl(W_{\mathrm{ord}}(A_0) - W_{\mathrm{ord}}(u)\bigr)\,du
+      \le \frac{M(A_0)}{2}t^2 - \frac{M'(A_0)}{6}t^3 + \frac{b_2}{12}t^4
+      \le \frac{M(A_0)}{2}t^2,
+    \]
+    dropping both $t^3$ and $t^4$ with zero shift. For the memory terms in
+    $f_{-\kappa s}(u)$, bounding the $Q_\pm$, $\eps_\pm$, and $c_{\mathrm{cub}}$
+    terms over $[A_0 - t, A_0]\subset[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$ via
+    hypothesis~(3) (using $Q_\pm(u)\le Q_{\max} = 2\lambda c_{\mathrm{cub}}$
+    and $|u|\le|A_{\mathrm{lo}}|$) yields
+    $\frac{1}{2}\int_{A_0 - t}^{A_0} f_{-\kappa s}(u)\,du \ge \lambda(tS(s) - Q_-(s)t^2 - \eps_-\kappa|s|t - c_{\mathrm{cub}}\kappa^2 s^2 t) = \lambda(f_{-t}(s) - W_{\mathrm{ord}}(s))$.
+  \item If $s = r - \Delta\in(r - t/\beta, r)$, then
+    $A_0 = A_r - g\Delta$, $A_h = A_r - B\Delta$, so
+    $A_h - (A_0 - t) = t - \beta\Delta > 0$. Comparing the actual lower-endpoint
+    integral $\frac{1}{2}\int_{A_h}^{A_0} f_{-\kappa s}(u)\,du$ with the
+    shifted integral $\frac{1}{2}\int_{A_0 - t}^{A_0} f_{-\kappa s}(u)\,du$
+    subtracts the defect
+    $\frac{1}{2}\int_{A_0 - t}^{A_h} f_{-\kappa s}(u)\,du$. Both endpoints
+    $A_0 - t = A_r - g\Delta - t$ and $A_h = A_r - B\Delta$ lie in
+    $[A_r - \kappa, A_r]$ with midpoint
+    $A_r - \frac{t + (B+g)\Delta}{2}$, and hypothesis~(4) gives
+    $W_{\mathrm{ord}}(u)\le W_{\mathrm{ord}}(A_r) - 4\lambda c_{\chi,1,-}(A_r - u)$
+    and $f_{-\kappa s}(u) \le W_{\mathrm{ord}}(u) + \kappa r S_{\chi,\max}$,
+    yielding $\frac{1}{2}\int_{A_0 - t}^{A_h} f_{-\kappa s}(u)\,du \le \lambda\Psi_{\chi,-}(s, -t)$.
+\end{itemize}
+
+Finally, on the low branch of $R_B^*\widetilde{W}(x)$ at $x\le x_* = (r - 2/3)/B$,
+$U(x) = Bx + 2/3 \le r$ while $-\kappa x \ge 0$, so the support
+$(r, r - \kappa x/\beta)$ of $\Psi_{\chi,+}$ is disjoint from $[A(x), U(x)]$.
+On the high branch for $0 < x \le x_{\dagger,+}$, $E(x) = 2/3 - 2Bx \ge r + 2\kappa x/\beta$,
+so $(r, r + 2\kappa x/\beta)$ is disjoint from $[E(x), D(x)]$. At $x = x_*$,
+$U(x_*) = r$ and $h' = -\kappa x_* > 0$, so the derivative jump of
+$R_B^*\widetilde{W}$ at $x_*$ is $\frac{B}{2}(f_{h'}(r^+) - f_{h'}(r^-))$.
+Since $f_{h'}(r^+) = W_{\mathrm{ord}}(r) - c_{\chi,0,+}h' - c_{\chi,1,+}(h')^2$
+and $f_{h'}(r^-) = W_{\mathrm{ord}}(r) - (S(r) + \eps_+\kappa r)h' - Q_+(r)(h')^2$,
+hypothesis~(5) gives $f_{h'}(r^+) - f_{h'}(r^-) \le 0$.
+\end{proof}
+
+\begin{proposition}[Strict Concavity of Every Pre-Marked Profile $G_k$]\label{prop:pre-concav}
+For each pre-marked tier $k\in\{1,\dots,18\}$, write
+$A = z - 5/6 \in [-1/m_k, -1/m_{k+1}]$ (with $m_{19} := 3$), and let
+$V(u; k, \sigma) := f(u, 0, \sigma, 2\sigma c_k, k)$ for
+$u\le x_{\mathrm{pre},1}(k, \sigma) = (z_1 + 2\sigma d_k)/b_k$. Suppose the
+exact rational inequalities in \code{geometry()} hold. Then $G_k(A)$ is
+strictly concave on $[-1/m_k, -1/m_{k+1}]$. Consequently, verifying
+$G_k(z_{k,\ell})\ge \lambda P_k(z_{k,\ell})$ at the $3$ knots
+$z_{k,0}, z_{k,1}, z_{k,2}$ of tier $k$ certifies $G_k(z)\ge \lambda P_k(z)$
+for every real $z\in[z_k, z_{k+1}]$ with zero chord error.
+\end{proposition}
+
+\begin{proof}
+For $\sigma\in\{+1, -2\}$, \code{geometry()} verifies
+$x_{\mathrm{top}}(k, \sigma) = (1/2 + T + 2\sigma d_k)/b_k < \min(1 - 1/m_k, 2/3)$,
+so both upper integration limits $A + 1\ge 1 - 1/m_k$ and $-2A\ge 2/3$ lie
+strictly inside the flat $1$ plateau ($z_{\mathrm{eff}} > 1/2 + T$). Splitting
+the Stage~2 integral at $x_{\mathrm{pre},1}(k,\sigma)$,
+$x_{\mathrm{sp}}(k,\sigma) = (1/2 + 2\sigma d_k)/b_k$, and
+$x_{\mathrm{top}}(k,\sigma)$ and changing variables $z = b_k u - 2\sigma d_k$
+on the pre-marked and marked subintervals yields
+\[
+  \int_{u_{\mathrm{lo}}}^{u_{\mathrm{hi}}} f(u, 0, \sigma, 2\sigma c_k, k)\,du
+  = \int_{u_{\mathrm{lo}}}^{x_{\mathrm{pre},1}(k,\sigma)} V(u; k, \sigma)\,du
+  + u_{\mathrm{hi}}
+  + \frac{\mathrm{area}_{\mathrm{pre}} + \mathrm{area}_H - 1/2 - T - 2\sigma d_k}{b_k},
+\]
+where $\mathrm{area}_{\mathrm{pre}} = \int_{z_1}^{1/2} P(z)\,dz$ and
+$\mathrm{area}_H = \int_0^T H(t)\,dt$ are constants independent of $A$.
+Combining the weights $1/2$ ($\sigma=+1$, $u_{\mathrm{lo}}=A$, $u_{\mathrm{hi}}=A+1$)
+and $1/4$ ($\sigma=-2$, $u_{\mathrm{lo}}=-2A-1$, $u_{\mathrm{hi}}=-2A$), the
+linear upper-endpoint terms cancel identically
+($\frac{1}{2}(A+1) + \frac{1}{4}(-2A) = 1/2$), giving
+\[
+  G_k(A) = C_k
+  + \frac{1}{2}\int_A^{x_{\mathrm{pre},1}(k,+1)} V(u; k, +1)\,du
+  + \frac{1}{4}\int_{-2A-1}^{x_{\mathrm{pre},1}(k,-2)} V(u; k, -2)\,du.
+\]
+For $A\in[-1/m_k, -1/m_{k+1}]$, both $u = A$ ($\sigma = +1$) and
+$u = -2A - 1$ ($\sigma = -2$) lie inside the closed interval
+$[u_{\mathrm{lo}}, u_{\mathrm{hi}}]$ on which \code{geometry()} verifies
+$u_{\mathrm{hi}} < 0$, $\mathrm{shift}(u_{\mathrm{hi}}; k, \sigma) < 0$ (high
+branch identically empty), $A_{\mathrm{child}}(u)\in(-1/2, 0)$, and
+$1/4 < U_{\mathrm{child}}(u) < r$ (so $\Psi_{\chi,+} \equiv 0$,
+$W_{\mathrm{ord}}(U_{\mathrm{child}})\ge 4/5$,
+$W_{\mathrm{ord}}(A_{\mathrm{child}})\ge 3/20$, and the integrand of $V$ is
+continuous). By the Fundamental Theorem of Calculus, $V(\cdot; k, \sigma)$ is
+$C^1$ on $[u_{\mathrm{lo}}, u_{\mathrm{hi}}]$ with
+\begin{align*}
+  2\lambda V'(u; k, \sigma)
+  &= b_k\bigl(W_{\mathrm{ord}}(U) + \kappa u S(U) - \kappa^2 u^2 Q_+(U) + \eps_+\kappa^2|U|u\bigr) \\
+  &\quad - g\bigl(W_{\mathrm{ord}}(A) + \kappa u S(A) - \kappa^2 u^2 Q_+(A) + \eps_+\kappa^2|A|u\bigr) \\
+  &\quad + \int_A^U \bigl(\kappa S(s) - 2\kappa^2 u Q_+(s) + \eps_+\kappa^2|s|\bigr)\,ds.
+\end{align*}
+Since $u < 0$, $S > 0$, $Q_+ > 0$, and $\eps_+ > 0$, the integral term is
+strictly positive; dropping it and bounding the boundary terms conservatively
+using $W_{\mathrm{ord}}(U)\ge 4/5$, $W_{\mathrm{ord}}(A)\ge 3/20$,
+$S\le S_{\max} < 1/2$, and
+$Q_+(s)\le Q_{\max,\mathrm{full}} := \max_{[-1/2, r]}\max(Q_+, Q_-)\approx 0.462111$
+(computed exactly over all endpoints and piece vertices of $[-1/2, 0]$ and
+$[0, r]$) yields an explicit exact rational lower bound
+$2\lambda V'(u; k, \sigma) \ge \mathrm{v\_prime\_lb} > 0$ (minimum $0.964001$)
+verified for all $k\in\{1,\dots,18\}$ and $\sigma\in\{+1,-2\}$. Hence
+$V(\cdot; k, +1)$ and $V(\cdot; k, -2)$ are strictly increasing, so
+\[
+  G_k'(A) = \frac{1}{2}\bigl(V(-2A - 1; k, -2) - V(A; k, +1)\bigr)
+\]
+is strictly decreasing in $A$ on $[-1/m_k, -1/m_{k+1}]$. Therefore $G_k$ is
+strictly concave, and since $P_k$ is linear on each subinterval
+$[z_{k,\ell}, z_{k,\ell+1}]$, $G_k\ge\lambda P_k$ at the $3$ knots implies
+$G_k\ge\lambda P_k$ everywhere on $[z_k, z_{k+1}]$.
+\end{proof}
+
+\begin{proposition}[Two-Region Chord Allowance and Marked Concavity]\label{prop:chord-mark}
+Set $\Lambda = \lambda + 2.5\times 10^{-10}$. Suppose:
+\begin{enumerate}
+  \item $R_B^*\widetilde{W}(x_i)\ge \Lambda W_{\mathrm{ord}}(x_i)$ at all
+    $67{,}555$ ordinary grid nodes $x_i = -1/2 + i/n$ ($0\le i\le 67{,}554$);
+  \item $W_{\mathrm{ord}}\ge 3/20$ globally, $W_{\mathrm{ord}}\ge 3/5$ on
+    $[0, x_{\mathrm{pre},1}]$, $W_{\mathrm{ord}}\ge 2/5$ on each of the $19$
+    cells containing $x_{U,k} = (x_{\mathrm{pre},k} - 2/3)/B$, and
+    $W_{\mathrm{ord}}\ge 3/4$ on each of the $20$ cells containing
+    $x_{E,k} = (2/3 - x_{\mathrm{pre},k})/(2B)$ or
+    $x_\dagger = (2/3 - r)/(2B)$;
+  \item cellwise $|\widetilde{W}'|\le 108/100$, all $19$ discontinuities
+    satisfy $|\Delta_k|\le 5\times 10^{-7}$, the $x_\dagger$ upward jump is
+    $\le 10^{-6}$, $H'\le 1/64$, and $\widehat{G}(t_k)\ge \lambda H(t_k)$ at
+    all $19$ marked knots $t_k = kT/18$.
+\end{enumerate}
+Then $R_B^*\widetilde{W}(x)\ge \lambda W_{\mathrm{ord}}(x)$ for every real
+$x\in[-1/2, x_{\mathrm{pre},1}]$ and $\widehat{G}(t)\ge \lambda H(t)$ for every
+real $t\in[0, T]$.
+\end{proposition}
+
+\begin{proof}
+Because $n = 73{,}728$ is even, $x = 0$ is an exact grid node ($i = 36{,}864$),
+so every grid cell $[x_i, x_{i+1}]$ lies wholly inside $[-1/2, 0]$ or wholly
+inside $[0, x_{\mathrm{pre},1}]$. Away from derivative jumps, let
+$L_W := 108/100$, $S_{\max}$,
+$S'_{\max} := (|g|L_W + \kappa(|p_1| + |p_2|))/(2\lambda)$,
+$Q_{\max,\mathrm{full}}$, and $Q'_{\max,\mathrm{full}}$ be the exact rational
+global bounds over $[-1/2, r]$ certified in \code{geometry()}:
+\begin{itemize}
+  \item On $x\in[-1/2, 0]$, the high branch is identically empty ($D = E$).
+    Differentiating the base integral $\frac{1}{2}\int_A^U \widetilde{W}$ gives
+    $|\text{base}''|\le \frac{1}{2}(B^2 + g^2)L_W$; differentiating the
+    low-branch localized $\chi_+$-strip
+    $-\frac{1}{2}\int_0^{U-r}\Psi_{\chi,+}(u, -\kappa x)\,du$ gives leading
+    term $\frac{1}{2}\beta B^2 c_{\chi,0,+}$; and explicit closed-form triangle
+    bounds on the linear, quadratic, mix, and higher-order $\chi_+$ second
+    derivatives give an exact rational remainder
+    $\mathrm{rem\_neg}\approx 0.008134$. Thus
+    $|(R_B^*\widetilde{W})''|\le \frac{1}{2}(B^2 + g^2)L_W + \frac{1}{2}\beta B^2 c_{\chi,0,+} + \mathrm{rem\_neg}\approx 0.9919 < 3/2$.
+  \item On $x\in[0, x_{\mathrm{pre},1}]$, both $U(x)$ and $D(x)$ lie on the
+    flat $1$ plateau ($\widetilde{W}' = 0$), with $|A'|\le B$ and $|E'|\le 2B$,
+    so $|\text{base}''|\le (\frac{1}{2}B^2 + \frac{1}{4}(2B)^2)L_W = \frac{3}{2}B^2 L_W$.
+    On the high-branch $\chi_+$-strip $(x_{\dagger,+}, x_\dagger)$,
+    differentiating $-\frac{1}{4}\int_{E-r}^{2\kappa x/\beta}\Psi_{\chi,+}(u, 2\kappa x)\,du$
+    twice with $E' = -2B$ gives leading term
+    $\frac{1}{4}(-2B)^2\beta c_{\chi,0,+} = \beta B^2 c_{\chi,0,+}$. Explicit
+    closed-form triangle bounds on all linear, quadratic, mix, cubic,
+    low-$\chi_-$, and higher-order high-$\chi_+$ second derivatives give an
+    exact rational remainder $\mathrm{rem\_pos}\approx 0.024572$. Thus
+    $|(R_B^*\widetilde{W})''|\le \frac{3}{2}B^2 L_W + \beta B^2 c_{\chi,0,+} + \mathrm{rem\_pos}\approx 2.7222 < 5$.
+\end{itemize}
+
+For derivative jumps on open cells: the $x_*$ jump is nonpositive
+(Proposition~\ref{prop:quad-chi}); $x_{*,+}$ and $x_{\dagger,+}$ are $C^1$
+(zero integrand at the boundary); $x_\dagger$ has upward jump $\le 10^{-6}$.
+When $U(x) = Bx + 2/3$ crosses $x_{\mathrm{pre},k}$ upward at $x_{U,k} < 0$,
+the derivative jump of $\frac{1}{2}\int_A^U\widetilde{W}$ is
+$+\frac{B}{2}\Delta_k$; when $E(x) = 2/3 - 2Bx$ crosses $x_{\mathrm{pre},k}$
+downward at $x_{E,k} > 0$, the derivative jump of $\frac{1}{4}\int_E^D\widetilde{W}$
+is $-\frac{B}{2}\Delta_k$. Regardless of the sign of $\Delta_k$, any upward
+derivative jump at $x_{U,k}$ or $x_{E,k}$ is bounded by
+$\frac{B}{2}|\Delta_k|\le \frac{B}{2}\cdot 5\times 10^{-7} < 10^{-6}$. All $40$
+special points ($x_*$, $x_\dagger$, $x_{U,1..19}$, $x_{E,1..19}$) lie in $40$
+distinct grid cells. A function with $|f''|\le M$ and at most one upward
+derivative jump $\le J$ on a cell of width $1/n$ lies above its chord by at
+least $-(M/(8n^2) + J/(4n))$. All four exact rational chord inequalities are
+verified in both \code{geometry()} and \code{lean/PreMarkedGeometry.lean} at
+$\Lambda - \lambda = 2.5\times 10^{-10}$:
+\begin{align*}
+  \text{Smooth } x\le 0:\quad & \frac{3/2}{8n^2} \le \frac{3}{20}(\Lambda - \lambda), \\
+  \text{Smooth } x\ge 0:\quad & \frac{5}{8n^2} \le \frac{3}{5}(\Lambda - \lambda), \\
+  \text{Jump cells } x_{U,k}:\quad & \frac{3/2}{8n^2} + \frac{10^{-6}}{4n} \le \frac{2}{5}(\Lambda - \lambda), \\
+  \text{Jump cells } x_{E,k},\, x_\dagger:\quad & \frac{5}{8n^2} + \frac{10^{-6}}{4n} \le \frac{3}{4}(\Lambda - \lambda).
+\end{align*}
+Because $W_{\mathrm{ord}}$ is linear on each cell $[x_i, x_{i+1}]$, this
+certifies $R_B^*\widetilde{W}(x)\ge \lambda W_{\mathrm{ord}}(x)$ for every
+real $x\in[-1/2, x_{\mathrm{pre},1}]$.
+
+For marked concavity of $\Phi(t) := b(t)[\widehat{G}(t) - \lambda H(t)]$,
+multiplying the tail mass by $b(t)$ gives
+$\frac{2}{3}b(t) + \mathrm{area}_{\mathrm{pre}} + \mathrm{area}_H - 1/2 - T - 2\sigma\delta(t)$,
+which is affine in $t$ (zero second derivative). Changing variables
+$z = b(t)u - 2\sigma\delta(t)$ maps $u\in[-1/3, x_{\mathrm{pre},1}(t,\sigma)]$
+to $z\in[z_{\mathrm{lo},\sigma}(t), z_1]$ with fixed upper limit $z_1 < 1/2$
+and affine lower limit $z_{\mathrm{lo},\sigma}(t) = -b(t)/3 - 2\sigma\delta(t)$
+($\dot{z}_{\mathrm{lo},\sigma} = \beta_\sigma$). As $t$ varies,
+$U(z,t) = z + 2/3$ and $E(z,t) = 2/3 - 2z$ are independent of $t$ whenever they
+are not on the flat $1$ plateau, so they never cross any jump $\Delta_k$ of
+$\widetilde{W}$; only $u(z,t)$ and $A(z,t)\in[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$
+vary with $t$, inside the continuous unmarked region. In the interior base
+acceleration integral $-\frac{1}{2}\int W_{\mathrm{ord}}(A_\sigma)\ddot{A}_\sigma\,dz$,
+combining the $-2\sigma\delta'_{\mathrm{abs}}$ terms across
+$(\sigma = +1, \omega = 2/3)$ and $(\sigma = -2, \omega = 1/3)$ gives
+\[
+  \frac{4}{3}\delta'_{\mathrm{abs}}
+  \left[\int_{-1/3}^{x_{\mathrm{kink},-}}\bigl(W_{\mathrm{ord}}(A_-(u)) - W_{\mathrm{ord}}(A_+(u))\bigr)\,du
+  - \int_{x_{\mathrm{kink},-}}^{x_{\mathrm{kink},+}} W_{\mathrm{ord}}(A_+(u))\,du\right].
+\]
+Since $d_0 + c_0 \ge 0$, we have $x_{\mathrm{kink},-} \le x_{\mathrm{kink},+}$
+so the second integral is nonpositive and may be dropped, while
+$A_-(u) - A_+(u) = 6|c(t)|\le 6|c_0|$ and
+$x_{\mathrm{kink},-} + 1/3 < 2/5 + 1/3 = 11/15$ bound the first integral
+explicitly by $\frac{11}{15}L_W\cdot 6|c_0|$ (included directly in
+\code{term\_v\_ub}). For the $O(\kappa)$ memory correction integral
+$M_\sigma(t) = \frac{1}{\lambda}\int_{z_{\mathrm{lo},\sigma}(t)}^{z_1}\mathrm{corr}(u_\sigma(z,t); t, \sigma)\,dz$:
+at $u = 0$, the linear, quadratic, and $\chi$ terms are $C^1$ while the mix and
+cubic kinks are nonpositive (concave); at $z_{\mathrm{kink},\sigma}(t)$,
+$S_{\min} > \kappa Q_{\max,\mathrm{full}} + \eps_-\kappa + c_{\mathrm{cub}}\kappa^2/2$
+ensures $\partial_A\mathrm{corr} < 0$, so the convex maximum
+$A = \max(gu + 2\sigma c - 1/3, z - 5/6)$ contributes a nonpositive (concave)
+Dirac delta; at $z = z_{\mathrm{lo},\sigma}(t)$, $z_{\mathrm{lo}} + 2/3 < r$
+ensures $\chi = 0$ and the high branch is empty. Bounding the remaining
+lower-boundary Leibniz terms and smooth interior second derivatives via
+explicit rational bounds on $|\dot{u}|\le U_1$, $|\ddot{u}|\le U_2$,
+$|\dot{A}|\le A_1$, $|\ddot{A}|\le A_2$ yields
+$\mathrm{mem\_curv\_ub}\approx 0.023767 < 1/20$, giving
+$\mathrm{pos\_curv\_ub}\approx 0.163471 < 0.448094 \approx \mathrm{neg\_curv\_lb}$
+(exact rational margin $> 0.284$). Hence $\Phi''(t) < 0$ on every subinterval
+$[t_k, t_{k+1}]$, certifying $\widehat{G}(t)\ge \lambda H(t)$ for all
+$t\in[0, T]$.
+\end{proof}
+
+\subsection{Volume Lower Bound by Induction}
+
+Since $f(s)\le 2$ for every reachable state $s$ and
+$V_1(s) = |K_1(s)| = 1/3 \ge \frac{1}{6}f(s)$, positivity of $\mathcal{R}$ and
+the global inequality $\mathcal{R}f\ge \lambda f$ yield by induction
+$V_d(s)\ge \frac{1}{6}\lambda^{d-1}f(s)$ for all $d\ge 1$. Evaluating at the
+root state $(0, 0, +1, 0, 0)$ where $f(0, 0, +1, 0, 0) = W_{\mathrm{ord}}(0)\ge 3/5$
+gives
+\begin{equation}\label{eq:volume-bound}
+  |K_d(0, 0, +1, 0, 0)| \ge \frac{1}{10}\,\lambda^{d-1} \qquad \forall\, d\ge 1.
+\end{equation}
+
+\section{Transfer to Integers and Exact Rational Logarithm Conversion}\label{sec:transfer}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix any $C > \sqrt{8\ln(1/\lambda)}$. Using \eqref{eq:volume-bound}, choose a
+fixed depth $d\ge 1$ sufficiently large and margin $\delta > 0$ sufficiently
+small via Lemma~\ref{lem:height} so that the compact subset
+$S\subset K_d(0,0,+1,0,0)$ has measure $\beta_S := |S|\in(0, 1/3]$ satisfying
+\[
+  0 < \alpha := \frac{1}{d}\ln\!\left(\frac{1}{\beta_S}\right) < \frac{C^2}{8}.
+\]
+Keep $d, S, F, c_S, K_{\mathrm{pow}} = 2^d$ fixed as $N\to\infty$. Let $h$ be a
+positive multiple of $d$ with $h\sim \sqrt{2\ln N / \alpha}$, and let $Q$ be
+the least odd integer strictly greater than $N^{1/h}$ (so
+$N^{1/h} < Q \le N^{1/h} + 2$). Consider the random affine map
+$\Phi_\theta : \{1,\dots,N\} \to \T^h$ defined by
+\[
+  \Phi_{\theta,j}(m) := \frac{m}{Q^j} + \theta_j \pmod{1}
+  \qquad (1\le j\le h),
+\]
+where $\theta_1,\dots,\theta_h\in\T$ are independent uniform random shifts.
+Partitioning the $h$ coordinates into $h/d$ blocks of length $d$, for each
+fixed $m$ the image $\Phi_\theta(m)$ is uniformly distributed on $\T^h$, so
+$\Prb(\Phi_\theta(m)\in S^{h/d}) = \beta_S^{h/d}$. By linearity of expectation,
+there exists a deterministic shift vector $\theta$ for which the preimage
+$A_0 := \{m\in\{1,\dots,N\} : \Phi_\theta(m)\in S^{h/d}\}$ satisfies
+$|A_0|\ge N\beta_S^{h/d} = N e^{-\alpha h}$.
+
+For $m\in A_0$, define the total height
+$H_{\mathrm{tot}}(m) := \sum_{b=1}^{h/d} F(\Phi_\theta^{(b)}(m))$. Since
+$0\le F(X)\le d$ on $S$, the values of $H_{\mathrm{tot}}$ lie in $[0, h]$.
+Partition $[0, h]$ into half-open intervals of length $c_S/(4Q^2)$; at most
+$\lceil 4hQ^2/c_S\rceil = O_{d,S}(hQ^2)$ intervals cover the range. By the
+pigeonhole principle, some interval yields a subset $A\subset A_0$ of size
+\[
+  |A| \ge \frac{N e^{-\alpha h}}{O_{d,S}(hQ^2)}.
+\]
+We claim $A$ contains no non-constant three-term arithmetic progression.
+Suppose $m_1, m_2, m_3\in A$ satisfy $m_1 + m_3 = 2m_2$ with
+$\Delta := m_1 - m_3 \ne 0$. Since $|\Delta| < N < Q^h$, there is a least index
+$j\in\{1,\dots,h\}$ with $Q^j \nmid \Delta$; write $\Delta = Q^{j-1}u$ with
+$Q\nmid u$. Because $K_{\mathrm{pow}} = 2^d$ and $Q$ is odd,
+$\gcd(K_{\mathrm{pow}}, Q) = 1$, so $Q\nmid K_{\mathrm{pow}}u$ and therefore
+\[
+  \bigl\|K_{\mathrm{pow}}\bigl(\Phi_{\theta,j}(m_1) - \Phi_{\theta,j}(m_3)\bigr)\bigr\|_{\T}
+  = \left\|\frac{K_{\mathrm{pow}} u}{Q}\right\|_{\T} \ge \frac{1}{Q}.
+\]
+Applying Lemma~\ref{lem:height} to each of the $h/d$ blocks and summing yields
+$H_{\mathrm{tot}}(m_1) + H_{\mathrm{tot}}(m_3) - 2H_{\mathrm{tot}}(m_2)\ge c_S/Q^2$.
+However, membership of all three heights in a single interval of width
+$c_S/(4Q^2)$ implies
+$|H_{\mathrm{tot}}(m_1) + H_{\mathrm{tot}}(m_3) - 2H_{\mathrm{tot}}(m_2)| < c_S/(2Q^2)$,
+a contradiction.
+
+Finally, since $Q = N^{1/h} + O(1)$ and $h\sim\sqrt{2\ln N/\alpha}$,
+\begin{align*}
+  \ln\!\left(\frac{N}{r_3(N)}\right)
+  &\le \alpha h + 2\ln Q + O_{d,S}(\ln(2h))
+   = \alpha h + \frac{2\ln N}{h} + O_{d,S}(\ln(2h)) \\
+  &= (\sqrt{8\alpha} + o(1))\sqrt{\ln N}
+   < C\sqrt{\ln N}
+\end{align*}
+for all sufficiently large $N$.
+
+\medskip\noindent\textbf{Exact rational logarithm conversion.}
+For any rational $x > 1$ with $y = (x - 1)/(x + 1)\in(0, 1)$, the
+alternating-free monotone series $\ln x = 2\sum_{k=0}^\infty \frac{y^{2k+1}}{2k+1}$
+satisfies the exact rational two-sided bounds
+\[
+  2\sum_{k=0}^{23}\frac{y^{2k+1}}{2k+1}
+  < \ln x
+  < 2\sum_{k=0}^{23}\frac{y^{2k+1}}{2k+1} + \frac{2y^{49}}{49(1 - y^2)}.
+\]
+Evaluating the upper bound at $x = 1/\lambda = 10^9/580{,}518{,}489$ and the
+lower bound at $x = 2$ in pure exact rational arithmetic (verified both in
+\code{verify.py} and with zero axioms in \code{lean/ExactLogBounds.lean})
+certifies
+\begin{align*}
+  8\log_2(1/\lambda) &< \frac{8\ln_{\mathrm{hi}}(1/\lambda)}{\ln_{\mathrm{lo}}(2)}
+    < (2.505332039479)^2 < (2.505332040)^2, \\
+  8\ln(1/\lambda) &< 8\ln_{\mathrm{hi}}(1/\lambda)
+    < (2.085825741950)^2 < (2.085825742)^2.
+\end{align*}
+The opposite enclosure bounds likewise certify
+\[
+  2.505332039478 < \sqrt{8\log_2(1/\lambda)},
+  \qquad
+  2.085825741949 < \sqrt{8\ln(1/\lambda)},
+\]
+confirming 12-decimal sharpness and completing the proof.
+\end{proof}
+
+\section{Computational Verification, Lean~4 Checks, and Scope}\label{sec:verify}
+
+The certificate and companion checks are organized into two independent
+machine-checked components alongside the written proof:
+
+\begin{enumerate}
+  \item \textbf{Zero-float exact rational verifier (\code{verify.py}).}
+    Implemented using only the Python standard library
+    (\code{fractions.Fraction}, zero floating-point arithmetic in the
+    certification path). Running
+    \code{python3 -I -B verify.py --controls --sanity} exits with status~$0$
+    and certifies:
+    \begin{itemize}
+      \item \emph{Exact fixed-point certificate at $n = 73{,}728$ ($100$ turns):}
+        $\lambda = 580{,}518{,}489/10^9$, $\Lambda = 580{,}518{,}489{,}25/10^{11}$
+        ($\Lambda - \lambda = 2.5\times 10^{-10}$),
+        $\lfloor 10^{12}\widehat{G}(T)\rfloor = 580{,}518{,}489{,}480$ (minimum
+        marked knot ratio $1.000000000724$ across all $19$ marked knots,
+        minimum pre-marked knot ratio $1.000000000722$ across all $54$
+        pre-marked knots); all $19$ jump discontinuities satisfy
+        $|\Delta_k|\le 1.597\times 10^{-7}\le 5\times 10^{-7}$ with
+        $\Delta_H = 5.18\times 10^{-8}$; quadratic slope envelope verified on
+        every cell of $[A_{\mathrm{lo}}, A_{\mathrm{hi}}]$; continuum
+        $S$-proxy residual $\rho_S = 2.8258\times 10^{-5}$ giving
+        $\eps_+^{\mathrm{need}} = 2.4339\times 10^{-5}$ and
+        $\eps_-^{\mathrm{need}} = 2.4419\times 10^{-5}\le 2.5\times 10^{-5}$;
+        signed $\chi$ bounds ($c_{\chi,0,+}^{\mathrm{need}} = 0.2165491\le 0.216552$,
+        $c_{\chi,1,+}^{\mathrm{need}} = 0.4113439\le 0.4114$,
+        $c_{\chi,0,-}^{\mathrm{need}} = 0.2165389\le 0.216552$,
+        $c_{\chi,1,-}^{\mathrm{need}} = 0.4046304\ge 0.4046$); $x_*$ jump
+        eliminated, $x_\dagger$ jump $= 1.99\times 10^{-8}\le 10^{-6}$,
+        $H'\le 0.008143\le 1/64$, all $40$ jump cells distinct, all $36$
+        pre-marked strict concavity checks $V'(u; k, \sigma) > 0$ passed, and
+        marked concavity $\Phi''(t) < 0$ passed. Canonical JSON witness SHA-256:
+        \code{d2cc31158568c420ce86f1c9ac641ba31aad7bb1cd9a11fba3f19abb5029eeeb}.
+      \item \emph{Independent uncached direct replay:} Re-evaluates all $19$
+        marked knots and all $54$ pre-marked knots with zero subinterval
+        caching and confirms bit-identical equality in exact \code{Fraction}.
+      \item \emph{Adversarial negative controls ($10/10$ rejected):} Full
+        $100$-turn rebuild at $\lambda + 10^{-9}$, overly tight slope
+        $b_0 - 2\times 10^{-4}$, overly small $\eps_+$, overly small
+        $c_{\chi,0,+}$, overly large $c_{\chi,1,-}$, illegal marked memory
+        $c_0 = -2/1000$, illegal pre-marked memory $c_1 = -2/1000$, and
+        single-entry tampers to $W_{\mathrm{ord}}$, $P_k$, and $H$ are all
+        cleanly rejected.
+      \item \emph{Exact-rational finite-depth 3-AP-freeness sanity suite:}
+        Directly implements the recursive sets $K_d(x, t, \sigma, h, k)$ in
+        exact \code{Fraction} arithmetic independently of the operator
+        reduction for $d = 1, 2, 3, 4$, confirming zero violations of
+        Lemma~\ref{lem:triple} across $142$ Case-1 active pairs and $11$
+        heterogeneous Case-2 active pairs (simultaneously combining unmarked,
+        pre-marked, and marked states), and $100\%$ strictly positive first
+        square defect across $1{,}045$ non-constant exact-rational 3-APs in
+        $K_2$, $464$ in $K_3$, and $251$ in $K_4$.
+    \end{itemize}
+  \item \textbf{Standalone Mathlib-free Lean~4.33.1 checks (\code{lean/}).}
+    Two files checked by \code{sh lean/check.sh} with zero warnings, zero
+    \code{sorry}/\code{admit}/\code{axiom}/\code{native\_decide}, and standard
+    foundational axioms only:
+    \begin{itemize}
+      \item \code{PreMarkedGeometry.lean} ($13$ declarations): verifies over an
+        abstract ordered commutative ring the pre-marked and marked surplus
+        identities, Case-1 cancellation, Carry~$-1$ conservation of $z'$,
+        memory-reset invariance $\sum h'_i = 0$, Lemma~\ref{lem:height}
+        square-defect identity, Case-2 strict surplus positivity, heterogeneous
+        (H3) assembly, and unified (H2) memory safety; plus two zero-axiom
+        kernel-checked \code{decide} theorems certifying all $18$ pre-marked
+        tier inequalities ($2c_k\ge -\kappa x_{\min,k}$, parameter bounds,
+        height gap, plateau reachability, $x_{\mathrm{pre},1}\le 1/2$), marked
+        memory legality, selector $p$-independence, no-wraparound
+        $w\in(-1/10, 9/10)$, and all four two-region chord inequalities at
+        $n = 73{,}728$.
+      \item \code{ExactLogBounds.lean} ($8$ declarations, zero
+        \code{Classical.choice} across the entire file): certifies the $24$-term
+        exact rational $\operatorname{atanh}$ bounds for $C_{4c}$ and
+        $C_{\mathrm{nat}}$ at both $12$-decimal and $9$-decimal precision,
+        $12$-decimal sharpness lower bounds, and strict improvement over
+        Donahue~v3 and the 2D continuum ceiling (six zero-axiom \code{decide}
+        theorems plus two constructive monotone transfer lemmas using only
+        \code{propext}).
+    \end{itemize}
+\end{enumerate}
+
+\begin{remark}[Honest Verification Scope and Disclosure]
+This manuscript is an unrefereed preprint and has not undergone human peer
+review. The Python verifier \code{verify.py} certifies the finite exact
+rational fixed-point witness, continuum breakpoint checks, knot integrals, and
+negative controls; the Lean~4.33.1 files check the listed algebraic deductions,
+finite tier and global geometry inequalities, and exact logarithm conversion
+bounds; the continuous Fubini/Lebesgue operator reduction, compact trimming,
+and random affine transfer to integer progressions are proved in the written
+text and are not formalized in Lean~4 here. Erd\H{o}s Problem~\#142 remains
+open.
+
+Zachary J. Lewis is the sole author. The author credits GPT-6.3 Astra
+(OpenAI), Claude Fable 5.2 (Anthropic), and Gemini 4 Neon (Google) as AI
+research assistants. AI tools helped explore the pre-marked tower construction,
+run adversarial proof audits, prepare the manuscript, and write the exact
+rational and Lean~4 checks.
+\end{remark}
+
+{\raggedright
+\begin{thebibliography}{15}
+\setlength{\itemsep}{.35em}
+
+\bibitem{behrend1946}
+F.~A.~Behrend,
+\emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+
+\bibitem{bendkule2026}
+S.~Bendkule,
+\emph{Depth-5 variable-slope notched tower and certified DP1 upper bound ($C_{4c} \le 2.5856851036$)},
+\href{https://github.com/l4rp7/behrend-4c-depth5-dp1}{github.com/l4rp7/behrend-4c-depth5-dp1} (December 2026).
+
+\bibitem{deldor14}
+Deldor14,
+\emph{Clipped-state and two-state moving-window torus constructions for three-term progression-free sets},
+\href{https://github.com/Deldor14/open-math-agents}{github.com/Deldor14/open-math-agents} (December 2026).
+
+\bibitem{donahue2026pr860}
+A.~S.~Donahue,
+\emph{Refined row-state memory certification for the Behrend constant ($C_{4c} < 2.505332615$)},
+\code{teorth/optimizationproblems} PR~\#860 (December 2026).
+
+\bibitem{donahue2026pr932}
+A.~S.~Donahue,
+\emph{Signed one-sided second-order memory and decoupled $\sigma$-asymmetric torus certification ($C_{4c} < 2.505332346$)},
+Zenodo \href{https://doi.org/10.5281/zenodo.25266985}{doi:10.5281/zenodo.25266985},
+\code{teorth/optimizationproblems} PR~\#932 (December 2026).
+
+\bibitem{donahue2026v3}
+A.~S.~Donahue,
+\emph{Nonzero marked-state memory, localized linear-density $\chi$-support, and quadratic concave envelope certification for the Behrend constant 4c ($C_{4c} < 2.505332199$)},
+preprint, \href{https://github.com/0thernes/erdos-142-behrend-4c-record-v3}{github.com/0thernes/erdos-142-behrend-4c-record-v3} (December 2026).
+
+\bibitem{elkin2011}
+M.~Elkin,
+\emph{An improved construction of progression-free sets},
+Israel J.\ Math.\ \textbf{184} (2011), 93--128.
+
+\bibitem{ehps2024}
+C.~Elsholtz, Z.~Hunter, L.~Proske, and L.~Sauermann,
+\emph{Improving Behrend's construction},
+\arxivref{2406.12290v1} (2024).
+
+\bibitem{elsholtzroth2026}
+C.~Elsholtz and A.~Roth,
+\emph{A tower of reducible sets and new lower bounds for three-term progression-free sets in $\mathbb{F}_p^n$ and in the integers},
+\arxivref{2611.40206v1} (2026).
+
+\bibitem{greenwolf2010}
+B.~Green and J.~Wolf,
+\emph{A note on Elkin's improvement of Behrend's construction},
+in \emph{Additive Number Theory}, Springer (2010), 141--144.
+
+\bibitem{gu2026}
+A.~Gu,
+\emph{Three-term progression-free sets keeping the state of the previous row},
+\code{teorth/optimizationproblems} PR~\#840 (December 2026).
+
+\bibitem{kawane2026b}
+R.~R.~Kawane,
+\emph{A $\sigma$-asymmetric marked previous-row construction and second-order memory reduction ($C_{4c} < 2.505332492$)},
+Zenodo \href{https://doi.org/10.5281/zenodo.25235911}{doi:10.5281/zenodo.25235911},
+\code{teorth/optimizationproblems} PR~\#865 (December 2026).
+
+\bibitem{lewis2026}
+Z.~J.~Lewis,
+\emph{Signed displacements in a torus construction for three-term progression-free sets},
+preprint, \href{https://github.com/ZachL111/erdos-142}{github.com/ZachL111/erdos-142} (December 2026).
+
+\bibitem{pokulevskii2026}
+D.~Pokulevskii,
+\emph{Refined displacement bounds for the Behrend constant},
+\href{https://github.com/555tery/quandle-orbit-series}{github.com/555tery/quandle-orbit-series} (December 2026).
+
+\bibitem{tao4c}
+T.~Tao et al.,
+\emph{Optimization Problems: Entry~4c (Behrend constant)},
+\url{https://teorth.github.io/optimizationproblems/constants/4c.html}.
+
+\end{thebibliography}
+}
+
+\end{document}
