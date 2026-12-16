@@ -44,8 +44,8 @@ At a given power $\beta$, a smaller coefficient $C$ gives a stronger asymptotic 
 
 | Length | Power | Reference | This collection |
 |---:|---:|---:|---:|
-| 3 | 1/2 | 2.5053670797 | **2.5053320395** |
-| 4 | 1/2 | 2.5053670797 | **2.5053320395** |
+| 3 | 1/2 | 2.5053670797 | **2.5053318966** |
+| 4 | 1/2 | 2.5053670797 | **2.5053318966** |
 | 5 | 1/3 | 5.4195969293 | **5.0179607405** |
 | 6 | 1/3 | 5.4195969293 | **5.0179607405** |
 | 7 | 1/3 | 5.1637126353 | **3.8889860971** |
@@ -61,7 +61,7 @@ At a given power $\beta$, a smaller coefficient $C$ gives a stronger asymptotic 
 
 ### Three and four terms
 
-The [pre-marked sigma-asymmetric torus tower paper](premarked-tower/premarked-tower.pdf) proves the bound with any fixed binary coefficient strictly above $\sqrt{8\log_2(1/0.580518489)} < 2.505332039479 < 2.505332040$ ($C_{\mathrm{nat}} < 2.085825742$), using an 18-tier pre-marked slope-reduction and nonzero pre-marked memory ladder at grid resolution $n = 73{,}728$. The rounded number in the table describes this threshold. In addition to improving on the earlier [signed displacement paper](signed-tower/manuscript.md) ($\lambda = 0.580517$, $C_{4c} < 2.505337948$) and the pinned 12 December 2026 benchmark ($0.58050965794$, the lower end of the [volume enclosure](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/tower_envelope/Envelope.tex)), it improves on Donahue's 16 December 2026 nonzero-marked-memory record ($\lambda = 0.580518449$, $C_{4c} < 2.505332199$) and clears its 2D $(x, h)$ continuum eigenvalue ceiling ($\approx 0.5805184508$). This is a comparison of constructions and has no implication for the maximum possible size of arbitrary progression-free sets. Both four-term entries follow by inclusion from the corresponding three-term estimates.
+The [linear-slope lower-floor memory tower paper](slope-memory-tower/slope-memory-tower.pdf) proves the bound with any fixed binary coefficient strictly above $\sqrt{8\log_2(1/0.580518525)} < 2.505331896637 < 2.505331897$ ($C_{\mathrm{nat}} < 2.085825624$), breaking below both $2.505332000$ and $2.505331900$ via linear-$x$ lower-floor memory slopes, exact $b(0)$-tightened parent bounds, a 31-tier dual-phase pre-marked ladder at $n = 73{,}728$, and a unified cubic memory envelope. The rounded number in the table describes this threshold. In addition to improving on our earlier [pre-marked sigma-asymmetric torus tower paper](premarked-tower/premarked-tower.pdf) ($\lambda = 0.580518489$, $C_{4c} < 2.505332040$), the [signed displacement paper](signed-tower/manuscript.md) ($\lambda = 0.580517$, $C_{4c} < 2.505337948$), and the pinned 12 December 2026 benchmark ($0.58050965794$, the lower end of the [volume enclosure](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/tower_envelope/Envelope.tex)), it improves on Donahue's 16 December 2026 nonzero-marked-memory record ($\lambda = 0.580518449$, $C_{4c} < 2.505332199$) by $+7.60\times 10^{-8}$ in $\lambda$ and clears its 2D $(x, h)$ continuum eigenvalue ceiling ($\approx 0.5805184508$) by $+7.42\times 10^{-8}$. This is a comparison of constructions and has no implication for the maximum possible size of arbitrary progression-free sets. Both four-term entries follow by inclusion from the corresponding three-term estimates.
 
 ### Five and six terms
 
