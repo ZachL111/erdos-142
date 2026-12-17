@@ -1,0 +1,26 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Moment.lean
+'ConditionalSplitting.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.kernel_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.inverse_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.band_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Parameters.lean
+'ConditionalSplitting.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.experiments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.scaled_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.low_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.high_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gains.lean
+'ConditionalSplitting.high_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalSplitting.low_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.

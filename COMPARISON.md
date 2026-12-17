@@ -12,13 +12,15 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
-[Double compression, Theorem 1.1](double-compression/double-compression.pdf) gives, for each fixed $0<\beta<5000/18569=1/3.7138$,
+[Conditional splitting, Theorem 1.1](conditional-splitting/conditional-splitting.pdf) gives, for each fixed $0<\beta<625/2321=1/3.7136$,
 
 $$
 r_3(N)/N\le \exp\left(-c_\beta(\log N)^\beta\right).
 $$
 
-The new threshold exceeds $7/26$ by $17/482794$, so the result includes $7/26$ itself. The endpoint $5000/18569$ and the exponents $1/3$ and $1/2$ remain open.
+The threshold exceeds $5000/18569$ by $625/43098649$. The result includes $5000/18569$ itself. The endpoint $625/2321$ and the exponents $1/3$ and $1/2$ remain open.
+
+The [double compression paper](https://github.com/ZachL111/erdos-142/tree/589b2c1548f4035652ae215093d342838e8e9755/double-compression) reached every fixed exponent below $5000/18569=1/3.7138$, including $7/26$ itself. Conditional splitting improves the estimate on the complementary directions of the sampled projection in that proof.
 
 The [histogram entropy paper](https://github.com/ZachL111/erdos-142/tree/823c56d5de28153ab8dc813c07c03df639fd0345/histogram-pricing) reached every fixed exponent below $7/26$. Theorem 1.2 there controls the price of a deterministic partition using the histogram at the original sample size. Double compression uses this estimate with a stronger bound on the physical list price.
 
