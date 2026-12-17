@@ -12,15 +12,17 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
-[Predictable columns, Theorem 1.1](predictable-columns/predictable-columns.pdf) gives, for each fixed $0<\beta<20000/74257=1/3.71285$,
+[Mixed moments, Theorem 1.1](mixed-moments/mixed-moments.pdf) gives, for each fixed $0<\beta<80/297=1/3.7125$,
 
 $$
 r_3(N)/N\le \exp\left(-c_\beta(\log N)^\beta\right).
 $$
 
-The threshold exceeds $625/2321$ by $9375/172350497$. The result includes $625/2321$ itself. The endpoint $20000/74257$ and the exponents $1/3$ and $1/2$ remain open.
+The threshold exceeds $20000/74257$ by $560/22054329$. The result includes $20000/74257$ itself. The endpoint $80/297$ and the exponents $1/3$ and $1/2$ remain open.
 
-The [conditional splitting paper](https://github.com/ZachL111/erdos-142/tree/48b4ffe977df28ed78994cf3446ebf80616f2590/conditional-splitting) reached every fixed exponent below $625/2321=1/3.7136$. The new paper uses the same tensor estimate and accounts for the column sizes in all three terms of the matrix decomposition.
+The [predictable columns paper](https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/predictable-columns) reached every fixed exponent below $20000/74257=1/3.71285$. The mixed moments paper strengthens its column count and adds a moment comparison and a simultaneous estimate for large alphabets.
+
+The [conditional splitting paper](https://github.com/ZachL111/erdos-142/tree/48b4ffe977df28ed78994cf3446ebf80616f2590/conditional-splitting) reached every fixed exponent below $625/2321=1/3.7136$. Predictable columns uses the same tensor estimate and accounts for the column sizes in all three terms of the matrix decomposition.
 
 The [double compression paper](https://github.com/ZachL111/erdos-142/tree/589b2c1548f4035652ae215093d342838e8e9755/double-compression) reached every fixed exponent below $5000/18569=1/3.7138$, including $7/26$ itself. Conditional splitting improves the estimate on the complementary directions of the sampled projection in that proof.
 

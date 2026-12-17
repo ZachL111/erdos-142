@@ -1,0 +1,24 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Identities.lean
+'MixedMoments.flag_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.low_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.tail_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.tail_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Parameters.lean
+'MixedMoments.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.atom_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.high_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.scaled_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.low_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gains.lean
+'MixedMoments.high_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedMoments.low_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.
