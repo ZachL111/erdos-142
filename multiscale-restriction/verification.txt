@@ -1,0 +1,15 @@
+A = 17227/10000, scales = 100, experiments = 191
+Single = 97, blend = 94
+nu = 277301/2000000, t = 1138651/1000000, c = 37227/20000, h = 1138651/569325
+B_min = 41357915673/17227000000, B_mid = 51681/20000, B_end = 481228100838545741229/130769515690471000000
+lambda_2 = 999999/1000000, shuffle gap = 1138651/1000000000000
+Thinning gap = 4059/2000000
+Labels = 101, vertices per label = 6, derivative changes with multiplicity = 19246
+All decimals below are rounded down. Required margin = 1/100000
+Minimum alpha >= 0.104688858181
+Minimum low tail slope >= 0.107963853895
+Minimum gap >= 0.000018243173 at label 57
+Bounded contact gap >= 0.000000638232
+Growing contact gap >= 0.000000738232
+Negative controls passed (5 rejections and one interior minimum)
+PASS

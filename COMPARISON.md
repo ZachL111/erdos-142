@@ -12,13 +12,13 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
-[Higher-arity interpolation, Theorem 1.1](higher-arity-interpolation/higher-arity-interpolation.pdf) gives, for each fixed $0<\beta<1/3.73183$,
+[Multiscale restriction, Theorem 1.1](multiscale-restriction/multiscale-restriction.pdf) gives, for each fixed $0<\beta<1/3.7227$,
 
 $$
 r_3(N)/N\le \exp\left(-c_\beta(\log N)^\beta\right).
 $$
 
-The threshold $1/3.73183\approx 0.2679650$ is strictly larger than $1/3.7338$, the threshold in the [previous version of this collection](https://github.com/ZachL111/erdos-142/tree/29393e1f42d1cdb228e50ca50c3a28eb05492c03). In particular the new theorem applies at $\beta=1/3.7338$. A second choice of parameters with $\lambda_2<1$ gives every exponent below $1/3.73186$. The [two certificates](higher-arity-interpolation/verification.txt) leave the endpoint $1/3.73183$ open.
+The [previous revision](https://github.com/ZachL111/erdos-142/tree/b5f5c20170e9bc4349da66511e1798d161225dd7) reached every fixed exponent below $1/3.73183$ by [higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf), with a second choice of parameters for $1/3.73186$. Since $1/3.7227>1/3.73183$, the multiscale theorem includes the old threshold itself. The new [certificate](multiscale-restriction/verification.txt) uses $\lambda_2<1$ throughout. The endpoint $1/3.7227$ and the exponents $1/3$ and $1/2$ remain open.
 
 [Replica-permutation shuffling and coupled skipping, Theorem 1.1](replica-permutation/replica-permutation.pdf) gives, for each fixed $0<\epsilon<1/3.7338$,
 

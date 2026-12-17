@@ -1,0 +1,37 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+100 scale rows match witness.csv.
+
+Algebra.lean
+'Multiscale.high_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.no_tail_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.cover_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.cover_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.weighted_return' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.blend_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.restriction_charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.channel_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.predictability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.edge_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.low_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.cutoff_sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Parameters.lean
+'Multiscale.ambient_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scale_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.weights_and_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.integer_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.bad_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.repeated_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scales_1_to_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scales_11_to_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scales_21_to_30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scales_31_to_40' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scales_41_to_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scales_51_to_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scales_61_to_70' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scales_71_to_80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scales_81_to_90' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Multiscale.scales_91_to_100' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.

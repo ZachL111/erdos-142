@@ -7,6 +7,7 @@
 Run these commands from the repository root with Python 3.9 or later and Lean 4.33.1. No external Python packages or Mathlib checkout are needed. The Lean scripts can use `LEAN=/path/to/lean` or the toolchain file in their directory.
 
 ```sh
+python3 -I -B multiscale-restriction/verify.py
 python3 -I -B higher-arity-interpolation/verify.py
 python3 -I -B replica-permutation/verify.py
 python3 -B coupled-skipping/verify.py
@@ -23,6 +24,7 @@ python3 -B periodic-lifts/quadratic.py
 python3 -B periodic-lifts/quartic.py
 python3 -B periodic-lifts/verify.py
 python3 -I -B coefficients.py
+sh multiscale-restriction/lean/check.sh
 sh higher-arity-interpolation/lean/check.sh
 sh replica-permutation/lean/check.sh
 sh coupled-skipping/lean/check.sh
@@ -45,6 +47,7 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 
 | Work | Reproduced result | What still depends on the written proof |
 |---|---|---|
+| [Multiscale restriction](multiscale-restriction/) | The [exact verifier](multiscale-restriction/verification.txt) checks 191 experiments at 100 scales, the minimum for all 101 labels, both contact cases, five rejection tests and an interior minimum. The [Lean supplement](multiscale-restriction/lean/README.md) checks selected algebraic deductions and parameter inequalities. [Lean output](multiscale-restriction/lean/check-output.txt) | Matrix and tensor estimates, nested selection, insertion laws, entropy and cover arguments, the finite reduction, contacts and interval transfer |
 | [Higher-arity interpolation](higher-arity-interpolation/) | The [rational verifier](higher-arity-interpolation/verification.txt) checks both parameter choices, 25 edge quadratics, the tails, the high cutoffs, both contact cases and ten negative controls. The [two Lean files](higher-arity-interpolation/lean/README.md) check 18 declarations covering selected algebraic reductions and exact rational certificates. [Lean output](higher-arity-interpolation/lean/check-output.txt) | Analytic estimates, packing, interpolation, sampling and entropy inequalities, the reduction to finitely many edges, contact extraction and interval transfer |
 | [Replica-permutation shuffling and coupled skipping](replica-permutation/) | The zero-float [exact rational verifier](replica-permutation/verification.txt) certifies the replica-permutation $\lambda_2$ upgrade, finite-state (B1)/(B2) and coupling identities, all rational margins for $A_0=1.7338$, $A_0=1.7339$, the $\rho \in \{3/4, 1/2, 1/4\}$ curve, and the universal $12/7$ theorem up to $u \le 36/35$ ($\rho \in [0, 1/5]$), plus 7 tagged negative controls. The four [Lean files](replica-permutation/lean/README.md) check 22 declarations including `(B1)+(B2)` elimination, coupled skipping, three-way blend identities, contact assembly, and 5 zero-axiom kernel `decide` margin certificates. [Lean output](replica-permutation/lean/check-output.txt) | Analytic estimates, Bohr hosts, entropy transport, contact extraction, count-group interpolation, probabilistic replica-permutation shuffling and skipping, interval transfer |
 | [Multi-slot shuffling and coupled skipping](coupled-skipping/) | The [exact rational verifier](coupled-skipping/verification.txt) certifies all finite rational margins for $A_0=1.7351$, $A_0=1.7352$, and $12/7$ with zero float tolerances. The four [Lean files](coupled-skipping/lean/README.md) check Gibbs-shuffle elimination, coupled-skipping rearrangement and monotonicity, three-way blend identities, and abstract plus exact-integer contact assembly. [Lean output](coupled-skipping/lean/check-output.txt) | Analytic estimates, Bohr hosts, entropy transport, contact extraction, count-group interpolation, probabilistic skipping, interval transfer |
@@ -69,7 +72,7 @@ The formal files print axiom reports for selected declarations. The reports cont
 
 ## Rebuild the PDFs
 
-Run the following in each of [higher-arity-interpolation](higher-arity-interpolation/), [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [two-regime-tower](two-regime-tower/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [tier-six-lifts](tier-six-lifts/), [tier-four-lifts](tier-four-lifts/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `two-regime-tower`, `slope-memory-tower`, `premarked-tower`, `tier-six-lifts`, `tier-four-lifts` and `higher-k-lifts`) and Latin Modern fonts.
+Run the following in each of [multiscale-restriction](multiscale-restriction/), [higher-arity-interpolation](higher-arity-interpolation/), [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [two-regime-tower](two-regime-tower/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [tier-six-lifts](tier-six-lifts/), [tier-four-lifts](tier-four-lifts/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `two-regime-tower`, `slope-memory-tower`, `premarked-tower`, `tier-six-lifts`, `tier-four-lifts` and `higher-k-lifts`) and Latin Modern fonts.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex

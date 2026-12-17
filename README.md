@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound (below 1/3.73183)](higher-arity-interpolation/higher-arity-interpolation.pdf) | [Replica-permutation shuffling](replica-permutation/replica-permutation.pdf) | [Two-regime tower (2.505331886)](two-regime-tower/two-regime-tower.pdf) | [Linear-slope tower (2.505331897)](slope-memory-tower/slope-memory-tower.pdf) | [Tier-6 lifts (lengths 33-64)](tier-six-lifts/tier-six-lifts.pdf) | [Tier-4 lifts (lengths 9-13)](tier-four-lifts/tier-four-lifts.pdf) | [Higher-k lifts (lengths 14-32)](higher-k-lifts/higher-k-lifts.pdf) | [Coupled skipping (1/3.7351)](coupled-skipping/coupled-skipping.pdf) | [Pre-marked tower](premarked-tower/premarked-tower.pdf) | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | [Five-term construction](five-terms/five-terms.pdf) | [Lengths 5-16](periodic-lifts/periodic-lifts.pdf) | [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) | [Fourier coefficients](half-circle/half-circle.pdf) | [Compare the bounds](COMPARISON.md) | [Reproduce the checks](VERIFICATION.md)
+[Upper bound (below 1/3.7227)](multiscale-restriction/multiscale-restriction.pdf) | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | [Replica-permutation shuffling](replica-permutation/replica-permutation.pdf) | [Two-regime tower (2.505331886)](two-regime-tower/two-regime-tower.pdf) | [Linear-slope tower (2.505331897)](slope-memory-tower/slope-memory-tower.pdf) | [Tier-6 lifts (lengths 33-64)](tier-six-lifts/tier-six-lifts.pdf) | [Tier-4 lifts (lengths 9-13)](tier-four-lifts/tier-four-lifts.pdf) | [Higher-k lifts (lengths 14-32)](higher-k-lifts/higher-k-lifts.pdf) | [Coupled skipping (1/3.7351)](coupled-skipping/coupled-skipping.pdf) | [Pre-marked tower](premarked-tower/premarked-tower.pdf) | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | [Five-term construction](five-terms/five-terms.pdf) | [Lengths 5-16](periodic-lifts/periodic-lifts.pdf) | [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) | [Fourier coefficients](half-circle/half-circle.pdf) | [Compare the bounds](COMPARISON.md) | [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdos problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -14,17 +14,17 @@ Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ w
 
 ### Three terms
 
-For every fixed $0<\epsilon<1/3.73183$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
+For every fixed $0<\epsilon<1/3.7227$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
 
 $$
 N\exp\left(-2.085826\sqrt{\log N}\right)
 \le r_3(N)\le
-N\exp\left(-c_\epsilon(\log N)^{1/3.73183-\epsilon}\right).
+N\exp\left(-c_\epsilon(\log N)^{1/3.7227-\epsilon}\right).
 $$
 
-The [higher-arity interpolation paper](higher-arity-interpolation/higher-arity-interpolation.pdf) proves the upper bound for every fixed exponent strictly below $1/3.73183 \approx 0.2679650$. The endpoint remains open. The proof interpolates between a one-word estimate and a balanced sum of several words. It includes a second parameter choice giving every exponent below $1/3.73186$, an [exact rational verifier](higher-arity-interpolation/verify.py) and [18 Lean checks](higher-arity-interpolation/lean/README.md).
+The [multiscale restriction paper](multiscale-restriction/multiscale-restriction.pdf) proves the upper bound for every fixed exponent strictly below $1/3.7227$. The proof samples long lists of frequencies and then keeps random subsets. This separates the length used in the tensor estimate from the length used to insert a target. The [rational certificate](multiscale-restriction/verification.txt) checks 100 scales. The endpoint remains open.
 
-Earlier upper-bound papers give every exponent below $1/3.7338$ ([replica-permutation shuffling](replica-permutation/replica-permutation.pdf)), $1/3.7351$ ([multi-slot shuffling and coupled skipping](coupled-skipping/coupled-skipping.pdf)) and $1/4$ ([repeated smoothing](repeated-smoothing/repeated-smoothing.pdf)).
+The earlier [higher-arity interpolation paper](higher-arity-interpolation/higher-arity-interpolation.pdf) gives every exponent below $1/3.73183$ and a second parameter choice giving every exponent below $1/3.73186$. Earlier upper-bound papers give every exponent below $1/3.7338$ ([replica-permutation shuffling](replica-permutation/replica-permutation.pdf)), $1/3.7351$ ([multi-slot shuffling and coupled skipping](coupled-skipping/coupled-skipping.pdf)) and $1/4$ ([repeated smoothing](repeated-smoothing/repeated-smoothing.pdf)).
 
 The [two-regime split-class tower paper](two-regime-tower/two-regime-tower.pdf) improves the three-term lower bound to certified rate $\lambda = 58{,}051{,}852{,}769 / 10^{11} = 0.58051852769$ ($C_{4c} < 2.505331886$, $C_{\mathrm{nat}} < 2.085825615$), breaking below $2.505331890$ and surpassing the 2D continuum ceiling of the earlier linear-slope tower via parent-class splitting (eliminating the $4 d_0$ tax on unmarked parents), a two-regime marked tent law with phase transition at $t_* = 7T/24$, a 47-tier dual-phase pre-marked ladder at $n = 98{,}304$, and a cubic concave slope envelope with minimax quadratic proxy, backed by a zero-float [exact rational verifier](two-regime-tower/verify.py) and 31 [Lean 4 checks](two-regime-tower/lean/README.md). Earlier lower-bound torus-tower papers in the collection establish $\lambda = 0.580518525$ ($C_{4c} < 2.505331897$, [linear-slope memory tower](slope-memory-tower/slope-memory-tower.pdf)), $\lambda = 0.580518489$ ($C_{4c} < 2.505332040$, [pre-marked sigma-asymmetric tower](premarked-tower/premarked-tower.pdf)), and $\lambda = 0.580517$ ([signed displacement paper](signed-tower/manuscript.md)).
 
@@ -56,6 +56,7 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 
 | Paper | Main contribution | Supporting files |
 |---|---|---|
+| [Multiscale restriction](multiscale-restriction/multiscale-restriction.pdf) | Three-term upper bound for every fixed exponent below $1/3.7227$ | [Source, witness, exact verifier and Lean checks](multiscale-restriction/) |
 | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | Three-term upper bound for every fixed exponent below $1/3.73183$ | [Source, exact verifier and two Lean files](higher-arity-interpolation/) |
 | [Replica-permutation shuffling and coupled skipping](replica-permutation/replica-permutation.pdf) | Three-term upper bound for every exponent below $1/3.7338$ and exact $12/7$ physical list-price bound up to $u \le 36/35$ ($\rho \in [0, 1/5]$) | [Source, exact verifier and four Lean files](replica-permutation/) |
 | [Multi-slot shuffling and coupled skipping](coupled-skipping/coupled-skipping.pdf) | Earlier three-term upper bound for every exponent below $1/3.7351$ and exact $12/7$ physical list-price bound at $\rho = 0$ | [Source, exact verifier and four Lean files](coupled-skipping/) |
