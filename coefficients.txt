@@ -14,6 +14,8 @@
 15     1/4     9.4258007087     5.5946187981  40.645692%
 16     1/4     9.1531625063     5.3340657204  41.724342%
 
+Eight-term decrease from periodic-lifts (before table rounding) 9.97396076632743E-114
+
 Tier 5 (k = 17..32, Donahue 16 Dec 2026 cyclotomic-spectral-cascade, O'Bryant = 20.000000)
  k   power       benchmark             here     ceiling      delta   vs O'Bryant
 17     1/5       12.809294    12.5844088422   12.584409  -0.224885       -37.08%

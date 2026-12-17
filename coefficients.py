@@ -5,11 +5,13 @@ Each assertion about a construction depends on its proof.
 """
 from decimal import Decimal as D, ROUND_CEILING, getcontext
 
-getcontext().prec = 48
+getcontext().prec = 160  # Resolve the eight-term change of order 10^(-114).
 LOG2 = D(2).ln()
 
 
 def loss(fraction):
+    if isinstance(fraction[0], tuple):
+        return sum(loss(factor) for factor in fraction)
     # A block of g digits with volume a/b contributes one g-th of its loss per digit.
     a, b, g = (*fraction, 1) if len(fraction) == 2 else fraction
     return (D(b) / D(a)).ln() / LOG2 / g
@@ -48,14 +50,18 @@ reference = {
 }
 
 
-# Best certified inputs in this collection (paired-quadratic-lifts + periodic-lifts +
+# Best certified inputs in this collection (paired-quadratic-lifts +
+# symmetric-quadratic-lift + periodic-lifts +
 # tier-four-lifts + higher-k-lifts + tier-six-lifts) across k = 5..64.
 # Inputs (a, b) and (a, b, g) represent a/b and (a/b)^(1/g).
+# A tuple of such factors denotes their product.
+block8 = 4 + 4 * 10**10 + 10**20
+rho8 = ((1, 3), (10**93 + 1, 10**93, block8))
 periodic = {
     5: ([(2, 3), (1955, 31104, 2)], (1, 1)),
     6: ([(2, 3), (1955, 31104, 2)], (1, 1)),
     7: ([(3, 4), (11, 168, 2)], (2, 3)),
-    8: ([(3, 4), (1, 3)], (1, 2)),
+    8: ([(3, 4), rho8], (1, 2)),
     9: ([(23, 30), (367, 1080), (1, 16)], (1, 1)),
     10: ([(4, 5), (31, 90), (3610141, 56620800)], (1, 1)),
     11: ([(4, 5), (377, 1080), (3923, 57600)], (4, 5)),
@@ -263,6 +269,10 @@ if __name__ == "__main__":
         comparison = (
             f"{a:16.10f}  {100*(1-a/c):9.6f}%")
         print(f"{k:2}     1/{n}  {c:15.10f} {comparison}")
+    old8 = coefficient([(3, 4), (1, 3)], (1, 2))
+    gap8 = old8 - here(8)
+    assert D("9.9739607663e-114") < gap8 < D("9.9739607664e-114")
+    print(f"\nEight-term decrease from periodic-lifts (before table rounding) {gap8:.14E}")
     print_tier_table(
         "Tier 5 (k = 17..32, Donahue 16 Dec 2026 cyclotomic-spectral-cascade, O'Bryant = 20.000000)",
         reference_tier5,

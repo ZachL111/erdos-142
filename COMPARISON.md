@@ -98,6 +98,17 @@ The previous inputs come from [Five terms](five-terms/five-terms.pdf) and [Perio
 
 The [two-thirds alphabet](five-terms/five-terms.pdf) uses a real-valued weight and a narrow interval for the sum of the weights. The five-term benchmark is [Donahue's constant-weight construction](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex). The respective limiting alphabet densities are $2/3$ and $3/5$. The exact binary coefficients are $6(\log_2(3/2))^{1/3}$ and $6(\log_2(5/3))^{1/3}$. Each five-term bound applies at length six as well.
 
+### Eight terms
+
+[A symmetric quadratic lift, Theorem 1](symmetric-quadratic-lift/symmetric-quadratic-lift.pdf) keeps the linear density $3/4$ and terminal exponent $1/2$ from [Periodic components, Table 1](periodic-lifts/periodic-lifts.pdf). The same earlier bound appears in [Donahue's Tier-3 verification at 0df0e4f](https://github.com/0thernes/erdos-142-tier3-periodic-lifts-lean4/tree/0df0e4f278de3614185206f65cee0f65e7b2d514). Use $B=100000000040000000004$ and $\delta=\log_2(1+10^{-93})/B$. The previous and new coefficients are
+
+$$
+C_0=3(2\log_2(4/3)\log_2 3)^{1/3},\qquad
+C=3(2\log_2(4/3)(\log_2 3-\delta))^{1/3}.
+$$
+
+The [rational enclosures](symmetric-quadratic-lift/verification.txt) give $9.9739607663\cdot10^{-114}<C_0-C<9.9739607664\cdot10^{-114}$. The displayed table rounds away this difference.
+
 ### Reference values for seven through sixty-four terms
 
 The remaining reference entries for $k \le 16$ come from the [audit table](https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md#L119-L138) and the [digit-lift paper](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/p11_staircase/paper.tex). With $n=\lceil\log_2 k\rceil$ and stage densities $\rho_j$, their numerical expression is
@@ -108,7 +119,7 @@ $$
 
 In [Periodic components, Theorem 1](periodic-lifts/periodic-lifts.pdf), [Tier-4 lifts, Theorem 1.1](tier-four-lifts/tier-four-lifts.pdf), [Higher-k lifts, Theorem 1.1](higher-k-lifts/higher-k-lifts.pdf), and [Tier-6 lifts, Theorem 1.1](tier-six-lifts/tier-six-lifts.pdf), the expression inside the root also contains a factor $\gamma$ accounting for a sparse set at the final degree. Relative to the pinned 12 December 2026 table, the collection now achieves reductions of 34.84% at eight terms, 14.22% at nine, 18.13% at ten, 22.53% at eleven, 22.70% at twelve, 29.62% at thirteen, 36.13% at fourteen, 40.65% at fifteen, and **41.72% at sixteen** ($C_{16} < 5.334066$). Together, [Tier-4 lifts](tier-four-lifts/tier-four-lifts.pdf) ($k = 9, \dots, 13$, including $C_9 < 8.362285$, $C_{10} < 7.965585$, $C_{11} < 7.464281$, $C_{12} < 7.400470$, and $C_{13} < 6.679483$), [Higher-k lifts](higher-k-lifts/higher-k-lifts.pdf) ($k = 14, \dots, 32$, including all 16 Tier-5 lengths down to $C_{26} < 9.643014$, $C_{31} < 9.292149$, and $C_{32} < 9.098392$, $54.51\%$ below O'Bryant's $20.000000$), and [Tier-6 lifts](tier-six-lifts/tier-six-lifts.pdf) (all 32 Tier-6 lengths $k = 33, \dots, 64$, lowering $C_{33}$ from $21.090997$ to $18.939776$, lowering $C_{44}$ from $19.975909$ to $17.520059$, breaking below $15.0$ at $k = 58$ with $C_{58} < 14.931593$, and reaching $C_{64} < 14.373336$, which is $-1.766122$ below Donahue's $16.139458$ and $57.65\%$ below O'Bryant's $6 \cdot 2^{5/2} \approx 33.941125$) certify strict improvements over Donahue's 16 December 2026 `erdos-142-cyclotomic-spectral-cascade`, period-exclusion, and `vandermonde_tier6` preprints across all 56 lengths $k = 9, \dots, 64$ (with Tier-6 margins between $-1.620334$ and $-2.455850$ full units), extending the certified lower-bound sweep from 30/30 ($k = 3, \dots, 32$) to **62/62 ($k = 3, \dots, 64$)**. See the zero-float verifiers ([tier-four-lifts/verify.py](tier-four-lifts/verify.py), [higher-k-lifts/verify.py](higher-k-lifts/verify.py), [tier-six-lifts/verify.py](tier-six-lifts/verify.py)), the full 32-row Tier-6 table in [tier-six-lifts/README.md](tier-six-lifts/README.md), and the choice-free Lean 4 checks ([tier-four-lifts/lean/README.md](tier-four-lifts/lean/README.md), [higher-k-lifts/lean/README.md](higher-k-lifts/lean/README.md), [tier-six-lifts/lean/README.md](tier-six-lifts/lean/README.md)) for the exact certifications.
 
-The [script](coefficients.py) takes the exact rational input densities across all 62 lengths $k = 3, \dots, 64$ and evaluates this expression at high precision (recorded in [coefficients.txt](coefficients.txt)). The [general Rankin manuscript](rankin-constants/manuscript.md) bounds growth with $k$ and does not assign practical numerical constants to individual small lengths.
+The [script](coefficients.py) takes the exact rational factors and block lengths defining the densities across all 62 lengths $k = 3, \dots, 64$ and evaluates this expression at high precision (recorded in [coefficients.txt](coefficients.txt)). The [general Rankin manuscript](rankin-constants/manuscript.md) bounds growth with $k$ and does not assign practical numerical constants to individual small lengths.
 
 ## What remains open
 

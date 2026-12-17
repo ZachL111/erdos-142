@@ -1,0 +1,1016 @@
+% Compile twice with pdfLaTeX. All references are included below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={A symmetric quadratic lift for eight-term progression-free sets},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={arithmetic progressions, digit lifts, Rankin construction}]{hyperref}
+\urlstyle{same}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\stephead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\df}{\Delta}
+\renewcommand{\lg}{\log_2}
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{A symmetric quadratic lift for eight terms}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries A symmetric quadratic lift for\\[3pt]
+      eight-term progression-free sets\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+At the quadratic digit step in a construction of eight-term
+progression-free sets, we obtain an effective density strictly
+greater than \(1/3\) per digit. The proof uses auxiliary coordinates
+whose intervals have length \(1/3\) and whose displacements depend
+on earlier coordinates. They force all surviving nonflat
+configurations close to one of a few reflection symmetries.
+Two weighted sums then remove the period-three obstruction.
+The resulting improvement in the binary coefficient of
+\((\log_2 N)^{1/3}\) is about \(9.97\cdot10^{-114}\).
+The purpose of the construction is to cross the density threshold.
+\end{abstract}
+
+\section{Result and method}
+
+Write \(r_8(N)\) for the largest cardinality of a subset of
+\([0,N)\cap\Z\) containing no nonconstant eight-term arithmetic
+progression. Set \(L=\lg N\), with \(\lg=\log_2\).
+
+\begin{theorem}\label{thm:main}
+Put
+\[
+ h=10^{-90},\qquad R=10^{10},\qquad B=4+4R+R^2,\qquad
+ \rho=\frac13(1+h/1000)^{1/B}.
+\]
+Then
+\[
+ r_8(N)\ge N\,2^{-(C+o(1))L^{1/3}},\qquad
+ C=3\bigl(2\lg(4/3)\lg(1/\rho)\bigr)^{1/3}.
+\]
+For \(C_0=3(2\lg(4/3)\lg 3)^{1/3}\) one has
+\[
+ 10^{-114}<C_0-C<2\cdot10^{-113}.
+\]
+\end{theorem}
+
+Rankin \cite{rankin} established the cube-root power.
+The comparison is to the eight-term row of \cite[Table~1]{pl},
+using the digit framework of \cite{donahue,pl}. Donahue's Tier-3
+work \cite{tier3} verifies finite ingredients and numerical
+comparisons for this earlier bound.
+Its quadratic density is \(1/3\), its linear density \(3/4\)
+and its terminal exponent \(1/2\). We change only the quadratic
+step. The fixed block dimension \(B=100000000040000000004\)
+is very large. This asymptotic comparison gives no useful estimate
+of a finite crossover point. The asymptotic equivalent in
+Erd\H{o}s problem~142 \cite{erdos} remains open.
+
+\stephead{Why a block helps}
+A circle quadratic is a sequence in \(\T=\R/\Z\) whose third
+differences vanish modulo one. Representatives in an interval
+of length \(1/3\), open at one end, split into a real quadratic
+and an alternating sequence. Eight positions suffice to handle these
+two parts by binning sums of squares \cite[Lemmas~4--5]{pl}.
+Widening the interval introduces a period-three component. We allow
+this widening in one coordinate of a block and use the other
+coordinates to exclude that component.
+
+The argument has two stages. First, if the eight entries can be
+distinguished by small cells, their labels can prescribe a sequence
+of quarter displacements inconsistent with a circle quadratic.
+A finite calculation classifies the possible coincidences that
+avoid this obstruction. Second, on the resulting symmetric
+sequences we give two weighted sums with nonnegative total
+and a strictly positive contribution in the period-three case.
+Fixing narrow bins for the sums excludes that case simultaneously
+in every block. All the finite searches below are over eight
+positions. Their exact implementation is in \texttt{verify.py}.
+
+\section{The block}\label{sec:block}
+
+A raw coordinate means one of the \(B\) circle coordinates before
+any displacement is subtracted. Use representatives in \([0,1)\)
+unless indicated otherwise. Write \(\{z\}\) for fractional part.
+Set
+\[
+ \tau=10^{-7}h,\qquad n=10^{2000},\qquad \eta=10^{-5}.
+\]
+The mesh \(1/n\) is fixed throughout. The digit dimension, denoted
+later by \(d\), tends to infinity.
+
+\stephead{The first coordinate}
+For the raw coordinate \(X\) set
+\[
+ p=\lfloor3X\rfloor,\qquad x=12\{3X\},\qquad
+ \ell=(0,7/5,0),\qquad u=(1,1,-1/2).
+\]
+Require
+\begin{equation}\label{eq:first}
+ h\ell_p+\tau\le x\le4+hu_p-\tau.
+\end{equation}
+Delete the open \(\tau\)-neighborhoods of the nine points
+\[
+ 1+\eta,\quad 3,\quad 9/8,\quad 23/8,\quad
+ 5/4,\quad 7/4,\quad 9/4,\quad 11/4,\quad 2 .
+\]
+These points will be the boundaries of pieces of our functions.
+Define a binary label \(a=\ind_{\{x\ge2\}}\) and a corrected
+label \(q=p+a\bmod 3\).
+
+\stephead{Three markers}
+For \(f=0,1,2\) introduce a raw coordinate \(Y_f\) with
+\[
+ V_f=\{Y_f-\ind_{\{q=f\}}/3\}\in[\tau,1/3-\tau].
+\]
+Write \(V=V_2\). All three markers are used to test symmetry.
+Only \(V\) appears in the weighted sums.
+
+\stephead{Families of quarter displacements}
+The cell of a displayed real representative \(z\) is
+\(\lfloor nz\rfloor\). Any of the single or joint cell labels
+used below takes fewer than \(10^{4002}\) values. On a label set of
+this size there are \(R\) functions into \(\{0,1,2,3\}\) that
+realize every assignment on any at most eight labels. Indeed choose
+the functions independently and uniformly. Any prescription can
+be encoded by eight label-value pairs, allowing repetitions.
+The probability of missing one or more prescriptions is at most
+\[
+ (4\cdot10^{4002})^8\exp(-R/4^8)<1 .
+\]
+Here \(8(2+3\cdot4002)<R/4^8\). Fix one such family for each
+label set.
+
+For the cell of \(x\), add one raw coordinate for each of these
+\(R\) functions. Choose its representative \(Z\) so that
+\begin{equation}\label{eq:arc}
+ Z=b/4+W,\qquad 0\le W<1/3 ,
+\end{equation}
+where \(b\) is the function value. This representative may exceed
+one. Finally consider each of the \(3+R\) joint labels consisting
+of the cell of \(x\) together with the cell of a single \(V_f\)
+or a single \(Z\). For each joint label add another \(R\) raw
+coordinates with the same rule \eqref{eq:arc}. Call these the
+last coordinates. Their representatives enter no further labels.
+
+All choices use finitely many rectangular pieces after splitting at
+the fixed cells, interval ends and circle seams. Each quarter
+coordinate contributes exactly \(1/3\) in conditional measure.
+Since \(\sum_p(u_p-\ell_p)=1/10\), the block volume is at least
+\begin{equation}\label{eq:area}
+ \frac{4+h/30-20\tau}{12}
+ (1/3-2\tau)^3(1/3)^{B-4}
+ > (1/3)^B(1+h/1000)=\rho^B .
+\end{equation}
+
+\section{From small cells to reflections}\label{sec:reflections}
+
+Suppose eight points in this block form circle quadratics in all
+raw coordinates. Use positions \(0\le i<8\) and
+\(\df z_i=z_{i+1}-z_i\).
+The label at a position means its original, unaltered cell label.
+
+\subsection{One impossible displacement}
+
+\begin{lemma}\label{lem:word}
+There is no circle quadratic with entries in
+\(b_i/4+[0,1/3]\) for
+\[
+ b=(0,0,0,0,2,0,0,2).
+\]
+The same is true on adding \(A i+C\binom i2\bmod4\) to \(b_i\)
+for any \(A,C\in\Z/4\Z\).
+\end{lemma}
+\begin{proof}
+Lift a circle quadratic to a real quadratic by choosing its first
+three representatives and continuing by the difference recurrence.
+After scaling by four let the lower endpoints of its eight lifted
+intervals be \(z_i\equiv b_i\bmod4\), where \(z_0=z_1=z_2=0\).
+Since the width is \(4/3\), the third differences of these integer
+endpoints have absolute value at most \(16/3\), hence at most five.
+
+For four indices \(I\), let \(w_i\) be proportional to
+\(1/\prod_{j\in I\setminus\{i\}}(i-j)\), clearing denominators.
+The weights annihilate a quadratic by Lagrange interpolation, so
+\[
+ 3\left|\sum_{i\in I}w_i z_i\right|\le4\sum_{i\in I}(w_i)_+,
+ \qquad (y)_+=\max(y,0).
+\]
+Extend the prefixes by integers in the prescribed residue class
+within five of the quadratic extrapolation. At each extension check
+this inequality on every quadruple ending there.
+The numbers of surviving prefixes of lengths \(3,\ldots,8\)
+are \(1,3,4,6,2,0\), as computed by \texttt{prefixes}.
+The second assertion follows by subtracting a circle quadratic.
+\end{proof}
+
+Call the sixteen words in Lemma~\ref{lem:word} forbidden.
+A partition of the positions is \emph{allowed} if no forbidden
+word is constant on all its classes. The partitions defined by
+the \(x\) cells and by each joint label are allowed. Otherwise
+one of the actual quarter coordinates would contradict the lemma.
+Coarsening an allowed partition preserves this property.
+
+\subsection{Replacing near coincidences by exact ones}
+
+By \cite[Lemma~4]{pl} applied to \(x/12\in[0,3/8)\),
+we have \(x_i=P(i)+m_i\) with \(P\) real quadratic and
+\(m\) periodic of period at most three. We can arrange that
+\(m\) has one of the following forms, absorbing a constant into \(P\).
+\begin{enumerate}
+\item Type 1 has \(m=0\).
+\item Type 2 has \(m_i=3\) on one parity and zero on the other.
+\item Type 3 has \(m_i=4e_i\), where \(e\) is the indicator of
+one residue modulo three or its complement.
+\end{enumerate}
+Indeed \(\df^3(x/12)\) takes only the integer values \(0,\pm1\).
+For period two this difference on the periodic part of \(x/12\)
+is four times a difference of its levels. For period three it is
+three times a difference of its levels, and all pairwise level
+differences occur up to sign.
+
+\begin{lemma}\label{lem:project}
+One can move the eight \(x\)-values by less than \(10^{-1700}\)
+each to make entries in the same original \(x\) cell equal.
+The new values preserve \eqref{eq:first}, their closed trimmed
+pieces, the mask \(m\) and the real-quadratic condition on \(x-m\).
+For any one marker \(V_f\) or one \(Z\) one can separately make
+the analogous adjustment to equate entries in the same original
+joint label, preserving the closed intervals, original phases
+and circle-quadratic conditions on the corresponding raw coordinate.
+For \(Z\) use the closure of \eqref{eq:arc}.
+\end{lemma}
+\begin{proof}
+Each system has eight variables. Keep the original integer third
+differences of \(V_f+\ind_{\{q=f\}}/3\) or \(Z\) as appropriate.
+For \(x\), impose zero third differences on \(x-m\).
+Include the specified interval bounds and the equalities from
+original cell coincidences. The fine cell endpoints themselves
+and any later dimension-dependent trims are omitted.
+The left sides have integral coefficients of absolute value at
+most ten. The right sides have common denominator dividing
+\(3\cdot10^{100}\).
+
+Relax the new equalities to tolerance \(1/n\) in both directions.
+The original point belongs to this bounded polytope.
+At any vertex take eight independent tight constraints.
+Restoring the original right sides changes their common solution
+by at most \(10^{30}/n\) in each coordinate by Cramer's rule.
+A positive violation of any other restored constraint would be
+at least \(1/(3\cdot10^{100}\cdot 8!\cdot10^8)\) by the
+determinant bound. But \((80\cdot10^{30}+1)/n\) is smaller.
+Thus the restored solution is feasible. Take the same convex
+combination of restored vertices as for the original point.
+\end{proof}
+
+These adjustments are used only in the proof of the weighted
+inequalities. They need not place the resulting entries in the
+original fine cells.
+
+\subsection{Classification by equality lines}
+
+For \(j=4,\ldots,10\) call the partition by \(|2i-j|\)
+the radial partition at \(j\). Distinct positions are paired
+exactly when their sum equals \(j\).
+
+\begin{lemma}\label{lem:radial}
+If the adjusted polynomial \(P\) is nonconstant, the equality
+partition of the adjusted \(x\) is exactly a radial partition.
+The mask itself agrees on each reflected pair.
+After reversal if needed, take \(j=4,5,6,7\). For every marker
+or primary \(Z\), the adjustment using its original joint label
+makes the adjusted entries symmetric on the reflected pairs,
+as real values for the markers and modulo one for \(Z\).
+\end{lemma}
+\begin{proof}
+Write \(P(i)=a_0+b i+c i^2\).
+Equality at \(i\ne k\) gives a line in \((b,c)\),
+\[
+ b+(i+k)c=(m_k-m_i)/(i-k).
+\]
+The equality partition is allowed by Lemma~\ref{lem:project}.
+A point on no line has all entries distinct and is excluded.
+Use the nine masks consisting of zero, the two signs of three
+times the odd indicator, and the two signs of four times each
+singleton residue indicator. These represent the listed masks
+up to constants.
+
+For each distinct line \(b+jc=u_0\), compare the pairs
+\[
+ (i^2-ji,\ m_i+u_0i).
+\]
+Away from other lines these pairs give exactly the equality
+classes. At intersections of two nonparallel lines, substitute
+their solution, removing the constant polynomial and entries
+of range greater than \(401/100\). For every partition obtained,
+test the sixteen forbidden words. This is \texttt{classify}
+in the verifier. It checks 1942 intersections, counted over
+unordered pairs of lines and the nine masks. All survivors
+have the asserted radial form and \(b+jc=0\). The respective
+numbers of surviving masks for \(j=4,\ldots,10\) are
+\(5,3,5,3,5,3,5\). Reversing a forbidden word and subtracting
+its new initial value modulo four gives another forbidden word.
+
+The original joint labels refine the adjusted radial partition.
+Their only possible coincident pairs are therefore the reflected
+ones. For each subset of those pairs impose exactly its indicated
+coincidences and test the same words. The remaining counts for
+\(j=4,5,6,7\) are \(1,3,2,9\). In every surviving subset the
+gcd of the distances of the retained pairs is the gcd for all
+reflected pairs, two at an integer center and one at a half-integer
+center. This is the last loop of \texttt{classify}.
+
+For a circle quadratic \(U\), lifting to a real polynomial shows
+\(U_{j-i}-U_i\equiv (j-2i)d_0\pmod1\) with one fixed \(d_0\).
+Thus equality modulo one on the retained pairs gives equality on
+all reflected pairs. Apply this to the adjusted \(Z\) and to
+\(3V_f\). Since \(V_f\) lies in an interval of length strictly
+less than \(1/3\), equality of \(3V_f\) modulo one gives real
+equality of \(V_f\).
+\end{proof}
+
+\subsection{A test on the radii}
+
+Put \(s_i=\lfloor |2i-j|/2\rfloor\), and let
+\(w_s=s^2\) for even \(j\), \(w_s=s(s+1)/2\) for odd \(j\).
+At an integer center the indices at distances \(s\) have
+radius \(s\). At a half-integer center they have distance
+\(s+1/2\). The arrays used below are
+\[
+\begin{array}{c|c|c}
+j&(s_0,\ldots,s_7)&(w_0,w_1,\ldots)\\\hline
+4&(2,1,0,1,2,3,4,5)&(0,1,4,9,16,25)\\
+5&(2,1,0,0,1,2,3,4)&(0,1,3,6,10)\\
+6&(3,2,1,0,1,2,3,4)&(0,1,4,9,16)\\
+7&(3,2,1,0,0,1,2,3)&(0,1,3,6)
+\end{array}
+\]
+The polynomial in Lemma~\ref{lem:radial} is affine in \(w_s\).
+A symmetric circle quadratic likewise has the form
+\(u_0+v_0 w_s\bmod1\), by continuing with constant second
+differences from equal central entries or a symmetric central
+triple.
+
+Suppose the latter sequence lies in shifted arcs
+\(B_s+[0,1/3]\) with \(0\le B_s\le2/3\).
+Take \(0\le v_0\le1\) and a representative at the center in its
+prescribed interval. Its lifts have lower endpoints
+\(z_s=B_s+k_s\), \(k_0=0\), \(-1\le k_s\le w_s\).
+In fact \(0\le u_0+v_0w_s\le1+w_s\), and in all applications
+\(u_0<1\). For each \(l<s\) we need
+\begin{equation}\label{eq:slope}
+ \frac{z_s-z_l-1/3}{w_s-w_l}\ \le\ v_0\ \le\
+ \frac{z_s-z_l+1/3}{w_s-w_l}.
+\end{equation}
+If the residuals lie strictly inside \([0,1/3]\), both
+inequalities are strict. The function \texttt{intervals} extends
+the \(k_s\) one at a time, intersecting these slope intervals.
+
+For \(j=4\), choose a primary quarter function giving displacement
+\(1/2\) at radius 4 and zero elsewhere. This is possible since
+different adjusted radii come from disjoint sets of original
+\(x\) cells. Lemma~\ref{lem:radial} makes this \(Z\) symmetric
+modulo one. For \(B_s=(0,0,0,0,1/2,0)_s\), the intersection
+test \eqref{eq:slope} leaves no choice, even with closed
+intervals. Hence \(j=4\) is excluded.
+
+\section{The three-periodic obstruction}\label{sec:markers}
+
+Use the symmetric weight vectors
+\begin{align*}
+ S&=(1,-2,0,1,1,0,-2,1),\\
+ T&=(0,1,-3,2,2,-3,1,0),\\
+ E&=S+T=(1,-1,-3,3,3,-3,-1,1).
+\end{align*}
+Write \(S(z)=\sum_i S_i z_i\) and similarly for \(T,E\).
+Both \(S,T\) annihilate every cubic and
+\(S(i^4)=144,\ T(i^4)=48\). In particular \(E(i^4)=192\).
+Moreover \(E\) kills any quadratic restricted to either parity
+and set to zero on the other.
+
+\begin{lemma}\label{lem:markers}
+Suppose the first coordinate has type 3.
+Its polynomial part \(P\) has
+\(\osc P=\max_i P(i)-\min_i P(i)\ge 2h/5\).
+For the adjusted entries, taking \(j\le7\) as above, the only
+possibilities satisfy
+\[
+\begin{array}{c|c|c}
+ j& \text{number of corrected words }q & E(V)\\\hline
+ 6&4&-2/3\\
+ 7&8&-2,\ -2/3,\ 0
+\end{array}
+\]
+At every position the adjusted polynomial part has absolute
+value less than \(1000h\).
+\end{lemma}
+\begin{proof}
+Here \(x_i=P(i)+4e_i\). Since \(3X_i=p_i+x_i/12\),
+the integer third differences of \(X\) imply
+\begin{equation}\label{eq:rec}
+ p_{i+3}=p_i+e_{i+2}-e_{i+1}\pmod3 .
+\end{equation}
+At least one of residues 0 and 1 has a nonzero increment in this
+recurrence. At its three positions all three labels occur.
+If it is a low residue (\(e_i=0\)), one of the positions forces
+\(P(i)\ge7h/5\), while a high site forces \(P\le h\).
+If high, one position forces \(P\le-h/2\), while a low site
+forces \(P\ge0\). This proves the oscillation bound, which
+also holds after adjustment by the same argument.
+Lemmas~\ref{lem:project} and \ref{lem:radial} therefore apply
+with a nonconstant polynomial.
+
+For this calculation only, write the adjusted polynomial as
+\(P(i)=a_0+c(i-j/2)^2\). For each possible binary mask
+symmetric about \(j/2\) and each of the \(3^3\) choices of
+\(p_0,p_1,p_2\), construct \(p\) by \eqref{eq:rec}.
+For low \(i\) and high \(k\), eliminating \(a_0\) from
+\(P(i)>h\ell_{p_i}\) and \(P(k)<hu_{p_k}\) requires
+\[
+ (-c/h)(i-k)(i+k-j)<u_{p_k}-\ell_{p_i}.
+\]
+Intersect these open half-lines. The nonempty cases, numbering
+\(0,4,16\) at \(j=5,6,7\), all imply \(|c|<10h\).
+Together with one low and one high site, this bounds
+\(|P(i)|<1000h\) everywhere. In particular \(a_i=e_i\)
+and \(q_i=p_i+e_i\bmod3\).
+
+For each \(f\), \(V_f\) agrees on reflected positions.
+Thus \(Y_f\) being a circle quadratic requires
+\[
+ \frac{\ind_{\{q_{j-i}=f\}}-\ind_{\{q_i=f\}}}{3}
+ \equiv (j-2i)d_f\pmod1
+\]
+on all reflected pairs. It suffices to try \(d_f\in
+\frac16\Z/\Z\) by the gcd of the pair distances.
+All surviving \(q\) are themselves symmetric and the counts
+are those in the lemma. In particular \(Y_2\) is symmetric.
+The radial vectors \(3B_s=\ind_{\{q_s=2\}}\), where \(q_s\)
+here denotes the common label at radius \(s\), are
+\[
+\begin{array}{c|c}
+ j& (3B_s)_s\\\hline
+ 6&(0,0,1,0,0),\ (1,0,1,1,0)\\
+ 7&(t,u_0,0,1-t),\qquad t,u_0\in\{0,1\}.
+\end{array}
+\]
+Apply \eqref{eq:slope} with strict inequalities.
+As \(V_i=u_0'+v_0 w_{s_i}-z_{s_i}\) for appropriate real
+\(u_0',v_0\), we have \(E(V)=-\sum_i E_i z_{s_i}\).
+The remaining lifts give exactly the table of permitted values.
+The functions \texttt{feasible\_curvature},
+\texttt{phase\_compatible} and \texttt{check\_markers}
+perform these steps.
+\end{proof}
+
+The strict interval test matters. With both endpoints allowed at
+full width \(1/3\), \eqref{eq:slope} also admits the positive
+scores \(1/3,4/3\) at \(j=6\) and \(4/3,2\) at \(j=7\).
+These serve as controls in the verifier.
+
+\section{Two heights on the first coordinate}\label{sec:heights}
+
+We next construct a positive contribution on all nonconstant
+radial profiles of types 1 and 2 and on the type 3 profiles at
+\(j=7\). The marker will handle type 3 at \(j=6\).
+Define
+\[
+ u_*=\frac{51}{50},\qquad
+ v_*=\frac{u_*(2+\eta)}{2-\eta},\qquad
+ m_*=v_*-\frac{(1+u_*)(1+\eta)}{2-\eta}.
+\]
+On \([0,4+h]\) let \(F,H\) be continuously differentiable,
+piecewise quadratic functions with
+\begin{equation}\label{eq:heights}
+\begin{array}{c|cc}
+ & [0,1+\eta]\ \text{and}\ [3,4+h] &(1+\eta,3)\\\hline
+ F''&1&m_*\\
+ H''&-u_*&v_*
+\end{array}
+\end{equation}
+on the interiors of the pieces. Take \(F(0)=F'(0)=H(0)=0\)
+and choose \(H'(0)\) so \(H(4)=0\).
+Writing \(D=F-H\), we have
+\begin{equation}\label{eq:shifts}
+ H'(4)=H'(0),\qquad
+ D'(z+3)=D'(z)\quad (0\le z\le1+h).
+\end{equation}
+Indeed \(H''\) integrates to zero on \([0,4]\), and \(D''\)
+integrates to zero on \([0,3]\) and agrees on the two shifted
+end intervals. The constants in \eqref{eq:heights} have absolute
+value below two. The slopes of \(F,H\) have absolute value
+below twenty by the normalization.
+
+\subsection{The radial curvature calculation}
+
+\begin{lemma}\label{lem:curvature}
+For \(j=5,6,7\), let \(x_i=a_0+c w_{s_i}\in[0,4+h]\).
+Then
+\[
+ S(F(x))+T(H(x))\ge \frac1{20}c^2.
+\]
+\end{lemma}
+\begin{proof}
+For \(J=S,T\) define
+\[
+ K_J(z)=\sum_i J_i(z-w_{s_i})_+ .
+\]
+Since \(J\) kills affine functions of \(w_{s_i}\), this kernel
+also equals \(\sum_i J_i(w_{s_i}-z)_+\).
+Taylor's formula with integral remainder gives the left side
+as \(c^2\) times
+\[
+ \int_0^{\max w}
+ \left(K_S(z)F''(a_0+cz)+K_T(z)H''(a_0+cz)\right)\,dz
+\]
+when \(c\ne0\). For \(c=0\) both sums vanish.
+The kernels are piecewise linear with the following knot values.
+\[
+\begin{array}{c|c|c|c}
+ j&w&K_S&K_T\\\hline
+ 5&(0,1,3,6,10)&(0,1,1,4,0)&(0,-1,3,0,0)\\
+ 6&(0,1,4,9,16)&(0,1,7,7,0)&(0,2,5,0,0)\\
+ 7&(0,1,3,6)&(0,2,6,0)&(0,4,0,0)
+\end{array}
+\]
+
+Start with \(K_S-u_*K_T\) on the entire interval.
+On a single subinterval, possibly empty, add
+\[
+ (m_*-1)K_S+(v_*+u_*)K_T.
+\]
+The minimum possible integral of this addition is the negative
+of the greatest drop of its antiderivative.
+Check the knots and the zeros inside each linear segment,
+in increasing order, keeping the largest earlier value.
+The exact results below give lower bounds for the full integral.
+\[
+\begin{array}{c|c|c}
+j&\text{a minimizing subinterval}&\text{lower bound}\\\hline
+5&[474/101,10]&692970003/504997475\\
+6&[381/68,16]&976986054/84999575\\
+7&[204/101,6]&29670003/504997475
+\end{array}
+\]
+For instance a segment with endpoint values \(l,r\) of opposite
+signs and length \(w\) contributes \(wl^2/(2(l-r))\)
+up to its zero. The function \texttt{radial\_bound} checks the
+integrals by rational arithmetic. All are greater than \(1/20\).
+\end{proof}
+
+\stephead{Type 2}
+The alternating mask is symmetric only for even \(j\), so here
+\(j=6\). Let \(Q_s=a_0+c w_s\) agree with \(x\) at even radii.
+All \(Q_s\) belong to \([0,4+h]\) by the values at the first
+and last radius. At odd radii \(x=Q_s+3\) or \(Q_s-3\)
+with one fixed sign. In the expression
+\[
+ S(D(x))+E(H(x))
+\]
+the aggregated \(E\)-weights at odd radii are zero. The
+aggregated \(S\)-weights there sum to zero. By \eqref{eq:shifts}
+the change of \(D\) is constant at those radii. Hence the
+expression is unchanged when we replace \(x_i\) by \(Q_{s_i}\),
+and Lemma~\ref{lem:curvature} applies.
+
+\stephead{Type 3}
+From now on write \(P(i)=a_0+c w_{s_i}\) on a radial profile.
+At \(j=7\) the singleton residue occupies positions 2 and 5.
+The \(S\)-weights vanish there. All the other positions use
+the same end piece of \(F\) and \(S\) kills the terms affine
+in \(P\). The values and first derivatives of \(H\) match at
+0 and 4. Thus
+\[
+ S(F(x))+T(H(x))=\tfrac12(S-u_*T)(P^2)\ge c^2/20
+\]
+by the same moment calculation, since
+\(S(P^2)=36c^2\), \(T(P^2)=12c^2\) for \(j=7\).
+For \(j=6\), \(S\) kills the constant and the mask \(e\),
+and \(H(0)=H(4)\). By Lemma~\ref{lem:markers} and the slope
+bounds, the absolute value of the sum is below \(10^6 h\).
+
+\section{Incorporating the marker}\label{sec:score}
+
+The corrected label \(q\) can change its rule at \(x=2\).
+We turn the marker contribution off near this boundary. A small
+variance term controls products on the transition intervals, and
+a function with positive jumps in its slope pays for crossing the
+endpoints of those intervals.
+
+Put \(M=10^{60}\), \(A=10^{10}\), \(\lambda=10^{-6}\) and
+\(\mathcal J=\{5/4,7/4,9/4,11/4\}\). Define
+\[
+ K(x)=\sum_{r\in\mathcal J}(x-r)_+
+   -\frac87\left((x-9/8)_+^2-(x-23/8)_+^2\right).
+\]
+This vanishes outside \([9/8,23/8]\).
+Let \(g\) be one outside \([5/4,11/4]\), zero on
+\([7/4,9/4]\), and affine on each of the two intervening
+intervals. Write \(\chi\) for the indicator of those two
+transition intervals. All their endpoints have already been
+trimmed. Set
+\begin{equation}\label{eq:score}
+ \mathcal S=M\bigl[S(F(x))+T(H(x))+\lambda E(K(x))\bigr]
+    +E\left(-g(x)V+\frac AM\chi(x)V^2\right).
+\end{equation}
+
+\begin{proposition}\label{prop:score}
+On every eight-term sequence of block points of circle degree at
+most two in the raw coordinates, \(\mathcal S\ge0\).
+For type 3 we have \(\mathcal S\ge10^{-201}\).
+\end{proposition}
+
+\subsection{Two cancellation facts}
+
+Whenever \(x\) has type 1 with constant \(a\), or type 2 with
+\(3a_i\) its alternating mask, \(q\) is periodic of period three.
+Indeed \(\df^3(p+x/12)\equiv0\bmod3\), and in the second case
+\(\df^3 a=4\df^3(x/12)\). Since \(\df^3(x/12)\) is integral,
+\(\df^3 q\equiv0\bmod3\), equivalently \(q_{i+3}=q_i\).
+Then \(\ind_{\{q_i=f\}}/3\) is a circle quadratic for each \(f\).
+In particular \(V\) is a circle quadratic in an interval of length
+strictly less than \(1/3\). The sum of each adjacent pair of third differences is zero.
+Indeed the coefficients \((-1,2,0,-2,1)\) give an integer
+of absolute value strictly less than one.
+It is a real quadratic plus a constant on one parity.
+These facts apply equally to the adjusted profiles, since the
+integral relations and all phase labels were preserved.
+
+If \(x\) is a real quadratic with \(i^2\)-coefficient \(c'\)
+and the real quadratic part of \(V\) has \(i^2\)-coefficient
+\(C'\), the moment identities give, on a single affine piece,
+\begin{equation}\label{eq:cross}
+ E(g(x)V)=192g'c'C',\qquad
+ E(\chi(x)V^2)=192\chi(C')^2 .
+\end{equation}
+When \(\chi=1\), completing the square bounds the marker
+contribution below by \(-192M(c')^2/A\), since \(|g'|=2\).
+When \(\chi=0\), the contribution is zero. The identity also
+works if we extend one affine piece to all positions, with
+its corresponding constant value of \(\chi\).
+
+\subsection{Near-constant polynomial parts}
+
+First work with the original entries and
+\(\osc P\le10^{-110}\), where the oscillation is over the eight
+positions. Lemma~\ref{lem:markers} excludes type 3.
+In type 1 all entries lie in a single piece of the functions
+by the \(\tau\) trims. For the coefficient \(c'\) of \(i^2\)
+in \(P\), the moment identities give
+\[
+ S(F(x))+T(H(x))=24(3F''+H'')(c')^2 .
+\]
+On a single piece \(E(K(x))\ge-192(8/7)(c')^2\).
+Now \eqref{eq:cross} suffices since
+\[
+ 24\min(3-u_*,3m_*+v_*)-192\lambda(8/7)-192/A>20 .
+\]
+
+In type 2 take \(x_i=P(i)+3a_i\).
+There is at least one low and one high entry of the alternating
+mask. Using both and \eqref{eq:first} puts every \(P(i)\)
+in \([\tau-10^{-110},1+h-\tau+10^{-110}]\).
+Thus \(g=1,\chi=K=0\) and \(E(V)=0\).
+In \(S(D(x))+E(H(x))\), the shift in \(D\) is constant times
+the parity indicator by \eqref{eq:shifts}. The shift in \(H\)
+is an affine function of \(P\) on that parity because
+the two end pieces have the same second derivative.
+Both shifts cancel. The preceding curvature calculation at the
+low end gives nonnegativity. No symmetry has been assumed in
+this near-constant case.
+
+\subsection{The radial profiles}
+
+For the remaining profiles use Lemma~\ref{lem:project}.
+Since the adjusted \(P\) is nonconstant we have a radial
+profile, after possible reversal. The score is unchanged by
+reversal. In type 3 we have \(g=1,\chi=K=0\).
+At \(j=6\), Lemma~\ref{lem:markers} gives
+\(\mathcal S\ge2/3-10^6Mh>1/2\).
+At \(j=7\), the marker is nonnegative and the height contribution
+is at least \(Mc^2/20\).
+
+For the other types let \(Q_s=a_0+c w_s\) be the radial real
+quadratic itself in type 1 and the even-radius extension in type 2.
+The aggregated \(E\)-weights, ordered by radius, are
+\begin{equation}\label{eq:E}
+\begin{array}{c|c}
+ j&\text{weights}\\\hline
+ 5&(0,2,-2,-1,1)\\
+ 6&(3,0,-4,0,1)\\
+ 7&(6,-6,-2,2)
+\end{array}
+\end{equation}
+so \(E(K(x))=E(K(Q))\). Their kernels \(K_E=K_S+K_T\)
+are nonnegative. Applying the integral identity of
+Lemma~\ref{lem:curvature} to the piecewise quadratic part of \(K\)
+gives
+\[
+ E(K(Q))\ge \sum_{r\in\mathcal J} E((Q-r)_+)-\frac87 E(Q^2).
+\]
+Here \(E(Q^2)\) equals \(48c^2\) for \(j=5,7\) and \(192c^2\)
+for \(j=6\). The first term of \eqref{eq:score} is therefore
+at least
+\begin{equation}\label{eq:retained}
+ M\left(\frac{c^2}{25}+\lambda\sum_{r\in\mathcal J}E((Q-r)_+)\right).
+\end{equation}
+If \(|c|\ge10^{-3}\), the marker has absolute value below 16
+and the first summand in \eqref{eq:retained} suffices.
+
+Suppose \(|c|<10^{-3}\), so that the range of \(Q\) is below
+\(0.016\). In type 2 the entries are in two clusters, one near
+each end of the \(x\)-interval. Indeed the alternating shift is
+three, so the low cluster is contained in \([0,1+h+0.016]\)
+and the high cluster in \([3-0.016,4+h]\).
+Thus \(g=1,\chi=0\), and \(q\) has period three.
+The marker contribution vanishes.
+
+In type 1, if the entries straddle 2 the marker vanishes
+because all \(x\) are in the middle region. Otherwise \(q\)
+has period three and \eqref{eq:cross} applies on any one piece.
+The nonzero weights in \eqref{eq:E} specify the active radii.
+The inactive radii cancel since the adjusted \(V\) agrees on
+reflected pairs. When the active values lie on one piece, we
+obtain the lower bound \(-192Mc^2/A\) since \(|c'|\le|c|\).
+
+If the active values straddle a point \(r\in\mathcal J\), there
+is just one such point. Write \(l\) for its smaller distance to
+the two extreme active values and put \(B_r=E((x-r)_+)\).
+We have
+\begin{equation}\label{eq:kink}
+ B_r\ge\min(l,|c|)\ge l/16,\qquad l\ge\tau.
+\end{equation}
+Indeed, as a function of \(r\) between those extreme values,
+\(B_r\) is concave since all interior weights are negative.
+It vanishes at the endpoints, the endpoint slopes have magnitude
+at least one, and consecutive active values are at distance
+at least \(|c|\). This proves the first inequality. The total
+range is at most \(16|c|\), and the trims give the rest.
+
+Extend \(g,\chi\) from the side with the more distant active
+endpoint. Equation~\eqref{eq:cross} applies to the extension.
+At every active position the change in \(g\) is at most \(2l\)
+and in \(\chi\) at most one. The additional error is at most
+\(32l+16A/M\) by \(\sum_i|E_i|=16\). This error is
+strictly below \(M\lambda B_r\) since
+\[
+ (M\lambda/16-32)\tau>16A/M .
+\]
+This proves the required positivity on the adjusted profiles.
+
+\subsection{Returning to the original entries}
+
+The original oscillation exceeded \(10^{-110}\), so the adjusted
+radial coefficient has \(|c|\ge10^{-112}\), as
+\(16|c|\ge10^{-110}-2\cdot10^{-1700}\).
+The bounds just proved exceed \(10^{-200}\) since
+\(1/25-192/A>39/1000\).
+Returning to the original points changes \eqref{eq:score} by
+less than \(10^6M\cdot10^{-1700}<10^{-1500}\) by the slope
+bounds and the preservation of the fixed pieces.
+This completes the proof of Proposition~\ref{prop:score}.
+\hfill\(\square\)
+
+\section{Binning and the integer construction}\label{sec:transfer}
+
+\stephead{Binning}
+Take a sufficiently large multiple \(d\) of \(B\) and group the
+coordinates into \(d/B\) blocks. Within the block remove
+\(1/d\)-neighborhoods of all the fixed interval and label boundaries
+in their displayed real coordinates. Also require
+\(\dist(12U,\Z)\ge1/d\) for every raw coordinate \(U\),
+including \(X\). There are finitely many boundaries independent
+of \(d\), so the loss in block volume is \(O(1/d)\).
+
+Let \(J(x,V)=M\lambda K(x)-g(x)V+(A/M)\chi(x)V^2\).
+Bin the column sums over blocks of the two pointwise functions
+\[
+ MF(x)+J(x,V),\qquad MH(x)+J(x,V)
+\]
+in intervals of width \(10^{-210}\).
+For eight columns in one class, applying \(S\) to the first
+sum and \(T\) to the second gives total score of magnitude at
+most \(20\cdot10^{-210}\), since both weight sums vanish.
+By Proposition~\ref{prop:score}, if the raw rows are circle
+quadratics then no block has type 3.
+
+Also bin the sums over blocks of \(x^2\), each \(V_f^2\)
+and each individual residual \(W^2\) at both quarter levels,
+separately for every coordinate role, in intervals of width
+\(d^{-8}\). There are a fixed number of sums. All bins together
+cost \(d^{O(1)}\) classes.
+
+\stephead{Small variation}
+We recall the interpolation in the proof of \cite[Lemma~5]{pl},
+before its fractional-part step. For rows given by bounded real
+quadratics plus an alternating constant on the eight positions,
+write the entries as \(P_j(i)+(-1)^i u_j\), with one
+polynomial per row. The column sum of squares is of the form
+\[
+ C(i)+(-1)^i D(i),\qquad
+ C(v)=\sum_j(P_j(v)^2+u_j^2),\quad
+ \deg C\le4,\quad\deg D\le2 .
+\]
+These eight coefficients are determined by the first eight
+values. For example, the sequences satisfy a recurrence with
+characteristic polynomial \((z-1)^5(z+1)^3\), so zero initial
+values give an identically zero sequence. Vanishing on all even
+and odd positions then makes both polynomials zero.
+Subtract the first value and apply this fixed inverse. Every
+nonconstant coefficient of \(C\) is \(O(d^{-8})\) when the
+eight sums are in one bin. Since \(C(0)=O(d)\), we have
+\(P_j(v)^2\le C(v)=O(d)\) on \([0,d^2]\).
+Interpolation of \(P_j(d^2 s)\) at \(s=0,1/2,1\) gives
+\[
+ \max_{0\le i<8}|P_j(i)-P_j(0)|=O(d^{-3/2})=o(1/d).
+\]
+
+\stephead{The levels of the block}
+Apply this first to \(x\) in each block. The polynomial part now
+varies by \(o(1/d)\). Thus the \(x\)-cell labels have period
+at most two, using the trims. In type 1 the corrected label
+uses constant \(a\), and in type 2 it uses the alternating
+mask. Hence \(q\) has period three. Each \(V_f\) is now a circle
+quadratic, as is \(W\) for every primary quarter coordinate.
+Indeed any period-two sequence of multiples of \(1/4\)
+has integral third differences. The residuals lie in
+\([0,1/3)\), so each is a real quadratic plus an alternating
+constant, with a possible difference of \(1/4\) between the
+two periodic values. Apply the same small-variation estimate
+to all of them.
+
+The cells of the \(V_f\) and of the representatives
+\(Z=b/4+W\) now have period at most two.
+Consequently the joint labels have period at most two,
+and the last residuals \(W\) satisfy the same circle and
+small-variation conclusions. Multiplication by 12 kills all
+of the quarter and third displacements, including the periodic
+part of \(\{12X\}=\{x/3\}\). The trims on the raw coordinates
+prevent any wrap of the small polynomial variations.
+Thus on taking fractional parts after multiplication by 12,
+every raw row becomes a real quadratic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We explain the change to \cite[Lemma~2 and Proposition~3]{pl}.
+For an integer height \(J\), take the largest integer base
+\(b_0\le J^{1/d}\) congruent to \(1\bmod12\).
+Work in the range \(b_0\ge d^2\).
+Allow a \(B\)-tuple of digits if its whole product of
+half-open cells of side \(1/b_0\) lies in the trimmed block.
+By \eqref{eq:area} and the fixed rectangular boundaries, the
+number of such tuples is at least
+\[
+ b_0^B\left(\rho^B-O(1/d)-O(1/b_0)\right).
+\]
+The \(d/B\) independent choices give
+\(\gg b_0^d\rho^d\) words, with \(b_0^d\gg J\).
+Each digit selects a cell containing the corresponding prefix
+\((x\bmod b_0^{j+1})/b_0^{j+1}\) of the encoded integer \(x\).
+Use the bins on these prefix columns and keep a largest class.
+
+Along a quadratic integer sequence in that class the prefixes
+are circle quadratics, so the multiplied residues
+\(12x\bmod b_0^j\) have degree at most two over the reals.
+Successive residue differences, divided by the corresponding
+powers of \(b_0\), give the digits of \(12x\bmod b_0^d\).
+These determine \(x\) by coprimality.
+Their sum of squares has degree at most four and is nonconstant
+along a nonconstant sequence by the positive leading coefficient
+at twice the largest digit degree. It takes values in
+\([0,db_0^2)\cap\Z\). Fixing a most frequent difference between
+this sum and a member of a set avoiding nonconstant quartic
+sequences at height \(db_0^2\) gives precisely the step of
+\cite[Lemma~2]{pl}, with loss at most a constant times
+\(\rho^{-d}d^{O(1)}\) in addition to the quartic density loss.
+
+Composition now follows as in \cite[Proposition~3]{pl}.
+The quadratic dimension can be rounded up to a multiple of
+\(B\) at a bounded additive cost. In particular both bases
+eventually exceed the squares of their respective dimensions.
+The linear density \(3/4\) follows from the seven-term linear
+test of \cite[Lemma~8 and the ensuing argument]{pl} by
+overlapping windows. The terminal exponent \(1/2\) is supplied
+by \cite[Proposition~11]{pl}.
+These give the coefficient \(C\) in the theorem.
+The numerical comparison follows below.
+\end{proof}
+
+\section{Size and verification of the improvement}
+
+Write \(\alpha=\lg(4/3)\), \(\beta=\lg3\),
+\(\delta=\lg(1+10^{-93})/B\).
+We have \(1/3<\alpha<1/2\), \(1<\beta-\delta<\beta<2\).
+Using \(1/2<\ln2<1\), \(10^{20}<B<2\cdot10^{20}\)
+and \(x/2<\ln(1+x)<x\) for \(0<x<1\) gives
+\[
+ 2.5\cdot10^{-114}<\delta<2\cdot10^{-113}.
+\]
+Rationalizing the cube roots yields
+\[
+ C_0-C=
+ \frac{3(2\alpha)^{1/3}\delta}{
+ \beta^{2/3}+[\beta(\beta-\delta)]^{1/3}
+            +(\beta-\delta)^{2/3}}.
+\]
+This lies between \(0.4\delta\) and \(\delta\), giving the
+strict bounds claimed in the theorem.
+
+The finer enclosure
+\[
+ 9.9739607663\cdot10^{-114}<C_0-C<
+ 9.9739607664\cdot10^{-114}
+\]
+is verified by rational arithmetic in \texttt{coefficients}.
+For \(k=2,3\), put \(z=(k-1)/(k+1)\). Integrating the geometric
+series gives
+\[
+ 0\le\ln k-2\sum_{j=0}^{259}\frac{z^{2j+1}}{2j+1}
+ \le\frac{2z^{521}}{521(1-z^2)} .
+\]
+For \(x=10^{-93}\) use \(x-x^2/2<\ln(1+x)<x\).
+Substitute these enclosures into the cubes
+\(54(2-\beta)\beta\) and \(54(2-\beta)(\beta-\delta)\).
+Integer comparisons of cubes enclose each coefficient between
+adjacent multiples of \(10^{-140}\).
+
+\stephead{Scope of the checks}
+The Python verifier uses integer and rational arithmetic for
+the finite tests, including the classification by equality
+lines, marker profiles, kernel integrals and numerical margins.
+The accompanying Lean~4.33.1 source checks selected integer
+deductions, including the exclusion in Lemma~\ref{lem:word}
+and the interval deductions for the radial displacement lists.
+For the latter it uses signed divided differences at triples
+of radial weights, an alternative to intersecting slope intervals.
+The file also checks weighted moments and several rational
+inequalities. The analytic arguments, binning and passage to
+integers are paper proofs. The checks do not constitute a
+formalization of the whole theorem.
+
+\stephead{Assistance}
+OpenAI Codex assisted with the mathematical construction,
+exposition and verification. This is a research preprint
+for expert review.
+
+\begin{thebibliography}{9}
+\bibitem{donahue} A. S. Donahue,
+\emph{Digit lifts for long progression-free sets},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/p11_staircase/paper.tex}{Erd\H{o}s 142 Atlas, research draft},
+December 2026.
+
+\bibitem{tier3} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-tier3-periodic-lifts-lean4/tree/0df0e4f278de3614185206f65cee0f65e7b2d514}{\emph{Tier-3 periodic lifts}},
+Lean formalization and structural barriers, December 2026.
+
+\bibitem{erdos} T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+
+\bibitem{pl} Z. J. Lewis,
+\href{https://github.com/ZachL111/erdos-142/blob/27b3d243140ec8ea85647268c3bcb3b522ce7d7e/periodic-lifts/periodic-lifts.pdf}{\emph{Periodic components in constructions of progression-free sets}},
+research preprint, December 2026.
+
+\bibitem{rankin} R. A. Rankin,
+\emph{Sets of integers containing not more than a given number of
+terms in arithmetic progression},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{65} (1961), 332--344.
+\end{thebibliography}
+\end{document}

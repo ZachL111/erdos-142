@@ -1,0 +1,23 @@
+Admissible prefixes for the forbidden displacement, lengths 3..8 [1, 3, 4, 6, 2, 0]
+Line intersections checked 1942
+Surviving radial masks per axis 4..10 [5, 3, 5, 3, 5, 3, 5]
+Joint partitions satisfying the gcd test on axes 4..7 [1, 3, 2, 9]
+Axis 4 excluded by the half displacement at radius 4
+Axis 5, masks before markers 0, corrected words 0
+  E(V) at strict width ()
+  E(V) with closed endpoints ()
+Axis 6, masks before markers 4, corrected words 4
+  E(V) at strict width ('-2/3',)
+  E(V) with closed endpoints ('-2/3', '1/3', '4/3')
+Axis 7, masks before markers 16, corrected words 8
+  E(V) at strict width ('-2', '-2/3', '0')
+  E(V) with closed endpoints ('-2', '-2/3', '0', '4/3', '2')
+Axis 5, radial curvature bound 692970003/504997475
+Axis 6, radial curvature bound 976986054/84999575
+Axis 7, radial curvature bound 29670003/504997475
+Moments, volume, coloring, projection and score margins passed
+Block dimension 100000000040000000004
+Prior coefficient floor in units of 10^-140 328725476068917642158504567800093223299675003057713671359667327957665906149888304570986524316855692630489705103759204731987996356611611644582
+New coefficient floor in units of 10^-140 328725476068917642158504567800093223299675003057713671359667327957665906149888304570986524316855692630489705103758207335911363613249338828500
+Strict gap in units of 10^-140 997396076632743362272816081 to 997396076632743362272816083
+All finite tests and controls passed
