@@ -1,0 +1,41 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Identities.lean
+'ConditionalColumns.erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalColumns.clipping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalColumns.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalColumns.restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalColumns.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalColumns.column_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalColumns.tail_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Parameters.lean
+'ConditionalColumns.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalColumns.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalColumns.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalColumns.conditional_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConditionalColumns.final_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gains.lean
+'ConditionalColumns.Corners.high_tests' does not depend on any axioms
+'ConditionalColumns.Corners.order' does not depend on any axioms
+
+First.lean
+'ConditionalColumns.Corners.label_1' does not depend on any axioms
+'ConditionalColumns.Corners.label_2' does not depend on any axioms
+'ConditionalColumns.Corners.label_3' does not depend on any axioms
+'ConditionalColumns.Corners.label_4' does not depend on any axioms
+'ConditionalColumns.Corners.label_5' does not depend on any axioms
+'ConditionalColumns.Corners.label_6' does not depend on any axioms
+'ConditionalColumns.Corners.label_7' does not depend on any axioms
+
+Last.lean
+'ConditionalColumns.Corners.label_8' does not depend on any axioms
+'ConditionalColumns.Corners.label_9' does not depend on any axioms
+'ConditionalColumns.Corners.label_10' does not depend on any axioms
+'ConditionalColumns.Corners.label_11' does not depend on any axioms
+'ConditionalColumns.Corners.label_12' does not depend on any axioms
+'ConditionalColumns.Corners.label_13' does not depend on any axioms
+'ConditionalColumns.Corners.label_14' does not depend on any axioms
+
+All selected deductions checked.

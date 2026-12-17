@@ -12,15 +12,17 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
-[Vector moments, Theorem 1.1](vector-moments/vector-moments.pdf) gives, for each fixed $0<\beta<125/464=1/3.712$,
+[Conditional columns, Theorem 1.1](conditional-columns/conditional-columns.pdf) gives, for each fixed $0<\beta<10000/37109=1/3.7109$,
 
 $$
 r_3(N)/N\le \exp\left(-c_\beta(\log N)^\beta\right).
 $$
 
-The threshold exceeds $80/297$ by $5/137808$. The result includes $80/297$ itself. The endpoint $125/464$ and the exponents $1/3$ and $1/2$ remain open.
+The threshold exceeds $125/464$ by $1375/17218576$. The result includes $125/464$ itself. The endpoint $10000/37109$ and the exponents $1/3$ and $1/2$ remain open.
 
 [Donahue's independent interpolation argument](https://github.com/0thernes/erdos-142-atlas/tree/d650fc03fd1826d69f68dd76736cfc3a1ebcbda3/lab/five_fronts/matching) gives a conditional threshold of $500000/1856413$ from two estimates based on Predictable columns. His two-point test gives an upper limit of $1168141/4336282$ for that formulation. The four estimates in Vector moments exceed that value.
+
+The [vector moments paper](https://github.com/ZachL111/erdos-142/tree/0db5a7a6746c930242b1b10e13adc8d1f0c8e784/vector-moments) reached every fixed exponent below $125/464=1/3.712$. Conditional columns strengthens its list estimates by recording unordered translates, conditioning the low moment bound, and using a common order for predictions at fourteen scales.
 
 The [mixed moments paper](https://github.com/ZachL111/erdos-142/tree/e17dfad0403a4ed5328a4df5310d5992dd9a7b61/mixed-moments) reached every fixed exponent below $80/297=1/3.7125$. Vector moments refines the projection estimate and gives a gain for predictable letters that are skipped in the high moment.
 
