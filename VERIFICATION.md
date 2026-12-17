@@ -7,6 +7,7 @@
 Run these commands from the repository root with Python 3.9 or later and Lean 4.33.1. No external Python packages or Mathlib checkout are needed. The Lean scripts can use `LEAN=/path/to/lean` or the toolchain file in their directory.
 
 ```sh
+python3 -I -B predictable-columns/verify.py
 python3 -I -B conditional-splitting/verify.py
 python3 -I -B double-compression/verify.py
 python3 -I -B histogram-pricing/verify.py
@@ -29,6 +30,7 @@ python3 -B periodic-lifts/quadratic.py
 python3 -B periodic-lifts/quartic.py
 python3 -B periodic-lifts/verify.py
 python3 -I -B coefficients.py
+sh predictable-columns/lean/check.sh
 sh conditional-splitting/lean/check.sh
 sh double-compression/lean/check.sh
 sh histogram-pricing/lean/check.sh
@@ -57,6 +59,7 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 
 | Work | Reproduced result | What still depends on the written proof |
 |---|---|---|
+| [Predictable columns](predictable-columns/) | The [exact verifier](predictable-columns/verification.txt) checks the column exponents, parameter inequalities, scalar domains, three negative controls and the interval parameters. The [Lean supplement](predictable-columns/lean/README.md) checks 14 finite deductions. [Lean output](predictable-columns/lean/check-output.txt) | Conditional probabilities, sampling, tensor and entropy estimates, the projection argument and the interval deduction |
 | [Conditional splitting](conditional-splitting/) | The [exact verifier](conditional-splitting/verification.txt) checks moment exponents, rational margins, the scalar domains, three negative controls and the transfer parameters. The [Lean supplement](conditional-splitting/lean/README.md) checks 17 finite deductions. [Lean output](conditional-splitting/lean/check-output.txt) | Conditional splitting, kernel and tensor estimates, sampling, entropy arguments and the interval deduction |
 | [Double compression](double-compression/) | The [exact verifier](double-compression/verification.txt) checks the scalar domains, rational margins, 48 sampling cases, two negative controls and the transfer parameters. The [Lean supplement](double-compression/lean/README.md) checks 26 finite spectral, algebraic and scalar deductions. [Lean output](double-compression/lean/check-output.txt) | Tensor and projection estimates, adaptive sampling in general, entropy arguments, physical reduction and interval transfer |
 | [Histogram entropy](histogram-pricing/) | The [exact verifier](histogram-pricing/verification.txt) checks rational margins, 10 finite laws, 124 overlap expansions, 1,024 count reconstructions and nine negative controls. The [Lean supplement](histogram-pricing/lean/README.md) checks 21 algebraic and combinatorial deductions. [Lean output](histogram-pricing/lean/check-output.txt) | Information estimates, optimization, recursive construction, passage to lists, physical bounds and interval transfer |
@@ -87,7 +90,7 @@ The formal files print axiom reports for selected declarations. The reports cont
 
 ## Rebuild the PDFs
 
-Run the following in each of [conditional-splitting](conditional-splitting/), [double-compression](double-compression/), [histogram-pricing](histogram-pricing/), [paired-quadratic-lifts](paired-quadratic-lifts/), [symmetric-quadratic-lift](symmetric-quadratic-lift/), [multiscale-restriction](multiscale-restriction/), [higher-arity-interpolation](higher-arity-interpolation/), [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [two-regime-tower](two-regime-tower/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [tier-six-lifts](tier-six-lifts/), [tier-four-lifts](tier-four-lifts/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `two-regime-tower`, `slope-memory-tower`, `premarked-tower`, `tier-six-lifts`, `tier-four-lifts` and `higher-k-lifts`) and Latin Modern fonts.
+Run the following in each of [predictable-columns](predictable-columns/), [conditional-splitting](conditional-splitting/), [double-compression](double-compression/), [histogram-pricing](histogram-pricing/), [paired-quadratic-lifts](paired-quadratic-lifts/), [symmetric-quadratic-lift](symmetric-quadratic-lift/), [multiscale-restriction](multiscale-restriction/), [higher-arity-interpolation](higher-arity-interpolation/), [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [two-regime-tower](two-regime-tower/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [tier-six-lifts](tier-six-lifts/), [tier-four-lifts](tier-four-lifts/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `two-regime-tower`, `slope-memory-tower`, `premarked-tower`, `tier-six-lifts`, `tier-four-lifts` and `higher-k-lifts`) and Latin Modern fonts.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex

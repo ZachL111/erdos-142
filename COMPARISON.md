@@ -12,13 +12,15 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
-[Conditional splitting, Theorem 1.1](conditional-splitting/conditional-splitting.pdf) gives, for each fixed $0<\beta<625/2321=1/3.7136$,
+[Predictable columns, Theorem 1.1](predictable-columns/predictable-columns.pdf) gives, for each fixed $0<\beta<20000/74257=1/3.71285$,
 
 $$
 r_3(N)/N\le \exp\left(-c_\beta(\log N)^\beta\right).
 $$
 
-The threshold exceeds $5000/18569$ by $625/43098649$. The result includes $5000/18569$ itself. The endpoint $625/2321$ and the exponents $1/3$ and $1/2$ remain open.
+The threshold exceeds $625/2321$ by $9375/172350497$. The result includes $625/2321$ itself. The endpoint $20000/74257$ and the exponents $1/3$ and $1/2$ remain open.
+
+The [conditional splitting paper](https://github.com/ZachL111/erdos-142/tree/48b4ffe977df28ed78994cf3446ebf80616f2590/conditional-splitting) reached every fixed exponent below $625/2321=1/3.7136$. The new paper uses the same tensor estimate and accounts for the column sizes in all three terms of the matrix decomposition.
 
 The [double compression paper](https://github.com/ZachL111/erdos-142/tree/589b2c1548f4035652ae215093d342838e8e9755/double-compression) reached every fixed exponent below $5000/18569=1/3.7138$, including $7/26$ itself. Conditional splitting improves the estimate on the complementary directions of the sampled projection in that proof.
 

@@ -1,0 +1,856 @@
+% Compile twice with pdfLaTeX. No shell escape or external bibliography is needed.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Predictable columns and three-term progressions},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={Roth's theorem, three-term progressions, entropy, singular values, list covers, Bohr sets}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Prb}{\mathbf{P}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RP}{\textnormal{[RP]}}
+\newcommand{\DC}{\textnormal{[DC]}}
+\newcommand{\CS}{\textnormal{[CS]}}
+\newcommand{\MS}{\textnormal{[MS]}}
+\newcommand{\HP}{\textnormal{[HP]}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\ee}{\epsilon_0}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Dv}{\Delta_{\rm var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\rbox}{r_{\rm box}}
+\newcommand{\cov}{D^{\rm cov}}
+\newcommand{\blank}{\mathrm{bl}}
+\newcommand{\barB}{B_{\rm min}}
+\newcommand{\sn}{\mathsf s}
+\newcommand{\alp}{\mathcal U}
+\newcommand{\card}{\mathcal V}
+\newcommand{\price}{P^{\rm list}}
+\newcommand{\stephead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{Predictable columns and three-term progressions}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Predictable columns and\\[3pt]
+      three-term progressions\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+For every fixed \(0<\beta<20000/74257\) we prove
+\(r_3(N)\le N\exp(-c_\beta(\log N)^\beta)\).
+In a list representation of the spectrum, a large conditional
+probability restricts the number of next symbols in a word.
+We show that these restrictions persist simultaneously in the
+random lists appearing in a matrix compression argument. They
+then improve all three estimates of the decomposition, allowing
+a different choice of interpolation parameters.
+\end{abstract}
+
+\section{Introduction}
+Write \(r_3(N)\) for the largest size of a subset of
+\(\{1,\ldots,N\}\) containing no nonconstant three-term arithmetic
+progression.
+
+\begin{theorem}\label{thm:main}
+For each fixed \(0<\omega<1/4\) and every nonempty such set \(E\),
+\begin{equation}\label{eq:int}
+ \log N\ll_\omega \bigl(3+\log(N/|E|)\bigr)^{3.71285+\omega}.
+\end{equation}
+For each fixed \(0<\beta<20000/74257=1/3.71285\), there exists
+\(c_\beta>0\) such that \(r_3(N)\le N\exp(-c_\beta(\log N)^\beta)\)
+for all sufficiently large \(N\).
+\end{theorem}
+
+The previous threshold in \cite{CS} was \(625/2321=1/3.7136\).
+The difference of the two thresholds is \(9375/172350497>0\),
+so in particular the old threshold is now attained. The new
+endpoint, the exponents \(1/3\) and \(1/2\), and the asymptotic
+equivalent asked for in Erd\H{o}s problem~142 remain open.
+
+We use the list representation in \cite{RP}, the experiments
+in \cite{MS}, the integer deduction in \cite{HP} and the matrix
+estimates in \cite{DC,CS}. We denote these papers by
+\RP, \MS, \HP, \DC\ and \CS. In the terminology of \MS, a
+high symbol is predictable when conditioning on the preceding
+symbols makes its probability large relative to the reciprocal
+alphabet size. One experiment uses this probability to decide
+whether to insert the symbol in a random list. In another
+experiment we attempt all insertions, then count the possible
+completions in each column of the original and sampled matrices.
+This gives a saving even at positions where the first experiment
+would skip insertion. It is enough to distinguish two cases at
+a single probability threshold.
+
+All finite decimals specifying parameters are exact. Set
+\begin{equation}\label{eq:param}
+ A=1.71285,\qquad s=0.57433,\qquad t=1.000001,\qquad
+ \nu_0=0.1435755,\qquad c=2.
+\end{equation}
+
+\section{The physical problem}\label{sec:setup}
+
+\subsection{Standing assumptions}
+
+Take the setting of \RP, Section~6.1, through the hypothesis on
+the list representation, with \(A\) fixed by \eqref{eq:param}.
+For clarity we recall the data. On a finite abelian group \(G\)
+of odd order with \(\log_2 |G|\le L^8\), take a probability
+density bounded by \(e^L\), where \(Q=\log L\to\infty\).
+Unsubscripted logarithms are natural. Write
+\[
+ m=L^A,\quad W=L^\omega,\quad 0<\zeta<\omega<1/4,\qquad
+ k=L^{\nu+o(1)}\ge1,\quad 0\le\nu\le\nu_0
+\]
+with \(k\) integral. The integer \(k\) here measures the number of
+slots, and the progression length is always three. We use the
+regular angular hosts, mass normalization and prices of \RP,
+Sections~2 and~3. On a list of axes \(\calA\) with nominal radii
+\(r_i\), let \(\calA[w]\) be the box of integer combinations with
+coefficient bounds \(e^w/r_i\).
+
+The host \(H\) has rank \(O(mL)\) and absolute log radius
+cost \(O(WL)\). Its axes with their nominal radii, together with
+\(o(km)\) additional axes with log shrinkage \(o(L^\zeta)\),
+form \(\calA_0\). Write \(Z_H\) for the transform of a unit
+square helper on a translate, and
+\(\Delta=P(1/3)-P(0)\ge0\) for the global price gap.
+A positively weighted alphabet \(E_0\) has frequency map
+\(\gamma\) and disjoint constituent sets \(D_x\) whose union
+is \(H\)-separated in the sense of \RP. Thus the translates
+of the host noise support by the constituent frequencies are
+pairwise disjoint. Uniformly in \(x\in E_0\),
+\[
+ w_x\le e^{o(kQ)}\sum_{a\in D_x}e^{-2\Delta}|Z_H(a)|^2,\qquad
+ D_x-\gamma(x)\subseteq\calA_0[o(L^\zeta)].
+\]
+For a fixed shift \(d_0\), lists \(v_{i,j}\) of at most
+\(L^{B_i}\) symbols each and witness indices \(U_i(x)\), assume
+\[
+ \gamma(x)\in d_0+\sum_{i=1}^{K_0} v_{i,U_i(x)}
+          +\calA_0[L^\zeta+o(L^\zeta)],\qquad
+ K_0=O(k),\quad B_i\ge0,\quad \sum_i B_i=O(k).
+\]
+Set \(\price(u)=\sum_i(B_i-u)_+\), where \(x_+=\max(x,0)\),
+and \(z_{E_0}=\log_L\sum_{x\in E_0}w_x\).
+
+\begin{theorem}\label{thm:physical}
+Under these assumptions, for \(0\le u\le t\),
+\begin{equation}\label{eq:price}
+ \price(u)\ge (3-u/t)z_{E_0}-o(k).
+\end{equation}
+\end{theorem}
+
+By \RP, Lemma~6.3(b), it suffices to prove
+\(\price(t)\ge 2z_{E_0}-o(k)\). Suppose this fails by a
+fixed positive multiple of \(k\) along a sequence. The estimates
+below will apply on that sequence after passage to subsequences.
+
+
+\subsection{Common packing and classification}\label{sec:packing}
+
+Use the packing of \RP, Lemma~6.7, and the one-scale construction
+of \MS, Section~4, with the following constants.
+\begin{equation}\label{eq:packpars}
+ \barB=2.425698,\qquad \nu_{\rm cap}=0.1435765,\qquad
+ \sigma=0.500001,\qquad \epsilon_J=0.30.
+\end{equation}
+We will use the auxiliary arities \(x_1=1407280799/1736049625\), \(x_2=0.856\).
+Take \(\rbox<R_{\rm box}<A\) sufficiently close to \(A\),
+and \(\barB<B_0<2R_{\rm box}-t\).
+Take small \(\eta,\ee,\delta_0>0\) with \(\ee<\eta/2\), and
+finally a sufficiently large fixed \(B_1\). Here \(\delta_0\)
+is the bucket parameter of \MS. Set
+\[
+ p=\lceil L^s\rceil,\qquad \xi=A+s-2\eta,\qquad n=\lceil L^\xi\rceil.
+\]
+All limits in \(L\) are first taken at fixed parameters. In the
+price estimates below write
+\[
+ \mathcal E=O\bigl((A-\rbox+\eta+\ee+\delta_0)k\bigr)+o(k).
+\]
+Constants in the displayed \(O\)-term are independent of \(B_1\).
+An inequality with this error allows it on the unfavorable side.
+Terms \(o(k)\) may depend on the fixed parameters. We check the
+open parameter conditions in Section~\ref{sec:cert}.
+
+A rescaling by a bounded factor preserves the exponent \(\nu\)
+of \(k\). We use \(k\) for the rescaled parameter. The new lists
+have \(k+o(k)\) slots and total exponent \(T=\sum_i B_i\le(3t+1)k\).
+For a set \(D\) of slots let \(T_D=\sum_{i\in D}B_i\) and
+let \(S_D\) denote the corresponding frequency sum. There is
+a regular host \(\calC\) of rank \(O(mL)\), a fixed translation,
+a mass-normalized host measure \(\nu_y\) of mass at most one
+and a unit helper \(f\) in \(L^2(\nu_y)\). On a set of tuples
+with distinct \(\calC\)-separated sums define
+\[
+ T_y(u)=e^{-\Delta}(\nu_y f)^\wedge(d_0+S_{\rm all}(u)),\quad
+ z_0=\log_L\sum_u|T_y(u)|^2,\quad P_0(u)=L^{-z_0}|T_y(u)|^2.
+\]
+We reuse the shift notation after packing. All weights in this
+support are positive. We also use the formula for \(T_y\) at
+arbitrary tuples. With \(H_L\) the entropy in base \(L\), the
+variational conclusions for \(U\sim P_0\) include
+\begin{equation}\label{eq:packed}
+ \Dv=T-3z_0\ge0,\qquad H_L(U)\ge3z_0,\qquad
+ 2z_0+2\Dv\le 2t k+o(k).
+\end{equation}
+
+A pattern \(\Theta_0\) records the omitted slots \(K\), together
+with low and high labels and classes on the other slots
+\(\calI=I\sqcup J\), with \(I\) high and \(J\) low. In this
+paper \(I\) includes possible failures. The patterns satisfy
+\begin{equation}\label{eq:active}
+ H_L(\Theta_0)=o(k),\qquad
+ \E|\calI|\ge k-(3t+1)k/B_1-o(k).
+\end{equation}
+There is no upper bound independent of \(k\) on \(T_K\).
+For \(i\in\calI\) we have \(B_i\in[B_0,B_1]\) and class
+parameters \(C_i\), \(g_i=C_i-\rbox\) satisfying
+\begin{equation}\label{eq:domain}
+ 0\le g_i\le \nu_{\rm cap}+\sigma(B_i-\barB).
+\end{equation}
+Specifically \(C_i\le(B_i+t)/2+\nu+3\ee\), and \MS,
+Section~7.3, gives \eqref{eq:domain}.
+Use
+\[
+ D(B,g)=(3A+3g-2B)_+ .
+\]
+The unordered cover inequality of \MS, Section~6.1, gives
+\begin{equation}\label{eq:cover}
+ \Dv\ge \E\sum_{i\in\calI}D(B_i,g_i)-\mathcal E .
+\end{equation}
+Here changing \(\rbox\) to \(A\) costs at most
+\(3(A-\rbox)\) per slot. The class menu is bounded at fixed
+parameters. At each \(x\in\{s,x_1,x_2\}\), any translated
+box on the packed axes with at most \(L^{x+\nu+\ee}\)
+additional axes, at the enlarged width of \MS, Section~4.1,
+contains at most \(L^{x+\nu+g_i+6\ee}\) slot-symbol pairs
+of the given class.
+
+
+\section{Counting positions of large conditional probability}
+
+\subsection{Predictions before sampling}
+
+Use the order in \MS, Section~4.2, with the low positions first
+and the high positions second, each in original index order.
+For a high position \(i\) put
+\[
+ q_i(x)=P_0(U_i=x\mid\Theta_0,U_{<i}),\qquad
+ d_i=(B_i+\log_L q_i(U_i))_+,\qquad
+ f_i=\ind_{\{d_i\ge2\}},\qquad j=\sum_{i\in I} f_i .
+\]
+Only earlier active positions occur in \(U_{<i}\).
+We call a position with \(f_i=1\) flagged. At any fixed pattern
+and prefix the set
+\[
+ D_i^+=\{x:q_i(x)\ge L^{2-B_i}\}
+\]
+has at most \(L^{B_i-2}\) elements, by summing probabilities.
+For null prefixes take the empty set. All these sets are fixed
+using the original \(P_0\). Subsequent conditioning never
+changes the prediction rule.
+
+Use the blank sampling law from \MS, Section~4.3, with one scale.
+Every eligible high list has \(n\) ranks and alphabet size
+\(N_i\ge L^{B_i-\eta/2}\). At a rank the sample is either null
+or uniform on the allowed set, conditionally on the past.
+The latter set has size at least \(N_i-L^{B_i-\eta}\ge N_i/2\).
+Every eligible high list is generated, regardless of which
+symbols occur in a particular tuple.
+
+\begin{lemma}\label{lem:hit}
+Except on a set of blank probability \(o(L^{-Ck})\) for every
+fixed \(C>0\), every set \(D_i^+\) from every possible pattern
+and prefix contains the symbols at at most
+\(8nL^{-2+\eta/2}\) nonnull ranks of its list.
+\end{lemma}
+
+\begin{proof}
+Fix the set. Put \(a=L^{-2+\eta/2}\). At each rank the
+conditional probability of a hit is at most \(2a\), including
+at a stop. Thus for the hit count \(Y\) the tower property gives
+\(\E e^Y\le(1+2(e-1)a)^n\). The probability of exceeding
+\(8na\) is at most \(\exp(-(8-2(e-1))na)\).
+There are \(L^{O(k)}\) choices, since the menu is bounded,
+there are \(O(k)\) positions and \(T\le(3t+1)k\).
+The union bound suffices because
+\[
+ A+s-2-\nu_0=0.1436045>0,\qquad
+ na\ge L^{A+s-2-3\eta/2}\gg k\log L
+\]
+with the ratio tending to infinity for small fixed \(\eta\).
+\end{proof}
+
+\subsection{Original and sampled columns}
+
+Attempt every high insertion as in \DC, Section~2.3, using
+one independently chosen hidden rank per list. The expected
+number of failures is \(o(k)\) by the failure estimate there.
+For any fixed \(\delta>0\), keep the tuples for which at most
+\(\delta k\) failures occur with conditional probability at
+least \(1/2\). The retained mass is \(1-o(1)\). Write \(P_*\)
+for the conditioned law and put
+\[
+ H_*=H_L(P_*),\qquad
+ z_*=\log_L\sum_{\rm kept}|T_y|^2=z_0-o(1),\qquad
+ g_*=H_*-3z_*\ge0 .
+\]
+The sign follows from separation and \RP, Lemma~3.6(i).
+
+At fixed \(\Theta_0\), form the graph of kept tuples with
+rows \(r=(u_I,u_K)\), columns \(v=u_J\) and \(T_R=T-T_J\).
+Compute the row degree \(\deg(r)\) in this graph. Refine by
+the entire flag vector and by intervals of width \(k/Q\) for
+\(T_J-\log_L\deg(r)\) and \(-\log_L P_*(r,v)\), pooling values
+of the latter above \(T+k\). For a nonempty refined edge set
+\(E_\vartheta\), let \(d\) be the upper degree-deficit endpoint
+and let \(X=T-\log_L|E_\vartheta|\). For the refined pattern
+\(\Theta\) we have
+\begin{equation}\label{eq:bin}
+ H_L(\Theta)=o(k),\qquad d\le X+k/Q,\qquad
+ \E_{P_*}X=T-H_*+o(k).
+\end{equation}
+Indeed flags cost at most \(O(k/Q)\) entropy. Each row used has
+between \(L^{T_J-d}\) and \(L^{T_J-d+k/Q}\) neighbors before
+refinement and there are at most \(L^{T_R}\) rows. Ordinary
+conditional entropies differ from log cardinalities by at most
+\(k/Q\), and the pooled case has mass at most \(L^{-k}\).
+
+Let \(C(r,v)\) equal \(\overline{T_y(r,v)}/|T_y(r,v)|\) on
+\(E_\vartheta\) and zero elsewhere. Use the full high alphabets
+of the specified labels and all omitted alphabets, giving
+\(\alp\le L^{T_R}\) possible rows. Fix a failure set
+\(F\subseteq I\) with \(|F|\le\delta k\). A sampled row has
+a rank word \(w\) on \(I\setminus F\) and symbols \(z\) on
+\(F\cup K\), with \(N=n^h\) and \(Z\) respective possibilities,
+where \(h=|I\setminus F|\). Given the blank sample \(S\),
+write \(r_S(w,z)\) for the corresponding row. As in
+\DC, Section~5.2, put
+\[
+ C_S(wz,v)=a_S(w,z)C(r_S(w,z),v).
+\]
+Here \(a_S\) is the product of allowed alphabet proportions at
+the specified successful ranks and, at each failure, the fraction
+of ranks forbidding the given symbol. A null successful rank
+gives a zero row. The reversal identity there gives
+\begin{equation}\label{eq:hs}
+ \|C\|_{\HS}^2=L^{T-X},\qquad
+ \E_{\blank}\|C_S\|_{\HS}^2\le(NZ/\alp)L^{T-X}.
+\end{equation}
+In fact the expected sum of weights at each original row times
+\(\alp/(NZ)\) is the probability of that failure set given the
+row, and the weights are in \([0,1]\).
+
+\begin{lemma}\label{lem:columns}
+For every low word \(v\),
+\begin{equation}\label{eq:col}
+ \|Ce_v\|^2\le L^{T_R-2j},\qquad
+ \|C_Se_v\|^2\le NZ L^{-2j+O((\delta+\eta)k)+o(k)},
+\end{equation}
+where the second conclusion holds simultaneously off the
+exceptional set of Lemma~\ref{lem:hit}.
+\end{lemma}
+
+\begin{proof}
+Fix \(v\) and traverse the high symbols in order. In the original
+graph each flagged position has at most \(L^{B_i-2}\) next
+choices, since its prefix is known. Allow all omitted symbols.
+This proves the first bound. For the second also fix \(z\).
+Traverse in the same order, using the prescribed failed symbols.
+At each successful position there are at most \(n\) next ranks,
+and at a flagged success at most \(8nL^{-2+\eta/2}\). This uses
+Lemma~\ref{lem:hit} even when the prefix was obtained by choosing
+earlier ranks after seeing the whole sample. At least
+\(j-|F|\) flags survive. Multiply the bounds, sum over \(z\),
+and use \(|C_S(wz,v)|\le1\).
+\end{proof}
+
+\section{The three estimates}\label{sec:compression}
+
+Put \(H_0=A+s/2\), \(\xi_0=A+s\), \(B_*=3A/2\) and
+\(\lambda=2s/B_*=229732/513855\). Write
+\begin{align*}
+ D_\lambda&=\sum_{i\in J}\bigl(s+g_i+(\lambda B_i-2s)_+\bigr),
+ & A_\lambda&=(1-\lambda)T_J+D_\lambda,\\
+ \theta&=\frac{\lambda^2}{(35/8+\lambda)(2-\lambda)},
+ & a_\lambda&=\lambda-(2-\lambda)\theta .
+\end{align*}
+
+\begin{proposition}\label{prop:dc}
+On the original packed law \(P_0\),
+\begin{equation}\label{eq:dc}
+ \E\left[H_0|I|+j+T_J-D_\lambda+
+       \theta(T_J/3-D_\lambda)\right]+a_\lambda\Dv
+       \le 2tk+\mathcal E .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We follow \CS, Section~5, keeping the saving in
+Lemma~\ref{lem:columns}. For a sampled matrix \(B_S\), let
+\(\mathcal B(B_S)\) be the sum of its entries times \(T_y\)
+at the corresponding sampled tuples, averaged over the blank
+law and multiplied by \(\alp/(NZ)\). By the reversal identity,
+\[
+ \tfrac12\sum_{E_\vartheta}|T_y|\le
+ \sum_{F\subseteq I,\ |F|\le\delta k}\mathcal B(C_S).
+\]
+A gain \(G\) means
+\(
+ |\mathcal B(B_S)|^2\le
+ L^{2T-G+O((\ee+\eta+\delta)k)+o(k)}.
+\)
+Set
+\begin{align*}
+ m_\lambda&=H_0|I|+T_J-D_\lambda,\qquad M_\lambda=m_\lambda+\lambda X,\\
+ P_\lambda&=2T/3+T_J/3-D_\lambda+\lambda X-2d/3,\qquad
+ J_0=2(1-\lambda)j .
+\end{align*}
+
+\stephead{Projections}
+Let \(\Pi\) project onto the right singular directions of \(C\)
+with singular value above \(L^{(T-X)/2-\alpha}\). Use the
+auxiliary roots in \DC, Section~2.3, and write \(\mathsf T\)
+for synthesis with the high monomials on the \(h\) successful
+lists. For each \(z\) restrict to the coordinate subspace of
+rank words with nonzero rows of \(C_S\). On this subspace take
+the projection \(P_z\) of \CS, Theorem~4.1, extending by zero.
+With respect to the physical high marginal its estimates are
+\[
+ \|\mathsf T P_z\|_{\HS}^2\le L^{sh/2+7b/8+o(k)},\qquad
+ \|\mathsf T(1-P_z)\|_{\ell^2\to L^{2/\lambda}}^2
+        \le L^{sh/2-\lambda b/5+o(k)} .
+\]
+Here \(b,\alpha\ge0\) are \(O(k)\). On the same domain the
+squared norm without projection is at most \(L^{sh/2+o(k)}\)
+by the full-space estimate in \CS, Section~4.
+
+We specify the parameter dependence. The comparisons of
+\MS, Section~4.4, give joint density at most \(e^{O(kp)}\)
+relative to the product of the high and low reference laws
+and a constant bound on the high marginals up to \(L^{3/2}\)
+individual positions. These use \(s+\nu<1\) and \(3/2<A\).
+The degree in the linear moment argument exceeds
+\(\sqrt{2\lceil Q\rceil n}\) since \(\xi_0/2+\nu_0=1.2871655<3/2\).
+The kernel interpolation and Schatten bound in \CS\ use
+\(\xi<4s\), valid since \(4s-\xi_0=0.01014\), and
+\(1/4<\lambda<5/8\). Thus the proofs there apply at the
+present parameters. Put \(P=\bigoplus_zP_z\) and write
+\[
+ C_S=(1-P)C_S+PC_S(1-\Pi)+PC_S\Pi .
+\]
+
+\stephead{Complementary term}
+The conditional low moment argument of \CS, Section~5, up
+to the estimate on the sampled column norms, bounds
+\(|\mathcal B((1-P)C_S)|^2\) by
+\[
+ \left(\frac{\alp}{NZ}\right)^2 Z
+ L^{A_\lambda+sh/2-\lambda b/5+O(\ee k)+o(k)}
+ \E_{\blank}\left(\sum_v\|C_Se_v\|^{2/\lambda}\right)^\lambda
+\]
+up to a negligible term. Indeed one applies \DC, Lemma~4.1,
+to the low monomials conditionally on the high roots, dropping
+high density ratios below \(e^{-kp}\) at negligible cost. The
+high estimate above applies separately at each \(z\) to the
+input column before projection. The triangle inequality in
+\(L^{1/\lambda}\) sums the squared norms over \(z\).
+By maximum times sum, Jensen and \eqref{eq:hs}--\eqref{eq:col},
+the expectation is at most
+\[
+ (NZ L^{-2j})^{1-\lambda}
+ \left(\frac{NZ}{\alp}L^{T-X}\right)^\lambda
+ L^{O((\delta+\eta)k)+o(k)} .
+\]
+Every omitted exceptional contribution is negligible by
+Lemma~\ref{lem:hit} and trivial \(L^{O(k)}\) bounds.
+Using \(\alp\le L^{T_R}\) and \(\log_L N=\xi h+o(k)\)
+gives gain \(M_\lambda+\lambda b/5+J_0\).
+Without projections the identical argument gives \(M_\lambda+J_0\).
+
+\stephead{Projected terms}
+For the other two terms we use the paired bound of \DC,
+Lemma~4.1. For a low matrix \(B\) with Gram matrix \(G=B^*B\)
+and the low character vector \(V(x)\), it gives
+\[
+ \bigl\|\|BV(x)\|\bigr\|_{L^{2p}(\nu_y)}^2
+ \le L^{A_\lambda+O(\ee k)+o(k)}
+     \bigl(\max_{v,v'}|G_{v,v'}|\bigr)^{1-\lambda}
+     \|G\|_{\HS}^{\lambda}.
+\]
+The translated counts of Section~\ref{sec:packing} apply.
+For \(PC_S(1-\Pi)\) the low matrix after reversal is
+\(C_1=C(1-\Pi)\) as in \DC, Section~5.5. Since
+\(C_1^*C_1\preceq C^*C\) by the singular decomposition, we have
+\[
+ \max_{v,v'}|(C_1^*C_1)_{v,v'}|\le L^{T_R-2j},\qquad
+ \|C_1^*C_1\|_{\HS}\le L^{T-X-\alpha}.
+\]
+The first estimate follows by diagonal control and
+Cauchy--Schwarz, the second by the cutoff and \eqref{eq:hs}.
+As in \DC, the squared high factor is bounded by
+\(16^h Z L^{sh/2+7b/8+o(k)}\), using the projected synthesis
+estimate at each \(z\). The squared low factor includes
+\(NZ/\alp\) by reversal with squared weights.
+Including \((\alp/(NZ))^2\) gives gain
+\(M_\lambda+\lambda\alpha-7b/8+J_0\).
+
+For \(PC_S\Pi\) the low matrix and its Gram matrix both equal
+\(\Pi\). The singular cutoff gives
+\[
+ L^{T-X-2\alpha}\|\Pi e_v\|^2\le\|Ce_v\|^2,\qquad
+ \max_{v,v'}|\Pi_{v,v'}|\le L^{-T_J+X+2\alpha-2j},\qquad
+ \|\Pi\|_{\HS}\le L^\alpha .
+\]
+Hence the squared low factor is at most
+\(L^{D_\lambda+(1-\lambda)X+(2-\lambda)\alpha-J_0+O(\ee k)+o(k)}\).
+The squared high factor, including restoration, is at most
+\(L^{T-X+T_R/3+2d/3+o(k)}\) by \DC, Section~5.6. Indeed the
+averaged rows have summed squared norms at most \(2^h L^{T-X}\)
+by contractivity and the occurrence estimate in \DC, Section~5.2. Only
+original rows of degree at least \(L^{T_J-d}\) occur. For each
+low word the incident rows in the graph before refinement have
+separated sums. Summing the cubic bound over those words thus
+costs \(L^d\) on the used rows, even if some neighbors carry
+different flags. The resulting squared synthesis cost is
+\(L^{T_R/3+2d/3}\) by H\"older. In both projected estimates
+raising the high norm from \(2\) to \(2p/(p-1)\) costs
+\(L^{o(k)}\) by the trivial supremum bound. This proves gain
+\(P_\lambda-(2-\lambda)\alpha+J_0\) for the third term.
+
+\stephead{Combining}
+Choose \(b=\lambda\alpha/(7/8+\lambda/5)\). The first two gains
+then equal \(M_\lambda+\theta(2-\lambda)\alpha+J_0\).
+When \(P_\lambda\ge M_\lambda\), take \(\alpha\) at equality
+with the third gain. Otherwise use the bound without projections.
+In both cases we have at least
+\((M_\lambda+\theta P_\lambda)/(1+\theta)+J_0\).
+Summing over terms and failure sets costs \(L^{o(k)}\).
+
+The log-sum inequality applied to \(P_*\) conditional on a bin,
+then averaged, gives
+\[
+ 2\E_{P_*}\log_L\sum_{E_\vartheta}|T_y|\ge H_*+z_*-o(k).
+\]
+Thus the mean gain is at most
+\(2z_0+2\Dv-g_*+O((\ee+\eta+\delta)k)+o(k)\).
+By \eqref{eq:bin}, \(\E_{P_*}d\le\E_{P_*}X+o(k)\) and
+\(\E_{P_*}X=\Dv-g_*+o(k)\). Substitution gives
+\begin{align*}
+ &\E_{P_*}\left[m_\lambda+\theta(T_J/3-D_\lambda)+(1+\theta)J_0\right]
+  +a_\lambda\Dv\\
+ &\qquad+\bigl((1+\theta)(1-\lambda)+2\theta/3\bigr)g_*\\
+ &\hspace{40mm}\le 2z_0+2\Dv+O((\ee+\eta+\delta)k)+o(k).
+\end{align*}
+The last term on the left is nonnegative, and
+\((1+\theta)J_0\ge j\) since \(\lambda<1/2\). All quantities
+inside the expectation are \(O(k)\) and defined before retention,
+so returning to \(P_0\) costs \(o(k)\). Apply \eqref{eq:packed}
+and let \(\delta\downarrow0\) after the limit in \(L\).
+\end{proof}
+
+\section{Scalar verification}\label{sec:cert}
+
+\subsection{A second experiment}
+
+With \(D\) as in Section~\ref{sec:packing}, write
+\begin{align*}
+ R(B,g)&=s+g+(\lambda B-2s)_+,\\
+ L_1(B,g)&=B-R(B,g)+\theta\bigl(B/3-R(B,g)\bigr)+a_\lambda D(B,g),\\
+ H_1(d)&=H_0+\ind_{\{d\ge2\}} .
+\end{align*}
+For the one-scale estimate of \MS\ take pivot \(b_*=2.97\),
+arities \(x_1,x_2\) of Section~\ref{sec:packing}, and
+\[
+ (w_0,w_1,w_2)=(0,0.916,0.084),\qquad \lambda_2=0.999 .
+\]
+These are the direct and two interpolation weights in that order.
+Set \(u=2s/b_*\), \(z=\lambda_2s/x_2\) and
+\begin{align*}
+ K'&=w_1s/x_1+w_2s/x_2=0.70535,\\
+ \Lambda&=2(1-K')+w_1u+w_2z,\qquad
+ \Gamma=3(1-K')+2w_2z,\\
+ \alpha_0&=\Lambda+K'-1,\qquad \ell=1-\Lambda+\Gamma .
+\end{align*}
+The corresponding gains, dropping high coverage, are
+\begin{align*}
+ L_2(B,g)&=B-s-K'g-w_1(uB-2s)_++\alpha_0 D(B,g),\\
+ H_2(d)&=(1-\Lambda)d+\bigl[H_0-\ell(d-\xi_0)_+\bigr]_+ .
+\end{align*}
+For \(a=1,2\) we have
+\begin{equation}\label{eq:average}
+ \E\left[\sum_{i\in J}L_a(B_i,g_i)+
+          \sum_{i\in I}H_a(d_i)\right]\le 2tk+\mathcal E .
+\end{equation}
+For \(a=1\) use \eqref{eq:dc} and \eqref{eq:cover}, dropping
+the nonnegative high coverage \(a_\lambda D\).
+For \(a=2\) apply the proof of \MS, Proposition~2.1, through
+Sections~7.2--7.3 there, before imposing the margin hypothesis.
+At \(c=2\) its parameters are \(\mu=0\) and \(h_*=2t\).
+The hinge in the low estimate is \(w_1u(B-b_*)_+\).
+The choice between insertion and skipping gives the positive part
+in \(H_2\), and we discard the nonnegative high coverage
+\(\Lambda D\). The two experiments use the same \(P_0\),
+labels, classes and predictabilities. They need no coupling of
+their random lists.
+
+The conditions of \MS, Section~2.2, follow by substitution.
+Specifically,
+\begin{gather*}
+ 1<t<A<2,\quad 3-t<2,\quad 2<\barB<2A-t,\quad
+ \nu_0<\nu_{\rm cap}<(\barB-t)/2,\quad 1/2<\sigma<2/3,\\
+ s+\nu_0<1,\qquad s/2>\nu_0,\qquad \xi_0/2+\nu_0<3/2<A,\\
+ 2\nu_0<\epsilon_J<\barB-t,\qquad t+2\epsilon_J+\nu_0<\xi_0,\\
+ s<x_1<x_2<1-\nu_0,\qquad 0<u<2x_1/b_*<1,\\
+ 0<\lambda_2<\min(1,\barB/t),\qquad 2x_2-\lambda_2t-2\nu_0>0 .
+\end{gather*}
+Also \(0.99986<\Lambda<0.99988\) and
+\(0.99655<\Gamma<0.99656\), so \(0<\Gamma<\Lambda<1\),
+\(\alpha_0>0\) and \(\ell>0\). There is room to take
+\(A-\rbox+3\ee<\nu_{\rm cap}-\nu_0\),
+\(x_2+\nu_0+3\ee<\rbox\), \((B_0-t)/2>\nu_0+10\ee\)
+and \(t+2\epsilon_J+\ee+\nu_0<\xi\) in the packing.
+
+\subsection{Uniform margin}
+
+Average the two inequalities with weights \(0.674,0.326\),
+respectively. Denote the resulting functions by \(L_{\rm av}\)
+and \(H_{\rm av}\). We claim
+\begin{equation}\label{eq:margin}
+ H_{\rm av}(d)>2t+0.00001,\qquad
+ L_{\rm av}(B,g)>2t+0.00001 .
+\end{equation}
+For \(0\le d<2<\xi_0\), both high gains are at least
+\(H_0=2.000015\). For \(d\ge2\), the second is nonnegative
+and \(0.674(H_0+1)-2t=0.02200811\).
+
+For \(B\ge\barB\), set \(g_{\max}(B)=\nu_{\rm cap}+
+\sigma(B-\barB)\), \(g_c(B)=2B/3-A\), and
+\[
+ B_c=\frac{A+\nu_{\rm cap}-\sigma\barB}{2/3-\sigma}
+       \in(3.8614,3.8615).
+\]
+On \(0\le g\le g_{\max}(B)\) the pieces are cut out by
+\(B=B_*, B=b_*\) and \(g=g_c(B)\).
+The table gives strict lower bounds from rational substitution
+at all vertices.
+\[
+\begin{array}{ccc}
+ B & g & L_{\rm av}(B,g)-2t\ \text{exceeds}\\ \hline
+ \barB &0&0.00010\\
+ \barB &g_{\max}(\barB)&0.084\\
+ B_* &0&0.000017\\
+ B_* &g_{\max}(B_*)&0.126\\
+ b_* &0&0.279\\
+ b_* &g_c(b_*)&0.032\\
+ b_* &g_{\max}(b_*)&0.12\\
+ B_c &g_{\max}(B_c)&0.003
+\end{array}
+\]
+Beyond \(B_c\) the cover hinge vanishes and both alphabet
+hinges are active. Along the two extreme directions
+\((1,0)\) and \((1,\sigma)\) the slopes are greater than
+\(0.58\) and \(0.118\), respectively. Affinity on each cell
+proves the claim. The exact low minimum excess is
+\(322862145667677/17975162655475000000\) at \((B_*,0)\).
+
+Finally \eqref{eq:active}, \eqref{eq:average} and
+\eqref{eq:margin} imply
+\[
+ (2t+0.00001)(1-(3t+1)/B_1)k\le 2tk+\mathcal E .
+\]
+The explicit error can be made smaller than one quarter of
+the margin times \(k\), and \(B_1\) can then be taken so large
+that the loss from inactive slots is smaller than another
+quarter. The remaining error is \(o(k)\) at these fixed
+choices. This contradiction proves Theorem~\ref{thm:physical}.
+
+
+\section{Deduction for the interval}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We use the argument of \HP, Section~6. We give the parameter
+changes and check both applications of the list estimate,
+since the strict inequality \(A>12/7\) in the earlier
+statement of that argument is no longer available.
+
+Write \(L=3+\log(N/|E|)\). If \eqref{eq:int} fails, pass to a
+sequence on which \((\log N)/L^{2+A+\omega}\to\infty\),
+increasing \(L\) slowly in the bounded case. The embedding
+in \RP, Lemma~3.4, on a dense interval of length
+\(N'=\min(N,\lfloor e^{L^6}\rfloor)\) gives the oversized
+hypothesis in the odd group \(\mathbb Z/(2N'+1)\mathbb Z\).
+In particular its logarithmic size divided by \(mWL^2\)
+tends to infinity and its size in bits is at most \(L^8\).
+
+Use the following parameters in \RP, Theorem~3.18.
+\[
+ \eta_* =1-1/t=1/1000001,\qquad
+ c_0=2+\eta_*/8,\qquad c_1=64/\eta_*,
+ \qquad \bar\nu=\nu_0,\quad R_0=1.2,\quad R=1.7 .
+\]
+We have \(1-A/2=0.143575<\bar\nu<1/2\),
+\(1<R_0<R<A\), \(R+\bar\nu<2\) and \(2<c_0<3<c_1\).
+Take \(0<\zeta<\omega/3\). This produces a weighted
+alphabet on scale \(h=\kappa Q\), with \(\kappa\)
+bounded below by a positive constant and
+\(\kappa=L^{\nu+o(1)}\) for \(0\le\nu\le\bar\nu\).
+At a smooth interior contact the normalized weighted entropy
+\(z\) satisfies
+\[
+ z\ge 1-c_0/c_1\ge1-3\eta_*/64,\qquad
+ (2+3\eta_*/4)(1-3\eta_*/64)-c_0
+           =\eta_*(136-9\eta_*)/256>0 .
+\]
+In particular \(3z>c_0\).
+
+As in \HP, the constituent sets, initial axes and cover
+errors meet the standing assumptions of Section~\ref{sec:setup}.
+The additional ranks are at most \(L^{R+\nu+o(1)}=o(\kappa m)\)
+and the log width is \(L^\zeta+o(L^\zeta)\). Take
+\(k=\lceil\kappa\rceil\) in Theorem~\ref{thm:physical}.
+For every \(1\le u<1+\eta_*/4<t\),
+\[
+ 3-u/t=3-(1-\eta_*)u\ge2+3\eta_*/4.
+\]
+Hence \eqref{eq:price} precludes a covered alphabet with
+\(z_{E_0}=z\kappa+o(\kappa)\) and
+\(\price(u)\le c_0\kappa+o(\kappa)\).
+
+If \(\kappa\) is bounded along a subsequence, take a smooth
+contact in \((1,1+\eta_*/4)\). The bounded cover of
+\RP, Theorem~4.16, gives precisely these two inequalities
+at the contact exponent, by the contact upper bound \(c_0\).
+For \(\kappa\to\infty\), take a smooth contact
+\(1.6<t_c<1.61\) and use \HP, Sections~5 and~6.2, with
+\[
+ v=1,\qquad \delta_r=0.15,\qquad d_0=1.3,\qquad
+ \epsilon_0=\epsilon_1=0.01 .
+\]
+The positive contact rate follows from \(t_c<R\). The mask
+condition uses \(t_c>1+2\bar\nu\) and \(3z>c_0\).
+The other strict inequalities are
+\[
+ \bar\nu<\delta_r,\qquad
+ 1.15<1.6-2\bar\nu,\qquad
+ 1.15<d_0<1.6-\bar\nu,\qquad
+ 1+3\delta_r+\epsilon_1+2\epsilon_0=1.48<R .
+\]
+Thus the histogram estimate supplies the count entropies at
+the three lengths of \HP, Section~6.2. The growing cover of
+\RP, Theorem~5.16, gives lists of total exponent \(O(\kappa)\)
+and price at \(v=1\) at most \(g(1)\kappa+o(\kappa)\),
+where \(g(1)\le c_0\) is the stabilized rate bound.
+Here the extra list of that theorem is included as a single
+slot at its full alphabet exponent. Homogeneity on the contact
+support gives \(z_{E_0}=z\kappa+o(\kappa)\).
+This is the other prohibited cover.
+
+We have proved \eqref{eq:int}. For fixed \(\beta<1/3.71285\)
+positive, choose \(\omega>0\) small enough that
+\(1/(3.71285+\omega)>\beta\) and rearrange that bound.
+\end{proof}
+
+\section*{Verification and AI assistance}
+
+The companion program \texttt{verify.py} uses rational arithmetic
+to check parameter conditions, the scalar calculation, negative
+controls and the constants in the interval argument. The
+Lean~4.33.1 supplement checks selected exponent deductions and
+the final high and low inequalities. The probability estimates,
+matrix arguments, list representation and asymptotic deduction
+rely on written proofs.
+
+Zachary J. Lewis is the sole human author. Codex (OpenAI)
+assisted with the new arguments, manuscript and checks. A separate
+model-assisted reconstruction examined the column bounds, their
+use in the three matrix terms and the parameter calculations.
+The paper adapts material from \CS\ and its prerequisites.
+GPT-6.3 Astra and Codex (OpenAI), Gemini~4 Neon (Google) and
+Claude Fable~5.2 (Anthropic) contributed to this series.
+This preprint has had no independent human peer review.
+
+\small
+\begin{thebibliography}{MS}
+\setlength{\itemsep}{2pt}
+\bibitem[CS]{CS}
+Zachary J. Lewis.
+\emph{Conditional splitting and three-term progressions}.
+Preprint, December 2026.
+\href{https://github.com/ZachL111/erdos-142/tree/48b4ffe977df28ed78994cf3446ebf80616f2590/conditional-splitting}{Paper, source and verification files}
+in the Erd\H{o}s~142 collection, commit \texttt{48b4ffe977df}.
+\bibitem[DC]{DC}
+Zachary J. Lewis.
+\emph{Double compression and three-term arithmetic progressions}.
+Preprint, December 2026.
+\href{https://github.com/ZachL111/erdos-142/tree/589b2c1548f4035652ae215093d342838e8e9755/double-compression}{Paper, source and verification files}
+in the Erd\H{o}s~142 collection, commit \texttt{589b2c1548f4}.
+\bibitem[HP]{HP}
+Zachary J. Lewis.
+\emph{Histogram entropy and three-term arithmetic progressions}.
+Preprint, December 2026.
+\href{https://github.com/ZachL111/erdos-142/tree/823c56d5de28153ab8dc813c07c03df639fd0345/histogram-pricing}{Paper, source and verification files}
+in the Erd\H{o}s~142 collection, commit \texttt{823c56d5de28}.
+\bibitem[MS]{MS}
+Zachary J. Lewis.
+\emph{Multiscale restriction for three-term arithmetic progressions}.
+Preprint, December 2026.
+\href{https://github.com/ZachL111/erdos-142/tree/27b3d243140ec8ea85647268c3bcb3b522ce7d7e/multiscale-restriction}{Paper, source and verification files}
+in the Erd\H{o}s~142 collection, commit \texttt{27b3d243140e}.
+\bibitem[RP]{RP}
+Zachary J. Lewis.
+\emph{Replica-permutation shuffling, coupled skipping, and an improved
+bound for three-term arithmetic progressions}.
+Preprint, December 2026.
+\href{https://github.com/ZachL111/erdos-142/tree/29393e1f42d1cdb228e50ca50c3a28eb05492c03/replica-permutation}{Paper, source and verification files}
+in the Erd\H{o}s~142 collection, commit \texttt{29393e1f42d1}.
+\end{thebibliography}
+\end{document}

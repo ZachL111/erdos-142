@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound (below 1/3.7136)](conditional-splitting/conditional-splitting.pdf) | [Double compression](double-compression/double-compression.pdf) | [Histogram entropy](histogram-pricing/histogram-pricing.pdf) | [Multiscale restriction](multiscale-restriction/multiscale-restriction.pdf) | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | [Replica-permutation shuffling](replica-permutation/replica-permutation.pdf) | [Two-regime tower (2.505331886)](two-regime-tower/two-regime-tower.pdf) | [Linear-slope tower (2.505331897)](slope-memory-tower/slope-memory-tower.pdf) | [Paired quadratic lifts (lengths 5–7)](paired-quadratic-lifts/paired-quadratic-lifts.pdf) | [Eight terms](symmetric-quadratic-lift/symmetric-quadratic-lift.pdf) | [Tier-6 lifts (lengths 33-64)](tier-six-lifts/tier-six-lifts.pdf) | [Tier-4 lifts (lengths 9-13)](tier-four-lifts/tier-four-lifts.pdf) | [Higher-k lifts (lengths 14-32)](higher-k-lifts/higher-k-lifts.pdf) | [Coupled skipping (1/3.7351)](coupled-skipping/coupled-skipping.pdf) | [Pre-marked tower](premarked-tower/premarked-tower.pdf) | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | [Five-term construction](five-terms/five-terms.pdf) | [Lengths 5-16](periodic-lifts/periodic-lifts.pdf) | [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) | [Fourier coefficients](half-circle/half-circle.pdf) | [Compare the bounds](COMPARISON.md) | [Reproduce the checks](VERIFICATION.md)
+[Upper bound (below 1/3.71285)](predictable-columns/predictable-columns.pdf) | [Conditional splitting](conditional-splitting/conditional-splitting.pdf) | [Double compression](double-compression/double-compression.pdf) | [Histogram entropy](histogram-pricing/histogram-pricing.pdf) | [Multiscale restriction](multiscale-restriction/multiscale-restriction.pdf) | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | [Replica-permutation shuffling](replica-permutation/replica-permutation.pdf) | [Two-regime tower (2.505331886)](two-regime-tower/two-regime-tower.pdf) | [Linear-slope tower (2.505331897)](slope-memory-tower/slope-memory-tower.pdf) | [Paired quadratic lifts (lengths 5–7)](paired-quadratic-lifts/paired-quadratic-lifts.pdf) | [Eight terms](symmetric-quadratic-lift/symmetric-quadratic-lift.pdf) | [Tier-6 lifts (lengths 33-64)](tier-six-lifts/tier-six-lifts.pdf) | [Tier-4 lifts (lengths 9-13)](tier-four-lifts/tier-four-lifts.pdf) | [Higher-k lifts (lengths 14-32)](higher-k-lifts/higher-k-lifts.pdf) | [Coupled skipping (1/3.7351)](coupled-skipping/coupled-skipping.pdf) | [Pre-marked tower](premarked-tower/premarked-tower.pdf) | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | [Five-term construction](five-terms/five-terms.pdf) | [Lengths 5-16](periodic-lifts/periodic-lifts.pdf) | [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) | [Fourier coefficients](half-circle/half-circle.pdf) | [Compare the bounds](COMPARISON.md) | [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdos problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -14,15 +14,17 @@ Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ w
 
 ### Three terms
 
-For every fixed $0<\epsilon<1/3.7136$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
+For every fixed $0<\epsilon<1/3.71285$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
 
 $$
 N\exp\left(-2.085826\sqrt{\log N}\right)
 \le r_3(N)\le
-N\exp\left(-c_\epsilon(\log N)^{1/3.7136-\epsilon}\right).
+N\exp\left(-c_\epsilon(\log N)^{1/3.71285-\epsilon}\right).
 $$
 
-The [conditional splitting paper](conditional-splitting/conditional-splitting.pdf) proves the upper bound for every fixed exponent strictly below $1/3.7136=625/2321$. It strengthens the moment estimate on the complement of a subspace in the sampled tensor argument. This includes $5000/18569$ itself. The endpoint $625/2321$ remains open.
+The [predictable columns paper](predictable-columns/predictable-columns.pdf) proves this bound for every fixed exponent below $1/3.71285=20000/74257$. It uses conditional probabilities to count possible next symbols in both original and sampled lists. The range includes $625/2321$ itself. The endpoint $20000/74257$ remains open.
+
+The [conditional splitting paper](conditional-splitting/conditional-splitting.pdf) proves the upper bound for every fixed exponent strictly below $1/3.7136=625/2321$. It strengthens the moment estimate on the complement of a subspace in the sampled tensor argument. This includes $5000/18569$ itself.
 
 The [double compression paper](double-compression/double-compression.pdf) proves the upper bound for every fixed exponent strictly below $1/3.7138=5000/18569$. In particular, this gives the previous threshold $7/26$ itself. The proof combines two projections, one on the original coefficient matrix and one after sampling, with a sixteenth moment estimate.
 
@@ -68,6 +70,7 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 
 | Paper | Main contribution | Supporting files |
 |---|---|---|
+| [Predictable columns](predictable-columns/predictable-columns.pdf) | Three-term upper bound for every fixed exponent below $1/3.71285$ | [Source, exact verifier and Lean checks](predictable-columns/) |
 | [Conditional splitting](conditional-splitting/conditional-splitting.pdf) | Three-term upper bound for every fixed exponent below $1/3.7136$ | [Source, exact verifier and Lean checks](conditional-splitting/) |
 | [Double compression](double-compression/double-compression.pdf) | Three-term upper bound for every fixed exponent below $1/3.7138$ | [Source, exact verifier and Lean checks](double-compression/) |
 | [Histogram entropy](histogram-pricing/histogram-pricing.pdf) | Three-term upper bound for every fixed exponent below $7/26$ and a variational estimate for histograms | [Source, exact verifier and Lean checks](histogram-pricing/) |

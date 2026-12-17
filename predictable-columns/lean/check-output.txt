@@ -1,0 +1,23 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Columns.lean
+'PredictableColumns.sampled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.blend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Parameters.lean
+'PredictableColumns.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.experiments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.scaled_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.low_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gains.lean
+'PredictableColumns.high_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PredictableColumns.low_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.
