@@ -1,0 +1,25 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Algebra.lean
+'HigherArity.chord_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.charge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.suffix_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.partition_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.replica_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.interior_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.quadratic_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Parameters.lean
+'HigherArity.main_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.conservative_ranges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.main_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.conservative_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.main_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.conservative_contacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.main_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.conservative_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.main_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.conservative_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HigherArity.control' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.
