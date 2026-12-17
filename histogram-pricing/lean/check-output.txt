@@ -1,0 +1,30 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Overlap.lean
+'HistogramPricing.product_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.expand_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.overlap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Pricing.lean
+'HistogramPricing.residual_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.active_constraints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.mark_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.leaf_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.recursive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.remove_decoration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.coarsening_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.reverse_decoding' depends on axioms: [propext]
+
+Contact.lean
+'HistogramPricing.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.row_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.above_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.weight_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.positive_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HistogramPricing.contact_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.

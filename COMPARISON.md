@@ -12,13 +12,15 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
-[Multiscale restriction, Theorem 1.1](multiscale-restriction/multiscale-restriction.pdf) gives, for each fixed $0<\beta<1/3.7227$,
+[Histogram entropy, Theorem 1.1](histogram-pricing/histogram-pricing.pdf) gives, for each fixed $0<\beta<7/26$,
 
 $$
 r_3(N)/N\le \exp\left(-c_\beta(\log N)^\beta\right).
 $$
 
-The [previous revision](https://github.com/ZachL111/erdos-142/tree/b5f5c20170e9bc4349da66511e1798d161225dd7) reached every fixed exponent below $1/3.73183$ by [higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf), with a second choice of parameters for $1/3.73186$. Since $1/3.7227>1/3.73183$, the multiscale theorem includes the old threshold itself. The new [certificate](multiscale-restriction/verification.txt) uses $\lambda_2<1$ throughout. The endpoint $1/3.7227$ and the exponents $1/3$ and $1/2$ remain open.
+Theorem 1.2 of the same paper controls the price of a deterministic partition using the histogram at the original sample size. This gives the integer bound with denominator $26/7+\epsilon$ for any fixed $\epsilon>0$. Since $26/7<3.7227$, it includes the previous threshold $1/3.7227$ itself. The endpoint $7/26$ and the exponents $1/3$ and $1/2$ remain open.
+
+The [multiscale restriction paper](https://github.com/ZachL111/erdos-142/tree/27b3d243140ec8ea85647268c3bcb3b522ce7d7e/multiscale-restriction) reached every fixed exponent below $1/3.7227$. Its [certificate](multiscale-restriction/verification.txt) uses $\lambda_2<1$ throughout. The preceding [higher-arity interpolation paper](https://github.com/ZachL111/erdos-142/tree/b5f5c20170e9bc4349da66511e1798d161225dd7/higher-arity-interpolation) reached every exponent below $1/3.73183$, with a second choice of parameters for $1/3.73186$.
 
 [Replica-permutation shuffling and coupled skipping, Theorem 1.1](replica-permutation/replica-permutation.pdf) gives, for each fixed $0<\epsilon<1/3.7338$,
 

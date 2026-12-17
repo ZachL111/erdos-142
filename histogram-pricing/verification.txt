@@ -1,0 +1,17 @@
+Integer exponent threshold 7/26 (open), cost 26/7 + epsilon
+Row, short-block and rank reserves: 1/140 23/140 11/50
+Lower bound for the margin divided by eta: 127/256
+10 leaf laws with 124 planted-row checks
+Exact mark marginals, entropy identity and overlap bounds passed
+1024 reverse count checks passed
+Negative controls
+  rejected multiplicity at limiting rank
+  rejected row exponent
+  rejected rarity exponent
+  rejected refresh rank
+  rejected positive margin
+  rejected product cap
+  rejected leaf entropy term
+  rejected noise comparison
+  rejected consumption accounting
+All exact checks passed. Analytic assertions are outside this verifier.

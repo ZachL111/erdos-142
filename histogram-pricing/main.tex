@@ -1,0 +1,1078 @@
+% Compile twice with pdfLaTeX. No shell escape or external bibliography is needed.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Histogram entropy and three-term arithmetic progressions},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={Roth's theorem, three-term arithmetic progressions, entropy, random sets, list covers, Bohr sets}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\Prb}{\mathbf{P}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RP}{\textnormal{[RP]}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cost}{\mathcal F}
+\newcommand{\law}{\mathcal L}
+\newcommand{\kl}{\operatorname D}
+\newcommand{\obs}{\mathcal G}
+\newcommand{\deficit}{\mathcal D}
+\newcommand{\price}{P^{\rm list}}
+\newcommand{\stephead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{Histogram entropy and three-term progressions}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Histogram entropy and\\[3pt]
+      three-term arithmetic progressions\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+We prove \(r_3(N)\le N\exp(-c_\beta(\log N)^\beta)\) for every fixed
+\(0<\beta<7/26\). The main step is a variational estimate for the entropy
+of the histogram of independent random sets. It chooses a deterministic
+partition of each set so that the sum of the individual count prices
+approximates the entropy of the original histogram. Both quantities use
+the same sample size. The proof adds independent Poisson noise and
+recursively merges parts of a row. A finite optimization pays for
+dependence on a single coordinate, and a reverse count argument allows
+one half of the recursion to use the merged output of the other.
+This estimate allows the physical list bound at rank exponent
+\(A>12/7\) to apply to integers.
+\end{abstract}
+
+\section{Results}
+
+Write \(r_3(N)\) for the largest size of a subset of
+\(\{1,\ldots,N\}\) containing no nonconstant three-term arithmetic
+progression. All logarithms and entropies are natural unless a base
+is specified.
+
+\begin{theorem}\label{thm:integer}
+For every fixed \(\epsilon>0\) and every nonempty such set \(E\),
+\begin{equation}\label{eq:integer}
+ \log N\ll_\epsilon (3+\log(N/|E|))^{26/7+\epsilon}.
+\end{equation}
+Consequently for each fixed \(0<\beta<7/26\) there is a constant
+\(c_\beta>0\) such that, for all sufficiently large \(N\),
+\[
+ r_3(N)\le N\exp\bigl(-c_\beta(\log N)^\beta\bigr).
+\]
+\end{theorem}
+
+The preceding bound in this series \cite{MS} has denominator
+\(3.7227\) in place of \(26/7=3.714285\ldots\). The endpoint
+\(7/26\) remains open. The result addresses the upper bound for
+three terms. The ratio asymptotic in Erd\H{o}s problem~142 remains
+open even in this case.
+
+\subsection{A variational estimate for histograms}
+
+Let \(W\) be a random subset of a finite alphabet, with \(|W|\le K\)
+for a positive integer \(K\). A row is one realization of \(W\),
+possibly empty. Write \(\pi_v=\Prb(v\in W)\) and
+\[
+ U(W)=\sum_v\pi_v\log(1/\pi_v),\qquad
+ T_s(W)=\sum_{i=1}^s\ind_{W_i}
+\]
+for \(s\) independent copies, where \(\ind_w\) is the incidence vector.
+Omit zero frequencies throughout. Partition each row into nonempty
+parts. A \emph{name} is a part \(B\), identified by its set of
+vertices. For a partition rule \(\Pi\), possibly random, put
+\[
+ \rho_B=\Prb(B\in\Pi),\quad j=\sum_B\rho_B,\quad
+ P_s(\Pi)=\sum_B\rho_B\log\frac1{s\rho_B},\quad
+ \cost_s(\Pi)=P_s(\Pi)+j.
+\]
+Use the same notation for any random set of names. The parameter
+in the price may be any positive real.
+
+\begin{theorem}[Histogram pricing]\label{thm:pricing}
+For every \(W,K\) as above and every integer \(s\ge1\), let
+\[
+ D=4+\log s+\log K+U(W)/K.
+\]
+There is an absolute constant \(C\) such that
+\begin{equation}\label{eq:min}
+ \min_{\Pi\ {\rm deterministic}}\cost_s(\Pi)
+ \le \frac{H(T_s(W))}{s}+C K\log D .
+\end{equation}
+If \(s\max_v\pi_v\le1\), then also
+\[
+ \frac{H(T_s(W))}{s}\le
+ \min_{\Pi\ {\rm deterministic}}\cost_s(\Pi)+K .
+\]
+Every minimizing rule satisfies, for distinct prescribed names,
+\begin{equation}\label{eq:minjoint}
+ \Prb(B_1,\ldots,B_r\in\Pi)
+ \le e\,s^{r-1}\prod_{i=1}^r \rho_{B_i}
+ \qquad(r\ge1).
+\end{equation}
+\end{theorem}
+
+In the application, \(K=O(\kappa)\), \(U(W)=O(\kappa\log L)\),
+\(\log s,\log K=O(\log L)\). We can take \(K\asymp\kappa\), so
+the price error is \(O(\kappa\log\log L)=o(\kappa\log L)\).
+The bound permits arbitrary overlap of vertex events. For example, if
+each row is a uniformly chosen pair from \(M\) disjoint pairs, the
+histogram of the pairs determines both vertex counts in each pair.
+Pricing the vertices separately would pay twice the leading cost when
+\(M/s\) is large. The minimizing rule may make different groupings on
+different rows.
+
+The integer argument of \cite{RP} assigns a frequency to each letter
+of a weighted alphabet. It produces rare tests on a letter whose counts
+over many letters recover, up to a small entropy error, the sum of
+the frequencies with suitable noise. A list construction then uses
+parts of the set of positive tests as names. The earlier merger estimate
+\cite[Lemma~5.12]{RP} controls the price at a sample size enlarged by
+a factor of order the maximum number of tests in a row. When this
+factor is a power of \(L\), the change of scale affects the exponent.
+We use the preliminary part of that lemma to bound row sizes.
+Theorem~\ref{thm:pricing} supplies the price at the original size.
+Section~\ref{sec:application} checks the resulting inputs to
+\cite[Theorem~5.16]{RP} and applies \cite[Theorem~6.2]{RP}.
+
+\subsection{Plan of the entropy proof}
+
+For a random partition, we will first bound
+\(\cost_s(\Pi)-H(\Pi\mid W)\). Random grouping can be cheaper because
+many choices of a part can encode the same dependence. Section~\ref{sec:round}
+gives a deterministic rule that retains this saving up to a small error.
+
+In the random construction we place the vertices of a row into distinct
+slots. The histogram entropy loss relative to independent slots can
+be split over a binary tree of slots. At a node we observe counts of
+names on earlier slots through additive noise. The part of this
+observation that matters can be reduced to a short list per row.
+This step controls the total cost of the many comparisons in the tree.
+At a single slot we obtain a law on subsets of observed names. Merging
+the chosen subset into the new name pays for the information supplied
+by the observation. To use this operation recursively we must account
+for the change of observations when a whole subtree is processed.
+Section~\ref{sec:tree} does so by recovering the numbers of creations
+of the new names in reverse order. The noise is used for the entropy
+comparison only. All operations on names are performed separately
+on independent rows.
+
+\section{Deterministic rules}\label{sec:round}
+
+For a nonnegative integer variable of mean \(a>0\), comparison with
+the geometric law of that mean bounds its entropy by
+\[
+ \zeta(a)=(1+a)\log(1+a)-a\log a
+ \le a(1-\log a)+a^2 .
+\]
+Use \(\zeta(0)=0\). In particular, since splitting the counts of
+parts recovers the vertex counts, every deterministic partition gives
+\begin{equation}\label{eq:geom}
+ H(T_s(W))\le H(T_s(\Pi))
+ \le s\cost_s(\Pi)+s^2\sum_B\rho_B^2 .
+\end{equation}
+Each \(\rho_B\le\max_v\pi_v\). This proves the reverse estimate in
+Theorem~\ref{thm:pricing}.
+
+To see \eqref{eq:minjoint}, fix \(r\ge2\) with joint probability
+\(p>0\) under a minimizer and merge the indicated parts on every
+joint occurrence. Each old frequency decreases by \(p\). The union,
+which may already occur on other inputs, gains \(p\). For
+\(\phi(x)=x(1-\log(sx))\), \(\phi(0)=0\), concavity gives
+\[
+ \phi(x-p)-\phi(x)\le p\log(sx),\qquad
+ \phi(y+p)-\phi(y)\le\phi(p).
+\]
+The total price change is nonnegative and at most
+\(p[1-\log(sp)+\sum_i\log(s\rho_{B_i})]\).
+This gives \eqref{eq:minjoint}. The singleton case is immediate.
+
+\begin{lemma}[Removing the randomness]\label{lem:round}
+For a random partition of \(W\), put
+\(U(\Pi)=\sum_B\rho_B\log(1/\rho_B)\).
+Some deterministic partition \(\Pi_*\) satisfies
+\[
+ \cost_s(\Pi_*)\le \cost_s(\Pi)-H(\Pi\mid W)
+     +O\bigl(K\log(2+U(\Pi)/K)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+We use a finite form of strong functional representation
+\cite{LG}. Given finite variables \(C,V\) with \(I=I(C;V)\),
+an independent seed \(R\) and a table \(V'=f_R(C)\) can realize the
+joint law of \(C,V\) with
+\begin{equation}\label{eq:sim}
+ H(V'\mid R)\le I+O(\log(2+I)).
+\end{equation}
+Here is a direct proof. Let \(q\) be the marginal law of \(V\) and
+\(p_c\) its conditional law. Bin \(v\) of positive conditional mass
+by \(n=\lceil(\log(p_c(v)/q(v)))_+\rceil\).
+Given \(c\), choose the bin with its conditional probability \(s_c(n)\)
+using the seed. Independently include in the seed one common sequence
+of independent proposals of law \(q\) and independent uniform numbers
+in \([0,1]\). Accept the first proposal \(v\) from the chosen bin
+whose number is at most \(p_c(v)/(e^n q(v))\). This samples the
+conditional law in the bin exactly. The index \(T\ge1\) is geometric
+given \(c,n\), with success probability \(e^{-n}s_c(n)\).
+The expected negative part of \(\log(p_c(v)/q(v))\) under \(p_c\)
+is at most \(1/e\), by \(x\log(1/x)\le 1/e\) for \(0<x\le1\).
+Hence \(\E n\le I+2\), and
+\[
+ \E\log T\le \E n+H(n\mid C)\le I+O(\log(2+I)),
+\]
+by the geometric entropy bound also in the form
+\(\zeta(a)\le1+\log(1+a)\).
+Comparing \(T\) to the law proportional to
+\(t^{-1-1/(I+2)}\) on positive integers, with normalizer at most
+\(I+3\), gives \(H(T)\le I+O(\log(2+I))\).
+The proposal at \(T\) is known given the seed and \(T\), proving
+\eqref{eq:sim}. One can retain only the finite table of outputs for
+the possible \(c\)'s, since the input is independent of the seed.
+
+Assign the parts of \(\Pi\) by a uniform injection into \(K\)
+positions with blanks elsewhere, giving \(V_1,\ldots,V_K\).
+For \(J=|\Pi|\), write \((K)_J=K!/(K-J)!\). We have
+\begin{align*}
+ \sum_i H(V_i)&\le U(\Pi)+j\log K+j,\\
+ H(V_1,\ldots,V_K\mid W)&=H(\Pi\mid W)+\E\log(K)_J\\
+ &\ge H(\Pi\mid W)+j\log K-K.
+\end{align*}
+Indeed each blank term is at most \(j/K\) and
+\(J\log K-\log(K)_J\le K\log K-\log K!\le K\).
+
+Simulate position \(i\) with input \((W,V_{<i})\) by
+\eqref{eq:sim}, with a fresh independent seed \(R_i\).
+The original joint law is reproduced successively. With
+\(I_i=I(V_i;W,V_{<i})\), the chain rule gives
+\(\sum_i I_i\le U(\Pi)-H(\Pi\mid W)+2K\).
+Writing \(R=(R_i)_i\), we have
+\(H(V_i\mid R)\le H(V_i\mid R_i)\le I_i+O(\log(2+I_i))\).
+For each fixed seed outside a null set, the resulting partition
+is a valid function of every row of positive probability.
+Its name entropy sum \(U\) is bounded by the sum of the slot
+entropies at that seed, since each name's frequency is the sum of
+its position probabilities. Average over seeds and use concavity
+of the logarithm. The linear term \((1-\log s)j\) in the price has
+unchanged average. Choosing a seed proves the lemma.
+\end{proof}
+
+\section{Observing a histogram through Poisson noise}\label{sec:noise}
+
+For the rest of the entropy argument set
+\begin{equation}\label{eq:levels}
+ m=sD^{-20},\quad b=D^{-8},\quad d=1+\lceil\log_2 K\rceil,\quad
+ \delta=db,\quad \lambda=(\log(1/m))_+\le20\log D .
+\end{equation}
+In particular \(m\) can be smaller than one. The choice of \(m\)
+makes \(m/(bs)=D^{-12}\) small at the cost of at most \(20\log D\)
+per vertex in the logarithmic price.
+
+\subsection{Slots and the deficit}
+
+Independently for each row, place its vertices uniformly without
+replacement into \(K\) numbered slots. Let \(X\) be the resulting
+vector with blanks, \(X_j\) the value in slot \(j\), and \(p_x\) the
+probability of a nonblank colored vertex \(x=(v,j)\). Thus
+\(p_x=\pi_v/K\). Let \(T^*\) count the colored vertices in \(s\)
+independent rows, omitting blanks. We have
+\begin{align}
+ \sum_j H(X_j)&\le U(W)+\E|W|\log K+K\le KD,\label{eq:slotentropy}\\
+ H(T^*\mid T_s(W))&\le s\E|W|\log K,\qquad
+ H(X\mid W)\ge \E|W|\log K-K.\label{eq:colors}
+\end{align}
+For the second line, give a color per occurrence in the vertex counts,
+using a canonical ordering, and use the falling factorial bound for
+a row.
+
+Add to \(T^*\) independent Poisson counts \(R\) of means
+\(\delta s p_x\), independent also of all rows. Write \(Y=T^*+R\),
+let \(Y_j\) be its restriction to slot \(j\), and put
+\[
+ \deficit_0=\sum_j H(Y_j)-H(Y).
+\]
+We will use the following elementary coding inequality. For
+nonnegative integer counts \(U,V\) of means \(a,ta\), respectively,
+\begin{equation}\label{eq:bin}
+ H(U\mid U+V)\le a\zeta(t).
+\end{equation}
+Use the binomial distribution with \(U+V\) trials and success
+probability \(1/(1+t)\) as a conditional code, discarding its binomial
+coefficient in the upper estimate. The zero cases hold directly.
+This argument allows arbitrary dependence of the counts.
+
+Within one slot the probability of any count vector \((n_x)\)
+is at most \(\prod_x(sp_x)^{n_x}\), using the multinomial formula
+and bounding the blank factor by one. Hence
+\(H(T_j^*)\ge s\sum_{x\text{ in }j}p_x\log(1/(sp_x))\).
+By \eqref{eq:bin},
+\(H(T_j^*\mid Y_j)\le \zeta(\delta)s\sum_{x\text{ in }j}p_x\).
+Using \(H(Y_j)-H(R_j)=I(T_j^*;Y_j)\) and independence of
+the noises in different slots gives
+\begin{equation}\label{eq:initial}
+ H(T^*)\ge H(Y)-H(R)
+ \ge s\sum_x p_x\log\frac1{sp_x}-sK\zeta(\delta)-\deficit_0 .
+\end{equation}
+
+\subsection{A comparison for adding one row}
+
+Consider a finite alphabet of names \(y\) with positive reference
+weights \(a_y\). These weights need not sum to one. For a row \(Z\)
+of distinct names, the observation at level \(\alpha>0\) is
+\[
+ \obs(Z,\alpha)=\sum_{i=1}^s\ind_{Z_i}+R_\alpha,\qquad
+ (R_\alpha)_y\sim\Pois(\alpha s a_y)
+\]
+with independent components. All rows, including any associated
+marks, are independent copies. Noises are independent of all row
+variables and of one another, except when explicitly coupled.
+For a probability law \(p\) and a measure \(q\) of mass at most one
+use \(\kl(p\Vert q)=\sum_z p(z)\log(p(z)/q(z))\), with the usual
+infinite value on support failure. The data processing inequality for
+this convention follows from log-sum, or by normalizing \(q\).
+
+\begin{lemma}\label{lem:noise}
+Let \(U\) be a finite mark on a row, and \(p_u\) the conditional
+law of \(Z\) given \(U=u\). Suppose for each such \(u\) there is a
+nonnegative measure \(q_u\) on rows satisfying
+\[
+ q_u\{z:I\subseteq z\}\le\prod_{y\in I}M a_y
+ \qquad\text{for every } I,\text{ including }\varnothing ,
+\]
+where \(M>0\). Then
+\begin{equation}\label{eq:noise}
+ I(U^s;\obs(Z,b))\le s\E\kl(p_U\Vert q_U)
+                       +s\frac{M}{bs}\E|Z|.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix \(u\) and abbreviate \(p=p_u,q=q_u\). In the divergence of
+the law of \(R_b+\ind_Z\) under \(p\) from the law of \(R_b\),
+insert the corresponding shifted measure under \(q\).
+The first log ratio has expectation at most \(\kl(p\Vert q)\) by
+data processing. For the second one, the likelihood of the shifted
+measure under \(q\) relative to noise alone at a vector \(z\) is
+\[
+ f(z)=\sum_{w'} q(w')\prod_{y\in w'}\frac{z_y}{bs a_y}
+\]
+by the one-unit Poisson shift formula. At a fixed planted row \(w\),
+independence of noise coordinates gives
+\[
+ \E f(R_b+\ind_w)
+  =\sum_{I\subseteq w}q\{w':I\subseteq w'\}
+                  \prod_{y\in I}\frac1{bs a_y}
+  \le \left(1+\frac{M}{bs}\right)^{|w|}.
+\]
+Apply Jensen to the logarithm at fixed \(w\), then average over
+\(p\). This bounds the second expected log ratio by
+\(M\E_p|Z|/(bs)\).
+
+Expand the left side of \eqref{eq:noise} by the chain rule over
+the marks. Given the preceding marks, all rows other than the current
+one contribute additive noise independent of the current mark, row
+and \(R_b\). Removing those rows increases the information available
+about the current mark. Its information in \(R_b+\ind_Z\) is at most
+the average conditional divergence to the law of \(R_b\), by the KL
+chain rule. This uses the full noise distribution separately for each
+upper bound. Summing gives \eqref{eq:noise}.
+\end{proof}
+
+\section{Recursive construction of the partition}\label{sec:tree}
+
+The construction works on the law of a single colored row, with
+independent copies when we form histograms. Read the slots in the
+order of a balanced binary tree, the left half before the right half.
+At each node with target slots \(P\) we are given a set \(Z\) of
+\emph{live names}. They represent disjoint groups of vertices in
+previously processed slots. Some earlier vertices may be set aside
+by ancestors and are then absent from this input. We allow the rule
+selecting \(Z\) to depend on the whole row, even on \(X_P\).
+The output will cover the input vertices and all nonblank vertices of
+\(P\), again by disjoint live names.
+
+\subsection{Reference weights and restoration}
+
+A new name records its whole construction. An ordinary creation at
+a nonblank slot records the slot value \(x\) and the set of live names
+it consumes. A second kind of creation merges two or more live names,
+recording the set consumed. Use distinct tags for different operations,
+and distinguish types according to all the recorded data. Thus each
+type is created at most once per row. Its weight \(a_y\) is the
+unconditional probability of its creation. Retain that weight forever,
+including when only a fraction of the original occurrences are live.
+Use only types of positive creation probability. Write
+\(\ell_y=\log(1/(m a_y))\).
+
+At every node entrance and exit we require
+\begin{equation}\label{eq:invariant}
+ \Prb(I\subseteq Z)\le m^{|I|-1}\prod_{y\in I}a_y
+ \qquad(I\ne\varnothing).
+\end{equation}
+A subcollection chosen by any row rule inherits this bound.
+To restore it when necessary, take a violating \(I\) with fixed
+tie breaking. A singleton cannot violate it. Consume \(I\) everywhere
+it occurs, creating a new name of weight \(p_I=\Prb(I\subseteq Z)\).
+The saving in log prices on that event is
+\begin{equation}\label{eq:positive}
+ \sum_{y\in I}\ell_y-\log\frac1{m p_I}
+ =\log\frac{p_I}{m^{|I|-1}\prod_{y\in I}a_y}>0 .
+\end{equation}
+Repeat until \eqref{eq:invariant} holds. At the start of each
+restoration the sample space of colored rows with choices made so far
+is finite. Each operation strictly decreases the total number of
+live names summed over its positive atoms. This proves termination.
+There are at most \(K\) ordinary creations per row. Each increases
+the global number of parts, including those set aside, by at most one.
+Every restoration operation that acts on that row decreases it by at
+least one. Consequently
+\begin{equation}\label{eq:sumweights}
+ \sum_{\text{all created types }y}a_y\le2K .
+\end{equation}
+
+For a node at depth \(l\), starting at depth zero, take
+\(\alpha=(d-l)b\), and write
+\[
+ \deficit(P,Z,\alpha)=\sum_{j\in P}H(Y_j)-
+                      H(Y_P\mid\obs(Z,\alpha)).
+\]
+Here \(Y_P\) always has its original target noise at level \(\delta\).
+The root has empty observer and deficit \(\deficit_0\).
+We may include any previously created types in the observer alphabet
+with noise alone if they are absent from the live set.
+The depth is at most \(d-1\).
+
+\subsection{Reducing the observer at an internal node}
+
+Before dividing a target of size at least two we split \(Z=B\sqcup C\)
+so that
+\begin{align}
+ \E|B|&\le1+H(X_P)+\lambda,\label{eq:peelsize}\\
+ \Prb(I\subseteq C\mid X_P,B)&\le\prod_{y\in I}e m a_y .
+ \label{eq:peelprod}
+\end{align}
+The split is per row. Its two outputs may use the same alphabet.
+
+Fix \(X_P=x_P\) of positive probability \(p\). On the as yet
+unassigned portion of this conditional law, normalized to mass one,
+choose an inclusion-maximal nonempty \(I\) whose containment
+probability exceeds \(\prod_{y\in I}e m a_y\). Assign all its hits
+to \(B=I\), setting \(C=Z\setminus I\), and remove them. If there
+is no violation use \(B=\varnothing\) on the remaining mass and stop.
+Use deterministic choices throughout. This procedure terminates by
+finiteness and can select any nonempty \(I\) only once at a given
+\(x_P\). For \(J\) nonempty and disjoint from \(I\), the preceding
+normalized probability of containing \(I\cup J\) obeys its product
+bound by maximality, whereas that of containing \(I\) exceeds its
+bound. Dividing proves \eqref{eq:peelprod} on this assignment.
+The other cases follow directly.
+
+If the remaining fraction of conditional mass before assigning a
+nonempty \(I\) is \(t\), \eqref{eq:invariant} gives
+\(tp\,e^{|I|}\le1/m\). Hence
+\(|B|\le\log(1/p)+\log(1/t)+\lambda\), also for the empty assignment.
+The average of \(\log(1/t)\) over the successive removed masses is at
+most \(\int_0^1\log(1/u)\,du=1\), using the upper endpoints of the
+intervals of removed mass. This proves \eqref{eq:peelsize}.
+
+Set \(G_B=\obs(B,\alpha-b)\) and \(G_C=\obs(C,b)\) with independent
+noises. The sum has the original observation law jointly with the
+targets. Observing both separately gives
+\begin{equation}\label{eq:peeld}
+ \deficit(P,Z,\alpha)\le\deficit(P,B,\alpha-b)
+                              +s\frac{em}{bs}\E|Z| .
+\end{equation}
+Indeed the extra information is at most
+\[
+ I(Y_P;G_C\mid G_B)\le I(Y_P,G_B;G_C)
+                 \le I((X_P,B)^s;G_C).
+\]
+Given these marks, \(Y_P,G_B\) are generated by independent
+noises. Apply Lemma~\ref{lem:noise} with \(M=em\) and the actual
+conditional law of \(C\) for \(q\), using \eqref{eq:peelprod}.
+Set \(C\) aside until this node exits.
+
+\subsection{Passing the left output to the right child}
+
+Split \(P\) into nonempty halves \(A,J\) whose sizes differ by at
+most one. Process \(A\) recursively with input \(B\) and noise level
+\(\alpha-b\), giving output \(Z'\) satisfying \eqref{eq:invariant}.
+The right child uses input \(Z'\) at the same level. Let
+\(\mathcal N_A\) be all types created in the left subtree, including
+intermediate types and every restoration there. We claim that
+\begin{align}
+ \deficit(P,B,\alpha-b)
+ &\le\deficit(A,B,\alpha-b)+\deficit(J,Z',\alpha-b)
+       +s\zeta(\delta)\sum_{y\in\mathcal N_A}a_y .
+ \label{eq:children}
+\end{align}
+In the chain rule for \(Y_A,Y_J\) the term for \(J\) conditions
+on \((G_B,Y_A)\). Put \(G'=\obs(Z',\alpha-b)\) and include
+all old input types and all of \(\mathcal N_A\) in its alphabet,
+even if exhausted. Couple \(G'\) to \(G_B\) using exactly the same
+noises on old types.
+
+Let \(N_y\) be the total number of creations of \(y\) on the \(s\)
+rows, for \(y\in\mathcal N_A\). Given \(G'\) and all these counts,
+one recovers \(G_B\) by adding back to the old coordinates each
+consumption by a new type. The immediate children of each new type
+are recorded in its label. The ordinary creations give the clean
+target counts \(T_A^*\) by reading the recorded \(x\) at each such
+creation. Thus \((G_B,Y_A)\) can be generated from the given data
+and independent target noise, preserving the joint law with \(Y_J\).
+In particular,
+\[
+ I(Y_J;G_B,Y_A)\le I(Y_J;G')
+                 +H((N_y)_{y\in\mathcal N_A}\mid G').
+\]
+For the last entropy, use the chain rule in reverse creation order.
+When considering \(y\), the counts of all types consuming it are
+already given. Its noisy live count in \(G'\) plus those consumptions
+equals \(N_y\) plus its observation noise. No type created in this
+subtree is still set aside at its exit. The two counts in this sum
+have means \(s a_y\) and \((\alpha-b)s a_y\), respectively.
+Inequality~\eqref{eq:bin} bounds the conditional entropy contribution
+by \(s a_y\zeta(\delta)\), since \(\zeta\) is increasing.
+This proves \eqref{eq:children}.
+
+After processing \(J\), reunite the right output with the set \(C\)
+held aside at this node. The represented vertices are disjoint on
+each row. Restore \eqref{eq:invariant} as above and return the
+result. In particular, the only old names counted in the comparison
+\eqref{eq:children} are the input to the left child, without the
+set held aside at its parent.
+
+\subsection{Optimizing the merge at a leaf}
+
+At a leaf \(P=\{j\}\) the deficit is
+\(I(Y_j;\obs(Z,\alpha))\). Decreasing the observer noise to level
+\(b\) and giving the complete ordered slot values \(X_j^s\) can
+only increase this information. Use Lemma~\ref{lem:noise} with
+\(M=m\) and mark \(X_j\).
+
+If the slot is blank with probability \(p_0>0\), use for this mark
+the conditional law of \(Z\) multiplied by \(p_0\min(1,m)\).
+It satisfies the product bounds by \eqref{eq:invariant} and has
+mass at most one. Its contribution to the average divergence is at
+most \(1/e+\lambda\). On a blank leave the row unchanged.
+
+For a nonblank \(x\), write \(p\) for the law of \(Z\) given \(x\).
+For all subsets \(I\) of the observer alphabet let
+\(w_I=\prod_{y\in I}m a_y\), including \(w_\varnothing=1\).
+Choose a probability vector \(r=(r_I)_I\) maximizing
+\begin{equation}\label{eq:opt}
+ \E_p\log S(Z),\qquad S(z)=\sum_{I\subseteq z}r_I/w_I .
+\end{equation}
+A maximum exists by compactness and upper semicontinuity. Mass one
+on the empty set gives zero objective, so at the maximum
+\(S(z)>0\) on the support of \(p\). Define \(q(z)=p(z)/S(z)\)
+there and zero elsewhere. Differentiating toward unit mass on \(I\)
+gives
+\[
+ \frac{q\{z:I\subseteq z\}}{w_I}-1\le0 .
+\]
+These derivatives average to zero with weights \(r_I\). There is
+therefore equality whenever \(r_I>0\). In particular \(q\) satisfies
+all the constraints of Lemma~\ref{lem:noise}, including total mass.
+
+Given \(x,Z=z\), choose \(I\subseteq z\) with probability
+\(r_I/(w_I S(z))\), using fresh randomness. Conditional on \(x\)
+alone the law of \(I\) is \(r\), by the equalities just proved.
+The divergence is
+\begin{equation}\label{eq:save}
+ \kl(p\Vert q)=\E_p\log S(Z)
+   =\E\left[\left.\log\frac{r_I}{w_I}\right|X_j=x\right]
+     +H(I\mid Z,X_j=x).
+\end{equation}
+Create the new type \((x,I)\), consuming \(I\), also when \(I\)
+is empty. Its weight is \(p_x r_I\). The log saving from the original
+vertex and the names consumed is exactly
+\[
+ \log\frac1{m p_x}+\sum_{y\in I}\ell_y
+              -\log\frac1{m p_x r_I}=\log\frac{r_I}{w_I}.
+\]
+Let \(S_j^{\rm gain}\) denote this saving, zero on a blank, and
+\(I_j\) the choice with a fixed empty choice on blanks. The leaf
+bound is now
+\begin{equation}\label{eq:leaf}
+ \deficit(\{j\},Z,\alpha)\le
+ s\left(\E S_j^{\rm gain}+H(I_j\mid Z,X_j)
+        +1/e+\lambda+\frac{m}{bs}\E|Z|\right).
+\end{equation}
+Restore \eqref{eq:invariant} before returning the live output.
+The ordinary creation can have negative saving on some rows.
+The argument uses its average together with the choice entropy.
+
+\subsection{Summing the estimates}
+
+Let \(\Pi\) be the final set of decorated names at the root.
+It is a partition of the colored nonblank vertices, with full
+creation histories. The live input \(Z_j\) to leaf \(j\) is a
+function of \(X\) and previous choices. Conditional on that history
+the next kernel uses only \(Z_j,X_j\). Conversely every leaf
+choice is recovered from the final trees and \(X\), since all
+ordinary creations survive in the histories. Thus
+\begin{equation}\label{eq:history}
+ \sum_j H(I_j\mid Z_j,X_j)=H(\Pi\mid X).
+\end{equation}
+
+At a split the expected input size to each child is bounded by
+\(1+H(X_P)+\lambda+|P|\), by \eqref{eq:peelsize} and the fact that
+each ordinary creation adds at most one live name.
+The targets at each depth are disjoint, and there are at most \(K\)
+nodes there. By \eqref{eq:slotentropy},
+\[
+ \sum_{\rm nodes}\E|Z|\ll d(K(1+\lambda)+KD)\ll K D^2.
+\]
+The sum of the observer errors after division by \(s\) is therefore
+\(O(KD^2\cdot D^{-12})\). Each new type appears in the left subtree
+of at most \(d\) ancestors, so \eqref{eq:sumweights} bounds the sum
+of the reconstruction errors after division by \(s\) by
+\(2K d\zeta(\delta)=O(K)\), using \(d=O(D)\) and
+\(\delta=O(D^{-7})\). The blank terms cost \(O(K\log D)\).
+
+Combining \eqref{eq:peeld}, \eqref{eq:children}, \eqref{eq:leaf}
+and \eqref{eq:history}, and including the nonnegative savings
+\eqref{eq:positive}, the log prices telescope to give
+\begin{equation}\label{eq:telescoping}
+ \frac{\deficit_0}{s}\le
+   \sum_x p_x\log\frac1{m p_x}
+      -\E\sum_{y\in\Pi}\ell_y + H(\Pi\mid X)+O(K\log D).
+\end{equation}
+For the final name frequencies \(\rho_y\le a_y\), the cost of
+replacing the reference weights by actual frequencies is bounded by
+\[
+ \sum_{y:\rho_y>0}\rho_y\log(a_y/\rho_y)
+ \le\sum_{y:\rho_y>0}(a_y-\rho_y)\le2K.
+\]
+The number of final parts is at most \(K\). Using \eqref{eq:initial}
+and \eqref{eq:telescoping}, with
+\(\sum_x p_x\log(s/m)\le20K\log D\), gives
+\begin{equation}\label{eq:decorated}
+ \cost_m(\Pi)-H(\Pi\mid X)\le H(T^*)/s+O(K\log D).
+\end{equation}
+
+\subsection{Erasing the extra labels}
+
+Erase the histories and colors, giving a partition \(\bar\Pi\)
+of the original row \(W\). Each projected name \(B\) has at most one
+decoration in a row. Conditional on its presence, the probabilities
+of possible decorations are the original frequencies divided by
+\(\Prb(B\in\bar\Pi)\). Consequently
+\[
+ \cost_m(\Pi)-\cost_m(\bar\Pi)
+ =\sum_B\Prb(B\in\bar\Pi)H(\text{decoration of }B\mid B\in\bar\Pi)
+ \ge H(\Pi\mid\bar\Pi,W).
+\]
+The inequality follows by conditional subadditivity, using a dummy
+decoration for absent names. Since \(\Pi\) determines \(X\) and
+\(X\) determines \(W\), the chain rule gives
+\[
+ \cost_m(\bar\Pi)-H(\bar\Pi\mid W)
+ \le \cost_m(\Pi)-H(\Pi\mid X)-H(X\mid W).
+\]
+By \eqref{eq:colors} and \eqref{eq:decorated}, and since \(s\ge m\),
+\[
+ \cost_s(\bar\Pi)-H(\bar\Pi\mid W)
+        \le H(T_s(W))/s+O(K\log D).
+\]
+Finally \(H(T_s(W))/s\le H(W)\le U(W)+K\) by the individual
+vertex entropies. Each row has at most \(K^K\) partitions, so
+\(H(\bar\Pi\mid W)\le K\log K\). Restoring the linear term in
+\(\cost_s\) shows \(U(\bar\Pi)=O(KD)\). Lemma~\ref{lem:round}
+now proves \eqref{eq:min}, completing Theorem~\ref{thm:pricing}.
+
+\section{From rare tests to names}\label{sec:application}
+
+We give the precise consequence used to build lists. Write
+\(Q=\log L\to\infty\), \(h=\kappa Q\), with
+\(\kappa=L^{\nu+o(1)}\to\infty\) and fixed \(\nu\ge0\).
+Let \(X\) now denote a raw letter of law \(p\) on a finite alphabet.
+Write \(W_0(X)\) for the set of positive tests among a finite family
+of deterministic indicator tests. For \(\mathcal H_n=T_n(W_0)\)
+the counts use \(n\) independent letters.
+
+\begin{proposition}\label{prop:names}
+Suppose that \(-\log p(x)\le C_0h\) on the support, that
+\(\E|W_0|=o(h)\), and that each test has probability at most
+\(L^{-d_0+o(1)}\), uniformly. Fix \(v>0\) and \(\delta_r>\nu\)
+with \(v+\delta_r<d_0\), and an integer \(s=L^{v+o(1)}\).
+There is a deterministic set of distinct names \(\Pi(X)\) with
+frequencies \(\rho_y\), prices \(u_y=-\log\rho_y\), and histograms
+\(\mathcal T_n=T_n(\Pi)\), such that \(\mathcal T_n\) determines
+\(\mathcal H_n\) for every \(n\), and
+\begin{align}
+ |\Pi(x)|&=O(\kappa),\qquad \sum_{y\in\Pi(x)}u_y=O(h),
+       \qquad u_y\ge(d_0+o(1))Q,\label{eq:proper}\\
+ \Prb(I\subseteq\Pi)&\le e\,s^{|I|-1}\prod_{y\in I}\rho_y
+       \qquad(I\ne\varnothing),\label{eq:product}\\
+ P_s(\Pi)&\le H(\mathcal H_s)/s+o(h).\label{eq:trueprice}
+\end{align}
+For \(n=sd'\) with \(d'\ge1\) integral and
+\(n\le L^{v+\delta_r+o(1)}\), and each subcollection \(\mathcal C\)
+of the names, put \(j_\mathcal C=\sum_{y\in\mathcal C}\rho_y\).
+Then
+\begin{equation}\label{eq:sat}
+ \frac{H(\mathcal T_n|_{\mathcal C})}{n}=
+ \sum_{y\in\mathcal C}\rho_y(u_y-\log s)
+       -j_\mathcal C\log d'+o(h).
+\end{equation}
+Here the vertical bar with subscript denotes restriction of a vector.
+The expected count and total price of occurrences beyond the first
+of each name, divided by \(n\), are \(o(\kappa)\) and \(o(h)\),
+respectively.
+\end{proposition}
+
+\begin{proof}
+Use only the finite preprocessing estimates of \RP,
+Lemma~5.12(a), at its merger sample size \(s\), with multiplier \(2\)
+and truncation threshold \(K_0=\lceil\kappa Q\rceil\). This replaces
+an oversized row by a single symbol specifying its raw letter, then
+merges groups of tests simultaneously on joint occurrences.
+Let \(W\) be the resulting set of preliminary names. Its histogram
+recovers all test counts at every sample size, and its individual
+frequencies \(\pi_y\) still satisfy the rarity bound. The conditional
+entropy estimate of that lemma gives
+\[
+ \frac{H(T_s(W)\mid\mathcal H_s)}s
+ \le H_2(\tau)+\tau C_0h+(1+\log2)\E|W_0|=o(h),
+\]
+where \(\tau=\Prb(|W_0|>K_0)=o(1)\) and \(H_2\) is binary entropy.
+Its pointwise estimate gives
+\[
+ \sum_{y\in W(x)}\bigl(-\log\pi_y-\log(8K_0s)\bigr)
+          \le-\log p(x).
+\]
+Every summand is at least \((d_0-v-\nu+o(1))Q\), a positive
+multiple of \(Q\) for large \(L\). Thus \(|W(x)|=O(\kappa)\)
+and \(\sum_{y\in W(x)}-\log\pi_y=O(h)\).
+In particular these two preliminary estimates require no enlargement
+of the sample size.
+
+Apply Theorem~\ref{thm:pricing} to \(W\) at \(s\) with
+\(K\asymp\kappa\) bounding the degree. Here \(D=O(Q)\) since
+\(U(W)=O(h)\). Take a minimizing deterministic partition \(\Pi\)
+of \(W\). Its parts are sets of preliminary names, so their counts
+recover \(T_n(W)\). All names retain the rarity bound.
+Equation~\eqref{eq:minjoint} gives \eqref{eq:product}. For a
+nonempty \(\Pi(x)\), the probability that all its members occur is
+at least \(p(x)\), giving
+\[
+ \sum_{y\in\Pi(x)}u_y\le-\log p(x)+(|\Pi(x)|-1)\log s+1.
+\]
+This proves \eqref{eq:proper}. The price bound follows from
+\[
+ P_s(\Pi)\le\cost_s(\Pi)\le H(T_s(W))/s+o(h)
+                          \le H(\mathcal H_s)/s+o(h).
+\]
+
+Conversely \(H(\mathcal T_s)\ge H(\mathcal H_s)\).
+For any subcollection at any of the stated lengths the marginal
+geometric estimate bounds its entropy divided by \(n\) by its
+price \(P_n\) plus \(2j_\mathcal C=O(\kappa)\), since
+\(n\max_y\rho_y=o(1)\). It follows that the full histogram at
+\(s\) has entropy \(sP_s(\Pi)+o(sh)\). Subtract the upper bound
+for the complement to get the lower bound for each subcollection
+at \(s\). Given its histogram at \(n=sd'\), the \(d'\) separate
+histograms of \(s\) letters can be specified by assigning a block
+index in \([d']\) to each occurrence in a canonical order. Hence
+\[
+ H(\mathcal T_n|_{\mathcal C})
+ \ge d'H(\mathcal T_s|_{\mathcal C})-n j_\mathcal C\log d'.
+\]
+Together with the geometric bound this proves \eqref{eq:sat}.
+Pair counting bounds repetitions per letter by
+\((n/2)(\max_y\rho_y)\sum_y\rho_y\), and their price by the
+same expression with \(\sum_y\rho_y u_y\) in the last factor.
+The assertions follow from \eqref{eq:proper}.
+\end{proof}
+
+\section{The integer bound}\label{sec:integer}
+
+We specify the results used from \cite{RP} to make the change of
+sample size and the dependence of the constants explicit. In this
+section \(m\) is the rank parameter of that paper. The auxiliary
+quantity in \eqref{eq:levels} is no longer used.
+
+\subsection{Parameters and the physical estimate}
+
+Fix \(12/7<A\le2\) and \(0<\omega<1/4\).
+We will prove
+\begin{equation}\label{eq:oversized}
+ \log N\ll_{A,\omega} L^{2+A+\omega},
+ \qquad L=3+\log(N/|E|).
+\end{equation}
+Suppose the ratio on the left to the power of \(L\) tends to
+infinity along a sequence of progression-free sets. If necessary
+pass to a subsequence and increase \(L\) slowly to infinity in the
+bounded case, retaining divergence. By \RP, Lemma~3.4, a dense
+interval of length \(N'=\min(N,\lfloor e^{L^6}\rfloor)\)
+and the embedding into \(G=\mathbb Z/(2N'+1)\mathbb Z\)
+give the oversized hypothesis of \RP, Theorem~3.18. There is a
+probability density bounded by \(e^L\) supported on a set with only
+constant three-term progressions,
+\(\log_2|G|\le L^8\), and
+\[
+ m=L^A,\qquad W_{\rm rad}=L^\omega,\qquad
+ \frac{\log |G|}{m W_{\rm rad} L^2}\longrightarrow\infty.
+\]
+The notation \(W_{\rm rad}\) denotes the radius parameter \(W\)
+of \cite{RP}.
+
+Use \RP, Theorem~6.2, at its \(A_0=A\), and take the resulting
+fixed \(t>36/35\). Set
+\begin{equation}\label{eq:params}
+ \eta=1-\frac{36}{35t},\qquad c_0=2+\frac{\eta}{8},\qquad
+ c_1=\frac{64}{\eta},\qquad
+ \bar\nu=\frac17,\quad R_0=\frac65,\quad R=\frac{17}{10}.
+\end{equation}
+Thus \(0<\eta<1\) and the constants are chosen before the limit.
+Take \(0<\zeta_0<\omega/3\) for the width exponent denoted by
+\(\zeta\) in \cite{RP}. We have
+\(1-A/2<\bar\nu<1/2\), \(1<R_0<R<A\),
+\(R+\bar\nu<2\), \(2<c_0<3\), \(c_1>c_0\).
+
+By \RP, Theorem~3.18, pass to the weighted cell alphabet with
+frequency map \(\gamma\), weights \(w_x\), and scale
+\(h=\kappa Q\), \(Q=\log L\), where \(\kappa\) is bounded away
+from zero, \(\kappa=L^{\nu+o(1)}\), \(0\le\nu\le\bar\nu\).
+Write \(k=\lceil\kappa\rceil\asymp\kappa\).
+At an interior smooth contact the normalized weighted entropy
+\(z\) satisfies
+\[
+ z\ge 1-c_0/c_1\ge1-3\eta/64,\qquad
+ (2+3\eta/4)(1-3\eta/64)-c_0
+       =\frac{\eta(136-9\eta)}{256}>0 .
+\]
+In particular \(3z>c_0\).
+
+Recall the physical price of an additive cover of a subset \(E_0\)
+of that alphabet by a shift, lists of sizes at most \(L^{B_i}\),
+and a centered error box. It is
+\(\price(u)=\sum_i(B_i-u)_+\).
+For the covers below there are \(O(k)\) lists of total exponent
+\(O(k)\), with log width \(L^{\zeta_0}+o(L^{\zeta_0})\) and
+at most \(L^{R+\nu+o(1)}=o(km)\) added axes beyond the initial
+host. The host has rank \(O(mL)\) and absolute log radius cost
+\(O(W_{\rm rad}L)\). The disjoint separated constituent sets and
+their weights, with displacements in the base box at log parameter
+\(o(L^{\zeta_0})\), are inherited on restriction from \RP,
+Theorem~3.18(i),(v). These are the physical hypotheses of \RP,
+Section~6.1. With \(z_{E_0}=\log_L\sum_{x\in E_0}w_x\),
+its Theorem~6.2 yields
+\begin{equation}\label{eq:physical}
+ \price(u)\ge \bigl(3-(1-\eta)u\bigr)z_{E_0}-o(k),
+             \qquad 0\le u\le t .
+\end{equation}
+For any \(1\le u<1+\eta/4\), we have
+\(u<t=(36/35)/(1-\eta)\) and
+\(3-(1-\eta)u\ge2+3\eta/4\).
+Consequently a cover with
+\begin{equation}\label{eq:impossible}
+ z_{E_0}=z\kappa+o(\kappa),\qquad
+ \price(u)\le c_0\kappa+o(\kappa)
+\end{equation}
+in this range is impossible. Indeed, division by \(\kappa\) and
+passage to the limit give
+\(c_0\ge(2+3\eta/4)(1-3\eta/64)>c_0\).
+
+\subsection{Producing the covers}
+
+If \(\kappa\) is bounded along a subsequence, choose a smooth
+contact \(1<u<1+\eta/4\). Such a point exists by convexity of
+the envelope, and \(u<R\). By \RP, Theorem~4.16, the bounded
+multiplicity cover has the required rank and width and satisfies
+\eqref{eq:impossible} at \(u\), using the contact upper bound
+\(b_{\rm contact}\le c_0\) and absorbing \(o(1)\) in the bounded
+number of exponents. This excludes the bounded case.
+
+Now pass to \(\kappa\to\infty\). Take a smooth contact
+\(8/5<t_c<161/100\) from \RP, Proposition~5.3 and Theorem~3.18.
+The contact law \(p\) is homogeneous on its support, with
+\(-\log p(x)=\alpha h+o(h)\) and
+\(\log w_x=(z-\alpha)h+o(h)\) uniformly, for bounded \(\alpha\)
+after passage to a subsequence. The contact sum rate is positive
+since \(3(1-t_c/R)z>0\). Its stabilized rate function has
+\(g(1)\le c_0\). Since \(t_c>1+2\nu\) and \(3z>c_0\),
+the positive mask condition of \RP, Theorem~5.5(b), holds.
+
+Use the fixed row parameters
+\[
+ v=1,\qquad\delta_r=3/20,\qquad d_0=13/10,\qquad
+ \epsilon_0=\epsilon_1=1/100.
+\]
+In particular
+\begin{align*}
+ \nu\le\bar\nu&<\delta_r,\qquad 0<\epsilon_1<\delta_r,\\
+ v+\delta_r&<t_c-2\bar\nu,\qquad
+ v+\delta_r<d_0<t_c-\bar\nu,\\
+ v+3\delta_r+\epsilon_1+2\epsilon_0&=1.48<R,\qquad t_c<R.
+\end{align*}
+Put \(s=\lceil L\rceil\), \(d_1=\lceil L^{\epsilon_1}\rceil\),
+\(d_r=\lceil L^{\delta_r}\rceil\).
+Apply \RP, Theorem~5.11, at the three lengths \(s,sd_1,sd_r\)
+with rarity exponent \(d_0\). We obtain the sets of positive
+tests \(W_0\), a stabilized lift \(N_0\), and, for
+\(S_n=\sum_{i=1}^n\gamma(X_i)\),
+\[
+ H(\mathcal H_s)=s h g(1)+o(sh),\qquad
+ h_{N_0}(S_n\mid\mathcal H_n)=o(nh)
+ \quad(n=s,sd_1,sd_r).
+\]
+Here \(h_{N_0}(S\mid B)=H(S+N_0\mid B)-H(N_0)\) for independent
+noise \(N_0\).
+
+We specify the diagonal in that result to ensure
+\(\E|W_0|=o(h)\). In Step~2 of the proof of \RP,
+Proposition~5.10, for each fixed tolerance the successive
+test gains sum to at most \(C_0 h\), and each gain is at least a
+positive constant depending on the tolerance times \(Q\) times the
+test probability. Thus the expected number of positive tests is
+\(O_{\rm tolerance}(\kappa)\). There are only finitely many
+constructions including the auxiliary lengths of Theorem~5.11.
+In taking the slow diagonal in Proposition~5.10 one can impose
+the additional bound \(\kappa Q^{1/4}\) on the combined expectation,
+since it holds eventually at each fixed stage. This retains all
+the stated limits and rarity estimates.
+
+Apply Proposition~\ref{prop:names} to this family. In the notation
+of \RP, Lemma~5.13, the row length is now \(s\) and the rounded
+prices are \(\tilde u_y=\lfloor u_y\rfloor\). We check the input to
+the main assertion of \RP, Theorem~5.16, directly.
+\begin{itemize}
+\item The pointwise bounds and rarity follow from \eqref{eq:proper}.
+There are at most \(e^{u+1}\E|\Pi|=O(\kappa e^u)\) names
+of rounded price \(u\). By \eqref{eq:product}, the probability of
+including any specified set \(I\) of names is at most
+\(4^{|I|}\prod_{y\in I}s e^{-\tilde u_y}\).
+\item Split the prices at \(B Q\) with \(B=L^{o(1)}\to\infty\)
+slowly, as in \RP, Lemma~5.13. For clarity, pass to a subsequence
+on which the first moments
+\(\sum_{\tilde u_y\le nQ}\rho_y\tilde u_y/h\) converge for
+every fixed positive integer \(n\). Their limits increase to a
+finite limit by \eqref{eq:proper}. Let integer \(B\) increase
+slowly so the convergence error at \(n=B\) is \(o(1)\). Subtracting
+the moment at fixed \(n\) gives uniform integrability of the low
+prices in units of \(Q\) under expected counts divided by \(\kappa\).
+There are \(L^{o(1)}\) low classes, and the number of high names
+is \(O(\kappa/B)=o(\kappa)\) on each letter.
+\item For the low, high and combined histograms,
+\eqref{eq:sat} gives the required entropies at all three lengths.
+Rounding costs \(O(\kappa)=o(h)\) per letter. Subtraction gives
+mutual information \(o(sh)\) between the two row histograms.
+The repeat bounds are those of Proposition~\ref{prop:names}.
+The combined counts determine \(\mathcal H_n\), so
+\(h_{N_0}(S_n\mid\mathcal T_n)=o(nh)\) by conditioning.
+The total rounded price per letter at row length \(s\) satisfies
+\[
+ P_0+P_1=\sum_y\rho_y(\tilde u_y-\log s)
+      \le g(1)h+o(h)\le c_0h+o(h)
+\]
+by \eqref{eq:trueprice}.
+\end{itemize}
+
+These verify the name and histogram hypotheses of the growing-list
+theorem. The rank and width conventions are supplied by the
+stabilized lift of \RP, Theorem~5.11, with the strict reserves
+displayed above. We use the general assertion of Theorem~5.16
+with these inputs. Its additional sufficient condition involving
+a smaller merger exponent is unnecessary. It gives \(E_0\) of
+log cardinality \(\alpha h+o(h)\) and a cover at \(v=1\) with
+nominal list log sizes \(w_i'\ge(d_0+o(1))Q\) and a further list
+\(V_*\) such that
+\[
+ \sum_i(w_i'-Q)+\log|V_*|\le P_0+P_1+o(h).
+\]
+The number of lists is \(O(\kappa)\), so their total exponent
+is \(O(\kappa)\). Include \(V_*\) as one slot of exponent
+\(\log_L|V_*|\) and fix witnesses in the cover. The error box
+uses the common axes and additional rank bounded by a fixed power
+below \(R+\nu\) with log-width increase \(o(L^{\zeta_0/2})\).
+The resulting total extra rank and width meet the requirements
+for \eqref{eq:physical}. Uniformity of the weights gives
+\(z_{E_0}=z\kappa+o(\kappa)\). Dividing the price bound by \(Q\)
+gives \eqref{eq:impossible} at \(u=1\), the second contradiction.
+
+This proves \eqref{eq:oversized}. For fixed \(\epsilon>0\) choose
+\(A>12/7\) and \(\omega>0\) in their stated ranges with
+\(A-12/7+\omega<\epsilon\). Since \(2+12/7=26/7\), this gives
+\eqref{eq:integer}. Given \(\beta<7/26\) positive, take
+\(\epsilon>0\) small enough that \(1/(26/7+\epsilon)>\beta\)
+and rearrange \eqref{eq:integer} for large \(N\). This proves
+Theorem~\ref{thm:integer}. The physical margin and the constants
+in this proof can depend on the fixed choice of \(A\).
+
+\section*{Verification and AI assistance}
+
+The companion \texttt{verify.py} checks the rational parameters,
+the polynomial margin and finite examples of the entropy identities
+using exact arithmetic. The Lean~4.33.1 supplement checks selected
+deductions with the scope specified in its README. The entropy
+theorem, physical estimates and integer bound depend on the written
+proofs here and in \cite{RP}. This is an unrefereed preprint
+without independent human peer review.
+
+Zachary J. Lewis is the sole human author. AI research assistance
+included GPT-6.3 Astra and Codex (OpenAI), Gemini~4 Neon (Google)
+and Claude Fable~5.2 (Anthropic). Contributions across this work
+and its predecessors included the underlying method, the entropy
+argument, manuscript preparation, verification code and separate
+model-assisted proof checks.
+
+\begin{thebibliography}{MS}
+\bibitem[LG]{LG}
+Cheuk Ting Li and Abbas El Gamal.
+Strong functional representation lemma and applications to coding
+theorems. \emph{IEEE Transactions on Information Theory}
+\textbf{64} (2018), 6967--6978.
+\href{https://arxiv.org/abs/1701.02827}{arXiv:1701.02827}.
+\bibitem[RP]{RP}
+Zachary J. Lewis.
+\emph{Replica-permutation shuffling, coupled skipping, and an improved
+bound for three-term arithmetic progressions}.
+Preprint, December 2026.
+\href{https://github.com/ZachL111/erdos-142/tree/29393e1f42d1cdb228e50ca50c3a28eb05492c03/replica-permutation}{Paper, source and verification files}
+in the Erd\H{o}s~142 collection, commit \texttt{29393e1f42d1}.
+\bibitem[MS]{MS}
+Zachary J. Lewis.
+\emph{Multiscale restriction for three-term arithmetic progressions}.
+Preprint, December 2026.
+\href{https://github.com/ZachL111/erdos-142/tree/27b3d243140ec8ea85647268c3bcb3b522ce7d7e/multiscale-restriction}{Paper, source and verification files}
+in the Erd\H{o}s~142 collection, commit \texttt{27b3d243140e}.
+\end{thebibliography}
+\end{document}
