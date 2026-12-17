@@ -1,0 +1,16 @@
+Two-regime verifier SHA-256: 84c664f225da18904e753b2914ee212a08296e7578703f9590d191aa2f1b8d9b
+Fixed profile SHA-256: 911e5b8f12e5731356e8907ee95b1b401d7da229da88fca37f307ea98b1aa86b
+Base profile, endpoint gains, signed curvature and parameter bounds passed.
+Marked samples passed (98 + 119). Minima rounded down in units of 1e-5: 24300 19627
+Residuals passed: 4096 bins. Minimum rounded down in units of 1e-18: 228561 at zero-based bin 0
+Reproduced every height after 24 iterations.
+binary coefficient lies strictly between 2505331884336506 and 2505331884336507 in units of 1e-15.
+natural coefficient lies strictly between 2085825612784762 and 2085825612784763 in units of 1e-15.
+Capped matrix, gap ratios and 0.38730738918 < threshold < 0.38730738919 passed.
+Rejected: altered base profile
+Rejected: missing height
+Rejected: increased first height
+Rejected: erased income
+Rejected: rate increased by 1e-11
+Rejected: marked coefficient raised to 1/4
+All checks passed at rate 0.580518528100.

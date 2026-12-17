@@ -1,0 +1,26 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Interpolation.lean
+'TowerInterpolation.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerInterpolation.concave_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerInterpolation.iterate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerInterpolation.eighths' does not depend on any axioms
+'TowerInterpolation.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Capacity.lean
+'TowerCapacity.cone_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerCapacity.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerCapacity.rank_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerCapacity.mass_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TowerCapacity.gap_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Logarithms.lean
+'TowerInterpolation.Logarithms.oddLcm24_divisible' does not depend on any axioms
+'TowerInterpolation.Logarithms.enclosures_well_formed' does not depend on any axioms
+'TowerInterpolation.Logarithms.cnat_monotone_transfer' depends on axioms: [propext]
+'TowerInterpolation.Logarithms.c4c_monotone_transfer' depends on axioms: [propext]
+'TowerInterpolation.Logarithms.binary_bounds' does not depend on any axioms
+'TowerInterpolation.Logarithms.natural_bounds' does not depend on any axioms
+'TowerInterpolation.Logarithms.increments' does not depend on any axioms
+
+All selected deductions checked.

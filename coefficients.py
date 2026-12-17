@@ -235,7 +235,7 @@ certified_tier6 = {
 
 def here(k):
     if k in (3, 4):
-        return coefficient([(58051852769, 10**11)])
+        return coefficient([(5805185281, 10**10)])
     return coefficient(*periodic[k])
 
 
