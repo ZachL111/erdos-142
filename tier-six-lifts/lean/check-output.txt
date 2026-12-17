@@ -1,0 +1,32 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+TierSixLifts.lean
+'TierSixLifts.stage1_exact_affine_theta1' depends on axioms: [propext, Quot.sound]
+'TierSixLifts.stage1_double_reflection_involution' depends on axioms: [propext, Quot.sound]
+'TierSixLifts.stage1_r9_r10_grids_and_parameters' does not depend on any axioms
+'TierSixLifts.stage2_bt_case_bounds' depends on axioms: [propext, Quot.sound]
+'TierSixLifts.stage2_twosided_dual_strict_bound' depends on axioms: [propext, Quot.sound]
+'TierSixLifts.stage2_trees_fine_wilf_orbits_and_means' depends on axioms: [propext]
+'TierSixLifts.stage3_q4_norm_thresholds_and_u5_orbits' does not depend on any axioms
+'TierSixLifts.stage3_q4_tree_1_5_full_dfs' does not depend on any axioms
+'TierSixLifts.stage4_lemma41_scale_invariant_q2' depends on axioms: [propext, Quot.sound]
+'TierSixLifts.stage4_parity_shift_orbit2_algebra' depends on axioms: [propext, Quot.sound]
+'TierSixLifts.stage4_regime1_peels_slicer_and_means' does not depend on any axioms
+'TierSixLifts.stage4_regime1_12_mixed_duals_certified' does not depend on any axioms
+'TierSixLifts.stage4_regime2_parity_shift_and_peels' does not depend on any axioms
+'TierSixLifts.stage4_regime2_phi5_all_25_shifts' does not depend on any axioms
+'TierSixLifts.howell_pivot_order_reduction' depends on axioms: [propext]
+'TierSixLifts.stage4_howell_m27_certified' depends on axioms: [propext]
+'TierSixLifts.stage5_peels_slicer_nonmin_and_means' does not depend on any axioms
+'TierSixLifts.stage5_howell_m3_certified' depends on axioms: [propext]
+'TierSixLifts.stage6_mersenne_p61_primality_and_bounds' depends on axioms: [propext, Quot.sound]
+'TierSixLifts.stage6_mod11_f11_classification' does not depend on any axioms
+'TierSixLifts.stage6_shape_coverage_and_gap_audit' does not depend on any axioms
+'TierSixLifts.stage6_k64_even_graph_algebra' depends on axioms: [propext, Quot.sound]
+'TierSixLifts.oddLcm24_divisible' does not depend on any axioms
+'TierSixLifts.enclosures_24term_well_formed' does not depend on any axioms
+'TierSixLifts.rankin_monotone_transfer_n6' depends on axioms: [propext]
+'TierSixLifts.certify_tier6_records_k33_to_k48' does not depend on any axioms
+'TierSixLifts.certify_tier6_records_k49_to_k64' does not depend on any axioms
+
+All selected deductions checked.

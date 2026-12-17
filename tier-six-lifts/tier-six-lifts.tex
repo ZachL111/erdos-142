@@ -1,0 +1,1528 @@
+% Compile twice with pdfLaTeX or once with Tectonic. All references are embedded below.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Complete Tier-6 Lower-Bound World Records (33 <= k <= 64) for Erdos Problem 142: Matched-Knot Quadratic Tests, Binary-Ternary Trees, Repeated-Root Peeling, Parity-Shift Slicing, Howell Reductions, and Mod-11 Factorization},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={Erdos problem 142, arithmetic progressions, Rankin construction, periodic lifts, repeated-root peeling, Howell normal form, exact rational certification}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2.0em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\arxivref}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{#1}}
+\DeclareMathOperator{\lgb}{lg}
+\DeclareMathOperator{\lcm}{lcm}
+
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{Tier-$6$ progression-free lower bounds ($33 \le k \le 64$)}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\Large\bfseries Complete Tier-$6$ Lower-Bound World Records ($33 \le k \le 64$)\\[2.5pt]
+      for Erd\H{o}s Problem \#142: Matched-Knot Tests,\\[2.5pt]
+      Binary-Ternary Trees, Repeated-Root Peeling,\\[2.5pt]
+      Parity-Shift Slicing, Howell Reductions,\\[2.5pt]
+      and Mod-$11$ Block-Diagonal Factorization\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.55em}
+  {\small December 2026\par}
+  \vspace{.45em}
+  {\footnotesize\color{ink}
+    Unrefereed preprint (not peer reviewed). Sole human author: Zachary J. Lewis,
+    with AI research assistance (Gemini~4 Neon).\par
+    Erd\H{o}s Problem \#142 remains open.\par}
+\end{center}
+
+\begin{abstract}
+For $k \ge 3$, let $r_k(N)$ denote the maximum cardinality of a subset of
+$\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic progression, and
+write $n = \lceil \lgb k \rceil$ with $\lgb = \log_2$. Within Rankin's
+iterative digit-lifting framework, admissible stage densities
+$\rho_{2^j} \in (0, 1)$ ($0 \le j \le n - 2$) and terminal degree-$2^{n-1}$
+thin-set exponent $\gamma_{k, 2^{n-1}}$ establish asymptotic lower bounds
+$r_k(N) \ge N \cdot 2^{-(C_k + o(1))(\lgb N)^{1/n}}$. We establish
+\textbf{32 new certified Tier-$6$ ($n = 6$) lower-bound world records} across
+every progression length $33 \le k \le 64$, strictly improving the live
+16~December~2026 Tier-$6$ benchmark of Donahue~\cite{donahuetier6} on all
+$32$ lengths by between $-1.620334$ and $-2.455850$ full units: lowering
+$C_{33}$ from $21.090997$ to $18.939776$, lowering $C_{44}$ from $19.975909$
+to $17.520059$, breaking below $15.0$ at $k = 58$ ($C_{58} < 14.931593$), and
+lowering $C_{64}$ from $16.139458$ to $14.373336$ ($57.65\%$ below O'Bryant's
+uniform constant $6 \cdot 2^{5/2} \approx 33.941125$). Combined with our
+companion records across $k = 3,\dots,32$
+(\code{two-regime-tower}~\cite{lewis2r},
+\code{five-terms}~\cite{lewis5}, \code{periodic-lifts}~\cite{lewispl},
+\code{tier-four-lifts}~\cite{lewist4}, and
+\code{higher-k-lifts}~\cite{lewishk}), this completes a $62$-out-of-$62$
+certified lower-bound sweep across every length $k = 3,\dots,64$.
+
+Six coordinated mechanisms drive the Tier-$6$ cascade: (1)~matched-knot
+quadratic-augmented Stage-$1$ tests at exact $\theta = 1$ with
+double-reflection involution symmetry, certifying $\rho_1 = 9/10$ at $k = 31$
+and $\rho_1 = 10/11$ at $k = 38$; (2)~Binary-Ternary Farkas trees above $1/2$
+($U_{\max} \in \{4/7, 7/12, 8/13\}$, totaling $4{,}917$ pruned nodes) paired
+with seven two-sided row-by-row unequal-interval lifts raising $\rho_2$ from
+$613/1120$ to $4631/7800$ (up to $+29.54\%$ over $11/24$); (3)~exact
+$Q_4 = \Phi_2 \Phi_3 \Delta^4$ binary trees at $U = 1/5$ and $U = 1/4$
+reaching $\rho_4 = 1/4$ directly at $k = 58 = K(4, \{2, 3, 5\})$;
+(4)~repeated-root cyclotomic peeling, monotone mixed-$(u_2 + u_3)$ duals, two
+$m = 27$ Regime~B Howell lifts, and a new Parity-Shift $q = 4$ theorem
+certifying $\rho_8 = 13/800$ at $k = 44, 45$ and the exact period-$5$ ceiling
+$\rho_8 = 1/25$ at $k = 46 = K(8, \{2, 3\})$; (5)~an $8$-step Stage-$5$
+repeated-root peel, non-minimal $u_3$ exclusion via $\Phi_2^6 \Delta^{17}$,
+and six $m = 3$ Regime~A Howell lifts pushing $\rho_{16}$ past the $1/6561$
+barrier to $163/820125 \approx 1/5031.44$; and (6)~automated Stage-$6$ shape
+coverage paired with a Prime-Shifted $p = 37$ Connected-Component theorem
+(closing an uncovered $(1, 8)$ shape gap at $k = 39, 40$ and sharpening
+$k = 41, 42, 48$) and a new Mod-$11$ Block-Diagonal theorem using local-ring
+Lagrange interpolation and linear Meet-in-the-Middle over $\F_{2^{61} - 1}$ to
+establish $\gamma_{57..62, 32} = 3/5$ and $\gamma_{63, 32} = 4/7$. Every
+certificate and all $32$ Rankin inequalities are verified from first
+principles in zero-float, zero-\code{/} pure standard-library Python
+(\code{verify.py}, rejecting $17/17$ message-tagged negative controls),
+alongside $27$ standalone Mathlib-free Lean~4.33.1 declarations with zero
+\code{Classical.choice}.
+\end{abstract}
+
+\section{Main Theorem, Complete Tier-6 Master Table, and the 62/62 Sweep}\label{sec:intro}
+
+For every integer $k \ge 3$, let $r_k(N)$ denote the maximum cardinality of a
+subset of $\{1,\dots,N\}$ containing no nontrivial $k$-term arithmetic
+progression, and set $n = \lceil \lgb k \rceil$, where $\lgb = \log_2$
+throughout (Erd\H{o}s Problem~\#142~\cite{bloom142}). Building on the
+foundational constructions of Behrend~\cite{behrend1946},
+Rankin~\cite{rankin}, Elkin~\cite{elkin2011}, Green and
+Wolf~\cite{greenwolf2010}, O'Bryant~\cite{obryant2011}, Elsholtz, Hunter,
+Proske, and Sauermann~\cite{ehps2024}, Lewis~\cite{lewis5,lewispl,lewishk,lewist4,lewis2r},
+and Donahue~\cite{donahuehk,donahuecascade,donahuetier6}, explicit lower
+bounds for all $k \ge 5$ are organized through Rankin's iterative
+digit-lifting composition.
+
+Recall from~\cite{lewispl}, Section~2 that a density $\rho \in (0, 1)$ is
+\emph{admissible at $(k, D)$} if there exist a lift modulus $M \ge 1$ and, for
+every dimension $d \ge 1$, a subset $B_d \subset [0, 1)^d$ of Lebesgue measure
+at least $d^{-O(1)} \rho^d$ (with a bounded union-of-intervals alphabet
+factor) such that every $k$-term degree-$D$ circle progression
+$(x_{j, 0}, \dots, x_{j, k-1})_{j=1}^d$ in $B_d$ lifts coordinatewise via
+$x \mapsto \{M x\}$ to a genuine real degree-$D$ polynomial progression in
+$[0, 1)^k$ with no wraparound modulo~$1$. At the terminal degree
+$D_{\mathrm{term}} = 2^{n-1}$, let $r_{k, D_{\mathrm{term}}}(H)$ denote the
+maximum size of a subset of $\{1,\dots,H\}$ avoiding nonconstant $k$-term
+degree-$D_{\mathrm{term}}$ polynomial progressions. For Tier~$6$
+($33 \le k \le 64$, $n = 6$, $D_{\mathrm{term}} = 32$), Rankin's composition
+theorem (\cite{lewispl}, Proposition~3) states that admissible stage densities
+$\rho_{2^j} \in (0, 1)$ at $(k, 2^j)$ for $j \in \{0, 1, 2, 3, 4\}$ together
+with $r_{k, 32}(H) \ge H^{1 - \gamma_{k, 32} - o(1)}$ imply
+\begin{equation}\label{eq:rankin-tier6}
+  r_k(N) \;\ge\; N \cdot 2^{-(C_k + o(1)) (\lgb N)^{1/6}},
+  \qquad
+  C_k \;=\; 6 \left( 32 \, \gamma_{k, 32} \prod_{j=0}^{4}
+      \lgb\!\left(\frac{1}{\rho_{2^j}}\right) \right)^{1/6}.
+\end{equation}
+
+We benchmark our Tier-$6$ bounds against two references:
+\begin{itemize}
+  \item \textbf{O'Bryant (2011) \cite{obryant2011}:} the uniform Tier-$6$
+    coefficient $C_k^{\mathrm{OB}} = 6 \cdot 2^{5/2} \approx 33.941125$.
+  \item \textbf{Donahue (16~December~2026) \cite{donahuetier6}:} the first
+    complete sharpened Tier-$6$ table across $33 \le k \le 64$, spanning from
+    $C_{33} < 21.090997$ down to $C_{64} < 16.139458$ (using
+    $\rho_1 \in \{6/7, 7/8, 8/9, 9/10\}$, constant $\rho_2 = 11/24$, constant
+    $\rho_4 = 1/5$, $\rho_8 \in \{1/81, 1/34, 1/26\}$,
+    $\rho_{16} \in \{1/65536, 1/6561\}$, and
+    $\gamma_{k, 32} \in \{1, 8/9, 16/19, 5/6, 4/5, 3/4, 2/3, 1/2\}$).
+\end{itemize}
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every integer $33 \le k \le 64$, the rational stage densities
+$(\rho_1, \rho_2, \rho_4, \rho_8, \rho_{16})$ and terminal exponent
+$\gamma_{k, 32}$ recorded in Table~\ref{tab:master} are admissible at
+length~$k$, establishing the asymptotic lower bound
+\[
+  r_k(N) \;\ge\; N \cdot 2^{-(C_k^{\mathrm{cert}} + o(1)) (\lgb N)^{1/6}}
+\]
+with the provable strict rational upper bounds $C_k^{\mathrm{cert}}$ listed in
+Table~\ref{tab:master}. Every one of the $32$ Tier-$6$ progression lengths
+strictly improves the benchmark of~\cite{donahuetier6} by between $-1.620334$
+(at $k = 37$) and $-2.455850$ (at $k = 44$) full units. In particular:
+\begin{align*}
+  C_{33} &< 18.939776 \quad (-2.151221 \text{ vs.\ } 21.090997,\ -44.20\% \text{ vs.\ OB}), \\
+  C_{44} &< 17.520059 \quad (-2.455850 \text{ vs.\ } 19.975909,\ -48.38\% \text{ vs.\ OB}), \\
+  C_{58} &< 14.931593 \quad (-2.000555 \text{ vs.\ } 16.932148,\ -56.01\% \text{ vs.\ OB}), \\
+  C_{64} &< 14.373336 \quad (-1.766122 \text{ vs.\ } 16.139458,\ -57.65\% \text{ vs.\ OB}).
+\end{align*}
+\end{theorem}
+
+Every constant $C_k^{\mathrm{cert}}$ in Table~\ref{tab:master} is a provable
+strict rational $10^{-6}$-ceiling satisfying
+\begin{equation}\label{eq:exact-ceil}
+  \bigl(C_k^{\mathrm{cert}}\bigr)^6 \;>\;
+  6^6 \cdot 32 \, \gamma_{k, 32} \prod_{j=0}^{4}
+  \overline{\lgb}\!\left(\frac{1}{\rho_{2^j}}\right),
+\end{equation}
+where $\overline{\lgb}(x)$ is an exact rational upper bound on $\lgb(x)$
+produced via the $28$-term exact $\operatorname{atanh}$ series in
+\code{verify.py} and independently checked via the $24$-term exact
+$\operatorname{atanh}$ series in \code{lean/TierSixLifts.lean}.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete $32$-row certified Tier-$6$ ($n = 6$) master table across
+  $k = 33,\dots,64$. Every constant $C_k^{\mathrm{cert}}$ is a strict rational
+  upper bound certified by \eqref{eq:exact-ceil} in both \code{verify.py} and
+  \code{lean/TierSixLifts.lean}. Donahue~$C_k$ records the live
+  16~December~2026 Tier-$6$ benchmark~\cite{donahuetier6}; OB denotes
+  O'Bryant's uniform constant $6 \cdot 2^{5/2} \approx 33.941125$.}\label{tab:master}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}rrrrrrr|rrrr@{}}
+\toprule
+$k$ & $\rho_1$ & $\rho_2$ & $\rho_4$ & $\rho_8$ & $\rho_{16}$ & $\gamma_{k,32}$ &
+  \textbf{Cert.\ $C_k$} & Donahue & Delta & vs.\ OB \\
+\midrule
+33 & $9/10$ & $613/1120$ & $1/5$ & $7421/583200$ & $1/65536$ & $1$ & \textbf{18.939776} & 21.090997 & $-2.151221$ & $-44.20\%$ \\
+34 & $9/10$ & $613/1120$ & $1/5$ & $7421/583200$ & $1/65536$ & $1$ & \textbf{18.939776} & 21.090997 & $-2.151221$ & $-44.20\%$ \\
+35 & $9/10$ & $613/1120$ & $1/5$ & $7421/583200$ & $1/65536$ & $1$ & \textbf{18.939776} & 21.090997 & $-2.151221$ & $-44.20\%$ \\
+36 & $9/10$ & $613/1120$ & $1/5$ & $7421/583200$ & $1/65536$ & $1$ & \textbf{18.939776} & 21.090997 & $-2.151221$ & $-44.20\%$ \\
+37 & $9/10$ & $613/1120$ & $1/5$ & $7421/583200$ & $1/65536$ & $8/9$ & \textbf{18.571604} & 20.191938 & $-1.620334$ & $-45.28\%$ \\
+38 & $10/11$ & $387/700$ & $1/5$ & $7421/583200$ & $1/65536$ & $8/9$ & \textbf{18.212696} & 20.191938 & $-1.979242$ & $-46.34\%$ \\
+39 & $10/11$ & $387/700$ & $1/5$ & $37249/2916000$ & $1/65536$ & $16/19$ & \textbf{18.046644} & 20.010802 & $-1.964158$ & $-46.83\%$ \\
+40 & $10/11$ & $387/700$ & $1/5$ & $37249/2916000$ & $1/65536$ & $16/19$ & \textbf{18.046644} & 20.010802 & $-1.964158$ & $-46.83\%$ \\
+41 & $10/11$ & $387/700$ & $1/5$ & $37249/2916000$ & $1/65536$ & $5/6$ & \textbf{18.015176} & 20.010802 & $-1.995626$ & $-46.92\%$ \\
+42 & $10/11$ & $387/700$ & $1/5$ & $37249/2916000$ & $1/65536$ & $4/5$ & \textbf{17.893023} & 20.010802 & $-2.117779$ & $-47.28\%$ \\
+43 & $10/11$ & $387/700$ & $1/5$ & $37249/2916000$ & $1/65536$ & $4/5$ & \textbf{17.893023} & 19.975909 & $-2.082886$ & $-47.28\%$ \\
+44 & $10/11$ & $863/1500$ & $1/5$ & $13/800$ & $1/65536$ & $4/5$ & \textbf{17.520059} & 19.975909 & $-2.455850$ & $-48.38\%$ \\
+45 & $10/11$ & $863/1500$ & $1/5$ & $13/800$ & $1/65536$ & $4/5$ & \textbf{17.520059} & 19.429800 & $-1.909741$ & $-48.38\%$ \\
+46 & $10/11$ & $863/1500$ & $1/5$ & $1/25$ & $1/65536$ & $4/5$ & \textbf{16.814191} & 18.730040 & $-1.915849$ & $-50.46\%$ \\
+47 & $10/11$ & $863/1500$ & $1/5$ & $1/25$ & $1/65536$ & $4/5$ & \textbf{16.814191} & 18.730040 & $-1.915849$ & $-50.46\%$ \\
+48 & $10/11$ & $6059/10500$ & $1/5$ & $1/25$ & $1/65536$ & $3/4$ & \textbf{16.619346} & 18.730040 & $-2.110694$ & $-51.03\%$ \\
+\addlinespace[2pt]
+49 & $10/11$ & $6059/10500$ & $1/5$ & $1/25$ & $1/65536$ & $3/4$ & \textbf{16.619346} & 18.286901 & $-1.667555$ & $-51.03\%$ \\
+50 & $10/11$ & $6059/10500$ & $1/5$ & $1/25$ & $37/218700$ & $3/4$ & \textbf{15.955637} & 17.591584 & $-1.635947$ & $-52.99\%$ \\
+51 & $10/11$ & $6059/10500$ & $1/5$ & $1/25$ & $91/492075$ & $3/4$ & \textbf{15.928263} & 17.591584 & $-1.663321$ & $-53.07\%$ \\
+52 & $10/11$ & $6077/10500$ & $1/5$ & $1/25$ & $91/492075$ & $3/4$ & \textbf{15.913909} & 17.591584 & $-1.677675$ & $-53.11\%$ \\
+53 & $10/11$ & $6077/10500$ & $1/5$ & $1/25$ & $91/492075$ & $2/3$ & \textbf{15.604557} & 17.249620 & $-1.645063$ & $-54.02\%$ \\
+54 & $10/11$ & $6077/10500$ & $1/5$ & $1/25$ & $383/1968300$ & $2/3$ & \textbf{15.589124} & 17.249620 & $-1.660496$ & $-54.07\%$ \\
+55 & $10/11$ & $6077/10500$ & $1/5$ & $1/25$ & $383/1968300$ & $2/3$ & \textbf{15.589124} & 17.249620 & $-1.660496$ & $-54.07\%$ \\
+56 & $10/11$ & $487/840$ & $1/5$ & $1/25$ & $482/2460375$ & $2/3$ & \textbf{15.578854} & 17.249620 & $-1.670766$ & $-54.10\%$ \\
+57 & $10/11$ & $487/840$ & $1/5$ & $1/25$ & $482/2460375$ & $3/5$ & \textbf{15.307676} & 16.932148 & $-1.624472$ & $-54.90\%$ \\
+58 & $10/11$ & $487/840$ & $1/4$ & $1/25$ & $482/2460375$ & $3/5$ & \textbf{14.931593} & 16.932148 & $-2.000555$ & $-56.01\%$ \\
+59 & $10/11$ & $487/840$ & $1/4$ & $1/25$ & $482/2460375$ & $3/5$ & \textbf{14.931593} & 16.932148 & $-2.000555$ & $-56.01\%$ \\
+60 & $10/11$ & $487/840$ & $1/4$ & $1/25$ & $973/4920750$ & $3/5$ & \textbf{14.928883} & 16.932148 & $-2.003265$ & $-56.02\%$ \\
+61 & $10/11$ & $487/840$ & $1/4$ & $1/25$ & $973/4920750$ & $3/5$ & \textbf{14.928883} & 16.932148 & $-2.003265$ & $-56.02\%$ \\
+62 & $10/11$ & $4631/7800$ & $1/4$ & $1/25$ & $163/820125$ & $3/5$ & \textbf{14.816801} & 16.932148 & $-2.115347$ & $-56.35\%$ \\
+63 & $10/11$ & $4631/7800$ & $1/4$ & $1/25$ & $163/820125$ & $4/7$ & \textbf{14.696804} & 16.932148 & $-2.235344$ & $-56.70\%$ \\
+64 & $10/11$ & $4631/7800$ & $1/4$ & $1/25$ & $163/820125$ & $1/2$ & \textbf{14.373336} & 16.139458 & $-1.766122$ & $-57.65\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Context: Completing the 62-Out-of-62 Lower-Bound Sweep (\texorpdfstring{$k = 3,\dots,64$}{k = 3..64})}
+
+Together with our companion series covering Tiers~$2$ through~$5$, the $32$
+Tier-$6$ records of Theorem~\ref{thm:main} complete a contiguous
+$62$-out-of-$62$ certified lower-bound sweep across every progression length
+$k = 3,\dots,64$:
+\begin{itemize}
+  \item \textbf{Tier~$2$ ($k = 3, 4$, $n = 2$):}
+    \code{two-regime-tower}~\cite{lewis2r} certifies
+    $\lambda = 58{,}051{,}852{,}769 / 10^{11}$, yielding
+    $C_{4c} < 2.505331886$ (and $C_4 \le C_3$ by inclusion).
+  \item \textbf{Tier~$3$ ($k = 5, 6, 7, 8$, $n = 3$):}
+    \code{five-terms}~\cite{lewis5} and \code{periodic-lifts}~\cite{lewispl}
+    certify $C_5, C_6 < 5.017961$, $C_7 < 3.888987$ ($10^{-6}$ ceiling), and
+    $C_8 < 3.287255$.
+  \item \textbf{Tier~$4$ ($k = 9,\dots,16$, $n = 4$):}
+    \code{tier-four-lifts}~\cite{lewist4} certifies $k = 9,\dots,13$
+    ($8.362285$ down to $6.679483$) and \code{higher-k-lifts}~\cite{lewishk}
+    certifies $k = 14, 15, 16$ ($6.036812$, $5.594619$, $5.334066$).
+  \item \textbf{Tier~$5$ ($k = 17,\dots,32$, $n = 5$):}
+    \code{higher-k-lifts}~\cite{lewishk} certifies all $16$ lengths
+    $k = 17,\dots,32$ ($12.584409$ down to $9.098392$).
+  \item \textbf{Tier~$6$ ($k = 33,\dots,64$, $n = 6$):}
+    the present paper certifies all $32$ lengths $k = 33,\dots,64$
+    ($18.939776$ down to $14.373336$).
+\end{itemize}
+
+\subsection{Overview of the Six Tier-6 Mechanisms}
+
+Each stage of the Tier-$6$ Rankin product \eqref{eq:rankin-tier6} contributes
+a decisive quantitative advance over the prior benchmark~\cite{donahuetier6}:
+\begin{enumerate}
+  \item \textbf{Stage $1$ ($D = 1$, Section~\ref{sec:stage1}):} Matched-knot
+    quadratic-augmented linear tests (\cite{lewishk}, Theorem~2.1) at exact
+    $\theta = 1$, accelerated by an exact double-reflection involution
+    (Lemma~\ref{lem:s1-inv}), certify $\rho_1 = 9/10$ at $k = 31$ (saving $26$
+    lengths below $K(1, 9) = 57$) and $\rho_1 = 10/11$ at $k = 38$ (saving
+    $27$ lengths below $K(1, 10) = 65$), strictly beating~\cite{donahuetier6}
+    on every length $33 \le k \le 64$.
+  \item \textbf{Stage $2$ ($D = 2$, Section~\ref{sec:stage2}):} A
+    binary-ternary Farkas decomposition above $1/2$ (Theorem~\ref{thm:s2-bt})
+    splits $\tau \in [0, 1/2]$ into binary and ternary regimes on
+    $U_{\max} \in \{4/7, 7/12, 8/13\}$, certifying pure periodicity via
+    Fine--Wilf overlap. Seven two-sided row-by-row unequal-interval lifts
+    (Theorem~\ref{thm:s2-lift}) raise $\rho_2$ from $613/1120 \approx 0.547321$
+    at $k = 33,\dots,37$ up to $4631/7800 \approx 0.593718$ at
+    $k = 62,\dots,64$ ($+19.42\%$ to $+29.54\%$ over $11/24 \approx 0.458333$).
+  \item \textbf{Stage $3$ ($D = 4$, Section~\ref{sec:stage3}):} Exact
+    $Q_4 = \Phi_2 \Phi_3 \Delta^4$ binary trees at $U = 1/5$ ($29$ pruned
+    nodes) and $U = 1/4$ ($287$ pruned nodes) certify $\rho_4 = 1/5$ for
+    $k = 33,\dots,57$ and directly lift all three period-$5$ binary orbits to
+    $\rho_4 = 1/4$ at $k = 58 = K(4, \{2, 3, 5\})$ ($+25.00\%$ over $1/5$,
+    Theorem~\ref{thm:s3-q4}).
+  \item \textbf{Stage $4$ ($D = 8$, Section~\ref{sec:stage4}):} Repeated-root
+    one-polynomial peeling (Lemma~\ref{lem:peel}), slicer
+    $\Phi_2^3 \Delta^9$, $12$ monotone mixed-$(u_2 + u_3)$ duals, and two
+    $m = 27$ Regime~B Howell lifts certify $\rho_8 = 7421/583200$ ($k = 33$),
+    $37249/2916000$ ($k = 39$), and direct $13/800 \approx 1/61.538$ at
+    $k = 44, 45$ ($+31.63\%$ over $1/81$, Theorem~\ref{thm:s4-r1}). For
+    $k \ge 46$, a new Parity-Shift $q = 4$ theorem paired with $25$ exact
+    boundary duals for $\Phi_5$ certifies the exact period-$5$ ceiling
+    $\rho_8 = 1/25$ right at $k = 46 = K(8, \{2, 3\})$ ($+36.00\%$ over $1/34$
+    at $k = 46,\dots,48$ and $+4.00\%$ over $1/26$ at $k = 49,\dots,64$,
+    Theorem~\ref{thm:s4-r2}).
+  \item \textbf{Stage $5$ ($D = 16$, Section~\ref{sec:stage5}):} An $8$-step
+    repeated-root peel at $k = 50$, non-minimal $u_3$ exclusion via
+    $Q_{\mathrm{SL16}} = \Phi_2^6 \Delta^{17}$, and six exact $m = 3$
+    Regime~A Howell lifts break the period-$3$ ceiling $1/6561$ across all
+    $k = 50,\dots,64$, rising from $37/218700 \approx 1/5910.81$ ($k = 50$) to
+    $163/820125 \approx 1/5031.44$ ($k = 62,\dots,64$, $+30.40\%$ over
+    $1/6561$, Theorem~\ref{thm:s5}).
+  \item \textbf{Stage $6$ ($D = 32$, Section~\ref{sec:stage6}):} Automated
+    shape coverage coupled with the Prime-Shifted $p = 37$ Connected-Component
+    theorem (Theorem~\ref{thm:s6-p37}) closes the uncovered $(1, 8)$ shape gap
+    at $k = 39, 40$ (Remark~\ref{rem:gap}) and sharpens $\gamma_{k, 32}$ at
+    $k = 41, 42, 48$; a brand-new Mod-$11$ Block-Diagonal theorem
+    (Theorem~\ref{thm:s6-mod11}) eliminates $(t, r) = (1, 4)$ via exact
+    $\F_{11}$ classification, local-ring Lagrange interpolation, and linear
+    Meet-in-the-Middle over $\F_{2^{61} - 1}$, proving
+    $\gamma_{57..62, 32} = 3/5$ and $\gamma_{63, 32} = 4/7$ (improving $2/3$
+    on all seven lengths $k = 57,\dots,63$), alongside the even-endpoint graph
+    bound $\gamma_{64, 32} = 1/2$.
+\end{enumerate}
+
+\section{Stage 1 (\texorpdfstring{$D = 1$}{D = 1}): Matched-Knot Quadratic Tests at \texorpdfstring{$r = 9, 10$}{r = 9, 10}}\label{sec:stage1}
+
+In Stage~$1$ ($D = 1$), the unassisted sum-of-squares lifting threshold
+(\cite{lewispl}, Lemma~5) attains $\rho_1 = r/(r + 1)$ only at
+$K(1, r) = 3 + 2\sum_{p=2}^r \varphi(p)$, giving $K(1, 9) = 57$ and
+$K(1, 10) = 65$. We apply the Exact Affine Matched-Knot Admissibility
+Criterion (\cite{lewishk}, Theorem~2.1) with exact curvature parameter
+$\theta = 1$ (\code{eta\_ratio = (1, 1)}).
+
+For $r \ge 2$, $\rho = r/(r + 1)$, $k \ge 2r$, and $M_r = \lcm(1, \dots, r)$,
+let $0 = t_0 < t_1 < \dots < t_{N-1} = \rho$ be a rational knot grid symmetric
+about $\rho/2$ ($t_{N-1-g} = \rho - t_g$) containing every matched rational
+knot $\{j/p,\, \rho - j/p : 2 \le p \le r,\ 1 \le j < p,\ j/p \le \rho\}$.
+Given position- and reflection-symmetric weights $w_i = w_{k-1-i} \in \Q$ and
+continuous piecewise-linear functions $g_i : [0, \rho] \to \Q$ on
+$\{t_0, \dots, t_{N-1}\}$ satisfying $g_i = g_{k-1-i}$,
+$g_i(\rho - x) = g_i(x)$, $\sum_{i=0}^{k-1} w_i = 0$,
+$\sum_{i=0}^{k-1} g_i(t_g) = 0$ for all $g$, and
+$\eta := \sum_{i=0}^{k-1} i^2 w_i > 0$, setting
+$f_i(x) := w_i (x - \rho/2)^2 + g_i(x)$ cancels all quadratic terms in $(a, b)$
+identically (verified constructively in Lean as
+\code{stage1\_\allowbreak exact\_\allowbreak affine\_\allowbreak theta1}) so that
+\[
+  H_{\mathrm{lin}}(a, b) \;:=\; \sum_{i=0}^{k-1} f_i(a + bi + u_i) - \eta b^2
+\]
+is strictly affine on every polygonal cell of the arrangement
+$\{a + bi + u_i = t_g\} \cup \{b = 0\}$ inside
+$\Omega_{p, c, s} = \{(a, b) : b \ge 0,\ 0 \le a + bi + u_i \le \rho\
+\forall\, 0 \le i < k\}$, where $u_i = ((ci + s) \bmod p)/p$.
+
+\begin{lemma}[Double-Reflection Involution Symmetry]\label{lem:s1-inv}
+Let $p > 1$, $1 \le c < p$ with $\gcd(c, p) = 1$, and $0 \le s < p$. Define
+$s_{\mathrm{dual}} := (-1 - c(k - 1) - s) \bmod p \in \{0, \dots, p - 1\}$.
+Then:
+\begin{enumerate}
+  \item The map $s \mapsto s_{\mathrm{dual}}$ is an involution on
+    $\{0, \dots, p - 1\}$, and for every $0 \le i < k$,
+    \begin{equation}\label{eq:s1-inv-res}
+      (p - 1) - \bigl((c(k - 1 - i) + s) \bmod p\bigr)
+      \;=\; (ci + s_{\mathrm{dual}}) \bmod p.
+    \end{equation}
+  \item The affine map
+    $(a, b) \mapsto \bigl(\rho - a - b(k - 1) - (p - 1)/p,\; b\bigr)$
+    is an exact bijection $\Omega_{p, c, s} \leftrightarrow \Omega_{p, c, s_{\mathrm{dual}}}$
+    preserving $b \ge 0$ and satisfying
+    $H_{\mathrm{lin}}(a, b; u_{p, c, s}) = H_{\mathrm{lin}}(a_{\mathrm{dual}}, b; u_{p, c, s_{\mathrm{dual}}})$
+    identically.
+  \item For every $(a, b)$ with $b > 0$,
+    $\min_{0 \le m < k} (a + bm + u_m)$ is attained on
+    $\{0, \dots, \min(p, k) - 1\}$ and
+    $\max_{0 \le m < k} (a + bm + u_m)$ is attained on
+    $\{\max(0, k - p), \dots, k - 1\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(1), reducing modulo~$p$ gives
+$-1 - c(k - 1) - s_{\mathrm{dual}} \equiv s \pmod p$, so $s \mapsto s_{\mathrm{dual}}$
+is an involution. Because $(c(k - 1 - i) + s) \bmod p \in \{0, \dots, p - 1\}$,
+the left-hand side of \eqref{eq:s1-inv-res} lies in $\{0, \dots, p - 1\}$ and
+is congruent modulo~$p$ to
+$p - 1 - c(k - 1) + ci - s \equiv ci + s_{\mathrm{dual}} \pmod p$, proving
+\eqref{eq:s1-inv-res}. For~(2), reversing index $i \mapsto k - 1 - i$ and
+reflecting $x \mapsto \rho - x$ gives
+\begin{align*}
+  \rho - \bigl(a + b(k - 1 - i) + u_{k-1-i}\bigr)
+  &\;=\; \Bigl(\rho - a - b(k - 1) - \frac{p - 1}{p}\Bigr) + bi \\
+  &\qquad {}+ \frac{(p - 1) - \bigl((c(k - 1 - i) + s) \bmod p\bigr)}{p},
+\end{align*}
+which equals $a_{\mathrm{dual}} + bi + u^{\mathrm{dual}}_i$ by
+\eqref{eq:s1-inv-res}. Since $f_{k-1-i}(\rho - x) = f_i(x)$ and $b$ is
+unchanged, both the domain inequalities $0 \le x \le \rho$ and the value
+$H_{\mathrm{lin}}(a, b)$ are preserved identically. For~(3), $u_{m + p} = u_m$
+and $b > 0$ imply $a + b(m + p) + u_{m + p} > a + bm + u_m$, so the minimum
+cannot occur at any $m \ge p$ and the maximum cannot occur at any
+$m < k - p$.
+\end{proof}
+
+\begin{theorem}[Certified Stage-$1$ Thresholds at $r = 9$ and $r = 10$]\label{thm:s1-r9-r10}
+The density $\rho_1 = 9/10$ is admissible at $(k, 1)$ for all $k \ge 31$ with
+lift modulus $M_9 = \lcm(1, \dots, 9) = 2{,}520$, and the density
+$\rho_1 = 10/11$ is admissible at $(k, 1)$ for all $k \ge 38$ with lift
+modulus $M_{10} = \lcm(1, \dots, 10) = 2{,}520$.
+\end{theorem}
+
+\begin{proof}
+Exact rational solutions in the nullspace of all $b = 0$ value and $\partial_b$
+constraints were built via Chebyshev cutting planes and multi-prime CRT
+rational reconstruction, then stored as pure integer tables
+\code{STAGE1\_CERTS[31]} and \code{STAGE1\_CERTS[38]} in
+\code{witness\_data.py}. Clearing denominators by
+$L_{\mathrm{den}}^2 S_{\mathrm{lcm}} (j - i)^2$ (with
+$S_{\mathrm{lcm}} = \lcm_g (T_{g+1} - T_g)$ and exact integer knots
+$T_g \in \Z$ so floor lookup \code{xm // dij} is exact),
+\code{verify\_stage1\_cert} in \code{verify.py} confirms every hypothesis of
+\cite{lewishk}, Theorem~2.1 across all coprime $(p, c, s)$ with
+$s \le s_{\mathrm{dual}}$ (sufficient by Lemma~\ref{lem:s1-inv}):
+exact column cancellation $\sum W_i = \sum i W_i = 0$ and
+$\sum_i G_i(T_g) = 0$, strict positivity $\eta_{\mathrm{int}} > 0$, exact
+vanishing $H_{\mathrm{lin}}(a, 0) = 0$ at every $b = 0$ vertex, and exact
+integer nonnegativity $H_{\mathrm{lin}}(a, b) \ge 0$ at every unique $b > 0$
+arrangement vertex (Table~\ref{tab:stage1}). Monotonicity in $k$ (for
+$k' \ge k > D = 1$) gives $\rho_1 = 9/10$ for $k = 33,\dots,37$ and
+$\rho_1 = 10/11$ for $k = 38,\dots,64$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified Stage-$1$ ($D = 1$) matched-knot quadratic witnesses at
+  exact $\theta = 1$ (\code{verify\_stage1\_cert}). Both beat the unassisted
+  sum-of-squares threshold $K(1, r)$ by $26$ and $27$ lengths,
+  respectively.}\label{tab:stage1}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$k$ & $r$ & $\rho_1$ & $K(1, r)$ & $M_r$ & Grid $N$ & $L_{\mathrm{den}}$ & $b = 0$ verts & Unique $b > 0$ verts \\
+\midrule
+31 & 9  & $9/10$  & 57 & 2,520 & 54 &  2,520 & 1,083 & 285,276 \\
+38 & 10 & $10/11$ & 65 & 2,520 & 64 & 27,720 & 1,872 & 824,243 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Stage 2 (\texorpdfstring{$D = 2$}{D = 2}): Binary-Ternary Trees Above \texorpdfstring{$1/2$}{1/2} and Two-Sided Lifts}\label{sec:stage2}
+
+Previous Stage-$2$ binary-tree decompositions~\cite{lewishk,donahuetier6}
+stopped at $U_{\max} \le 1/2$, because above $1/2$ the second difference
+$\Delta^2 x_i = x_{i+2} - 2x_{i+1} + x_i \in (-2U, 2U)$ can wrap across three
+integer translates instead of two. Splitting the wraparound phase
+$\tau \in [0, 1/2]$ at the exact critical threshold $\tau_{\mathrm{mid}} = 2U - 1$
+keeps the branching factor tractable and extends exact Farkas-dual tree
+classification cleanly above $1/2$.
+
+\begin{theorem}[Binary-Ternary Decomposition Above $1/2$]\label{thm:s2-bt}
+Let $U \in (1/2, 2/3)$ be rational and let $x_0, \dots, x_{k-1} \in [0, U)$
+satisfy $\Delta^2 x_i \equiv \tau \pmod 1$ for some $\tau \in [0, 1)$.
+After reflecting $x_i \mapsto (U - \eps) - x_i$ if necessary (with $\eps > 0$
+smaller than $\min_i (U - x_i)$ so all reflected coordinates remain in
+$[0, U)$), assume without loss of generality that $\tau \in [0, 1/2]$. Then:
+\begin{enumerate}
+  \item \textbf{Case 1 ($\tau \in [2U - 1, 1/2]$):} $\Delta^2 x_i = \tau - b_i$
+    with binary carries $b_i \in \{0, 1\}$ for all $0 \le i \le k - 3$.
+  \item \textbf{Case 2 ($\tau \in [0, 2U - 1]$):} $\Delta^2 x_i = \tau - b_i$
+    with ternary carries $b_i \in \{-1, 0, 1\}$ for all $0 \le i \le k - 3$.
+\end{enumerate}
+Moreover, for any carry prefix $b = (b_0, \dots, b_{n-1})$ on
+$\tau \in [\tau_{\mathrm{lo}}, \tau_{\mathrm{hi}}]$, if an integer vector
+$h \in \Z^n$ satisfies $w = h * \Delta^2 \in \Z^{n+2}$ (with
+$\Delta^2 = [1, -2, 1]$), $W_+ := \sum_{w_i > 0} w_i > 0$,
+$H := \sum_{j=0}^{n-1} h_j$, and
+\begin{equation}\label{eq:s2-farkas}
+  \min(H \tau_{\mathrm{lo}},\, H \tau_{\mathrm{hi}}) - \sum_{j=0}^{n-1} h_j b_j
+  \;\ge\; U W_+,
+\end{equation}
+then no progression in $[0, U)^{n+2}$ realizes prefix~$b$. Applying exhaustive
+exact integer DFS (\code{verify\_d2\_bt\_tree}) on $U_{\max} \in \{4/7, 7/12, 8/13\}$
+proves that whenever $k \ge L_{\mathrm{win}} + 2$, the carry sequence
+$(b_0, \dots, b_{k-3})$ is strictly periodic of a single period
+$p \in \mathcal{P}$ (zero mixed cross-terms), so $x_i = P(i) + u(i)$ with
+$\deg P \le 2$ and $u$ purely $p$-periodic, with exact $p_{\mathrm{kill}}$-orbit
+classifications listed in Table~\ref{tab:s2-trees}.
+\end{theorem}
+
+\begin{proof}
+Since $x_i \in [0, U)$, we have $-2U < \Delta^2 x_i < 2U$. Writing
+$\Delta^2 x_i = \tau - b_i$ with $b_i \in \Z$, we obtain
+$\tau - 2U < b_i < \tau + 2U$. Because $\tau \in [0, 1/2]$ and $U < 2/3$, we
+have $\tau + 2U < 1/2 + 4/3 < 2$, so $b_i \le 1$, and
+$\tau - 2U > -4/3 > -2$, so $b_i \ge -1$ (proving Case~2). In Case~1,
+$\tau \ge 2U - 1$ further yields $b_i > \tau - 2U \ge -1$, forcing
+$b_i \in \{0, 1\}$ (formally verified in Lean as
+\code{stage2\_\allowbreak bt\_\allowbreak case\_\allowbreak bounds}).
+
+For any $h \in \Z^n$ with $w = h * \Delta^2$, we have $\sum_i w_i = 0$ and
+$W_+ > 0$. Since $0 \le x_i < U$ strictly on every coordinate and at least one
+$w_i > 0$,
+\[
+  U W_+ \;>\; \sum_{i=0}^{n+1} w_i x_i
+  \;=\; \sum_{j=0}^{n-1} h_j (\Delta^2 x_j)
+  \;=\; H \tau - \sum_{j=0}^{n-1} h_j b_j
+  \;\ge\; \min(H \tau_{\mathrm{lo}},\, H \tau_{\mathrm{hi}})
+          - \sum_{j=0}^{n-1} h_j b_j,
+\]
+so \eqref{eq:s2-farkas} yields a strict contradiction. In each of the three
+certified trees of Table~\ref{tab:s2-trees}, every unpruned leaf of length
+$L_{\mathrm{win}}$ has minimal period $p \in \mathcal{P}$, and consecutive
+length-$L_{\mathrm{win}}$ windows of $(b_0, \dots, b_{k-3})$ overlap on
+$L_{\mathrm{win}} - 1 \ge \max_{p_1, p_2 \in \mathcal{P}}
+(p_1 + p_2 - \gcd(p_1, p_2))$ coordinates. By the Fine--Wilf periodicity lemma,
+the entire carry sequence $(b_0, \dots, b_{k-3})$ is strictly $p$-periodic for
+a single $p \in \mathcal{P}$. Since $\Delta^2$ is invertible on mean-zero
+$p$-periodic sequences, the unique periodic solution $u$ of
+$\Delta^2 u = \overline{b} - b$ ($\min u = 0$) determines $x_i = P(i) + u(i)$
+with $\deg P \le 2$. Exhaustive inversion on every leaf of period
+$p_{\mathrm{kill}}$ in \code{verify\_d2\_bt\_tree} confirms the exact orbit
+lists in Table~\ref{tab:s2-trees}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified Stage-$2$ Binary-Ternary Farkas trees above $1/2$
+  (\code{verify\_d2\_bt\_tree}). Here FW denotes the Fine--Wilf overlap bound
+  $\max_{p_1, p_2 \in \mathcal{P}}(p_1 + p_2 - \gcd(p_1, p_2)) \le L_{\mathrm{win}} - 1$.}\label{tab:s2-trees}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rrrrlr>{\raggedright\arraybackslash}p{2.35in}@{}}
+\toprule
+$U_{\max}$ & $L_{\mathrm{win}}$ & Pruned (C1 + C2) & Leaves & Surviving $\mathcal{P}$ & FW & Exact orbits of $p_{\mathrm{kill}}$ (min-shifted) \\
+\midrule
+$4/7$ & 24 & $476 + 464 = 940$ & 37 & $\{1,2,3,4,5,8\}$ & $12 \le 23$ &
+  $p = 8$ ($2$ orbits): $(0,\frac{1}{16},\frac{1}{2},\frac{5}{16},\frac{1}{2},\frac{1}{16},0,\frac{5}{16})$,
+  $(0,\frac{1}{16},\frac{1}{4},\frac{9}{16},0,\frac{9}{16},\frac{1}{4},\frac{1}{16})$ \\
+\addlinespace[2pt]
+$7/12$ & 24 & $696 + 667 = 1{,}363$ & 58 & $\{1,2,3,4,5,7,8\}$ & $14 \le 23$ &
+  $p = 7$ ($3$ orbits): $(0,\frac{2}{7},\frac{3}{7},\frac{3}{7},\frac{2}{7},0,\frac{4}{7})$,
+  $(0,\frac{1}{7},\frac{4}{7},\frac{2}{7},\frac{2}{7},\frac{4}{7},\frac{1}{7})$,
+  $(0,0,\frac{3}{7},\frac{2}{7},\frac{4}{7},\frac{2}{7},\frac{3}{7})$ \\
+\addlinespace[2pt]
+$8/13$ & 28 & $1{,}015 + 1{,}599 = 2{,}614$ & 74 & $\{1,2,3,4,5,6,7,8\}$ & $14 \le 27$ &
+  $p = 6$ ($1$ orbit): $(0,\frac{1}{4},\frac{1}{3},\frac{1}{4},0,\frac{7}{12})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Two-Sided Unequal-Interval Row Exclusion]\label{thm:s2-lift}
+Let $U_{\max} \in \{4/7, 7/12, 8/13\}$ with surviving period set $\mathcal{P}$
+and killed period $p_{\mathrm{kill}} \in \mathcal{P}$ from
+Table~\ref{tab:s2-trees}, and set
+$\mathcal{P}_{\mathrm{lift}} := \mathcal{P} \setminus \{1, p_{\mathrm{kill}}\}$
+(which is divisor-closed in each of the three cases). Let $m \ge 2$ and let
+$X = \bigcup_{p=0}^{m-1} \bigl(p/m + (1/m)[L_p, U_p)\bigr)$ with
+$0 \le L_p < U_p \le U_{\max}$ and measure
+$\rho_2 = \frac{1}{m}\sum_{p=0}^{m-1}(U_p - L_p)$. Suppose
+$k \ge \max\bigl(L_{\mathrm{win}} + 2,\; K_{\mathrm{disj}}(2, \mathcal{P}_{\mathrm{lift}})\bigr)$,
+where
+\[
+  K_{\mathrm{disj}}(2, \mathcal{P}_{\mathrm{lift}})
+  \;=\; 5 + 3 \sum_{d \in \mathcal{P}_{\mathrm{lift}}} \varphi(d).
+\]
+If for every length-$k$ shift and both sign reflections of every classified
+$p_{\mathrm{kill}}$-orbit~$o$ and every mod-$m$ word $(p_0, \dots, p_{k-1}) \in (\Z/m\Z)^k$
+solving $\Delta^3 p_i \equiv -\Delta^3 o_i \pmod m$ (exactly $m^3$ words per
+orbit realization), there exists an integer dual $w = h * \Delta^3 \in \Z^k$
+satisfying $\sum_{i=0}^{k-1} w_i o_i > 0$ and
+\begin{equation}\label{eq:s2-twosided}
+  \sum_{w_i > 0} w_i U_{p_i} + \sum_{w_i < 0} w_i L_{p_i}
+  \;\le\; \sum_{i=0}^{k-1} w_i o_i,
+\end{equation}
+then $\rho_2$ is admissible at $(k, 2)$. In particular, all seven bucket
+tables in Table~\ref{tab:s2-lifts} are certified by \code{verify\_s2\_lift},
+raising $\rho_2$ from $613/1120$ ($k = 33$) up to $4631/7800$ ($k = 62$).
+\end{theorem}
+
+\begin{proof}
+Let $x_0, \dots, x_{k-1} \in X$ be a single coordinate row of a degree-$2$
+circle progression in $X^d$, and write $x_i = (p_i + y_i)/m$ with
+$p_i \in \{0, \dots, m - 1\}$ and $y_i \in [L_{p_i}, U_{p_i}) \subset [0, U_{\max})$.
+Because $y_i = \{m x_i\}$ is itself a degree-$2$ circle progression in
+$[0, U_{\max})$ and $k \ge L_{\mathrm{win}} + 2$, Theorem~\ref{thm:s2-bt}
+yields $y_i = P(i) + u(i)$ with $\deg P \le 2$ and $u$ purely $p$-periodic for
+a single $p \in \mathcal{P}$.
+
+Suppose $p = p_{\mathrm{kill}}$. Then $u$ coincides up to an additive constant
+with one of the shift/sign realizations $o$ of the orbits in
+Table~\ref{tab:s2-trees}. Since $\Delta^3(p_i + y_i) = m \Delta^3 x_i \equiv 0 \pmod m$
+and $\Delta^3 y_i = \Delta^3 o_i \in \Z$, the bucket word satisfies
+$\Delta^3 p_i \equiv -\Delta^3 o_i \pmod m$, uniquely determined by
+$(p_0, p_1, p_2) \in (\Z/m\Z)^3$. For the witnessing dual $w = h * \Delta^3$,
+we have $\sum w_i = 0$ and $\sum w_i o_i > 0$ (hence $w$ has at least one
+strictly positive entry). Because $L_{p_i} \le y_i < U_{p_i}$ strictly on
+every coordinate (formalized constructively in Lean as
+\code{stage2\_\allowbreak twosided\_\allowbreak dual\_\allowbreak strict\_\allowbreak bound}),
+\[
+  \sum_{i=0}^{k-1} w_i o_i \;=\; \sum_{i=0}^{k-1} w_i y_i
+  \;<\; \sum_{w_i > 0} w_i U_{p_i} + \sum_{w_i < 0} w_i L_{p_i},
+\]
+contradicting \eqref{eq:s2-twosided}. Thus no single coordinate row can carry
+period $p_{\mathrm{kill}}$ (requiring no Vandermonde separation across
+coordinates). Every remaining row has a pure period
+$p \in \{1\} \cup \mathcal{P}_{\mathrm{lift}}$. Because
+$\mathcal{P}_{\mathrm{lift}}$ is divisor-closed, the pure-period root sets
+have zero cross-frequency products outside themselves, so common sum-of-squares
+binning (\cite{lewispl}, Lemma~5 and \cite{lewishk}, Theorem~3.2) lifts every
+progression in $X^d$ with finite integrality modulus $m \cdot \lcm(\mathcal{P}_{\mathrm{lift}})^2$
+whenever $k \ge K_{\mathrm{disj}}(2, \mathcal{P}_{\mathrm{lift}})$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{All seven certified Stage-$2$ ($D = 2$) two-sided row-by-row lifts
+  (\code{verify\_s2\_lift}, $62{,}044$ mod-$m$ words verified). Unlisted
+  buckets have $L_p = 0$ and $U_p = U_{\max}$. Gain is relative to
+  Donahue's constant $\rho_2 = 11/24 \approx 0.458333$~\cite{donahuetier6}.}\label{tab:s2-lifts}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}rrrlrrr>{\raggedright\arraybackslash}p{1.95in}@{}}
+\toprule
+$k$ range & $U_{\max}$ & $m$ & $\mathcal{P}_{\mathrm{lift}}$ ($K_{\mathrm{disj}}$) & Certified $\rho_2$ & Decimal & Gain & Non-full buckets $(L_p, U_p)$ \\
+\midrule
+$33\text{--}37$ & $4/7$  & 4 & $\{2,3,4,5\}$ (32)       & $613/1120$   & $0.547321$ & $+19.42\%$ & $p=3$: $(0, 19/40)$ \\
+$38\text{--}43$ & $4/7$  & 4 & $\{2,3,4,5\}$ (32)       & $387/700$    & $0.552857$ & $+20.62\%$ & $p=3$: $(0, 87/175)$ \\
+$44\text{--}47$ & $7/12$ & 7 & $\{2,3,4,5,8\}$ (44)     & $863/1500$   & $0.575333$ & $+25.53\%$ & $p=5,6$: $(7/500, 427/750)$ \\
+$48\text{--}51$ & $7/12$ & 7 & $\{2,3,4,5,8\}$ (44)     & $6059/10500$ & $0.577048$ & $+25.90\%$ & $p=6$: $(11/500, 421/750)$ \\
+$52\text{--}55$ & $7/12$ & 7 & $\{2,3,4,5,8\}$ (44)     & $6077/10500$ & $0.578762$ & $+26.28\%$ & $p=6$: $(2/125, 851/1500)$ \\
+$56\text{--}61$ & $7/12$ & 7 & $\{2,3,4,5,8\}$ (44)     & $487/840$    & $0.579762$ & $+26.49\%$ & $p=6$: $(1/80, 137/240)$ \\
+$62\text{--}64$ & $8/13$ & 3 & $\{2,3,4,5,7,8\}$ (62)   & $4631/7800$  & $0.593718$ & $+29.54\%$ & $p=2$: $(13/400, 3031/5200)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Stage 3 (\texorpdfstring{$D = 4$}{D = 4}): Exact \texorpdfstring{$Q_4$}{Q4} Binary Trees at \texorpdfstring{$U = 1/5$}{U = 1/5} and \texorpdfstring{$U = 1/4$}{U = 1/4}}\label{sec:stage3}
+
+Consider the quartic cyclotomic operator
+\[
+  Q_4(z) \;:=\; \Phi_2(z)\Phi_3(z)(z - 1)^4
+  \;=\; 1 - 2z + z^3 + z^4 - 2z^6 + z^7,
+\]
+whose half-$L^1$ norm is $L(Q_4) = \frac{1}{2}\|Q_4\|_1 = 4$.
+
+\begin{theorem}[Stage-$3$ $Q_4$ Binary Trees and Direct Lifting at $k = 58$]\label{thm:s3-q4}
+Let $U \in \{1/5, 1/4\}$ and let $x_0, \dots, x_{k-1} \in [0, U)$ be a
+degree-$4$ circle progression.
+\begin{enumerate}
+  \item \textbf{On $[0, 1/5)$ ($k \ge 15$):} A $29$-node exact integer binary
+    tree at window length $L_{\mathrm{win}} = 8$ forces $Q_4(E) x_i$ to be
+    constant, so $\Phi_2(E)\Phi_3(E)\Delta^5 x = 0$ and $x = P + u_2 + u_3$.
+    Since $K(4, \{2, 3\}) = 26 \le 33$, $\rho_4 = 1/5$ is admissible at
+    $(k, 4)$ for all $k \ge 26$ (covering $k = 33,\dots,57$).
+  \item \textbf{On $[0, 1/4)$ ($k \ge 27$):} A $287$-node exact integer binary
+    tree at window length $L_{\mathrm{win}} = 20$ leaves $16$ leaves ($1$
+    constant leaf and $15$ period-$5$ leaves). Fine--Wilf overlap
+    $19 \ge 5 + 5 - 1 = 9$ forces $\Phi_2(E)\Phi_3(E)\Phi_5(E)\Delta^5 x = 0$,
+    so $x = P + u_2 + u_3 + u_5$. Since
+    \begin{equation}\label{eq:k4-235}
+    \begin{aligned}
+      K(4, \{2, 3, 5\})
+      &\;=\; (2 \cdot 4 + 1) + (4 + 1)\bigl(\varphi(2) + \varphi(3) + \varphi(5)\bigr) \\
+      &\qquad {}+ \bigl(\varphi(6) + \varphi(10) + \varphi(15)\bigr)
+      \;=\; 9 + 35 + 14 \;=\; 58,
+    \end{aligned}
+    \end{equation}
+    $\rho_4 = 1/4$ is directly admissible at $(k, 4)$ for all $k \ge 58$
+    (covering $k = 58,\dots,64$, a $+25.00\%$ gain over $1/5$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $L(Q_4) = 4$ and $x_i \in [0, U)$ with $U \le 1/4$, we have
+$|Q_4(E) x_i| < 4 U \le 1$. Writing $Q_4(E) x_i \equiv \tau \pmod 1$ with
+$\tau \in [0, 1)$, it follows that $Q_4(E) x_i = \tau - b_i$ with binary
+carries $b_i \in \{0, 1\}$. If $\tau = 0$, then $|Q_4(E) x_i| < 1$ forces
+$b_i = 0$ for all $i$; otherwise $\tau \in (0, 1)$ and reflecting
+$x_i \mapsto (U - \eps) - x_i$ sends $(\tau, b_i) \mapsto (1 - \tau, 1 - b_i)$,
+so in either case assume $b_0 = 0$. For any prefix
+$(b_0, \dots, b_{n-1})$ ($n \ge 2$) and any $\tilde{h} \in \Z^{n-1}$, set
+$h = \tilde{h} * \Delta \in \Z^n$ (so $\sum h_j = 0$, cancelling $\tau$
+identically) and $w = \tilde{h} * (\Phi_2 \Phi_3 \Delta^5) \in \Z^{n+7}$.
+When $W_+ = L(w) > 0$, strict boundedness $x_i < U$ gives
+$U W_+ > \sum w_i x_i = -\sum h_j b_j$, so $-U^{-1} \sum h_j b_j \ge W_+$
+refutes the prefix.
+
+In \code{verify\_s3\_q4\_tree} (and in Lean for the full $29$-node $U = 1/5$
+tree via \code{stage3\_\allowbreak q4\_\allowbreak tree\_\allowbreak 1\_\allowbreak 5\_\allowbreak full\_\allowbreak dfs}),
+exhaustive DFS certifies:
+(i)~on $[0, 1/5)$ ($L_{\mathrm{win}} = 8$, $k_{\min} = 15$), $29$ pruned
+nodes leave only the constant leaf $(0,\dots,0)$, giving
+$\Phi_2 \Phi_3 \Delta^5 x = 0$;
+(ii)~on $[0, 1/4)$ ($L_{\mathrm{win}} = 20$, $k_{\min} = 27$), $287$ pruned
+nodes leave $1$ constant leaf and $15$ period-$5$ leaves, so Fine--Wilf
+overlap ($19 \ge 9$) gives $\Phi_2 \Phi_3 \Phi_5 \Delta^5 x = 0$.
+Inverting the $5 \times 5$ circulant of $Q_4$ (first row $[1, -4, 1, 1, 1]$) on
+all $15$ period-$5$ leaves verifies that all three binary span-$1/5$ orbits
+$(0,0,0,0,1)/5$, $(0,0,0,1,1)/5$, and $(0,0,1,0,1)/5$ arise ($5$ shifts each).
+Applying simple-root sum-of-squares lifting (\cite{lewispl}, Lemma~5;
+\cite{donahuetier6}, Theorem~1.1) with root set
+$\mathcal{U} = \{\text{primitive } 2\text{nd, } 3\text{rd, } 5\text{th roots}\}$
+and cross-product set
+$\mathcal{U}_{\mathrm{cross}} \setminus \mathcal{U} = \{\text{primitive } 6\text{th, } 10\text{th, } 15\text{th roots}\}$
+(exact count verified directly in Lean by
+\code{stage3\_\allowbreak q4\_\allowbreak norm\_\allowbreak thresholds\_\allowbreak and\_\allowbreak u5\_\allowbreak orbits})
+gives $K(4, \{2, 3\}) = 26$ and $K(4, \{2, 3, 5\}) = 58$, completing the proof.
+\end{proof}
+
+\begin{remark}[Multi-Orbit Discipline on $p = 5$]\label{rem:p5-orbits}
+Exact circulant inversion in Theorem~\ref{thm:s3-q4} shows that $p = 5$ on
+$[0, 1/4)$ realizes all three distinct binary minimal-span orbits
+$(0,0,0,0,1)/5$, $(0,0,0,1,1)/5$, and $(0,0,1,0,1)/5$ (and analogously
+scaled by $1/25$ at $D = 8$). Because the weight-$1$ orbit $(0,0,0,0,1)$ has
+only one positive residue per period, any one-sided modular lift on a single
+residue class admits the constant zero bucket word on that residue. We
+therefore never assume a single $p = 5$ orbit: at Stage~$3$ we hold $\rho_4 = 1/5$
+through $k = 57$ and lift all of $\ker(\Phi_5)$ directly at $k = 58$, and at
+Stage~$4$ we refute all five canonical orbits ($25$ shifts) of $\Phi_5$
+explicitly (Theorem~\ref{thm:s4-r2}).
+\end{remark}
+
+\section{Stage 4 (\texorpdfstring{$D = 8$}{D = 8}): Repeated-Root Peeling, Parity-Shift Slicing, \texorpdfstring{$\rho_8 = 1/25$}{rho8 = 1/25}, and \texorpdfstring{$m = 27$}{m = 27} Howell Lifts}\label{sec:stage4}
+
+We first record the repeated-root generalization of one-polynomial coprime
+peeling, which removes the squarefree hypothesis $\gcd(\Phi_q, R) = 1$
+required in~\cite{donahuetier6}, Theorem~1.3 and permits peeling a repeated
+cyclotomic factor $\Phi_q$ whenever $\gcd(H, \Phi_q) = 1$.
+
+\begin{lemma}[Repeated-Root One-Polynomial Coprime Peeling]\label{lem:peel}
+Let $D \ge 1$, $U > 0$, and let $x_0, \dots, x_{k-1} \in [0, U)$ be a
+degree-$D$ circle progression satisfying $P(E) x = 0$, where
+$P(z) = \Phi_q(z) R(z)$ with $R(z) \in \Z[z]$ divisible by $(z - 1)^{D+1}$
+(allowing $\Phi_q \mid R$).
+\begin{enumerate}
+  \item If $H(z) \in \Z[z]$ satisfies $\gcd_{\Q[z]}(H, \Phi_q) = 1$,
+    $L(H R) \cdot U \le 1$, and $\deg(H R) + \varphi(q) \le k$, then
+    $R(E) x = 0$.
+  \item When $q = 2$ ($\varphi(2) = 1$), if $H(z) \in \Z[z]$ satisfies
+    $H(-1) \ne 0$, $L(H R) \cdot U \le |H(-1)|$, and $\deg(H R) + 1 \le k$,
+    then $R(E) x = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $(z - 1)^{D+1} \mid R(z)$ and $x$ has circle degree at most~$D$, the
+sequence $a_i := (R(E) x)_i$ is integer-valued on $0 \le i < k - \deg R$ and
+satisfies the monic recurrence $\Phi_q(E) a = P(E) x = 0$ of order
+$\varphi(q)$. Since $k - \deg R \ge \deg H + \varphi(q) \ge \varphi(q)$, $a$
+extends uniquely to a bi-infinite integer sequence
+$a \in \ker(\Phi_q(E)) \cap \Z^{\Z}$. For $0 \le i < k - \deg(H R)$,
+$(H(E) a)_i = (H(E) R(E) x)_i \in \Z$ satisfies
+$|(H(E) a)_i| < L(H R) U$ strictly (as $x_j \in [0, U)$ and $H R$ has zero
+coefficient sum).
+
+In~(1), $L(H R) U \le 1$ forces $(H(E) a)_i = 0$ on at least $\varphi(q)$
+consecutive indices; since $H(E) a \in \ker(\Phi_q(E))$, this forces
+$H(E) a = 0$ identically on $\Z$. By B\'ezout's identity over $\Q[z]$ for
+$\gcd(H, \Phi_q) = 1$, we obtain $a = 0$, i.e., $R(E) x = 0$.
+In~(2), $\Phi_2(E) a = 0$ forces $a_i = c(-1)^i$ for a constant $c \in \Z$, so
+$|(H(E) a)_0| = |c| \cdot |H(-1)| < L(H R) U \le |H(-1)|$, forcing $|c| < 1$
+and hence $c = 0$ (verified constructively in Lean as
+\code{stage4\_\allowbreak lemma41\_\allowbreak scale\_\allowbreak invariant\_\allowbreak q2}).
+\end{proof}
+
+\subsection{Regime I (\texorpdfstring{$k = 33,\dots,45$}{k = 33..45}): Monotone Mixed Duals and \texorpdfstring{$m = 27$}{m = 27} Howell Lifts}
+
+\begin{theorem}[Stage-$4$ Regime~I: $\rho_8 = 7421/583200$, $37249/2916000$, and $13/800$]\label{thm:s4-r1}
+In Stage~$4$ ($D = 8$):
+\begin{enumerate}
+  \item Every octic circle progression in $[0, 13/800)^k$ ($k \ge 33$) has
+    pure form $x = P + u_2$ or $x = P + u_3$ with $u_3$ either $0$ or a shift
+    and sign of $(0, 1/81, 0)$ (no simultaneous nonzero $u_2$ and $u_3$).
+  \item Direct disjoint-period lifting at $K_{\mathrm{disj}}(8, \{2, 3\}) = 44$
+    certifies $\rho_8 = 13/800 \approx 1/61.538$ for $k = 44, 45$ ($+31.63\%$
+    over $1/81$).
+  \item Two exact $m = 27$ Regime~B Howell lifts (over $\Z/27\Z$,
+    $K_{\mathrm{disj}}(8, \{2\}) = 26 \le 33$) certify
+    $\rho_8 = 7421/583200 \approx 1/78.588$ for $k = 33,\dots,38$ and
+    $\rho_8 = 37249/2916000 \approx 1/78.284$ for $k = 39,\dots,43$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $[q_1, \dots, q_t]$ for $\Delta^9 \prod_j \Phi_{q_j}(z)$. On
+$[0, 13/800) \subset [0, 1/40)$ at $k \ge 33$, the starting polynomial
+$P_0 = [2, 2, 3, 3, 4, 5, 7]$ has $\deg P_0 = 27 < 33$ and
+$L(P_0) = 18 \le 40$, so $P_0(E) x = 0$. Five applications of
+Lemma~\ref{lem:peel}(1) at cap $L \le 40$ peel $q = 7$ ($H = 1, L = 34$),
+$q = 4$ ($H = 1, L = 34$), $q = 5$ ($H = 1, L = 38$), $q = 3$
+($H = \Phi_5 \Phi_7, L = 34$), and $q = 2$ ($H = \Phi_3 \Phi_5 \Phi_7, L = 39$),
+all with $k_{\mathrm{need}} \le 27 \le 33$, leaving $[2, 3](E) x = 0$, i.e.,
+$x = P + u_2 + u_3$.
+
+Next, the slicer $Q_{\mathrm{sl3}} = \Phi_2^3 \Delta^9$ has $L = 84$, so
+$|Q_{\mathrm{sl3}}(E) u_3| = |Q_{\mathrm{sl3}}(E) x| < 84 \cdot (13/800) = 1.365 < 2$,
+forcing $Q_{\mathrm{sl3}}(E) u_3 \in \ker(\Phi_3) \cap \{-1, 0, 1\}^3$. The
+only nonzero canonical orbit is $(-1, 0, 1)$, and the period-$3$ circulant of
+$Q_{\mathrm{sl3}}$ has residue vector $(0, 81, -81)$, so either $u_3 = 0$ or
+$u_3$ is a shift/sign of $(0, 1/81, 0)$. Meanwhile, any nonzero $u_2$ has
+$u_2 = \pm m_2 (0, 1/256)$ with integer $m_2 \ge 1$. For all $12$ triples
+$(s_2, s_3, r_3) \in \{\pm 1\}^2 \times \{0, 1, 2\}$,
+\code{verify\_stage4\_mixed\_duals} (and Lean's
+\code{stage4\_\allowbreak regime1\_\allowbreak 12\_\allowbreak mixed\_\allowbreak duals\_\allowbreak certified})
+certifies an exact integer dual $w = h * \Delta^9 \in \Z^{33}$ with
+$L(w) > 0$, $w \cdot u_2^{\mathrm{min}} \ge 0$, $w \cdot u_3 \ge 0$, and
+$w \cdot u_2^{\mathrm{min}} + w \cdot u_3 \ge (13/800) L(w)$. Scaling by
+$m_2 \ge 1$ only increases $m_2 (w \cdot u_2^{\mathrm{min}}) + w \cdot u_3$,
+contradicting $w \cdot x < (13/800) L(w)$ and proving~(1). Statement~(2)
+follows directly from $K_{\mathrm{disj}}(8, \{2, 3\}) = 17 + 9(1 + 2) = 44$.
+
+For~(3), we lift via $m = 27$ Regime~B one-sided buckets
+$U_p = (1 + s_p)/81 \le 13/800$ ($s_p \le 253/800$), taking three buckets at
+$253/800$ and $24$ buckets at $-1/200$ for $k = 33$
+($\rho_8 = 7421/583200$) and $24$ buckets at $-1/2000$ for $k = 39$
+($\rho_8 = 37249/2916000$). Using sign subset $J = \{0, 1\}$ ($r = 0, 1$ with
+$\mathrm{sgn} = +1$ and $r = 2$ with $\mathrm{sgn} = -1$, proper and
+nonempty, Vandermonde separation $k - 9 \ge 24 \ge 3$), the exact Howell
+normal form of $\ker(\Delta^9) \bmod 27$ projected onto each residue class
+modulo~$3$ (\cite{howell1986}; \cite{lewishk}, Theorem~5.2) has pivot orders
+$(27, 27, 27, 3)$, collapsing $27^9$ down to $59{,}049$ words per family
+(verified in both \code{verify\_howell\_lift} across all $354{,}294$ words
+and Lean's \code{stage4\_\allowbreak howell\_\allowbreak m27\_\allowbreak certified}).
+All remaining rows carry pure period $p \in \{1, 2\}$ and lift at
+$K_{\mathrm{disj}}(8, \{2\}) = 26 \le 33$.
+\end{proof}
+
+\subsection{Regime II (\texorpdfstring{$k = 46,\dots,64$}{k = 46..64}): Parity-Shift \texorpdfstring{$q = 4$}{q = 4} Peel and Exact \texorpdfstring{$\rho_8 = 1/25$}{rho8 = 1/25}}
+
+\begin{theorem}[Parity-Shift $q = 4$ Elimination and Exact $\rho_8 = 1/25$ at $k = 46$]\label{thm:s4-r2}
+For every $k \ge 46$, every octic circle progression in $[0, 1/25)^k$
+satisfies $\Phi_2(E)\Phi_3(E)\Delta^9 x = 0$. Consequently, since
+$K(8, \{2, 3\}) = 17 + 9(1 + 2) + \varphi(6) = 46$, the density
+$\rho_8 = 1/25$ is admissible at $(k, 8)$ for all $k = 46,\dots,64$.
+\end{theorem}
+
+\begin{proof}
+Let $x_0, \dots, x_{45} \in [0, 1/25)$ be an octic circle progression.
+\textbf{Step~1 ($q = 7$ peel):} Since $P_0 = [2, 2, 3, 3, 4, 5, 7]$ has
+$L = 18 \le 25$ and $\deg = 27 < 46$, we have $P_0(E) x = 0$. Applying
+Lemma~\ref{lem:peel}(1) with $H = \Phi_2$ ($L = 21 \le 25$,
+$k_{\mathrm{need}} = 28 \le 46$) yields $[2, 2, 3, 3, 4, 5](E) x = 0$.
+
+\textbf{Step~2 (Parity-Shift peel of $q = 4$):} Set
+$b := [2, 3, 3, 5](E) x \in \ker(\Phi_2 \Phi_4) \cap \Z^{\Z}$ (so $b$ is
+$4$-periodic with zero sum) and
+$a := \Phi_2(E) b = [2, 2, 3, 3, 5](E) x \in \ker(\Phi_4) \cap \Z^{\Z}$.
+Because $R_4 = [2, 2, 3, 3, 5]$ has $L(R_4) = 34 < 50 = 2 \cdot 25$, we get
+$|a_i| < 34/25 < 2$, so $a \in \ker(\Phi_4) \cap \{-1, 0, 1\}^4$. Exhaustive
+enumeration confirms that $\ker(\Phi_4) \cap \{-1, 0, 1\}^4 \setminus \{0\}$
+contains exactly two canonical orbits under cyclic shifts and negation:
+\begin{itemize}
+  \item \emph{Orbit~1:} $a = \pm\mathrm{shift}(1, 1, -1, -1)$. Four exact
+    integer duals $w = h * R_4 \in \Z^{46}$ refute all four shifts with
+    ratios $L(w)/|h \cdot a| \in \{142/7, 49/2, 142/7, 35/2\}$, all
+    $\le 49/2 = 24.50 \le 25$.
+  \item \emph{Orbit~2:} $a = \pm\mathrm{shift}(1, 0, -1, 0)$. Solving
+    $(E + 1) b = (1, 0, -1, 0)$ in $\ker(\Phi_2 \Phi_4) \cap \Z^{\Z}$ yields
+    (up to shift and negation) the exact one-parameter family
+    $b = (m,\, 1 - m,\, m - 1,\, -m)$ for $m \in \Z$ (formally verified in
+    Lean as \code{stage4\_\allowbreak parity\_\allowbreak shift\_\allowbreak orbit2\_\allowbreak algebra}).
+    If $m \in \{0, 1\}$, then $b$ is a shift/negation of $(0, 1, -1, 0)$,
+    refuted on all four shifts by four exact integer duals
+    $w = h * [2, 3, 3, 5] \in \Z^{46}$ with ratios
+    $L(w)/|h \cdot b| \in \{79/4, 244/11, 118/5, 244/11\}$, all
+    $\le 118/5 = 23.60 \le 25$.
+    If $m \notin \{0, 1\}$, then $|2m - 1| \ge 3$ and
+    $\Phi_4(E) b = (E^2 + 1) b = (2m - 1)(1, -1, 1, -1)$. One exact integer
+    dual $w = h_{\mathrm{p4,large}} * [2, 3, 3, 4, 5] \in \Z^{46}$ satisfies
+    $L(w) = 181$ and $|h_{\mathrm{p4,large}}(-1)| = 4$, giving exact ratio
+    $181/4 = 45.25$, so dividing by $|2m - 1| \ge 3$ gives
+    $L(w) / |(2m - 1) h_{\mathrm{p4,large}}(-1)| \le 181/12 \approx 15.0833 \le 25$.
+\end{itemize}
+Hence $a = 0$, i.e., $[2, 2, 3, 3, 5](E) x = 0$.
+
+\textbf{Step~3 ($q = 5$ peel at exact cap $25/1$):} The slicer
+$Q_{\mathrm{sl5}} = [2, 2, 3, 3]$ has $L = 38 < 50$, forcing
+$a = Q_{\mathrm{sl5}}(E) x \in \ker(\Phi_5) \cap \{-1, 0, 1\}^5$. Exhaustive
+enumeration confirms exactly five canonical nonzero orbits ($25$ total
+shifts). All $25$ shifts are refuted at $k = 46$ by $25$ exact integer duals
+with $L(w) / |h \cdot a| \le 25$ (strict contradiction because $x_i < 1/25$
+strictly), proving $[2, 2, 3, 3](E) x = 0$.
+
+\textbf{Step~4 ($q = 3$ and $q = 2$ peels):} Lemma~\ref{lem:peel}(1) peels
+$q = 3$ via $H = \Phi_2 \Phi_4 \Phi_5 \Phi_7$ ($L = 22 \le 25$,
+$k_{\mathrm{need}} = 28 \le 46$) down to $[2, 2, 3]$. Finally,
+Lemma~\ref{lem:peel}(2) peels the repeated $q = 2$ via one integer dual
+$h_{\mathrm{p2}}$ on $[2, 3]$ with $L(w) = 354$ and $|h_{\mathrm{p2}}(-1)| = 15$
+($354/15 = 118/5 = 23.60 \le 25$), yielding $[2, 3](E) x = 0$. Every step of
+this proof (all $35$ integer duals, orbit classifications, and $K(8, \{2, 3\}) = 46$)
+is independently kernel-checked in Lean (\code{stage4\_\allowbreak regime2\_\allowbreak parity\_\allowbreak shift\_\allowbreak and\_\allowbreak peels}
+and \code{stage4\_\allowbreak regime2\_\allowbreak phi5\_\allowbreak all\_\allowbreak 25\_\allowbreak shifts}).
+\end{proof}
+
+\section{Stage 5 (\texorpdfstring{$D = 16$}{D = 16}): Breaking \texorpdfstring{$1/6561$}{1/6561} Down to \texorpdfstring{$1/5031.44$}{1/5031.44} via Repeated-Root Peeling and \texorpdfstring{$m = 3$}{m = 3} Howell Lifts}\label{sec:stage5}
+
+For $k = 33,\dots,49$ (below $K(16, \{2\}) = 50$), we retain O'Bryant's exact
+baseline $\rho_{16} = 1/65536$. At $k = 50$, Donahue~\cite{donahuetier6}
+attained the exact period-$3$ ceiling $\rho_{16} = 1/6561$ via
+$\Phi_2^6 \Delta^{17}$. Working on the doubled interval
+$[0, 2/6561) = [0, 1/3280.5)$ isolates the unique minimal binary period-$3$
+orbit and enables six exact $m = 3$ Regime~A Howell lifts surpassing $1/6561$
+across all $k = 50,\dots,64$.
+
+\begin{theorem}[Stage-$5$ Peeling, Non-Minimal $u_3$ Exclusion, and Six $m = 3$ Howell Lifts]\label{thm:s5}
+Let $k \ge 50$ and $U_{\max} = 2/6561$.
+\begin{enumerate}
+  \item Every degree-$16$ circle progression in $[0, 2/6561)^k$ satisfies
+    $\Phi_2(E)\Phi_3(E)\Delta^{17} x = 0$, so $x = P + u_2 + u_3$, where
+    $u_3$ is either $0$ or a shift and sign of the unique minimal binary
+    period-$3$ orbit $(0, 0, 1/6561)$.
+  \item Six exact $m = 3$ Regime~A Howell lifts (using annihilator
+    $Q_{\mathrm{op}} = \Phi_2 \Delta^{17}$ over $\Z/3\Z$, collapsing $3^{18}$
+    down to $3^7 = 2{,}187$ words per family, and lifting the surviving
+    $P + u_2$ rows via $K(16, \{2\}) = 50 \le k$) certify all six densities in
+    Table~\ref{tab:stage5}, reaching $\rho_{16} = 163/820125 \approx 1/5031.44$
+    at $k = 62,\dots,64$ ($+30.40\%$ above $1/6561$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $[q_1, \dots, q_t]_{16}$ for $\Delta^{17} \prod_j \Phi_{q_j}(z)$ and set
+$U_{\max} = 2/6561$ ($U_{\max}^{-1} = 6561/2 = 3280.5$).
+
+\textbf{Step~1 (Peeling to $[2, 3]_{16}$):} Starting from
+$P_0 = \Phi_2^4 \Phi_3^2 \Phi_4 \Phi_5 \Phi_7 \Phi_{11} \Delta^{17}$
+($\deg P_0 = 47 < 50$, $L(P_0) = 492 \le 3280$), seven applications of Lemma~\ref{lem:peel}(1) at
+cap $L \le 3280$ and $k_{\mathrm{need}} \le 47 < 50$ peel $q = 11$
+($H = 1, L = 822$), $q = 7$ ($H = 1, L = 1{,}338$), $q = 5$
+($H = \Phi_2, L = 1{,}940$), $q = 4$ ($H = 1, L = 2{,}076$), $q = 3$
+($H = \Phi_2, L = 3{,}014$), $q = 2$ ($H = \Phi_5, L = 2{,}630$), and $q = 2$
+($H = \Phi_5 \Phi_7, L = 2{,}862$) down to $[2, 2, 3]_{16}$. (Equivalently,
+$[2, 2, 2, 2, 3, 3]_{16}$ already satisfies $L = 2{,}076 \le 3280$ and
+$\deg = 25 < 50$, so Steps~1--4 can also be collapsed into a single start;
+keeping $P_0$ exhibits the full factor chain.) One final scale-invariant
+application of Lemma~\ref{lem:peel}(2) on $[2, 3]_{16}$ via integer dual
+$h_{\mathrm{p2,16}}$ satisfies $L(w) = 3{,}242{,}146$ and
+$|h_{\mathrm{p2,16}}(-1)| = 1{,}026$, giving exact ratio
+$1621073/513 \approx 3159.9864 \le 3280.5$, proving $[2, 3]_{16}(E) x = 0$.
+
+\textbf{Step~2 (Non-minimal $u_3$ exclusion):} The slicer
+$Q_{\mathrm{SL16}} = \Phi_2^6 \Delta^{17}$ has $L(Q_{\mathrm{SL16}}) = 6{,}946$
+and $6{,}946 \cdot (2/6561) \approx 2.1174 < 3$, forcing
+$a = Q_{\mathrm{SL16}}(E) u_3 \in \ker(\Phi_3) \cap \{-2, -1, 0, 1, 2\}^3$.
+Exhaustive enumeration verifies exactly three nonzero canonical orbits:
+$(-2, 0, 2)$, $(-2, 1, 1)$, and $(-1, 0, 1)$. All six shifts of $(-2, 0, 2)$
+and $(-2, 1, 1)$ are refuted at $k = 50$ by exact integer duals achieving the
+exact boundary ratio $L(w) / |h \cdot a| = 6561/2$ (strict contradiction on
+$[0, 2/6561)$). Since the period-$3$ circulant of $Q_{\mathrm{SL16}}$ has
+residue vector $(6561, 0, -6561)$, the unique surviving nonzero $u_3$ is a
+shift/sign of $(0, 0, 1/6561)$, proving~(1).
+
+\textbf{Step~3 (Six $m = 3$ Regime~A Howell lifts):} Since
+$Q_{\mathrm{op}} = \Phi_2 \Delta^{17}$ annihilates $P + u_2$ identically, we
+form the one-sided $3$-bucket alphabet $U_p = (1 + s_p)/6561 \le 2/6561$
+($s_p \in (-1, 1]$) with bucket parameters $(s_0, s_1, s_2) = (1, s_*, s_*)$
+listed in Table~\ref{tab:stage5} and sign subset $J = \{0, 1\}$. Over
+$\F_3 = \Z/3\Z$, $\ker(\Phi_2 \Delta^{17})$ is the $18$-dimensional direct
+sum of $\{\binom{i}{d} \bmod 3 : 0 \le d \le 16\}$ and $\{(-1)^i \bmod 3\}$.
+By Lucas's theorem modulo~$3$, restricting $i = 3t + r$ cuts degree $\le 16$
+to degree $\le \lfloor 16/3 \rfloor = 5$ ($6$ polynomial dimensions plus $1$
+alternating dimension), so the exact Howell normal form over $\Z/3\Z$ has
+orders $(3, 3, 3, 3, 3, 3, 3)$, collapsing $3^{18} = 387{,}420{,}489$ down to
+$3^7 = 2{,}187$ words per family. All $39{,}366$ words across the six lifts
+pass \code{verify\_howell\_lift} (with Howell closure also kernel-checked in
+Lean's \code{stage5\_\allowbreak howell\_\allowbreak m3\_\allowbreak certified}),
+and surviving $P + u_2$ rows lift at $K(16, \{2\}) = 33 + 17 = 50 \le k$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{All six certified Stage-$5$ ($D = 16$) $m = 3$ Regime~A Howell lifts
+  (\code{verify\_howell\_lift}, $39{,}366$ words total), surpassing Donahue's
+  $1/6561$ ceiling across all $k = 50,\dots,64$.}\label{tab:stage5}
+\footnotesize
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}clrrrc@{}}
+\toprule
+$k$ range & Exact buckets $(s_0, s_1, s_2)$ & Certified $\rho_{16}$ & $1/\rho_{16}$ & Gain vs.\ $1/6561$ & Words \\
+\midrule
+$50$           & $(1,\, -67/200,\, -67/200)$ & $37/218700$    & $5910.81$ & $+11.00\%$ & 6,561 \\
+$51\text{--}53$ & $(1,\, -9/50,\, -9/50)$     & $91/492075$    & $5407.42$ & $+21.33\%$ & 6,561 \\
+$54\text{--}55$ & $(1,\, -17/200,\, -17/200)$ & $383/1968300$  & $5139.16$ & $+27.67\%$ & 6,561 \\
+$56\text{--}59$ & $(1,\, -9/125,\, -9/125)$   & $482/2460375$  & $5104.51$ & $+28.53\%$ & 6,561 \\
+$60\text{--}61$ & $(1,\, -27/500,\, -27/500)$ & $973/4920750$  & $5057.30$ & $+29.73\%$ & 6,561 \\
+$62\text{--}64$ & $(1,\, -11/250,\, -11/250)$ & $163/820125$   & $5031.44$ & $+30.40\%$ & 6,561 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Stage 6 (\texorpdfstring{$D = 32$}{D = 32}): Automated Shape Coverage, Prime-Shifted \texorpdfstring{$p = 37$}{p = 37} Components, and the Mod-11 Theorem}\label{sec:stage6}
+
+For $33 \le k \le 36$, we take the trivial singleton bound $\gamma_{k, 32} = 1$
+(indeed, no prime lies in $[34, k]$, and at $k = 36$ the partition
+$B_1 = \{14, 15, 20, 21\}$, $B_2 = \{0, \dots, 35\} \setminus B_1$ satisfies
+$\Delta^{33}\1_{B_1} = \Delta^{33}\1_{B_2} = 0$, giving $t = 0$). For
+$k \ge 37$, by the random thin-set construction (\cite{lewispl}, Lemma~9 and
+Proposition~10, with prime $p = 37 \in [34, k]$ ruling out $t = 0$ because
+any degree-$\le 32$ integral-Newton block indicator reduces modulo~$37$ to a
+polynomial of degree at most $32 \le 35$, whence
+$\sum_{x = 0}^{36} \1_B(x) \equiv 0 \pmod{37}$, forcing $\1_B$ to be constant
+on $\{0, \dots, 36\}$ and hence identically constant), a terminal exponent
+$\gamma_{k, 32}$ follows once no nonconstant equality partition
+$\pi = (B_1, \dots, B_r)$ of $\{0, \dots, k - 1\}$ into $r \ge 2$ blocks
+(with sorted block sizes $b_1 \le \dots \le b_r$) satisfies both
+$\operatorname{rank}_{\Q}(A(\pi)) = t \ge 1$ (where
+$A(\pi) \in \Z^{(k - 33) \times r}$ has columns $\Delta^{33}\1_{B_j}$) and
+$(r - 1 - t)/(r - 1) > \gamma_{k, 32}$. Any $(t + 1)$-subset of blocks admits
+a nonzero linear combination in $\ker(A(\pi))$ representing a nonzero
+polynomial of degree at most~$32$ vanishing on all remaining
+$k - (b_{i_1} + \dots + b_{i_{t+1}})$ coordinates, forcing the exact viability
+constraint
+\begin{equation}\label{eq:s6-viability}
+  b_1 + b_2 + \dots + b_{t+1} \;\ge\; k - 32.
+\end{equation}
+For fixed $(k, t, r)$, the maximum possible value of $b_1 + \dots + b_{t+1}$
+over all $r$-partitions of $k$ is achieved by balanced blocks
+($q = \lfloor k/r \rfloor$, $s = k \bmod r$), namely
+$\mathrm{max\_small\_sum}(k, r, t + 1) = (t + 1) q + \max(0, t + 1 - (r - s))$.
+In \code{verify.py}, \code{assert\_stage6\_shape\_coverage} (and Lean's
+\code{stage6\_\allowbreak shape\_\allowbreak coverage\_\allowbreak and\_\allowbreak gap\_\allowbreak audit})
+exhaustively checks every pair $(t, r)$ satisfying
+$\mathrm{max\_small\_sum}(k, r, t + 1) \ge k - 32$ and
+$(r - 1 - t)/(r - 1) > \gamma_{k, 32}$, guaranteeing zero omitted shapes.
+
+Immediately, zero-compute pigeonhole bounds (\code{eliminated\_tr = ()})
+establish $\gamma_{45, 32} = 4/5$, $\gamma_{49, 32} = 3/4$, and
+$\gamma_{53, 32} = 2/3$, while the even-endpoint polynomial-graph construction
+(\cite{lewispl}, Proposition~11 at even $D = 32$, $2D = 64$) establishes
+$\gamma_{64, 32} = 1/2$. All remaining Stage-$6$ records are proved by two
+modular-factorization theorems verified over the Mersenne prime
+$P_{61} := 2^{61} - 1 = 2{,}305{,}843{,}009{,}213{,}693{,}951$. Because every
+entry of $\Delta^{33}\1_S$ has magnitude at most
+$\sum_{j \text{ even}} \binom{33}{j} = 2^{32} \ll P_{61}$, reduction modulo
+$P_{61}$ preserves all nonzero vectors and introduces zero false negatives.
+
+\begin{theorem}[Prime-Shifted $p = 37$ Connected-Component Theorem]\label{thm:s6-p37}
+For any $k \ge 37$, if $\pi = (B_1, \dots, B_r)$ is an $r$-partition of
+$\{0, \dots, k - 1\}$ with $\operatorname{rank}_{\Q}(A(\pi)) = 1$, then at
+least $r - 2$ blocks of $\pi$ (all $r$ blocks when $k = 37$) are
+$37$-symmetric ($i \in B \iff i + 37 \in B$ for $0 \le i < k - 37$).
+Consequently, across all valid shapes \eqref{eq:s6-viability} of any
+eliminated $(1, r)$ ($r \ge 4$), at least two distinct $37$-symmetric blocks
+have sizes in $[\min b_1, \max b_4]$ (and $[\min b_1, \max b_2]$ when
+$k = 37$) and proportional $\Delta^{33}$-images modulo $P_{61}$. Deterministic
+Montgomery batch-inversion projective hashing over $\F_{P_{61}}$
+(\code{verify\_stage6\_p37}, with full collision-bucket verification) proves
+zero proportional pairs exist across all five runs in
+Table~\ref{tab:stage6-p37}, certifying:
+\[
+  \gamma_{37, 32} = \frac{8}{9},\qquad
+  \gamma_{39, 32} = \frac{16}{19},\qquad
+  \gamma_{41, 32} = \frac{5}{6},\qquad
+  \gamma_{42, 32} = \frac{4}{5},\qquad
+  \gamma_{48, 32} = \frac{3}{4}.
+\]
+\end{theorem}
+
+\begin{proof}
+Because $37$ is prime and $37 \ge 33$, we have $\Delta^{37} = \Delta^4 \Delta^{33}$
+and $(\Delta^{37} v)_i \equiv v_{i+37} - v_i \pmod{37}$ for every
+$0 \le i < k - 37$. Thus the mod-$37$ matrix $\Delta^{37} \1_{\pi}$ is the
+signed incidence matrix of a graph $G_{37}(\pi)$ on $r$ vertices (the blocks
+of $\pi$) with $k - 37$ edges connecting the blocks of $i$ and $i + 37$, and
+its rank over $\F_{37}$ satisfies
+$\operatorname{rank}_{\F_{37}}(G_{37}(\pi)) \le \operatorname{rank}_{\Q}(A(\pi)) = 1$.
+Since a graph on $r$ vertices with incidence rank at most~$1$ over $\F_{37}$ has
+at least $r - 1$ connected components, at most one pair of distinct blocks is
+merged by edges of $G_{37}(\pi)$ (and zero pairs when $k = 37$). Every
+unmerged block is $37$-symmetric, so at least $r - 2$ blocks are $37$-symmetric;
+discarding at most the two smallest non-isolated blocks shows that at least
+two distinct $37$-symmetric blocks have sizes in $[\min b_1, \max b_4]$ (and
+$[\min b_1, \max b_2]$ at $k = 37$).
+
+Because $\operatorname{rank}_{\Q}(A(\pi)) = 1$, those two distinct
+$37$-symmetric blocks $S, T$ must have collinear nonzero vectors
+$v(S) = \Delta^{33}\1_S$, $v(T) = \Delta^{33}\1_T$ over $\F_{P_{61}}$. Fixing
+linear functionals $L_1(v) = \sum_{i=0}^{k-34} 3^{i+1} v_i$ and
+$L_2(v) = \sum_{i=0}^{k-34} 5^{i+1} v_i \bmod P_{61}$, collinearity forces
+either $L_1(v(S)) = L_1(v(T)) = 0$ or
+$L_2(v(S)) L_1(v(S))^{-1} \equiv L_2(v(T)) L_1(v(T))^{-1} \pmod{P_{61}}$.
+In \code{verify\_\allowbreak stage6\_\allowbreak p37}, Montgomery batch
+inversion computes all projective slopes $L_2 / L_1 \bmod P_{61}$ across the
+$37$-symmetric subsets in the required size window, promoting colliding hash buckets to lists and
+checking full vector collinearity against every prior element in the bucket
+(plus all pairwise checks among $L_1 = 0$ subsets). Across all $7{,}036{,}270$
+subsets in Table~\ref{tab:stage6-p37}, zero proportional pairs exist (in fact,
+zero hash collisions and zero $L_1 = 0$ subsets occur). Combined with
+\code{assert\_\allowbreak stage6\_\allowbreak shape\_\allowbreak coverage}, this proves all five exponents.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified Stage-$6$ Prime-Shifted $p = 37$ runs
+  (\code{verify\_stage6\_p37}, $7{,}036{,}270$ total $37$-symmetric subsets
+  checked over $\F_{P_{61}}$).}\label{tab:stage6-p37}
+\scriptsize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}rllrrl@{}}
+\toprule
+$k$ & Cert.\ $\gamma_{k,32}$ & Eliminated $(t, r)$ & Window & Subsets & Comparison vs.~\cite{donahuetier6} \\
+\midrule
+37 & $8/9$   & $(1, 12), (1, 11)$        & $[2..3]$ &     8,436 & matches $8/9$ \\
+39 & $16/19$ & $(1, 10), (1, 9), (1, 8)$ & $[2..5]$ &   398,520 & closes $(1, 8)$ gap at $k = 39, 40$ \\
+41 & $5/6$   & $(1, 8)$                  & $[4..5]$ &   302,396 & improves $16/19$ \\
+42 & $4/5$   & $(1, 8), (1, 7)$          & $[4..6]$ & 1,355,908 & improves $16/19$ ($k=42$) and $5/6$ ($k=43,44$) \\
+48 & $3/4$   & $(1, 6)$                  & $[8..8]$ & 4,971,010 & improves $4/5$ at $k = 48$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Closing the $(1, 8)$ Uncovered-Shape Gap at $k = 39, 40$]\label{rem:gap}
+In~\cite{donahuetier6}, the claim $\gamma_{39, 32} = \gamma_{40, 32} = 16/19$
+checked only size-$4$ rays (\code{sz = 4}), which requires every valid
+$(t, r) = (1, 8)$ partition shape to contain at least two blocks of size~$4$.
+However, six valid $(1, 8)$ shapes at $k = 39$ (three with zero blocks of
+size~$4$, such as $(2, 5, 5, 5, 5, 5, 5, 7)$ satisfying $2 + 5 = 7 = 39 - 32$)
+and four valid $(1, 8)$ shapes at $k = 40$ (three with zero blocks of size~$4$,
+such as $(3, 5, 5, 5, 5, 5, 5, 7)$ and $(5, 5, 5, 5, 5, 5, 5, 5)$) do not
+contain two size-$4$ blocks. Theorem~\ref{thm:s6-p37} and
+\code{assert\_stage6\_shape\_coverage} check the full window $[2..5]$
+($398{,}520$ subsets at $k = 39$), closing this gap completely for $k = 39$ and
+(by monotonicity) $k = 40$.
+\end{remark}
+
+\begin{theorem}[Mod-$11$ Block-Diagonal Theorem for $k = 57,\dots,63$]\label{thm:s6-mod11}
+No $4$-partition $\pi = (B_1, B_2, B_3, B_4)$ of $\{0, \dots, k - 1\}$ has
+$\operatorname{rank}_{\Q}(A(\pi)) = 1$ at $k = 57$ or $k = 63$. Together with
+automated shape coverage, this proves
+\[
+  \gamma_{57..62, 32} \;=\; \frac{3}{5}
+  \qquad\text{and}\qquad
+  \gamma_{63, 32} \;=\; \frac{4}{7},
+\]
+improving Donahue's $\gamma = 2/3$ across all seven lengths $k = 57,\dots,63$.
+\end{theorem}
+
+\begin{proof}
+Let $k \in \{57, 63\}$ and suppose $\pi = (B_1, B_2, B_3, B_4)$ is a
+$4$-partition of $\{0, \dots, k - 1\}$ with $\operatorname{rank}_{\Q}(A(\pi)) = 1$.
+Write $\Delta^{33}\1_{B_b} = c_b u$ with primitive $u \in \Z^{k - 33}$ and
+nonzero integers $c_1, c_2, c_3, c_4 \in \Z$ satisfying $\sum_{b=1}^4 c_b = 0$.
+Because $11$ is prime, the Frobenius identity yields
+$\Delta^{33} \equiv (E^{11} - 1)^3 \pmod{11}$, so the operator $\Delta^{33} \bmod 11$
+block-diagonalizes completely across the $11$ residue classes
+$C_a := \{0 \le i < k : i \equiv a \pmod{11}\}$ ($0 \le a \le 10$), each of
+length $L_a \in \{5, 6\}$ (at $k = 57$, two classes of length~$6$ and nine of
+length~$5$; at $k = 63$, eight classes of length~$6$ and three of length~$5$).
+
+Exhaustive $\F_{11}$ verification (\code{verify\_mod11\_classification}, and
+independently kernel-checked in Lean's
+\code{stage6\_\allowbreak mod11\_\allowbreak f11\_\allowbreak classification})
+proves three structural facts for both $L \in \{5, 6\}$:
+\begin{enumerate}
+  \item $\ker(\Delta^3)$ on $\{0, 1\}^L$ over $\F_{11}$ consists strictly of
+    the two constant vectors $(0,\dots,0)$ and $(1,\dots,1)$.
+  \item No $4$-block coloring of $\{0, \dots, L - 1\}$ has
+    $\operatorname{rank}_{\F_{11}}(\Delta^3) \le 1$.
+  \item Every $3$-block coloring of $\{0, \dots, L - 1\}$ with
+    $\operatorname{rank}_{\F_{11}}(\Delta^3) \le 1$ belongs to the unique
+    projective ratio class $(1 : 2 : 8) \pmod{11}$ (whose entries sum to
+    $1 + 2 + 8 \equiv 0 \pmod{11}$), with exact ordered pattern sets
+    $M_6 = \{(0, 2, 1, 1, 2, 0)\}$ ($L = 6$) and
+    $M_5 = \{(0, 2, 1, 1, 2),\, (2, 0, 1, 0, 2),\, (2, 1, 1, 2, 0)\}$ ($L = 5$).
+\end{enumerate}
+
+Let $r_a \in \{1, 2, 3, 4\}$ denote the number of blocks of $\pi$ meeting
+$C_a$. If $11 \mid \gcd(c_1, c_2, c_3, c_4)$, then
+$\Delta^3 \1_{B_b \cap C_a} \equiv 0 \pmod{11}$ for all $a, b$, so Fact~(1)
+forces every $r_a = 1$ (every block is $11$-periodic, covered in Case~1
+below). Otherwise $\bar{c}_b := c_b \bmod 11$ is not identically zero. By
+Fact~(2), $r_a \le 3$ for every $a$, leaving two exhaustive cases:
+
+\textbf{Case~2 (some $r_a = 2$, say $B_u$ and $B_w$ meet $C_a$):} By Fact~(1),
+$\Delta^3 \1_{B_u \cap C_a} = -\Delta^3 \1_{B_w \cap C_a} \not\equiv 0 \pmod{11}$,
+which forces $\bar{c}_u + \bar{c}_w \equiv 0 \pmod{11}$. Consequently
+$\Delta^3 \1_{(B_u \cup B_w) \cap C_{a'}} \equiv (\bar{c}_u + \bar{c}_w) u|_{C_{a'}} \equiv 0 \pmod{11}$
+for every $0 \le a' \le 10$, so Fact~(1) forces $U := B_u \cup B_w$ to be
+$11$-periodic (a union of full classes $C_a$). Replacing $U$ by $U^c$ if
+necessary yields $k - 32 \le |U| \le \lfloor k/2 \rfloor$ (by
+\eqref{eq:s6-viability} with $t = 1$) and $|U^c| \le 32$. At $k = 63$, this
+requires $|U| = 31$, which has zero solutions to $6a + 5b = 31$ with
+$0 \le a \le 8$ and $0 \le b \le 3$, so Case~2 is empty at $k = 63$.
+At $k = 57$, write $s := 32 - |U^c| \ge 0$ (noting $2s + 1 \le |U|$ for every
+admissible $U$). The degree-$\le 32$ integer polynomial
+$f(x) = c_w \1_{B_u}(x) - c_u \1_{B_w}(x)$ vanishes identically on $U^c$ and
+takes only two nonzero values on $U$, so $f(x) = R(x) Q(x)$ where
+$Q(x) = \prod_{z \in U^c}(x - z)$ and $\deg R \le s$. Among the first $2s + 1$
+points of $U$, at least $s + 1$ share one of the two nonzero values (scaled
+to~$1$ in the local ring $\Z_{(P_{61})}$), uniquely determining $R(x)$ by
+Lagrange interpolation. Every denominator $|x - z|$ and $|x_a - x_b|$ lies in
+$\{1, \dots, 62\} \subset \F_{P_{61}}^\times$, so reducing modulo $P_{61}$
+never divides by zero and never produces false negatives (even if $P_{61}$
+divides the repeated value, $f \equiv 0$ on $s + 1$ points forces
+$R \equiv 0$, which still produces at most two distinct values on $U$).
+Exhaustive interpolation in \code{verify\_stage6\_mod11} confirms that every
+one of the $462$ admissible choices of $U$ ($1{,}722$ interpolations) yields
+at least three distinct values on $U$, ruling out Case~2.
+
+\textbf{Case~1 (no $r_a = 2$, so every $r_a \in \{1, 3\}$):} Either all
+$r_a = 1$ (all four blocks $11$-periodic) or some $r_a = 3$, in which case
+Fact~(3) forces the three occurring $\bar{c}_b$'s to sum to $0 \pmod{11}$ in
+ratio $(1 : 2 : 8)$, hence the omitted block (relabelled $B_1$) has
+$\bar{c}_1 \equiv 0 \pmod{11}$. By Fact~(1), $B_1$ is $11$-periodic, and every
+remaining class $C_a \subset B_1^c$ is either monochromatic (assigned to
+$B_2$, $B_3$, or $B_4$) or follows one of the classified patterns in $M_6$
+($L_a = 6$) or $M_5$ ($L_a = 5$). By \eqref{eq:s6-viability}, any two blocks
+have sum at least $k - 32$, so the second-smallest block has size at least
+$c_{\min} := \lceil (k - 32)/2 \rceil$ and every block has size at most
+$32 - c_{\min}$ ($19$ at $k = 57$ and $16$ at $k = 63$). For each admissible
+$11$-periodic candidate $B_1$, let $r_1$ be the normalized $\Delta^{33}\1_{B_1}$
+ray over $\F_{P_{61}}$ with $r_1[i_0] = 1$ and second coordinate $i_1 \ne i_0$.
+Any rank-$1$ partner $B_2$ satisfies the linear equation
+$F(\Delta^{33}\1_{B_2}) := (\Delta^{33}\1_{B_2})[i_0] \cdot r_1[i_1] - (\Delta^{33}\1_{B_2})[i_1] \equiv 0 \pmod{P_{61}}$.
+Splitting the remaining classes $C_a \subset B_1^c$ into two halves and
+matching left-half and right-half values of $F$ modulo $P_{61}$ (with full
+vector collinearity check on every match) confirms zero rank-$1$ partitions at
+$k = 57$ ($721{,}413$ right-half states) and $k = 63$ ($160{,}183$ right-half
+states). Automated shape coverage confirms $(1, 4)$ is the unique viable pair
+above $3/5$ at $k = 57$ and above $4/7$ at $k = 63$; monotonicity transfers
+$\gamma = 3/5$ to $k = 58,\dots,62$.
+\end{proof}
+
+\section{Proof of Theorem 1.1, Verification Stack, and Disclosure}\label{sec:verify}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For every integer $33 \le k \le 64$, the five stage densities
+$(\rho_1, \rho_2, \rho_4, \rho_8, \rho_{16})$ and terminal exponent
+$\gamma_{k, 32}$ in Table~\ref{tab:master} are admissible at length~$k$ by
+Theorem~\ref{thm:s1-r9-r10} (Stage~$1$), Theorems~\ref{thm:s2-bt}
+and~\ref{thm:s2-lift} (Stage~$2$), Theorem~\ref{thm:s3-q4} (Stage~$3$),
+Theorems~\ref{thm:s4-r1} and~\ref{thm:s4-r2} (Stage~$4$),
+Theorem~\ref{thm:s5} (Stage~$5$), and Theorems~\ref{thm:s6-p37}
+and~\ref{thm:s6-mod11}, together with zero-compute pigeonhole bounds
+($k = 45, 49, 53$) and \cite{lewispl}, Proposition~11 ($k = 64$, Stage~$6$).
+Applying Rankin's composition theorem (\cite{lewispl}, Proposition~3,
+equation~\eqref{eq:rankin-tier6}) together with exact rational upper bounds on
+$\lgb(1/\rho_{2^j})$ via the positive-term $\operatorname{atanh}$ series
+\[
+  \ln y \;=\; 2 \sum_{m=0}^{\infty} \frac{z^{2m+1}}{2m + 1},
+  \qquad z \;=\; \frac{y - 1}{y + 1} \in [0, 1/3)
+  \quad (y \in [1, 2)),
+\]
+with strict geometric tail $2 z^{2T + 1} / ((2T + 1)(1 - z^2))$, certifies the
+strict $6$th-power inequality \eqref{eq:exact-ceil} for all $32$ lengths
+$k = 33,\dots,64$ in both \code{verify.py} ($T = 28$, $T_{\ln 2} = 30$) and
+\code{lean/TierSixLifts.lean} ($T = 24$,
+\code{certify\_\allowbreak tier6\_\allowbreak records\_\allowbreak k33\_\allowbreak to\_\allowbreak k48}
+and
+\code{certify\_\allowbreak tier6\_\allowbreak records\_\allowbreak k49\_\allowbreak to\_\allowbreak k64}).
+\end{proof}
+
+\subsection{Zero-Float, Zero-\code{/} Exact Rational Verifier (\code{verify.py})}
+
+The standalone verifier \code{verify.py} (using pure integer/tuple witness
+tables in \code{witness\_data.py}) uses Python~3 standard library modules only,
+enforces \code{if not \_\_debug\_\_} so assertions cannot be disabled, runs a
+built-in AST self-audit confirming zero floating-point literals, zero
+\code{float()} calls, and zero \code{/} (\code{ast.Div}) operators across both
+files, binds every stage verifier's output parameters explicitly into
+\code{verify\_rankin\_tier6\_table}, executes end-to-end in roughly $31$
+seconds under \code{python3 -I -B verify.py}, and rejects all $17$
+message-tagged adversarial negative controls:
+{\raggedright
+\begin{enumerate}
+  \item \code{NC01\_ast\_float} (\code{"float literals"}): AST audit rejects
+    a floating-point literal.
+  \item \code{NC02\_ast\_div} (\code{"ast.Div"}): AST audit rejects a \code{/}
+    division operator.
+  \item \code{NC03\_s1\_theta} (\code{"exact theta=1"}): Stage~$1$ rejects
+    \code{eta\_ratio = (99, 100)}.
+  \item \code{NC04\_s1\_zerosum} (\code{"zero-sum W\_int"}): Stage~$1$ rejects
+    perturbing \code{W\_half[0]} by $+1$.
+  \item \code{NC05\_s2\_tree\_dual} (\code{"Stage 2 Farkas dual failed"}):
+    Stage~$2$ BT tree rejects a negated dual.
+  \item \code{NC06\_s2\_missing\_shift} (\code{"Stage 2 missing orbit shift"}):
+    Stage~$2$ lift rejects omitting an orbit shift family.
+  \item \code{NC07\_s3\_q4\_dual} (\code{"Q4 Farkas dual failed"}): Stage~$3$
+    $Q_4$ tree rejects a negated dual.
+  \item \code{NC08\_howell\_closure} (\code{"Howell closure property failed"}):
+    Howell verifier rejects a non-closed basis over $\Z/9\Z$.
+  \item \code{NC09\_s4\_howell\_uncov} (\code{"Howell word uncovered"}):
+    Stage~$4$ $m = 27$ lift rejects inflated buckets.
+  \item \code{NC10\_s4\_noncoprime\_peel} (\code{"not coprime"}): peeling
+    verifier rejects $H = \Phi_7$ when peeling $q = 7$.
+  \item \code{NC11\_s4\_mixed} (\code{"monotone mixed dual failed"}): Stage~$4$
+    mixed verifier rejects a negated dual.
+  \item \code{NC12\_s5\_howell\_uncov} (\code{"Howell word uncovered"}):
+    Stage~$5$ $m = 3$ lift rejects inflating $s_1$ to~$1$.
+  \item \code{NC13\_s6\_uncov\_shape} (\code{"Stage 6 uncovered viable pair"}):
+    shape coverage rejects claiming $\gamma_{41, 32} = 3/4$ without eliminating
+    $(1, 7)$ and $(2, 13)$.
+  \item \code{NC14\_rankin\_tight} (\code{"Rankin Tier-6 inequality failed"}):
+    Rankin verifier rejects tightening $C_{64}^{\mathrm{cert}}$ by $10^{-6}$.
+  \item \code{NC15\_howell\_vper\_spoof} (\code{"mismatches (r="}): Howell
+    verifier rejects duplicating a family with spoofed $(r, \mathrm{sgn})$.
+  \item \code{NC16\_s2\_allowed\_tamper} (\code{"allowed\_periods="}): Stage~$2$
+    tree rejects tampering \code{allowed\_periods}.
+  \item \code{NC17\_howell\_k\_mismatch} (\code{"mismatches expected k="}):
+    Howell verifier rejects crediting the $k = 39$ certificate at $k = 33$.
+\end{enumerate}
+}
+
+\subsection{Standalone Mathlib-Free Lean~4.33.1 Formalization}
+
+The companion file \code{lean/TierSixLifts.lean}, checked via
+\code{sh lean/check.sh} under Lean~4.33.1 (\code{-j1 -M1024}), emits zero
+warnings, forbids \code{sorry}, \code{admit}, \code{axiom}, \code{sorryAx},
+\code{unsafe}, and \code{native\_decide}, and verifies $27$ formal
+declarations with \textbf{zero \code{Classical.choice} across the entire file}
+(recorded in \code{lean/check-output.txt}):
+{\raggedright
+\begin{itemize}
+  \item \textbf{Zero axioms (\code{[]}, $14$ declarations):}
+    \code{stage1\_\allowbreak r9\_\allowbreak r10\_\allowbreak grids\_\allowbreak and\_\allowbreak parameters},
+    \code{stage3\_\allowbreak q4\_\allowbreak norm\_\allowbreak thresholds\_\allowbreak and\_\allowbreak u5\_\allowbreak orbits},
+    \code{stage3\_\allowbreak q4\_\allowbreak tree\_\allowbreak 1\_\allowbreak 5\_\allowbreak full\_\allowbreak dfs},
+    \code{stage4\_\allowbreak regime1\_\allowbreak peels\_\allowbreak slicer\_\allowbreak and\_\allowbreak means},
+    \code{stage4\_\allowbreak regime1\_\allowbreak 12\_\allowbreak mixed\_\allowbreak duals\_\allowbreak certified},
+    \code{stage4\_\allowbreak regime2\_\allowbreak parity\_\allowbreak shift\_\allowbreak and\_\allowbreak peels},
+    \code{stage4\_\allowbreak regime2\_\allowbreak phi5\_\allowbreak all\_\allowbreak 25\_\allowbreak shifts},
+    \code{stage5\_\allowbreak peels\_\allowbreak slicer\_\allowbreak nonmin\_\allowbreak and\_\allowbreak means},
+    \code{stage6\_\allowbreak mod11\_\allowbreak f11\_\allowbreak classification},
+    \code{stage6\_\allowbreak shape\_\allowbreak coverage\_\allowbreak and\_\allowbreak gap\_\allowbreak audit},
+    \code{oddLcm24\_\allowbreak divisible},
+    \code{enclosures\_\allowbreak 24term\_\allowbreak well\_\allowbreak formed},
+    \code{certify\_\allowbreak tier6\_\allowbreak records\_\allowbreak k33\_\allowbreak to\_\allowbreak k48}, and
+    \code{certify\_\allowbreak tier6\_\allowbreak records\_\allowbreak k49\_\allowbreak to\_\allowbreak k64}.
+  \item \textbf{\code{[propext]} only ($5$ declarations):}
+    \code{stage2\_\allowbreak trees\_\allowbreak fine\_\allowbreak wilf\_\allowbreak orbits\_\allowbreak and\_\allowbreak means},
+    \code{howell\_\allowbreak pivot\_\allowbreak order\_\allowbreak reduction},
+    \code{stage4\_\allowbreak howell\_\allowbreak m27\_\allowbreak certified},
+    \code{stage5\_\allowbreak howell\_\allowbreak m3\_\allowbreak certified}, and
+    \code{rankin\_\allowbreak monotone\_\allowbreak transfer\_\allowbreak n6}.
+  \item \textbf{\code{[propext, Quot.sound]} only ($8$ declarations):}
+    \code{stage1\_\allowbreak exact\_\allowbreak affine\_\allowbreak theta1},
+    \code{stage1\_\allowbreak double\_\allowbreak reflection\_\allowbreak involution},
+    \code{stage2\_\allowbreak bt\_\allowbreak case\_\allowbreak bounds},
+    \code{stage2\_\allowbreak twosided\_\allowbreak dual\_\allowbreak strict\_\allowbreak bound},
+    \code{stage4\_\allowbreak lemma41\_\allowbreak scale\_\allowbreak invariant\_\allowbreak q2},
+    \code{stage4\_\allowbreak parity\_\allowbreak shift\_\allowbreak orbit2\_\allowbreak algebra},
+    \code{stage6\_\allowbreak mersenne\_\allowbreak p61\_\allowbreak primality\_\allowbreak and\_\allowbreak bounds}, and
+    \code{stage6\_\allowbreak k64\_\allowbreak even\_\allowbreak graph\_\allowbreak algebra}.
+\end{itemize}
+}
+
+\begin{remark}[Honest Verification Scope and Disclosure]\label{rem:disclosure}
+This manuscript is an unrefereed preprint and has not undergone human peer
+review. The written proof has undergone model-assisted adversarial audit.
+Human peer review and an end-to-end Lean~4 formalization of
+Theorem~\ref{thm:main} remain outstanding.
+
+Each verification layer covers an explicit, distinct scope:
+\begin{itemize}
+  \item \code{verify.py} (with \code{witness\_\allowbreak data.py}) certifies in exact
+    zero-float, zero-\code{/} pure standard-library Python arithmetic (with a
+    built-in AST self-audit) both Stage-$1$ vertex spaces
+    ($285{,}276$ and $824{,}243$ unique $b > 0$ vertices), all three Stage-$2$
+    Binary-Ternary Farkas trees ($940 + 1{,}363 + 2{,}614$ pruned nodes) and
+    all seven Stage-$2$ lifts ($62{,}044$ words), both Stage-$3$ $Q_4$ trees
+    ($29$ and $287$ pruned nodes), all Stage-$4$ Regime~I peels, $12$ mixed
+    duals, and $m = 27$ Howell words ($354{,}294$ words), all Stage-$4$
+    Regime~II peels and $25$-shift $\Phi_5$ duals, all Stage-$5$ peels,
+    non-minimal $u_3$ duals, and $m = 3$ Howell words ($39{,}366$ words), all
+    Stage-$6$ shape coverage checks, $p = 37$ Montgomery projective hashes
+    ($7{,}036{,}270$ subsets), and Mod-$11$ Lagrange and Meet-in-the-Middle
+    searches ($881{,}596$ right-half states), all $32$ Tier-$6$ Rankin
+    inequalities, and $17/17$ message-tagged adversarial negative controls.
+  \item Lean~4.33.1 (\code{lean/TierSixLifts.lean}) independently
+    machine-checks $27$ formal declarations with zero \code{Classical.choice}:
+    the Stage-$1$ quadratic-cancellation and double-reflection involution
+    theorems and both matched-knot grids; the Stage-$2$ Binary-Ternary range
+    and two-sided dual bounds, Fine--Wilf overlaps, $6$ orbits, and $7$ bucket
+    tables; the Stage-$3$ $Q_4$ norm, $K(4, \{2, 3, 5\}) = 58$, period-$5$
+    circulant, and complete $29$-node $U = 1/5$ tree DFS; the Stage-$4$
+    scale-invariant $q = 2$ peel, Parity-Shift Orbit-$2$ classification, all
+    $5$ Regime~I peels, all $12$ mixed duals, the entire Regime~II
+    $\rho_8 = 1/25$ proof ($K(8, \{2, 3\}) = 46$, $h_{\mathrm{p4,large}}$
+    $181/4$, all $25$ $\Phi_5$ duals), and $\Z/27\Z$ Howell bases; the
+    Stage-$5$ $P_0$ degree $47 < 50$, all $8$ peels, all $6$ non-minimal $u_3$
+    duals, all $6$ lift means, and $\Z/3\Z$ Howell bases; the Stage-$6$
+    Lucas--Lehmer primality of $P_{61} = 2^{61} - 1$, exhaustive $\F_{11}$
+    classification on $L \in \{5, 6\}$, automated shape coverage and
+    $k = 39, 40$ gap audit, and $k = 64 \to 1/2$ graph algebra; and exact
+    $24$-term $\operatorname{atanh}$ enclosures certifying all $32/32$ Tier-$6$
+    world records and strict dominance over~\cite{donahuetier6}.
+  \item The written proof (Sections~\ref{sec:intro}--\ref{sec:stage6} and
+    cited literature~\cite{rankin,lewispl,lewishk,donahuetier6}) establishes
+    Rankin's composition theorem, alphabet trimming, sum-of-squares lifting,
+    and the terminal random and polynomial-graph constructions.
+\end{itemize}
+Erd\H{o}s Problem~\#142 remains open.
+
+Zachary J. Lewis is the sole human author. The author credits Gemini~4 Neon
+(Google) as an AI research assistant for this paper (and GPT-6.3 Astra,
+Claude Fable~5.2, and Gemini~4 Neon across the companion series). AI tools
+assisted with developing the six Tier-$6$ mechanisms, searching for
+matched-knot tables, Farkas trees, integer duals, Howell reductions, and
+Mod-$11$ decompositions, running adversarial proof audits, drafting the
+manuscript, and writing the exact rational and Lean~4 checks.
+\end{remark}
+
+{\raggedright
+\begin{thebibliography}{16}
+\setlength{\itemsep}{.35em}
+
+\bibitem{behrend1946}
+F.~A.~Behrend,
+\emph{On sets of integers which contain no three terms in arithmetical progression},
+Proc.\ Nat.\ Acad.\ Sci.\ U.S.A.\ \textbf{32} (1946), 331--332.
+\href{https://doi.org/10.1073/pnas.32.12.331}{doi:10.1073/pnas.32.12.331}.
+
+\bibitem{bloom142}
+T.~F.~Bloom, ed.,
+\emph{Erd\H{o}s Problems, Problem \#142},
+\url{https://www.erdosproblems.com/142}.
+
+\bibitem{donahuehk}
+A.~S.~Donahue,
+\emph{Period-Exclusion and Cyclotomic-Lift Lower Bounds for $k$-Term Progression-Free Sets ($9 \le k \le 16$)},
+research preprint archive, 14~December~2026,
+\url{https://github.com/0thernes/0thernes-research-archive}.
+
+\bibitem{donahuecascade}
+A.~S.~Donahue,
+\emph{The Cyclotomic $L^1$ Spectral Cascade for Rankin-Type Progression-Free Lower Bounds on Erd\H{o}s Problem \#142},
+preprint, 16~December~2026,
+Zenodo \href{https://doi.org/10.5281/zenodo.25276688}{doi:10.5281/zenodo.25276688},
+\url{https://github.com/0thernes/erdos-142-cyclotomic-spectral-cascade}.
+
+\bibitem{donahuetier6}
+A.~S.~Donahue,
+\emph{Repeated-Root Vandermonde--Cyclotomic Towers, First Tier-$6$ Lower Bounds ($33 \le k \le 64$), and Euclidean Spectral-Width Barriers for Erd\H{o}s Problem \#142},
+preprint, 16~December~2026,
+\url{https://github.com/0thernes/erdos-142-vandermonde-cyclotomic-and-atg-barriers}.
+
+\bibitem{elkin2011}
+M.~Elkin,
+\emph{An improved construction of progression-free sets},
+Israel J.\ Math.\ \textbf{184} (2011), 93--128.
+
+\bibitem{ehps2024}
+C.~Elsholtz, Z.~Hunter, L.~Proske, and L.~Sauermann,
+\emph{Improving Behrend's construction},
+\arxivref{2406.12290v1} (2024).
+
+\bibitem{greenwolf2010}
+B.~Green and J.~Wolf,
+\emph{A note on Elkin's improvement of Behrend's construction},
+in \emph{Additive Number Theory}, Springer (2010), 141--144.
+
+\bibitem{howell1986}
+J.~A.~Howell,
+\emph{Spans in the module $(\mathbb{Z}_m)^s$},
+Linear Multilinear Algebra \textbf{19} (1986), 67--77.
+
+\bibitem{lewis5}
+Z.~J.~Lewis,
+\emph{A two-thirds alphabet for five-term progression-free sets},
+preprint, December 2026,
+\url{https://github.com/ZachL111/erdos-142}.
+
+\bibitem{lewispl}
+Z.~J.~Lewis,
+\emph{Periodic components in constructions of progression-free sets},
+preprint, December 2026,
+\url{https://github.com/ZachL111/erdos-142}.
+
+\bibitem{lewishk}
+Z.~J.~Lewis,
+\emph{Higher-$k$ progression-free lower bounds via matched-knot linear tests, binary-tree decompositions, Howell reductions, and mod-$17$ factorization},
+preprint, December 2026,
+\url{https://github.com/ZachL111/higher-k-lifts}.
+
+\bibitem{lewist4}
+Z.~J.~Lewis,
+\emph{Completing the Tier-$4$ lower-bound sweep for Erd\H{o}s Problem \#142: unequal-interval lifts, composite mod-$45$ envelopes, and odd-high quartic Howell reductions},
+preprint, December 2026,
+\url{https://github.com/ZachL111/tier-four-lifts}.
+
+\bibitem{lewis2r}
+Z.~J.~Lewis,
+\emph{Two-regime marked tent law, parent-class splitting, and cubic-slope / quadratic-proxy envelopes for Behrend's constant ($C_{4c} < 2.505331886$)},
+preprint, December 2026,
+\url{https://github.com/ZachL111/two-regime-tower}.
+
+\bibitem{obryant2011}
+K.~O'Bryant,
+\emph{Sets of integers that do not contain long arithmetic progressions},
+Electron.\ J.\ Combin.\ \textbf{18} (2011), P59,
+\arxivref{0811.3057v3}.
+
+\bibitem{rankin}
+R.~A.~Rankin,
+\emph{Sets of integers containing not more than a given number of terms in arithmetical progression},
+Proc.\ Roy.\ Soc.\ Edinburgh Sect.\ A \textbf{65} (1961), 332--344.
+
+\end{thebibliography}
+}
+
+\end{document}

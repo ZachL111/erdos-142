@@ -1,0 +1,21 @@
+# LaTeX build artifacts
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Lean build artifacts
+*.olean
+*.ilean
+*.c
+
+# OS metadata
+.DS_Store

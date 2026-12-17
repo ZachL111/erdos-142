@@ -1,6 +1,6 @@
 # Verification guide
 
-[Research collection](README.md) · [Comparison](COMPARISON.md) · [SHA-256 manifest](SHA256SUMS)
+[Research collection](README.md) | [Comparison](COMPARISON.md) | [SHA-256 manifest](SHA256SUMS)
 
 ## Reproduce the checks
 
@@ -12,6 +12,7 @@ python3 -B coupled-skipping/verify.py
 python3 -I -B two-regime-tower/verify.py --controls --sanity
 python3 -I -B slope-memory-tower/verify.py --controls --sanity
 python3 -B premarked-tower/verify.py --controls --sanity
+python3 -I -B tier-six-lifts/verify.py
 python3 -I -B tier-four-lifts/verify.py
 python3 -I -B higher-k-lifts/verify.py
 python3 -B signed-tower/verify.py
@@ -20,12 +21,13 @@ python3 -B periodic-lifts/affine.py
 python3 -B periodic-lifts/quadratic.py
 python3 -B periodic-lifts/quartic.py
 python3 -B periodic-lifts/verify.py
-python3 -B coefficients.py
+python3 -I -B coefficients.py
 sh replica-permutation/lean/check.sh
 sh coupled-skipping/lean/check.sh
 sh two-regime-tower/lean/check.sh
 sh slope-memory-tower/lean/check.sh
 sh premarked-tower/lean/check.sh
+sh tier-six-lifts/lean/check.sh
 sh tier-four-lifts/lean/check.sh
 sh higher-k-lifts/lean/check.sh
 sh repeated-smoothing/lean/check.sh
@@ -46,6 +48,7 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 | [Two-regime split-class signed-displacement torus towers](two-regime-tower/) | The zero-float [exact rational verifier](two-regime-tower/verification.txt) certifies the 89,617-node fixed-point operator inequality at $n=98{,}304$ for $\lambda=0.58051852769$, independent uncached replay of all 50 marked and 282 pre-marked knots across both parent classes (332/332), piecewise all-$t$ marked concavity across the tent vertex $t_* = 7T/24$, cubic concave slope envelope with unified quartic/quintic curvature terms and minimax quadratic proxy, 24-term `atanh` logarithm conversion ($C_{4c} < 2.505331886$), 16/16 negative controls, and finite-depth 3-AP-freeness sanity tests. The two [Lean files](two-regime-tower/lean/README.md) check 31 declarations covering parent-class splitting Case-1/Case-2 inequalities, tent vertex consistency, all 47 dual-phase tiers across both parent classes, cubic slope concavity and $x_\dagger$ dominance, and exact 24-term `atanh` logarithm bounds (zero `Classical.choice` in `ExactLogBounds.lean`). [Lean output](two-regime-tower/lean/check-output.txt) | Continuous Fubini and Lebesgue operator reduction, compact trimming (Lemma 3.3), and the random affine map transfer to $\{1,\dots,N\}$ |
 | [Linear-slope lower-floor memory towers](slope-memory-tower/) | The zero-float [exact rational verifier](slope-memory-tower/verification.txt) certifies the 67,297-node fixed-point operator inequality at $n=73{,}728$ for $\lambda=0.580518525$, independent uncached replay of all 19 marked and 93 pre-marked knots (112/112), continuous all-$t$ marked domain bounds, LP-optimal quadratic slope envelope and unified signed cubic memory bounds, 24-term `atanh` logarithm conversion ($C_{4c} < 2.505331897$), 13/13 negative controls, and finite-depth 3-AP-freeness sanity tests. The two [Lean files](slope-memory-tower/lean/README.md) check 26 declarations covering linear-$x$ lower-floor surplus identities, Case-1 cancellation, $b(0)$-tightened parent monotonicity, affine-vs-convex marked legality, all 31 dual-phase tiers across all 33 parent classes, and the exact 24-term `atanh` logarithm bounds (zero `Classical.choice` in `ExactLogBounds.lean`). [Lean output](slope-memory-tower/lean/check-output.txt) | Continuous Fubini and Lebesgue operator reduction, compact trimming (Lemma 3.3), and the random affine map transfer to $\{1,\dots,N\}$ |
 | [Pre-marked sigma-asymmetric torus towers](premarked-tower/) | The [exact rational verifier](premarked-tower/verification.txt) certifies the 67,555-node fixed-point operator inequality at $n=73{,}728$ for $\lambda=0.580518489$, independent uncached replay of all 19 marked and 54 pre-marked knots, quadratic slope envelope and chi bounds, 24-term `atanh` logarithm conversion, 11/11 negative controls, and finite-depth 3-AP-freeness sanity tests. The two [Lean files](premarked-tower/lean/README.md) check the generalized pre-marked/marked surplus identities, Carry $-1$ conservation, memory-reset invariance, Case-2 positivity, all 18 tier and four chord inequalities, and the exact 24-term `atanh` logarithm bounds (zero `Classical.choice` in `ExactLogBounds.lean`). [Lean output](premarked-tower/lean/check-output.txt) | Continuous Fubini and Lebesgue operator reduction, compact trimming (Lemma 3.3), and the random affine map transfer to $\{1,\dots,N\}$ |
+| [Tier-6 lifts](tier-six-lifts/) | The zero-float, zero-`/` [exact verifier](tier-six-lifts/verification.txt) (with built-in AST self-audit across `verify.py` and `witness_data.py`) certifies both Stage-1 matched-knot arrangement spaces ($285{,}276$ and $824{,}243$ unique $b > 0$ vertices), all three Stage-2 Binary-Ternary trees ($940 + 1{,}363 + 2{,}614 = 4{,}917$ pruned nodes) and seven two-sided lifts ($62{,}044$ words), both Stage-3 $Q_4$ trees ($29$ and $287$ pruned nodes), Stage-4 Regime I peels, 12 mixed duals, and $m = 27$ Howell lifts ($354{,}294$ words) plus Stage-4 Regime II Parity-Shift $q = 4$ peels and 25 $\Phi_5$ boundary duals ($\rho_8 = 1/25$), Stage-5 8-step peels, 6 non-minimal $u_3$ duals, and six $m = 3$ Howell lifts ($39{,}366$ words), Stage-6 shape coverage, $p = 37$ projective hash runs ($7{,}036{,}270$ subsets), and Mod-11 Lagrange/Meet-in-the-Middle checks ($881{,}596$ right-half states), all 32 Tier-6 world records ($k = 33, \dots, 64$, extending the sweep to 62/62 across $k = 3, \dots, 64$), and 17/17 message-tagged adversarial negative controls. The [Lean file](tier-six-lifts/lean/README.md) machine-checks 27 declarations in Lean 4.33.1 with zero `Classical.choice` across the entire file (14 zero-axiom, 5 `propext`-only, 8 `propext`+`Quot.sound`). [Lean output](tier-six-lifts/lean/check-output.txt) | Rankin's composition theorem, alphabet trimming, column binning, sum-of-squares lifting, and the terminal thin-set random and polynomial-graph constructions |
 | [Tier-4 lifts](tier-four-lifts/) | The zero-float, zero-`/` [exact verifier](tier-four-lifts/verification.txt) certifies the $k = 9$ 32-word unequal-interval lift, the $k = 12$ 500-word period-5 exclusion plus 30-bit restricted piecewise-linear certificate over 70,966 unclipped polygons, the $k = 13$ 37-knot matched-knot quadratic-augmented test ($\rho_1 = 5/6$), the 62-node $U_{\max} = 17/35$ Stage-2 binary tree and one-sided composite mod-45 CRT envelope lift ($\rho_2 = 12559/34650$), all four Stage-3 $\mathbb{Z}/8\mathbb{Z}$ Howell bases (even-high $k = 10, 12$ and odd-high $k = 11, 13$), all 9 rows $k = 5, \dots, 13$ (5 new certified Tier-4 records completing 30/30 across $k = 3, \dots, 32$), and 13/13 message-tagged adversarial negative controls. The [Lean file](tier-four-lifts/lean/README.md) machine-checks 27 declarations with zero `Classical.choice` across the entire file (13 zero-axiom, 2 `propext`-only, 12 `propext`+`Quot.sound`). [Lean output](tier-four-lifts/lean/check-output.txt) | Rankin's composition theorem, alphabet trimming, column binning, sum-of-squares lifting, and the thin-set random construction |
 | [Higher-k lifts](higher-k-lifts/) | The zero-float [exact verifier](higher-k-lifts/verification.txt) certifies all Stage-1 matched-knot arrangement vertices, Stage-2/3 binary-tree decompositions and two-sided word tables, Stage-4 exact Howell modular reductions over $\mathbb{Z}/16\mathbb{Z}$ and $\mathbb{Z}/27\mathbb{Z}$, exhaustive Stage-5 shape-and-component coverage and $\mathbb{F}_{1000003}$ rank exclusions, all 28 master-table rows ($k = 5, \dots, 32$, 20 new certified records), and 10/10 adversarial negative controls. The [Lean file](higher-k-lifts/lean/README.md) machine-checks 24 declarations with zero `Classical.choice` across the entire file (Stage-1 exact-affine cancellation, Howell invariants, mod-17 Frobenius binomials and component rank, and exact `atanh` certification of all 20 new records). [Lean output](higher-k-lifts/lean/check-output.txt) | Rankin's composition theorem, alphabet trimming, column binning, sum-of-squares lifting, and the thin-set random construction |
 | [Repeated smoothing](repeated-smoothing/lean/README.md) | The four files check selection, budget inequalities, moment choice and abstract iteration under stated hypotheses. [Output](repeated-smoothing/lean/check-output.txt) | Analytic estimates, Bohr sets, repeated smoothing, production of the iteration hypotheses, interval transfer |
@@ -57,13 +60,13 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 | [Cubic BSG](cubic-bsg/) | [Lean](cubic-bsg/check-output.txt) verifies the signed entropy comparisons from the stated Shannon properties, conditional independence and marginal equalities, and the scalar deduction of the cubic bound. | Entropy properties, the coupling and scaling arguments, large multiplicities, cross-entropy estimates and the application to progressions |
 | [Weighted rectangles](weighted-rectangles/) | [Lean](weighted-rectangles/check-output.txt) checks six algebraic implications or identities over an abstract ring. | Combinatorial, entropy and probabilistic arguments providing the hypotheses |
 | [Rankin constants](rankin-constants/) and [Fourier mixing](logarithmic-mixing/) | Model-assisted mathematical review of the arguments | The written proofs and their stated external inputs |
-| [Comparison](coefficients.txt) | The decimal calculation reproduces the table from the listed densities. | Validity, range and interpretation of each bound |
+| [Comparison](coefficients.txt) | The decimal calculation reproduces the table from the listed densities across all 62 lengths $k = 3, \dots, 64$. | Validity, range and interpretation of each bound |
 
 The formal files print axiom reports for selected declarations. The reports contain only standard Lean foundational axioms. The checks neither replace expert review nor formalize the main asymptotic bounds in full.
 
 ## Rebuild the PDFs
 
-Run the following in each of [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [two-regime-tower](two-regime-tower/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [tier-four-lifts](tier-four-lifts/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `two-regime-tower`, `slope-memory-tower`, `premarked-tower`, `tier-four-lifts` and `higher-k-lifts`) and Latin Modern fonts.
+Run the following in each of [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [two-regime-tower](two-regime-tower/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [tier-six-lifts](tier-six-lifts/), [tier-four-lifts](tier-four-lifts/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `two-regime-tower`, `slope-memory-tower`, `premarked-tower`, `tier-six-lifts`, `tier-four-lifts` and `higher-k-lifts`) and Latin Modern fonts.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
@@ -71,4 +74,4 @@ pdflatex -no-shell-escape -halt-on-error main.tex
 pdflatex -no-shell-escape -halt-on-error main.tex
 ```
 
-The result is `main.pdf`. The bibliography is embedded in each source. The distributed PDFs have names matching their directories.
+The result is `main.pdf` (in `tier-six-lifts/`, compile `tier-six-lifts.tex` in place of `main.tex`, producing `tier-six-lifts.pdf`). The bibliography is embedded in each source. The distributed PDFs have names matching their directories.
