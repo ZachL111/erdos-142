@@ -1,0 +1,28 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Identities.lean
+'VectorMoments.skip_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.column_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.flag_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.repeated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.low_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.tail_cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.tail_hinge' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Parameters.lean
+'VectorMoments.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.atom_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.high_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.predictor_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.scaled_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.low_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gains.lean
+'VectorMoments.predictor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.high_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VectorMoments.low_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.

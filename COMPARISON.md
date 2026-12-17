@@ -12,13 +12,17 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
-[Mixed moments, Theorem 1.1](mixed-moments/mixed-moments.pdf) gives, for each fixed $0<\beta<80/297=1/3.7125$,
+[Vector moments, Theorem 1.1](vector-moments/vector-moments.pdf) gives, for each fixed $0<\beta<125/464=1/3.712$,
 
 $$
 r_3(N)/N\le \exp\left(-c_\beta(\log N)^\beta\right).
 $$
 
-The threshold exceeds $20000/74257$ by $560/22054329$. The result includes $20000/74257$ itself. The endpoint $80/297$ and the exponents $1/3$ and $1/2$ remain open.
+The threshold exceeds $80/297$ by $5/137808$. The result includes $80/297$ itself. The endpoint $125/464$ and the exponents $1/3$ and $1/2$ remain open.
+
+[Donahue's independent interpolation argument](https://github.com/0thernes/erdos-142-atlas/tree/d650fc03fd1826d69f68dd76736cfc3a1ebcbda3/lab/five_fronts/matching) gives a conditional threshold of $500000/1856413$ from two estimates based on Predictable columns. His two-point test gives an upper limit of $1168141/4336282$ for that formulation. The four estimates in Vector moments exceed that value.
+
+The [mixed moments paper](https://github.com/ZachL111/erdos-142/tree/e17dfad0403a4ed5328a4df5310d5992dd9a7b61/mixed-moments) reached every fixed exponent below $80/297=1/3.7125$. Vector moments refines the projection estimate and gives a gain for predictable letters that are skipped in the high moment.
 
 The [predictable columns paper](https://github.com/ZachL111/erdos-142/tree/d747596743effbbdb96fe55858a8ac78c483f1c5/predictable-columns) reached every fixed exponent below $20000/74257=1/3.71285$. The mixed moments paper strengthens its column count and adds a moment comparison and a simultaneous estimate for large alphabets.
 

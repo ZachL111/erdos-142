@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound (below 1/3.7125)](mixed-moments/mixed-moments.pdf) | [Predictable columns](predictable-columns/predictable-columns.pdf) | [Conditional splitting](conditional-splitting/conditional-splitting.pdf) | [Double compression](double-compression/double-compression.pdf) | [Histogram entropy](histogram-pricing/histogram-pricing.pdf) | [Multiscale restriction](multiscale-restriction/multiscale-restriction.pdf) | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | [Replica-permutation shuffling](replica-permutation/replica-permutation.pdf) | [Tower interpolation (2.505331884337)](tower-interpolation/tower-interpolation.pdf) | [Two-regime tower (2.505331886)](two-regime-tower/two-regime-tower.pdf) | [Linear-slope tower (2.505331897)](slope-memory-tower/slope-memory-tower.pdf) | [Paired quadratic lifts (lengths 5–7)](paired-quadratic-lifts/paired-quadratic-lifts.pdf) | [Eight terms](symmetric-quadratic-lift/symmetric-quadratic-lift.pdf) | [Tier-6 lifts (lengths 33-64)](tier-six-lifts/tier-six-lifts.pdf) | [Tier-4 lifts (lengths 9-13)](tier-four-lifts/tier-four-lifts.pdf) | [Higher-k lifts (lengths 14-32)](higher-k-lifts/higher-k-lifts.pdf) | [Coupled skipping (1/3.7351)](coupled-skipping/coupled-skipping.pdf) | [Pre-marked tower](premarked-tower/premarked-tower.pdf) | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | [Five-term construction](five-terms/five-terms.pdf) | [Lengths 5-16](periodic-lifts/periodic-lifts.pdf) | [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) | [Fourier coefficients](half-circle/half-circle.pdf) | [Compare the bounds](COMPARISON.md) | [Reproduce the checks](VERIFICATION.md)
+[Upper bound (below 1/3.712)](vector-moments/vector-moments.pdf) | [Mixed moments](mixed-moments/mixed-moments.pdf) | [Predictable columns](predictable-columns/predictable-columns.pdf) | [Conditional splitting](conditional-splitting/conditional-splitting.pdf) | [Double compression](double-compression/double-compression.pdf) | [Histogram entropy](histogram-pricing/histogram-pricing.pdf) | [Multiscale restriction](multiscale-restriction/multiscale-restriction.pdf) | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | [Replica-permutation shuffling](replica-permutation/replica-permutation.pdf) | [Tower interpolation (2.505331884337)](tower-interpolation/tower-interpolation.pdf) | [Two-regime tower (2.505331886)](two-regime-tower/two-regime-tower.pdf) | [Linear-slope tower (2.505331897)](slope-memory-tower/slope-memory-tower.pdf) | [Paired quadratic lifts (lengths 5–7)](paired-quadratic-lifts/paired-quadratic-lifts.pdf) | [Eight terms](symmetric-quadratic-lift/symmetric-quadratic-lift.pdf) | [Tier-6 lifts (lengths 33-64)](tier-six-lifts/tier-six-lifts.pdf) | [Tier-4 lifts (lengths 9-13)](tier-four-lifts/tier-four-lifts.pdf) | [Higher-k lifts (lengths 14-32)](higher-k-lifts/higher-k-lifts.pdf) | [Coupled skipping (1/3.7351)](coupled-skipping/coupled-skipping.pdf) | [Pre-marked tower](premarked-tower/premarked-tower.pdf) | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | [Five-term construction](five-terms/five-terms.pdf) | [Lengths 5-16](periodic-lifts/periodic-lifts.pdf) | [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) | [Fourier coefficients](half-circle/half-circle.pdf) | [Compare the bounds](COMPARISON.md) | [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdos problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -14,15 +14,17 @@ Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ w
 
 ### Three terms
 
-For every fixed $0<\epsilon<1/3.7125$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
+For every fixed $0<\epsilon<1/3.712$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
 
 $$
 N\exp\left(-2.085825612785\sqrt{\log N}\right)
 \le r_3(N)\le
-N\exp\left(-c_\epsilon(\log N)^{1/3.7125-\epsilon}\right).
+N\exp\left(-c_\epsilon(\log N)^{1/3.712-\epsilon}\right).
 $$
 
-The [mixed moments paper](mixed-moments/mixed-moments.pdf) proves the upper bound for every fixed exponent below $1/3.7125=80/297$. It combines estimates for columns of a sampled matrix with two counts of signed sums for large alphabets. The new range includes $20000/74257$ itself. The endpoint $80/297$ remains open.
+The [vector moments paper](vector-moments/vector-moments.pdf) proves this bound for every fixed exponent below $1/3.712=125/464$. It treats predictable letters as coordinates of a vector and uses separate counts for original and sampled columns. The new range includes $80/297$ itself. The endpoint $125/464$ remains open.
+
+The [mixed moments paper](mixed-moments/mixed-moments.pdf) proves the upper bound for every fixed exponent below $1/3.7125=80/297$. It combines estimates for columns of a sampled matrix with two counts of signed sums for large alphabets. The new range includes $20000/74257$ itself.
 
 The [predictable columns paper](predictable-columns/predictable-columns.pdf) proves the upper bound for every fixed exponent below $1/3.71285=20000/74257$. It uses conditional probabilities to count possible next symbols in both original and sampled lists. The range includes $625/2321$ itself.
 
@@ -74,6 +76,7 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 
 | Paper | Main contribution | Supporting files |
 |---|---|---|
+| [Vector moments](vector-moments/vector-moments.pdf) | Three-term upper bound for every fixed exponent below $1/3.712$ | [Source, exact verifier and Lean checks](vector-moments/) |
 | [Mixed moments](mixed-moments/mixed-moments.pdf) | Three-term upper bound for every fixed exponent below $1/3.7125$ | [Source, exact verifier and Lean checks](mixed-moments/) |
 | [Predictable columns](predictable-columns/predictable-columns.pdf) | Three-term upper bound for every fixed exponent below $1/3.71285$ | [Source, exact verifier and Lean checks](predictable-columns/) |
 | [Conditional splitting](conditional-splitting/conditional-splitting.pdf) | Three-term upper bound for every fixed exponent below $1/3.7136$ | [Source, exact verifier and Lean checks](conditional-splitting/) |

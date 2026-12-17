@@ -7,6 +7,7 @@
 Run these commands from the repository root with Python 3.9 or later (3.11 or later for `tower-interpolation`) and Lean 4.33.1. No external Python packages or Mathlib checkout are needed. The Lean scripts can use `LEAN=/path/to/lean` or the toolchain file in their directory.
 
 ```sh
+python3 -I -B vector-moments/verify.py
 python3 -I -B mixed-moments/verify.py
 python3 -I -B predictable-columns/verify.py
 python3 -I -B conditional-splitting/verify.py
@@ -32,6 +33,7 @@ python3 -B periodic-lifts/quadratic.py
 python3 -B periodic-lifts/quartic.py
 python3 -B periodic-lifts/verify.py
 python3 -I -B coefficients.py
+sh vector-moments/lean/check.sh
 sh mixed-moments/lean/check.sh
 sh predictable-columns/lean/check.sh
 sh conditional-splitting/lean/check.sh
@@ -63,6 +65,7 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 
 | Work | Reproduced result | What still depends on the written proof |
 |---|---|---|
+| [Vector moments](vector-moments/) | The [exact verifier](vector-moments/verification.txt) checks both projection cases, the scalar inequalities on the unbounded domain, seven negative controls and the interval costs. The [Lean supplement](vector-moments/lean/README.md) checks 19 finite deductions. [Lean output](vector-moments/lean/check-output.txt) | Projection, vector moments, sampling, Fourier and entropy estimates and passage to integers |
 | [Mixed moments](mixed-moments/) | The [exact verifier](mixed-moments/verification.txt) checks the parameters, scalar inequalities, unbounded directions, four negative controls and the interval costs. The [Lean supplement](mixed-moments/lean/README.md) checks 15 finite deductions. [Lean output](mixed-moments/lean/check-output.txt) | List representation, sampling, moment comparison, entropy and Fourier estimates and passage to integers |
 | [Predictable columns](predictable-columns/) | The [exact verifier](predictable-columns/verification.txt) checks the column exponents, parameter inequalities, scalar domains, three negative controls and the interval parameters. The [Lean supplement](predictable-columns/lean/README.md) checks 14 finite deductions. [Lean output](predictable-columns/lean/check-output.txt) | Conditional probabilities, sampling, tensor and entropy estimates, the projection argument and the interval deduction |
 | [Conditional splitting](conditional-splitting/) | The [exact verifier](conditional-splitting/verification.txt) checks moment exponents, rational margins, the scalar domains, three negative controls and the transfer parameters. The [Lean supplement](conditional-splitting/lean/README.md) checks 17 finite deductions. [Lean output](conditional-splitting/lean/check-output.txt) | Conditional splitting, kernel and tensor estimates, sampling, entropy arguments and the interval deduction |
@@ -96,7 +99,7 @@ The formal files print axiom reports for selected declarations. The reports cont
 
 ## Rebuild the PDFs
 
-Run the following in each of [mixed-moments](mixed-moments/), [predictable-columns](predictable-columns/), [conditional-splitting](conditional-splitting/), [double-compression](double-compression/), [histogram-pricing](histogram-pricing/), [paired-quadratic-lifts](paired-quadratic-lifts/), [symmetric-quadratic-lift](symmetric-quadratic-lift/), [multiscale-restriction](multiscale-restriction/), [higher-arity-interpolation](higher-arity-interpolation/), [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [tower-interpolation](tower-interpolation/), [two-regime-tower](two-regime-tower/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [tier-six-lifts](tier-six-lifts/), [tier-four-lifts](tier-four-lifts/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `two-regime-tower`, `slope-memory-tower`, `premarked-tower`, `tier-six-lifts`, `tier-four-lifts` and `higher-k-lifts`) and Latin Modern fonts.
+Run the following in each of [vector-moments](vector-moments/), [mixed-moments](mixed-moments/), [predictable-columns](predictable-columns/), [conditional-splitting](conditional-splitting/), [double-compression](double-compression/), [histogram-pricing](histogram-pricing/), [paired-quadratic-lifts](paired-quadratic-lifts/), [symmetric-quadratic-lift](symmetric-quadratic-lift/), [multiscale-restriction](multiscale-restriction/), [higher-arity-interpolation](higher-arity-interpolation/), [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [tower-interpolation](tower-interpolation/), [two-regime-tower](two-regime-tower/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [tier-six-lifts](tier-six-lifts/), [tier-four-lifts](tier-four-lifts/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `two-regime-tower`, `slope-memory-tower`, `premarked-tower`, `tier-six-lifts`, `tier-four-lifts` and `higher-k-lifts`) and Latin Modern fonts.
 
 ```sh
 pdflatex -no-shell-escape -halt-on-error main.tex
