@@ -12,13 +12,15 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
-[Histogram entropy, Theorem 1.1](histogram-pricing/histogram-pricing.pdf) gives, for each fixed $0<\beta<7/26$,
+[Double compression, Theorem 1.1](double-compression/double-compression.pdf) gives, for each fixed $0<\beta<5000/18569=1/3.7138$,
 
 $$
 r_3(N)/N\le \exp\left(-c_\beta(\log N)^\beta\right).
 $$
 
-Theorem 1.2 of the same paper controls the price of a deterministic partition using the histogram at the original sample size. This gives the integer bound with denominator $26/7+\epsilon$ for any fixed $\epsilon>0$. Since $26/7<3.7227$, it includes the previous threshold $1/3.7227$ itself. The endpoint $7/26$ and the exponents $1/3$ and $1/2$ remain open.
+The new threshold exceeds $7/26$ by $17/482794$, so the result includes $7/26$ itself. The endpoint $5000/18569$ and the exponents $1/3$ and $1/2$ remain open.
+
+The [histogram entropy paper](https://github.com/ZachL111/erdos-142/tree/823c56d5de28153ab8dc813c07c03df639fd0345/histogram-pricing) reached every fixed exponent below $7/26$. Theorem 1.2 there controls the price of a deterministic partition using the histogram at the original sample size. Double compression uses this estimate with a stronger bound on the physical list price.
 
 The [multiscale restriction paper](https://github.com/ZachL111/erdos-142/tree/27b3d243140ec8ea85647268c3bcb3b522ce7d7e/multiscale-restriction) reached every fixed exponent below $1/3.7227$. Its [certificate](multiscale-restriction/verification.txt) uses $\lambda_2<1$ throughout. The preceding [higher-arity interpolation paper](https://github.com/ZachL111/erdos-142/tree/b5f5c20170e9bc4349da66511e1798d161225dd7/higher-arity-interpolation) reached every exponent below $1/3.73183$, with a second choice of parameters for $1/3.73186$.
 

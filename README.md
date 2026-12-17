@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound (below 7/26)](histogram-pricing/histogram-pricing.pdf) | [Multiscale restriction](multiscale-restriction/multiscale-restriction.pdf) | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | [Replica-permutation shuffling](replica-permutation/replica-permutation.pdf) | [Two-regime tower (2.505331886)](two-regime-tower/two-regime-tower.pdf) | [Linear-slope tower (2.505331897)](slope-memory-tower/slope-memory-tower.pdf) | [Paired quadratic lifts (lengths 5–7)](paired-quadratic-lifts/paired-quadratic-lifts.pdf) | [Tier-6 lifts (lengths 33-64)](tier-six-lifts/tier-six-lifts.pdf) | [Tier-4 lifts (lengths 9-13)](tier-four-lifts/tier-four-lifts.pdf) | [Higher-k lifts (lengths 14-32)](higher-k-lifts/higher-k-lifts.pdf) | [Coupled skipping (1/3.7351)](coupled-skipping/coupled-skipping.pdf) | [Pre-marked tower](premarked-tower/premarked-tower.pdf) | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | [Five-term construction](five-terms/five-terms.pdf) | [Lengths 5-16](periodic-lifts/periodic-lifts.pdf) | [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) | [Fourier coefficients](half-circle/half-circle.pdf) | [Compare the bounds](COMPARISON.md) | [Reproduce the checks](VERIFICATION.md)
+[Upper bound (below 1/3.7138)](double-compression/double-compression.pdf) | [Histogram entropy](histogram-pricing/histogram-pricing.pdf) | [Multiscale restriction](multiscale-restriction/multiscale-restriction.pdf) | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | [Replica-permutation shuffling](replica-permutation/replica-permutation.pdf) | [Two-regime tower (2.505331886)](two-regime-tower/two-regime-tower.pdf) | [Linear-slope tower (2.505331897)](slope-memory-tower/slope-memory-tower.pdf) | [Paired quadratic lifts (lengths 5–7)](paired-quadratic-lifts/paired-quadratic-lifts.pdf) | [Tier-6 lifts (lengths 33-64)](tier-six-lifts/tier-six-lifts.pdf) | [Tier-4 lifts (lengths 9-13)](tier-four-lifts/tier-four-lifts.pdf) | [Higher-k lifts (lengths 14-32)](higher-k-lifts/higher-k-lifts.pdf) | [Coupled skipping (1/3.7351)](coupled-skipping/coupled-skipping.pdf) | [Pre-marked tower](premarked-tower/premarked-tower.pdf) | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | [Five-term construction](five-terms/five-terms.pdf) | [Lengths 5-16](periodic-lifts/periodic-lifts.pdf) | [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) | [Fourier coefficients](half-circle/half-circle.pdf) | [Compare the bounds](COMPARISON.md) | [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdos problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -14,15 +14,17 @@ Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ w
 
 ### Three terms
 
-For every fixed $0<\epsilon<7/26$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
+For every fixed $0<\epsilon<1/3.7138$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
 
 $$
 N\exp\left(-2.085826\sqrt{\log N}\right)
 \le r_3(N)\le
-N\exp\left(-c_\epsilon(\log N)^{7/26-\epsilon}\right).
+N\exp\left(-c_\epsilon(\log N)^{1/3.7138-\epsilon}\right).
 $$
 
-The [histogram entropy paper](histogram-pricing/histogram-pricing.pdf) proves the upper bound for every fixed exponent strictly below $7/26$. It estimates the entropy of overlapping counts by grouping the tests on each letter. The estimate works at the original sample size, allowing the physical bound at every fixed rank exponent $A>12/7$ in the range $A\le 2$ to apply to integers. The endpoint $7/26$ remains open.
+The [double compression paper](double-compression/double-compression.pdf) proves the upper bound for every fixed exponent strictly below $1/3.7138=5000/18569$. In particular, this gives the previous threshold $7/26$ itself. The proof combines two projections, one on the original coefficient matrix and one after sampling, with a sixteenth moment estimate. The endpoint $5000/18569$ remains open.
+
+The [histogram entropy paper](histogram-pricing/histogram-pricing.pdf) proves the upper bound for every fixed exponent strictly below $7/26$. It estimates the entropy of overlapping counts by grouping the tests on each letter. The estimate works at the original sample size, allowing the physical bound at every fixed rank exponent $A>12/7$ in the range $A\le 2$ to apply to integers.
 
 The [multiscale restriction paper](multiscale-restriction/multiscale-restriction.pdf) gives every exponent below $1/3.7227$ using random subsets of long frequency lists and a [rational certificate](multiscale-restriction/verification.txt) with 100 scales. The earlier [higher-arity interpolation paper](higher-arity-interpolation/higher-arity-interpolation.pdf) gives every exponent below $1/3.73183$ and a second parameter choice giving every exponent below $1/3.73186$. Earlier upper-bound papers give every exponent below $1/3.7338$ ([replica-permutation shuffling](replica-permutation/replica-permutation.pdf)), $1/3.7351$ ([multi-slot shuffling and coupled skipping](coupled-skipping/coupled-skipping.pdf)) and $1/4$ ([repeated smoothing](repeated-smoothing/repeated-smoothing.pdf)).
 
@@ -60,6 +62,7 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 
 | Paper | Main contribution | Supporting files |
 |---|---|---|
+| [Double compression](double-compression/double-compression.pdf) | Three-term upper bound for every fixed exponent below $1/3.7138$ | [Source, exact verifier and Lean checks](double-compression/) |
 | [Histogram entropy](histogram-pricing/histogram-pricing.pdf) | Three-term upper bound for every fixed exponent below $7/26$ and a variational estimate for histograms | [Source, exact verifier and Lean checks](histogram-pricing/) |
 | [Multiscale restriction](multiscale-restriction/multiscale-restriction.pdf) | Three-term upper bound for every fixed exponent below $1/3.7227$ | [Source, witness, exact verifier and Lean checks](multiscale-restriction/) |
 | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | Three-term upper bound for every fixed exponent below $1/3.73183$ | [Source, exact verifier and two Lean files](higher-arity-interpolation/) |

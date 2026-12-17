@@ -1,0 +1,37 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Spectral.lean
+'DoubleCompression.eighth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.sum_eighth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.kept_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.discarded_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.occurrence_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Compression.lean
+'DoubleCompression.residual_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.cross_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.right_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.product_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.rank_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.price_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.paid_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.ordinary_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.deficit_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.averaged_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.entropy_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.collect_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Parameters.lean
+'DoubleCompression.basic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.experiments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.scaled_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.low_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.high_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Gains.lean
+'DoubleCompression.high_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DoubleCompression.low_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+All selected deductions checked.
