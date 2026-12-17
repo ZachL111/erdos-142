@@ -10,8 +10,9 @@ LOG2 = D(2).ln()
 
 
 def loss(fraction):
-    a, b = fraction
-    return (D(b) / D(a)).ln() / LOG2
+    # A block of g digits with volume a/b contributes one g-th of its loss per digit.
+    a, b, g = (*fraction, 1) if len(fraction) == 2 else fraction
+    return (D(b) / D(a)).ln() / LOG2 / g
 
 
 def coefficient(densities, terminal=(1, 1)):
@@ -47,13 +48,13 @@ reference = {
 }
 
 
-# Best certified inputs in this collection (five-terms + periodic-lifts +
+# Best certified inputs in this collection (paired-quadratic-lifts + periodic-lifts +
 # tier-four-lifts + higher-k-lifts + tier-six-lifts) across k = 5..64.
-# Display inputs are exact fractions.
+# Inputs (a, b) and (a, b, g) represent a/b and (a/b)^(1/g).
 periodic = {
-    5: ([(2, 3), (1, 4)], (1, 1)),
-    6: ([(2, 3), (1, 4)], (1, 1)),
-    7: ([(3, 4), (23, 90)], (2, 3)),
+    5: ([(2, 3), (1955, 31104, 2)], (1, 1)),
+    6: ([(2, 3), (1955, 31104, 2)], (1, 1)),
+    7: ([(3, 4), (11, 168, 2)], (2, 3)),
     8: ([(3, 4), (1, 3)], (1, 2)),
     9: ([(23, 30), (367, 1080), (1, 16)], (1, 1)),
     10: ([(4, 5), (31, 90), (3610141, 56620800)], (1, 1)),

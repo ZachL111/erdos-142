@@ -1,0 +1,20 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+PairedQuadraticLifts.lean
+'PairedQuadraticLifts.five_interpolation' depends on axioms: [propext, Quot.sound]
+'PairedQuadraticLifts.seven_interpolation' depends on axioms: [propext, Quot.sound]
+'PairedQuadraticLifts.seven_end_negative' depends on axioms: [propext, Quot.sound]
+'PairedQuadraticLifts.seven_all_high' depends on axioms: [propext, Quot.sound]
+'PairedQuadraticLifts.small_multiple' depends on axioms: [propext, Quot.sound]
+'PairedQuadraticLifts.opposite_arcs' depends on axioms: [propext, Quot.sound]
+'PairedQuadraticLifts.matching_arcs' depends on axioms: [propext, Quot.sound]
+'PairedQuadraticLifts.single_high' depends on axioms: [propext, Quot.sound]
+'PairedQuadraticLifts.five_area' does not depend on any axioms
+'PairedQuadraticLifts.five_two_high' does not depend on any axioms
+'PairedQuadraticLifts.five_one_high' does not depend on any axioms
+'PairedQuadraticLifts.seven_area_and_bounds' does not depend on any axioms
+'PairedQuadraticLifts.series_parameters' does not depend on any axioms
+'PairedQuadraticLifts.five_coefficient' does not depend on any axioms
+'PairedQuadraticLifts.seven_coefficient' does not depend on any axioms
+
+15 declarations checked.

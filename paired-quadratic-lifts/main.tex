@@ -1,0 +1,620 @@
+% Compile twice with pdfLaTeX. The diagrams use only LaTeX picture commands.
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.75in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\definecolor{ordinary}{RGB}{151,191,217}
+\definecolor{high}{RGB}{12,118,109}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Paired quadratic lifts for progression-free sets},
+    pdfsubject={Additive combinatorics},
+    pdfkeywords={arithmetic progressions, digit lifts, Rankin construction}]{hyperref}
+\urlstyle{same}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\stephead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\renewcommand{\lg}{\log_2}
+\newcommand{\df}{\Delta}
+\newcommand{\half}{\tfrac12}
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{Paired quadratic lifts for progression-free sets}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Paired quadratic lifts for\\[3pt]
+      progression-free sets\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.3em}
+  {\small Independent researcher\quad
+     \href{mailto:zachthinksmedia@gmail.com}{\texttt{zachthinksmedia@gmail.com}}\par}
+  \vspace{.65em}
+  {\small December 2026\par}
+\end{center}
+
+\begin{abstract}
+We improve the leading coefficients in the Rankin lower bounds
+for sets of integers avoiding arithmetic progressions of lengths five,
+six and seven. At the quadratic digit step we constrain two prefixes
+jointly. The first has an interval of length \(1/3\), and the second
+lies in a set chosen by the first. This excludes one sign of an
+alternating third difference. Binning a single sum then excludes
+the other sign in every pair. The resulting densities per digit are
+\(\sqrt{1955/31104}\) at lengths five and six and
+\(\sqrt{11/168}\) at length seven.
+\end{abstract}
+
+\section{Bounds and comparisons}
+
+Let \(r_k(N)\) denote the largest cardinality of a subset of
+\([0,N)\cap\Z\) containing no nonconstant \(k\)-term arithmetic
+progression. Put \(L=\lg N\), with all logarithms binary unless
+specified otherwise.
+
+\begin{theorem}\label{thm:main}
+For \(k=5,6,7\) we have
+\[
+ r_k(N)\ \ge\ N\,2^{-C_k L^{1/3}-O(\log L)},
+ \qquad
+ C_k=3\bigl(2\gamma_k\lg(1/\rho_{1,k})\lg(1/A_k)\bigr)^{1/3},
+\]
+where the parameters and strict upper bounds for \(C_k\) are
+\[
+\begin{array}{c|ccc|c}
+ k & \rho_{1,k} & A_k & \gamma_k & C_k\ \text{below}\\\hline
+ 5,6 & 2/3 & 1955/31104 & 1 & 5.014554416209\\
+ 7 & 3/4 & 11/168 & 2/3 & 3.887768454798
+\end{array}
+\]
+\end{theorem}
+
+Rankin's construction \cite{rankin} gives the power \(1/3\).
+We use the digit method developed in \cite{donfive,staircase}
+and the polynomial-sequence framework of \cite{pl}.
+The comparison points are the bounds of \cite{five,pl}.
+Donahue's Tier-3 preprint \cite{tier3} verifies finite
+ingredients of those bounds and sharpens the rounding of the
+coefficients. Its arithmetic identity for disjoint slices concerns
+a particular tradeoff between two widths. Here the second set varies
+across several strips and is disconnected in the last one.
+
+The prior quadratic densities were \(1/4\) and \(23/90\),
+respectively. The gains in area per \emph{pair} are
+\[
+  \frac{1955}{31104}-\left(\frac14\right)^2=\frac{11}{31104},
+  \qquad
+  \frac{11}{168}-\left(\frac{23}{90}\right)^2=\frac{19}{113400}.
+\]
+We keep the first density and the terminal exponent in each row.
+The old coefficients lie strictly above \(5.017960740517\)
+and \(3.888986097094\), respectively. The improvements are in
+the leading coefficient at the same power of \(L\).
+The asymptotic equivalent sought in Erd\H{o}s problem~142
+\cite{erdos} remains open.
+
+\section{The paired sets}\label{sec:sets}
+
+Write \(\T=\R/\Z\), let \(\{x\}\) denote the representative in
+\([0,1)\), and write \(\df x_i=x_{i+1}-x_i\).
+A circle quadratic is a sequence in \(\T\) whose third differences
+vanish in \(\T\). For any real representatives this means that
+all third differences are integers. A real quadratic is a sequence
+given by a real polynomial of degree at most two.
+
+Each point in our paired set has coordinates \((t,U)\) read
+modulo one. Use the displayed representatives, including
+negative values of \(U\). Put
+\[
+ e=\frac1{12},\qquad
+ H=[-1/16,0)\ \cup\ [3/16,1/4).
+\]
+Throughout \(0\le t<1/3\). If \(1/4\le t<1/3\) we require
+\(U\in H\). In every ordinary strip \(0\le t<1/4\) we require
+\(U\) to belong to a single subinterval of \([0,1/4)\).
+Figure~\ref{fig:sets} shows the two sets.
+
+\newcommand{\stripbox}[4]{\put(#1,#2){\color{ordinary}\rule{#3\unitlength}{#4\unitlength}}}
+\newcommand{\drawaxes}{%
+ \put(81,-20.25){\color{high}\rule{27\unitlength}{20.25\unitlength}}
+ \put(81,60.75){\color{high}\rule{27\unitlength}{20.25\unitlength}}
+ \color{ink}\linethickness{.45pt}
+ \put(0,-20.25){\line(0,1){104}}
+ \put(0,0){\line(1,0){111}}
+ \put(-2,81){\line(1,0){2}}
+ \put(-2,60.75){\line(1,0){2}}
+ \put(-2,-20.25){\line(1,0){2}}
+ \put(-3,81){\makebox(0,0)[r]{\(1/4\)}}
+ \put(-3,60.75){\makebox(0,0)[r]{\(3/16\)}}
+ \put(-3,0){\makebox(0,0)[r]{\(0\)}}
+ \put(-3,-20.25){\makebox(0,0)[r]{\(-1/16\)}}
+ \put(0,90){\makebox(0,0){\(U\)}}
+ \put(27,-2){\line(0,1){2}}
+ \put(81,-2){\line(0,1){2}}
+ \put(108,-2){\line(0,1){2}}
+ \put(27,-27){\makebox(0,0){\(1/12\)}}
+ \put(81,-27){\makebox(0,0){\(1/4\)}}
+ \put(108,-27){\makebox(0,0){\(1/3\)}}
+ \put(115,0){\makebox(0,0){\(t\)}}}
+\begin{figure}[htb]
+\centering\footnotesize
+\setlength{\unitlength}{1.45pt}
+\begin{picture}(144,139)(-23,-33)
+ \put(54,97){\makebox(0,0){\textbf{Five and six terms}}}
+ \stripbox{0}{10}{1}{30.5}
+ \stripbox{1}{9}{5}{31.5}
+ \stripbox{6}{7}{1}{34.625}
+ \stripbox{7}{6.75}{2}{35.25}
+ \stripbox{9}{0}{15}{54}
+ \stripbox{24}{0}{1}{58.5}
+ \stripbox{25}{0}{2}{60}
+ \stripbox{27}{0}{1}{61}
+ \stripbox{28}{0}{5}{63}
+ \stripbox{33}{0}{1}{67}
+ \stripbox{34}{0}{2}{67.5}
+ \stripbox{36}{0}{45}{81}
+ \drawaxes
+\end{picture}\hfill
+\begin{picture}(144,139)(-23,-33)
+ \put(54,97){\makebox(0,0){\textbf{Seven terms}}}
+ \stripbox{0}{6.942857}{9}{34.714286}
+ \stripbox{9}{0}{18}{60.75}
+ \stripbox{27}{0}{54}{81}
+ \drawaxes
+\end{picture}
+\caption{Allowed pairs. The dark rectangles give the two arcs of \(H\).
+The horizontal coordinate selects the vertical section.}
+\label{fig:sets}
+\end{figure}
+
+\stephead{Five terms}
+For \(0\le t<1/4\) take the ordinary strips in
+Table~\ref{tab:five}. Use this set also for six terms.
+\begin{table}[htb]
+\centering
+\renewcommand{\arraystretch}{1.18}
+\(\begin{array}{c|cc@{\qquad\qquad}c|cc}
+324t& L_i&R_i&324t&L_i&R_i\\\hline
+{}[0,1)  &5/162&1/8   &[25,27)&0&5/27\\
+{}[1,6)  &1/36 &1/8   &[27,28)&0&61/324\\
+{}[6,7)  &7/324&37/288&[28,33)&0&7/36\\
+{}[7,9)  &1/48 &7/54  &[33,34)&0&67/324\\
+{}[9,24) &0    &1/6   &[34,36)&0&5/24\\
+{}[24,25)&0    &13/72 &[36,81)&0&1/4
+\end{array}\)
+\caption{The ordinary strips for the five-term test.
+In a strip indexed by \(i\) the second coordinate lies in
+\([L_i,R_i)\).}\label{tab:five}
+\end{table}
+
+\stephead{Seven terms}
+Here the ordinary strips are
+\begin{equation}\label{eq:seven}
+\begin{array}{c|ccc}
+ t &[0,e/3)&[e/3,e)&[e,1/4)\\\hline
+ U &[a,b)&[0,3/16)&[0,1/4)
+\end{array}
+\qquad a=\frac3{140},\quad b=\frac9{70}.
+\end{equation}
+Summing the areas, including \(e/8\) from \(H\) in each case,
+gives the values \(A_k\) in Theorem~\ref{thm:main}.
+
+\section{A one-sided exclusion}\label{sec:exclusion}
+
+\begin{proposition}\label{prop:sign}
+Let \(k=5\) or \(7\), and suppose
+\((t_i,U_i)_{0\le i<k}\) lies in the corresponding paired set
+with both coordinates circle quadratics. Then
+\(\df^3 t_i=(-1)^i s\) for some \(s\in\{-1,0\}\).
+\end{proposition}
+
+The coefficients of \(\df^3\) give \(|\df^3 t_i|<4/3\).
+Consecutive third differences have sum with coefficients
+\((-1,2,0,-2,1)\), hence absolute value strictly less than one.
+This sum is integral, so the differences alternate.
+It remains to exclude \(s=1\). Suppose it occurs. Then
+\[
+ P_i=t_i-\tfrac14\mathbf 1_{\{i\text{ odd}\}}
+\]
+is a real quadratic, since the subtracted sequence has third
+difference \((-1)^i\). At even indices \(0\le P_i<1/3\) and
+at odd indices \(-1/4\le P_i<e\). An odd index is \emph{high}
+if \(P_i\ge0\), equivalently \(t_i\ge1/4\).
+
+\subsection{Two tests on five successive positions}
+
+Take any five consecutive positions starting at an even index
+and temporarily number them from 0 to 4. Reversal preserves
+the parity and the conditions on \(P\). We have
+\begin{align}
+ t_0+3t_2&=3P_1+P_3,& t_4+3t_2&=P_1+3P_3,\label{eq:t}\\
+ U_0+3U_2&\equiv3U_1+U_3,& U_4+3U_2&\equiv U_1+3U_3
+ \pmod1.\label{eq:U}
+\end{align}
+The first line holds for the real quadratic \(P\) and the
+second follows from the two integral third differences of \(U\).
+At least one of 1 and 3 is high by \eqref{eq:t}.
+
+\stephead{Two high indices}
+Suppose 1 and 3 are both high. If \(U_1,U_3\) are in different
+arcs of \(H\), the distance of \(2(U_3-U_1)\) from the nearest
+integer is at least \(3/8\). But \eqref{eq:U} gives
+\(2(U_3-U_1)\equiv U_4-U_0\), with \(|U_4-U_0|<5/16\).
+The two values therefore lie in the same arc. Both right sides of
+\eqref{eq:U} then reduce into \([3/4,1)\).
+Consequently it suffices to have
+\begin{equation}\label{eq:two}
+ 0\le U_0+3U_2<3/4\qquad\text{or}\qquad
+ 0\le U_4+3U_2<3/4 .
+\end{equation}
+
+\stephead{Exactly one high index}
+Reverse if necessary so \(P_1\ge0>P_3\). By \eqref{eq:t},
+\(t_0+3t_2<3e\) and \(t_4+3t_2<e\).
+All four coordinates \(U_0,U_2,U_3,U_4\) are ordinary.
+Write \(U_1=j/4-v\), with \(j\in\{0,1\}\) and \(0<v\le1/16\).
+Put
+\[
+ W=U_0+3U_2+3v,\qquad E=3U_0+6U_2+8v.
+\]
+Substitution into \eqref{eq:U} gives \(U_3\equiv W-3j/4\) and
+\(U_4\equiv E\) modulo one. Indeed the expression for \(U_4\)
+after eliminating \(U_3\) differs from \(E\) by \(-2j\).
+We claim that a contradiction follows from
+\begin{equation}\label{eq:one}
+ 0<W<1,\qquad U_4<E<2+U_4 .
+\end{equation}
+For these bounds force \(E=1+U_4\) and \(W=3j/4+U_3\).
+If \(j=0\), then \(E=3W-3U_2-v<3/4\).
+If \(j=1\), then \(E=2W+U_0+2v\ge3/2\).
+Both contradict \(1\le E<5/4\).
+
+\subsection{Five terms}
+
+Order the ordinary strips by increasing \(t\) and append the
+strip \(81\le324t<108\) with enclosing bounds
+\(L_i=-1/16, R_i=1/4\). Write \(D_i,D_{i+1}\) for the
+endpoints of strip \(i\) in units of \(1/324\).
+
+For two high indices, the strips \(i,j\) of \(t_0,t_2\)
+satisfy \(D_i+3D_j<108\) by \eqref{eq:t}. All 102 such
+ordered pairs satisfy
+\[
+ L_i+3L_j\ge0,\qquad R_i+3R_j\le3/4,
+\]
+giving the first alternative in \eqref{eq:two}.
+
+For exactly one high index after reversal, let \(i,j,l\)
+be the ordinary strips containing \(t_0,t_2,t_4\).
+Solving \eqref{eq:t} gives
+\[
+ 8P_3=3t_4-t_0+6t_2<0,\qquad
+ 8P_1=3t_0-t_4+6t_2<8e.
+\]
+Together with \(t_4+3t_2<e\) these imply
+\begin{equation}\label{eq:triple}
+ D_l+3D_j<27,\quad D_{i+1}>3D_l+6D_j,\quad
+ 3D_i+6D_j<216+D_{l+1}.
+\end{equation}
+All 85 ordered triples meeting \eqref{eq:triple} satisfy
+\[
+ R_i+3R_j+3/16<1,\qquad
+ 3L_i+6L_j\ge R_l,\qquad
+ 3R_i+6R_j+1/2\le2+L_l .
+\]
+These imply \eqref{eq:one}, including both strict inequalities
+for \(E\) because the upper ends of the ordinary strips are open.
+The counts and inequalities follow by looping over the 13 strips
+for each pair and the 12 ordinary strips for each triple.
+The functions \texttt{check\_five} in \texttt{verify.py} and
+\texttt{five\_two\_high}, \texttt{five\_one\_high} in the Lean file
+supply the exact checks. This excludes \(s=1\) at length five.
+
+\subsection{Seven terms}
+
+Among \(P_1,P_3,P_5\) at most one is negative. Indeed a negative
+entry lies strictly below both its even neighbors, so the first
+differences of \(P\) increase strictly. The values outside those
+neighbors are then positive.
+
+\stephead{Negative middle entry}
+Suppose \(P_3<0\), so 1 and 5 are high.
+The first and last five positions give
+\(t_4+3t_2<e\) and \(t_2+3t_4<e\), respectively.
+Thus \(U_2,U_4\in[a,b)\) by \eqref{eq:seven}.
+In the first window \(U_0<1/4\), whence
+\[
+ 0<W<1/4+3b+3/16<1,\qquad
+ U_4<b=6a\le6U_2<E<3/4+6b+1/2=2+a\le2+U_4.
+\]
+This is \eqref{eq:one}.
+
+\stephead{Negative end entry}
+After reversing the entire sequence if needed, take \(P_5<0\).
+Then \(P_1,P_3\ge0\). Interpolation gives
+\(8P_6=3P_1-10P_3+15P_5\ge0\), so \(P_3<3e/10\).
+It follows that \(P_2+3P_4=3P_3+P_5<9e/10\).
+Both \(t_2,t_4<e\), hence \(U_2,U_4\in[0,3/16)\).
+This gives the second alternative in \eqref{eq:two}
+for the first window.
+
+\stephead{All three high}
+Here \(P_2+P_4=(P_1+P_5)/4+3P_3/2<2e\).
+Reverse to make \(P_2\le P_4\), so \(P_2<e\).
+At least one of \(P_0,P_4\) is also less than \(e\).
+Otherwise the strict inequalities \(P_0>P_2\) and \(P_4>P_2\)
+would force strict convexity, so \(P_5>P_4\ge e\).
+Now \(U_2\) and at least one of \(U_0,U_4\) are in
+\([0,3/16)\), giving \eqref{eq:two}.
+This completes the proof of Proposition~\ref{prop:sign}.
+\hfill\(\square\)
+
+\section{From a paired set to integer digits}\label{sec:transfer}
+
+\subsection{Binning the first coordinates}
+
+Let \(d\) be even and use \(d/2\) copies of the paired set.
+Delete from each \(t\) interval the points within \(1/d\)
+of a strip boundary. The deleted area is \(O(1/d)\).
+Partition columns into classes by binning
+\[
+ \sum_{j=1}^{d/2} t_j \quad\text{and}\quad
+ \sum_{j=1}^{d/2} t_j^2
+\]
+in half-open intervals of widths \(1/4\) and \(d^{-8}\),
+respectively. There are \(d^{O(1)}\) classes.
+
+\begin{lemma}\label{lem:lift}
+Suppose \(k=5\) or \(7\), \(d\) is sufficiently large, and
+\(k\) columns in one class have circle-quadratic rows in all \(d\)
+coordinates. Multiplying every coordinate by \(4\) and taking
+fractional parts gives real-quadratic rows.
+\end{lemma}
+\begin{proof}
+The first third difference of the column sums of the \(t_j\)
+is an integer of absolute value strictly less than \(4(1/4)=1\).
+It is a sum of nonpositive integers by Proposition~\ref{prop:sign}.
+Each summand vanishes, so the alternating rule gives a real
+quadratic \(t_j(i)\) in each first coordinate.
+
+We include the interpolation argument to track the distance to
+the strip boundaries. Put \(W(v)=\sum_j t_j(v)^2\) using the
+real polynomials just obtained. The first five values of \(W\)
+lie in a bin of width \(d^{-8}\). Since its degree is at most four,
+interpolation of \(W-W(0)\) at those positions bounds every
+nonconstant coefficient by \(O(d^{-8})\).
+Now \(W(0)=O(d)\), so \(W(v)=O(d)\) on \(0\le v\le d^2\).
+Each \(|t_j(v)|\le\sqrt{W(v)}\) there. Interpolating
+\(t_j(d^2 s)\) at \(s=0,1/2,1\) bounds its coefficients by
+\(O(\sqrt d)\). Consequently
+\[
+ \max_{0\le i<k} |t_j(i)-t_j(0)| = O(d^{-3/2}) = o(1/d).
+\]
+All \(t_j(i)\) in this row lie in one strip, including staying
+on one side of \(1/4\). Thus \(\{4t_j(i)\}\) is a real quadratic.
+
+In an ordinary strip the \(U\)-values lie in an interval inside
+\([0,1/4)\). Every third difference is an integer of absolute
+value strictly less than one, and \(\{4U\}=4U\).
+In the last strip the values \(\{4U\}\) lie in \([3/4,1)\).
+Their third differences are again integral of absolute value
+strictly less than one. This proves the common lift.
+\end{proof}
+
+\subsection{Counting paired digit cells}
+
+For \(D=1,2,4\) let \(r_{k,D}(J)\) be the largest size of a subset
+of \([0,J)\cap\Z\) in which every length-\(k\) sequence with
+vanishing \((D+1)\)-st differences is constant.
+In particular \(r_{k,1}=r_k\).
+The next statement is the paired form of \cite[Lemma~2]{pl}.
+
+\begin{lemma}\label{lem:step}
+For \(k=5,7\), set \(\rho_2=\sqrt{A_k}\).
+Take \(d\) sufficiently large and even, and let \(q\) be the
+largest integer at most \(J^{1/d}\) congruent to \(1\bmod4\).
+If \(q\ge d^2\), put \(J'=dq^2\). Then
+\begin{equation}\label{eq:step}
+ \frac{r_{k,2}(J)}{J}
+ \gg \rho_2^d\,d^{-O(1)}\,\frac{r_{k,4}(J')}{J'},
+ \qquad
+ \lg J'=\frac{2\lg J}{d}+\lg d+O(1/q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use base \(q\) words of length \(d\), including leading zeroes.
+Pair adjacent digits. Allow a digit pair when the corresponding
+product of two half-open cells of side \(1/q\) lies in the
+trimmed paired set, reducing \(U\) modulo one.
+Its boundary has a bounded number of line segments, so each pair
+has at least
+\[
+ q^2\bigl(A_k-O(1/d)-O(1/q)\bigr)
+\]
+choices. All pairs can be chosen independently, giving
+\(\gg q^d A_k^{d/2}\) words. We have \(q^d\gg J\) because
+\(J<(q+4)^d\) and \(q\ge d^2\). The same estimate gives
+the scale relation in \eqref{eq:step}.
+
+For an encoded integer \(x\), let
+\(x_j=(x\bmod q^{j+1})/q^{j+1}\), \(0\le j<d\).
+This prefix lies in the cell selected by digit \(j\), so all its
+paired constraints hold despite the dependence between prefixes.
+Keep a largest class of the prefix columns, obtaining a set \(D_0\)
+of size \(\gg J\rho_2^d d^{-O(1)}\).
+Along a quadratic integer sequence in \(D_0\), the prefixes are
+circle quadratics. By Lemma~\ref{lem:lift},
+\(R_{j+1}(x)=q^{j+1}\{4x_j\}\) is a real quadratic.
+With \(R_0=0\), the base \(q\) digits
+\[
+ v_j(x)=(R_{j+1}(x)-R_j(x))/q^j
+\]
+of \(4x\bmod q^d\) therefore have degree at most two.
+Together they determine \(x\) by coprimality and \(0\le x<q^d\).
+
+The energy \(G(x)=\sum_{j<d}v_j(x)^2\) belongs to
+\([0,J')\cap\Z\). Its degree along the sequence is at most four.
+If any digit is nonconstant the highest-degree terms contribute
+a positive sum of squares to the leading coefficient of \(G\).
+Since \(k>4\), the energy sequence in this case is nonconstant.
+Let \(B\) realize \(r_{k,4}(J')\). Among the pairs in \(D_0\times B\)
+fix a most frequent value of \(G(x)-b\), which takes fewer than
+\(2J'\) values. In that class \(x\) determines \(b\). A nonconstant
+quadratic sequence of the selected \(x\)'s would give a nonconstant
+sequence of degree at most four in \(B\), a contradiction.
+The class size gives \eqref{eq:step}.
+\end{proof}
+
+\subsection{Composition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We use the linear step \cite[Lemma~2]{pl} with the densities
+\(\rho_{1,5}=2/3\) and \(\rho_{1,7}=3/4\) supplied by
+\cite[Theorem~6 and the test following Lemma~8]{pl}.
+At the other end we have
+\(r_{k,4}(J)\gg J^{1-\gamma_k}\) by a singleton for \(k=5\)
+and by \cite[Lemma~9 and Proposition~10]{pl} for \(k=7\).
+
+Write \(\alpha=\lg(1/\rho_{1,k})\), \(\beta=\lg(1/\rho_2)\)
+and \(T=(4\gamma_k\alpha\beta L)^{1/3}\).
+Choose \(d_1=\lceil T/\alpha\rceil\) and choose \(d_2\)
+as the least even integer at least \(T/\beta\).
+Let \(J_1,J_2\) be the heights after the linear and paired
+quadratic steps starting at \(N\). Their scale relations give
+\[
+ \lg J_1=2L/d_1+O(\log L),\qquad
+ \lg J_2=4L/(d_1d_2)+O(\log L).
+\]
+At each step the input logarithm divided by the chosen dimension
+is \(\gg T\), so the base exceeds the square of that dimension
+for all sufficiently large \(N\).
+Adding the losses yields
+\[
+ \lg\frac{N}{r_k(N)}
+ \le \alpha d_1+\beta d_2+\frac{4\gamma_k L}{d_1d_2}
+        +O(\log L)
+ \le 3T+O(\log L).
+\]
+This has the stated coefficient since \(\rho_2^2=A_k\).
+The result for \(k=6\) follows from \(r_6(N)\ge r_5(N)\).
+\end{proof}
+
+\section{Verification}\label{sec:verification}
+
+\stephead{An additional interval test}
+The direct proof uses the finite inequalities in
+Section~\ref{sec:exclusion}. There is also a check of the entire
+one-sided exclusion that avoids its case analysis.
+Both \(t\) and the chosen representative of \(U\) are in intervals
+of length at most \(1/3\), so the alternating rule applies to
+each. For the forbidden sign in \(t\), try all three signs in \(U\).
+Subtract \(1/4\) times the corresponding sign at odd positions
+in each coordinate. The resulting values must be real quadratics.
+
+For any four positions \(I\), weights
+\(w_i=1/\prod_{j\in I\setminus\{i\}}(i-j)\) annihilate a real
+quadratic by Lagrange interpolation. The possible values of this
+weighted sum in a given sequence of rectangles lie strictly between
+its two endpoint sums, since both signs occur and all intervals
+have open upper endpoints. The function \texttt{continuum}
+in \texttt{verify.py} extends a rectangle sequence one position
+at a time, pruning when zero falls outside this open range in either
+coordinate after subtraction. No full sequence survives.
+As a control, widening all ordinary intervals to \([0,1/4)\)
+allows \(t_i=\mathbf 1_{\{i\text{ odd}\}}/4,\ U_i=3/16\).
+The verifier also tests changes in the two tables.
+
+\stephead{Coefficient intervals}
+For \(1\le x\le2\) set \(z=(x-1)/(x+1)\).
+Integrating the geometric series for \(1/(1-z^2)\) gives
+\[
+ 0\le \ln x-2\sum_{j=0}^{23}\frac{z^{2j+1}}{2j+1}
+ \le\frac{2z^{49}}{49(1-z^2)}
+ \le\frac9{196\cdot3^{49}}<10^{-24}.
+\]
+Use powers of two to reduce the arguments to this interval.
+The cubed coefficient is
+\(54\gamma_k\lg(1/\rho_{1,k})\lg(1/A_k)\).
+The Python check uses rational fractions throughout.
+The Lean calculation rounds each of the 24 series terms down
+in units of \(10^{-24}\) and uses 25 extra units for the upper
+bound. Both calculations compare the bounds with cubes of
+decimal endpoints by exact arithmetic.
+The resulting strict enclosures are
+\[
+\begin{array}{c|l|l}
+ k&\text{previous}&\text{paired}\\\hline
+ 5,6&(5.017960740517,\ 5.017960740518)&
+     (5.014554416208,\ 5.014554416209)\\
+ 7&(3.888986097094,\ 3.888986097095)&
+     (3.887768454797,\ 3.887768454798)
+\end{array}
+\]
+
+\stephead{Scope and assistance}
+The companion Lean~4.33.1 file checks the strip arithmetic,
+selected positional and congruence deductions in integer units,
+and the rational steps of the coefficient comparisons.
+The real-variable arguments, transfer, analytic series bound and
+cited inputs remain paper proofs. Zachary J. Lewis is the sole
+human author. OpenAI Codex assisted with
+the mathematical construction, exposition and verification.
+This preprint has not undergone independent human peer review.
+\clearpage
+
+\begin{thebibliography}{9}
+\bibitem{donfive} A. S. Donahue,
+\emph{A constant-weight construction for five-term progression-free sets},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex}{Erd\H{o}s 142 Atlas, research draft},
+December 2026.
+
+\bibitem{staircase} A. S. Donahue,
+\emph{Digit lifts for long progression-free sets},
+\href{https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/p11_staircase/paper.tex}{Erd\H{o}s 142 Atlas, research draft},
+December 2026.
+
+\bibitem{tier3} A. S. Donahue,
+\href{https://github.com/0thernes/erdos-142-tier3-periodic-lifts-lean4/tree/0df0e4f278de3614185206f65cee0f65e7b2d514}{\emph{Tier-3 periodic lifts}},
+Lean formalization and structural barriers, December 2026.
+
+\bibitem{erdos} T. F. Bloom, ed.,
+\href{https://www.erdosproblems.com/142}{Erd\H{o}s Problems, problem 142}.
+
+\bibitem{five} Z. J. Lewis,
+\href{https://github.com/ZachL111/erdos-142/blob/27b3d243140ec8ea85647268c3bcb3b522ce7d7e/five-terms/five-terms.pdf}{\emph{A two-thirds alphabet for five-term progression-free sets}},
+research preprint, December 2026.
+
+\bibitem{pl} Z. J. Lewis,
+\href{https://github.com/ZachL111/erdos-142/blob/27b3d243140ec8ea85647268c3bcb3b522ce7d7e/periodic-lifts/periodic-lifts.pdf}{\emph{Periodic components in constructions of progression-free sets}},
+research preprint, December 2026.
+
+\bibitem{rankin} R. A. Rankin,
+\href{https://doi.org/10.1017/S0080454100017726}{\emph{Sets of integers containing not more than a given number of
+terms in arithmetical progression}},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{65} (1961), 332--344.
+\end{thebibliography}
+\end{document}

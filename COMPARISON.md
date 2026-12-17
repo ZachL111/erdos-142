@@ -62,9 +62,9 @@ At a given power $\beta$, a smaller coefficient $C$ gives a stronger asymptotic 
 |---:|---:|---:|---:|
 | 3 | 1/2 | 2.5053670797 | **2.5053318860** |
 | 4 | 1/2 | 2.5053670797 | **2.5053318860** |
-| 5 | 1/3 | 5.4195969293 | **5.0179607405** |
-| 6 | 1/3 | 5.4195969293 | **5.0179607405** |
-| 7 | 1/3 | 5.1637126353 | **3.8889860971** |
+| 5 | 1/3 | 5.4195969293 | **5.0145544162** |
+| 6 | 1/3 | 5.4195969293 | **5.0145544162** |
+| 7 | 1/3 | 5.1637126353 | **3.8877684548** |
 | 8 | 1/3 | 5.0446516807 | **3.2872547607** |
 | 9 | 1/4 | 9.7483214266 | **8.3622849327** |
 | 10 | 1/4 | 9.7295132906 | **7.9655842992** |
@@ -79,11 +79,22 @@ At a given power $\beta$, a smaller coefficient $C$ gives a stronger asymptotic 
 
 The [two-regime split-class signed-displacement torus tower paper](two-regime-tower/two-regime-tower.pdf) proves the bound with any fixed binary coefficient strictly above $\sqrt{8\log_2(1/0.58051852769)} < 2.505331885964 < 2.505331886$ ($C_{\mathrm{nat}} < 2.085825615$), breaking below $2.505331890$ and surpassing the 2D continuum ceiling ($\approx 0.5805185260$) of our earlier [linear-slope memory tower paper](slope-memory-tower/slope-memory-tower.pdf) ($\lambda = 0.580518525$, $C_{4c} < 2.505331897$) via parent-class splitting (eliminating the $4 d_0$ tax on unmarked parents), a two-regime marked tent law with phase transition at $t_* = 7T/24$, a 47-tier dual-phase pre-marked ladder at $n = 98{,}304$, and a cubic concave slope envelope with unified quartic/quintic curvature terms and minimax quadratic proxy. The rounded number in the table describes this threshold. In addition to improving on our earlier [linear-slope memory tower paper](slope-memory-tower/slope-memory-tower.pdf), [pre-marked sigma-asymmetric torus tower paper](premarked-tower/premarked-tower.pdf) ($\lambda = 0.580518489$, $C_{4c} < 2.505332040$), [signed displacement paper](signed-tower/manuscript.md) ($\lambda = 0.580517$, $C_{4c} < 2.505337948$), and the pinned 12 December 2026 benchmark ($0.58050965794$, the lower end of the [volume enclosure](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/tower_envelope/Envelope.tex)), it improves on Donahue's 16 December 2026 nonzero-marked-memory record ($\lambda = 0.580518449$, $C_{4c} < 2.505332199$) by $+7.869\times 10^{-8}$ in $\lambda$ and clears its 2D $(x, h)$ continuum eigenvalue ceiling ($\approx 0.5805184508$) by $+7.689\times 10^{-8}$. This is a comparison of constructions and has no implication for the maximum possible size of arbitrary progression-free sets. Both four-term entries follow by inclusion from the corresponding three-term estimates.
 
-### Five and six terms
+### Five through seven terms
+
+[Paired quadratic lifts, Theorem 1](paired-quadratic-lifts/paired-quadratic-lifts.pdf) improves on the earlier bounds in this collection that also appear in [Donahue's Tier-3 formalization, revision 0df0e4f](https://github.com/0thernes/erdos-142-tier3-periodic-lifts-lean4/tree/0df0e4f278de3614185206f65cee0f65e7b2d514). The reference column above retains the historical benchmarks. At a fixed linear density and terminal exponent the comparison reduces to the quadratic density per digit.
+
+| Length | Previous density | Paired density | Previous coefficient | New coefficient |
+|---|---|---|---|---|
+| 5, 6 | $1/4$ | $\sqrt{1955/31104}$ | $>5.017960740517$ | $<5.014554416209$ |
+| 7 | $23/90$ | $\sqrt{11/168}$ | $>3.888986097094$ | $<3.887768454798$ |
+
+The previous inputs come from [Five terms](five-terms/five-terms.pdf) and [Periodic components](periodic-lifts/periodic-lifts.pdf). See the [rational enclosures](paired-quadratic-lifts/verification.txt) for both sides of each comparison. The five-term result implies the six-term result by inclusion. The eight-term coefficient remains unchanged in this paper.
+
+#### Earlier five-term comparison
 
 The [two-thirds alphabet](five-terms/five-terms.pdf) uses a real-valued weight and a narrow interval for the sum of the weights. The five-term benchmark is [Donahue's constant-weight construction](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/scale_stability/FiveTerms.tex). The respective limiting alphabet densities are $2/3$ and $3/5$. The exact binary coefficients are $6(\log_2(3/2))^{1/3}$ and $6(\log_2(5/3))^{1/3}$. Each five-term bound applies at length six as well.
 
-### Seven through sixty-four terms
+### Reference values for seven through sixty-four terms
 
 The remaining reference entries for $k \le 16$ come from the [audit table](https://github.com/0thernes/erdos-142-state-of-the-frontier/blob/097e3a6b6105de1cc937644c0be2fc26089846d2/Literature.md#L119-L138) and the [digit-lift paper](https://github.com/0thernes/erdos-142-atlas/blob/58561c07aa30982ed1fe9545a3eb8e961358403e/lab/p11_staircase/paper.tex). With $n=\lceil\log_2 k\rceil$ and stage densities $\rho_j$, their numerical expression is
 

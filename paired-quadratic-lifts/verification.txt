@@ -1,0 +1,18 @@
+Interpolation and common bounds passed
+Five terms, 102 two-high pairs and 85 one-high triples passed
+Seven-term interval bounds passed
+k=5 area 1955/31104, excess 11/31104
+  sign -1, surviving prefixes by length 0..5 [1, 14, 196, 2744, 0, 0]
+  sign +0, surviving prefixes by length 0..5 [1, 14, 196, 2744, 553, 0]
+  sign +1, surviving prefixes by length 0..5 [1, 14, 196, 2744, 0, 0]
+  prior coefficient in (5.017960740517, 5.017960740518)
+  paired coefficient in (5.014554416208, 5.014554416209)
+k=7 area 11/168, excess 19/113400
+  sign -1, surviving prefixes by length 0..7 [1, 5, 25, 125, 3, 5, 0, 0]
+  sign +0, surviving prefixes by length 0..7 [1, 5, 25, 125, 40, 9, 6, 0]
+  sign +1, surviving prefixes by length 0..7 [1, 5, 25, 125, 0, 0, 0, 0]
+  prior coefficient in (3.888986097094, 3.888986097095)
+  paired coefficient in (3.887768454797, 3.887768454798)
+Six terms follow from five by inclusion
+Controls passed, 5 five-term changes, 2 seven-term changes, 2 relaxed examples
+All finite checks passed
