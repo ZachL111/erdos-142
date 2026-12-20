@@ -100,6 +100,48 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 
 The formal files print axiom reports for selected declarations. The reports contain only standard Lean foundational axioms. The checks neither replace expert review nor formalize the main asymptotic bounds in full.
 
+<!-- lean-status:begin (generated; do not edit by hand) -->
+## Lean proofs
+
+Generated on 19 December 2026 from the [status table](https://github.com/ZachL111/lean-proofs/blob/3ca5866d22426c969046dabbd81bb665df4c8abd/STATUS.md) of the Lean development at commit `3ca5866`. A statement counts as proved in full when a Lean 4 theorem states it as the paper does, the proof depends on no axioms beyond Lean's standard three, and the Lean statement was compared with the paper by a reviewer that did not write the proof. The reviewers were AI models; expert review remains open. Counts include lemmas. A line says nothing about statements it does not count as proved.
+
+| Work | Lean status | Lean module |
+|---|---|---|
+| [Conditional columns](conditional-columns/) | Not yet verified |  |
+| [Conditional splitting](conditional-splitting/) | Not yet verified |  |
+| [Multi-slot shuffling and coupled skipping](coupled-skipping/) | 6 of 87 statements proved in full | [`LeanProofs/E142/CoupledSkipping`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/E142/CoupledSkipping) |
+| [Cubic BSG](cubic-bsg/) | Not yet verified |  |
+| [Double compression](double-compression/) | Not yet verified |  |
+| [Two-thirds alphabet](five-terms/) | Every statement of the paper is proved in full (4 of 4) | [`LeanProofs/E142/FiveTerms`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/E142/FiveTerms) |
+| [Fourier coefficients at the half-circle threshold](half-circle/) | Not yet verified |  |
+| [Higher-arity interpolation](higher-arity-interpolation/) | Not yet verified |  |
+| [Higher-k lifts](higher-k-lifts/) | Not yet verified |  |
+| [Histogram entropy](histogram-pricing/) | Not yet verified |  |
+| [Fourier mixing](logarithmic-mixing/) | Not yet verified |  |
+| [Mixed moments](mixed-moments/) | Not yet verified |  |
+| [Multiscale restriction](multiscale-restriction/) | Not yet verified |  |
+| [Paired quadratic lifts](paired-quadratic-lifts/) | Not yet verified |  |
+| [Periodic components](periodic-lifts/) | 8 of 11 statements proved in full | [`LeanProofs/E142/PeriodicLifts`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/E142/PeriodicLifts) |
+| [Predictable columns](predictable-columns/) | Not yet verified |  |
+| [Pre-marked sigma-asymmetric torus towers](premarked-tower/) | Not yet verified |  |
+| [A logarithmic saving](rank-saving/) | 2 of 3 statements proved in full | [`LeanProofs/E142/RankSaving`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/E142/RankSaving) |
+| [Rankin constants](rankin-constants/) | Not yet verified |  |
+| [Repeated smoothing](repeated-smoothing/) | Every statement of the paper is proved in full (6 of 6) | [`LeanProofs/E142/RepeatedSmoothing`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/E142/RepeatedSmoothing) |
+| [Replica-permutation shuffling and coupled skipping](replica-permutation/) | 10 of 88 statements proved in full; 2 more verified, not yet published | [`LeanProofs/E142/ReplicaPermutation`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/E142/ReplicaPermutation) |
+| [Signed displacements](signed-tower/) | 3 of 5 statements proved in full | [`LeanProofs/E142/SignedTower`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/E142/SignedTower) |
+| [Linear-slope lower-floor memory towers](slope-memory-tower/) | Not yet verified |  |
+| [A symmetric quadratic lift](symmetric-quadratic-lift/) | Not yet verified |  |
+| [Tier-4 lifts](tier-four-lifts/) | Not yet verified |  |
+| [Tier-6 lifts](tier-six-lifts/) | Not yet verified |  |
+| [Interpolation in the two-regime torus tower](tower-interpolation/) | Not yet verified |  |
+| [Two-regime split-class signed-displacement torus towers](two-regime-tower/) | Not yet verified |  |
+| [Vector moments](vector-moments/) | Not yet verified |  |
+| [Weighted rectangles](weighted-rectangles/) | Not yet verified |  |
+| Bounds stated in the collection README | 4 of 10 statements proved in full | [`LeanProofs/E142/Readme`](https://github.com/ZachL111/lean-proofs/tree/3ca5866d22426c969046dabbd81bb665df4c8abd/LeanProofs/E142/Readme) |
+| Coefficient table (`coefficients.txt`) | Not yet verified |  |
+
+<!-- lean-status:end -->
+
 ## Rebuild the PDFs
 
 Run the following in each of [conditional-columns](conditional-columns/), [vector-moments](vector-moments/), [mixed-moments](mixed-moments/), [predictable-columns](predictable-columns/), [conditional-splitting](conditional-splitting/), [double-compression](double-compression/), [histogram-pricing](histogram-pricing/), [paired-quadratic-lifts](paired-quadratic-lifts/), [symmetric-quadratic-lift](symmetric-quadratic-lift/), [multiscale-restriction](multiscale-restriction/), [higher-arity-interpolation](higher-arity-interpolation/), [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [tower-interpolation](tower-interpolation/), [two-regime-tower](two-regime-tower/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [tier-six-lifts](tier-six-lifts/), [tier-four-lifts](tier-four-lifts/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `two-regime-tower`, `slope-memory-tower`, `premarked-tower`, `tier-six-lifts`, `tier-four-lifts` and `higher-k-lifts`) and Latin Modern fonts.
