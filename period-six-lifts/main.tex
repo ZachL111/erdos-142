@@ -1,0 +1,301 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,textwidth=6.25in,textheight=8.8in,centering]{geometry}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=blue,citecolor=blue,
+pdfauthor={Zachary J. Lewis},pdftitle={A period-six exclusion for progression-free sets}]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\urlstyle{same}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\lgof}{\log_2}
+\newcommand{\dd}{\Delta}
+\setlength{\emergencystretch}{2em}
+\title{A period-six exclusion for progression-free sets\\[3pt]\large Lower bounds from length 62 onwards}
+\author{Zachary J. Lewis}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a quadratic circle progression, the three labels above one phase
+of an exceptional six-cycle advance by a unit modulo three. Four
+samples of the real quadratic part then rule out that cycle. This
+gives a degree-two alphabet of measure $139/234$ at length 62.
+At length 68 the whole interval of measure $8/13$ becomes available.
+We combine these alphabets with periodic lifts and a partition bound
+at the last degree. At length 64 the binary loss coefficient is
+below $14.371019593$, and at length 65 it is below $29.598756257$.
+The power of the logarithm stays the same.
+\end{abstract}
+
+\section{Bounds and parameters}
+Write $r_k(N)$ for the largest size of a subset of $\{1,\ldots,N\}$
+containing no nonconstant arithmetic progression of length $k$.
+Put $n=\lceil\lgof k\rceil$, $D=2^{n-1}$, and
+\[
+ K(d,r)=2d+1+(d+1)\left(\sum_{j=1}^r\varphi(j)-1\right),
+\]
+where $\varphi$ is Euler's totient function. For the powers of two
+$d<D$ use the following densities.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$d$ & $\rho_d$\\
+\midrule
+1 & $r/(r+1)$, largest $r$ in $\{10\}\cup\{j:K(1,j)\le k\}$\\
+2 & $139/234$ for $62\le k<68$, and $8/13$ for $k\ge68$\\
+4 & $1/4$\\
+8 & $1/25$\\
+16 & $163/820125$\\
+$d\ge32$ & $r/((r+1)2^{d-1})$, largest $r$ with $K(d,r)\le k$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All maxima here exist. In the last line $K(d,1)=2d+1\le k$.
+At $k=62,63,64$ use $\gamma=3/5,4/7,1/2$, respectively.
+For $k\ge65$ use $1/2$ if $k=2D$. Otherwise use $1$ unless
+$[D+2,k]$ contains a prime. In that case put $h=k-D$ and set
+\[
+ a_t=\left\lfloor\frac{D}{\lceil h/(t+1)\rceil}\right\rfloor,\qquad
+ \gamma=\max_{1\le t\le h-1}\frac{a_t}{a_t+t}.
+\]
+
+\begin{theorem}\label{main}
+For every fixed $k\ge62$, as $N$ tends to infinity,
+\[
+ r_k(N)\ge N\,2^{-(C_k+o(1))(\lgof N)^{1/n}},\qquad
+ C_k=n\left(2^{n-1}\gamma\prod_{d=1,2,4,\ldots,D/2}
+                       \lgof(1/\rho_d)\right)^{1/n}.
+\]
+For $62\le k\le1024$ these coefficients are strictly smaller than
+the reference coefficients specified in Section~\ref{numbers}.
+\end{theorem}
+
+The construction uses the composition theorem of \cite{periodic}.
+The new degree-two step uses the period classification in
+\cite[Theorem 3.1]{six}. We give the exclusion and the passage from
+the surviving rows to a common lifted class separately.
+
+\section{The six-cycle}
+For a sequence $x$, write $\dd x_i=x_{i+1}-x_i$.
+Circle degree at most two means $\dd^3 x_i\in\mathbb Z$ on real
+representatives. Put
+\[
+ U=8/13,\qquad H=7/12,\qquad d_0=U-H=5/156.
+\]
+Let $X$ consist of $x=(b+y)/3$, with $b=0,1,2$. For $b=0,1$
+take $0\le y<U$, and for $b=2$ take $d_0\le y<H$.
+The measure is $(2U+H-d_0)/3=139/234$.
+
+\begin{lemma}
+For $k\ge62$ and a circle quadratic row in $X$, the local
+coordinates $y_i=\{3x_i\}$ have the form $P(i)+u_i$, where $P$
+is a real polynomial of degree at most two and $u$ has a period
+in $\{1,2,3,4,5,7,8\}$.
+\end{lemma}
+\begin{proof}
+The coordinates $y_i$ form a circle quadratic row in $[0,U)$.
+The $8/13$ tree of \cite[Section 3]{six} applies from length 30.
+It leaves the periods through eight, with one exceptional orbit
+at six up to shift, sign and addition of a constant. Absorb the
+constant in $P$ and discard at most five initial terms to have
+\[
+ y_i=P(i)+s o_i,\qquad s=\pm1,\qquad
+ 12o_i=(0,3,4,3,0,7)_{i\bmod6}.
+\]
+It suffices to use indices $0$ through 35 of this aligned row.
+
+Put $v_i=12b_i+12s o_i$. Then $\dd^3 v_i$ is a multiple of 36,
+since $b_i+y_i=3x_i$. The Newton expansion modulo 36 gives
+\[
+ v_{i+6}-v_i\equiv6\dd v_i+15\dd^2v_i\pmod {36}.
+\]
+At $6\mid i$ the two differences on the right are $3s,-2s$
+modulo 12. Hence $b_{i+6}-b_i\equiv-s\pmod3$.
+There is a $j\in\{0,6,12\}$ with $b_j=b_{j+18}=2$.
+
+For $s=1$, the values $P(j),P(j+18)$ are at least $d_0$,
+whereas $P(j+5),P(j+23)$ are strictly below $d_0$.
+For $s=-1$ the first pair is strictly below $H$ and the second
+pair is at least $H$. Both alternatives contradict
+\[
+ 13(P(j+23)-P(j))=23(P(j+18)-P(j+5)),
+\]
+the equality of secant slopes about a common midpoint.
+\end{proof}
+
+\section{From rows to a common class}
+Here are the details of the degree-two admissibility test in the
+sense of \cite[Section 2]{periodic}. Use $m=3$ and the alphabet
+above up to length 67. From length 68 use $m=1$ and $X=[0,U)$.
+In this latter case the same tree allows all periods through eight.
+In dimension $s$ let $M=m\cdot840^2$ and remove the points
+$\|Mx\|_{\mathbb R/\mathbb Z}<1/s$ from $X$. This costs at most
+$2/s$ in measure and keeps a bounded number of intervals.
+Partition the product of the remaining alphabet by half-open bins
+of width $s^{-6}$ for
+\[
+                   \sum_{j=1}^s \{mx_j\}^2 .
+\]
+There are $O(s^7)$ bins. We require all columns of the progression
+to occupy \emph{one common bin}.
+
+Write each local row as $P_j(i)+u_j(i)$ with periodic part of
+mean zero. By the integrality argument in \cite[Lemma 4]{periodic}
+one has $840^2(u_j(i)-u_j(0))\in\mathbb Z$. Apply $\dd^3 u_j\in\mathbb Z$ together with
+periodicity. Modulo one $u_j(i)$ is a Newton quadratic.
+Periodicity gives $p\dd^2u_j(0)=0$ and
+$p\dd u_j(0)+\binom p2\dd^2u_j(0)=0$ modulo one. This proves the
+claim since $p\mid840$.
+
+The sum of the squares at position $i$ is an exponential polynomial.
+The constant frequency has polynomial
+$C=\sum_j(P_j^2+\operatorname{mean}(u_j^2))$ of degree at most four.
+Other frequencies have polynomial degree at most two. Squaring
+takes place within individual rows, so every frequency has order
+dividing an allowed period. The number of possible nonidentity
+roots is $1+2+2+4+6+4=19$ without order six and $21$ with it.
+The needed lengths are thus $5+3\cdot19=62$ and $5+3\cdot21=68$.
+Indeed the sequences $i^a\xi^i$ with the indicated multiplicities
+are independent by the distinct-root recurrence, and their first
+as many values as coefficients determine them. Equivalently the
+evaluation matrix is a confluent Vandermonde matrix up to invertible
+changes of polynomial basis.
+
+Subtract the initial value. Inverting this fixed matrix bounds the
+nonconstant coefficients of $C$ by $O_k(s^{-6})$. Since
+$C(0)=O_k(s)$, the polynomial $C$ is $O_k(s)$ on $[0,s^{7/4}]$.
+Each $|P_j|$ is consequently $O_k(\sqrt s)$ there. Interpolating at
+zero, half the interval and its end gives
+$P_j(i)-P_j(0)=O_k(s^{-5/4})$ for $0\le i<k$.
+By the boundary removal there is no wrap in the lifted differences
+for large $s$. Thus $\{Mx_{j,i}\}$ is a real quadratic in $i$,
+as required.
+
+\section{Terminal degree and composition}
+Write $r_{k,D}(H)$ for the largest size of a subset of $[H]$
+avoiding every nonconstant length-$k$ sequence of real polynomial
+degree at most $D$. We need $r_{k,D}(H)\ge H^{1-\gamma-o(1)}$.
+For $k=62,63,64$ use the terminal estimates of \cite[Section 7]{six}.
+At subsequent endpoints $k=2D$ use the graph construction of
+\cite[Proposition 11]{periodic}, valid for even $D\ge4$.
+A singleton supplies $\gamma=1$.
+
+For the remaining case we apply the support argument of
+\cite[Proposition 10]{periodic} with a prime prefix. Fix a partition
+of the $k$ positions into $r\ge2$ blocks. Let $t$ be the rank of
+the block indicators modulo rational polynomial sequences of degree
+at most $D$. The dimension of polynomial sequences constant on
+each block is $s=r-t$. We need only $s\ge2$.
+
+Choose a prime $q$ in $[D+2,k]$. If $t=0$, every block indicator
+is polynomial. Its Newton coefficients are integers by the initial
+difference formula. Reduction modulo $q$ is valid since the factorials
+through $D$ are units. Summing over the first $q$ positions gives zero
+modulo $q$ by the power sums up to degree $q-2$. Thus the indicator is
+constant there, and hence everywhere by the polynomial root bound.
+This contradicts the nontrivial partition.
+
+Consequently $1\le t\le k-D-1$. The $t+1$ smallest blocks support
+a nonzero polynomial sequence, since their indicators are dependent
+modulo the polynomial space and independent before taking the quotient.
+They therefore contain at least $h=k-D$ positions. Every remaining
+block has size at least $\lceil h/(t+1)\rceil$, and their total size
+is at most $D$. Thus $s-1\le a_t$ and
+\[
+ \frac{s-1}{r-1}\le\frac{a_t}{a_t+t}\le\gamma .
+\]
+There are at most $H^s$ sequences with this equality pattern because
+some $s$ entries determine the sequence. Retain integers independently
+with probability $\varepsilon H^{-\gamma}$. The expected number of
+nonconstant surviving sequences for this partition is at most
+$\varepsilon^r H^{1-\gamma}$. Summing over the finitely many partitions
+and choosing $\varepsilon$ small, we may delete one point per surviving
+sequence and retain $\gg_k H^{1-\gamma}$ points.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At degree one use the matched-knot test from \cite[Section 2]{six}
+for $r=10$ and the ordinary periodic construction
+\cite[Theorem 6]{periodic} whenever $K(1,r)\le k$.
+Degree two was proved above. At degrees four, eight and sixteen
+use \cite[Theorems 4.1, 5.3 and 6.1]{six} at lengths 58, 46 and 62,
+respectively. Each test extends by overlapping windows with the same
+column classes. For the remaining powers below $D$ use
+\cite[Theorem 6]{periodic}. All lift degrees satisfy $2d<k$.
+The terminal estimates just proved now give the asserted expression
+by \cite[Proposition 3]{periodic}. The numerical comparison follows
+below.
+\end{proof}
+
+\section{A fixed numerical comparison}\label{numbers}
+For reproducibility we specify a reference family. Start with the
+five densities recorded by Donahue \cite{donahue},
+\[
+ (10/11,\ 6949/11700,\ 1/4,\ 1/25,\ 9781/49207500).
+\]
+Use $2^{-d}$ at each further lift degree. Keep the terminal inputs
+at $62,63,64$, then use $1/2$ at powers of two and $1$ otherwise.
+Beyond length 128 this is our extrapolation of the stated inputs.
+The comparison is with these exact parameters. It does not assert
+priority over every other construction. In particular the degree-16
+entry used in our theorem is slightly smaller than the reference
+entry, so it is essential to compare the product.
+
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+$k$ & upper bound on $C_k$ & lower bound on reference\\
+\midrule
+62 &14.814413272&14.815065706\\
+63 &14.694435469&14.695082619\\
+64 &14.371019593&14.371652500\\
+65, 66 &29.598756257&29.599873578\\
+67 &29.468927138&29.599873578\\
+68 &29.174617361&29.599873578\\
+128 &25.555798409&26.809305959\\
+256 &43.431116999&47.509485018\\
+512 &71.791489529&81.198773782\\
+1024 &116.676852185&135.114905351\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In fact the comparison works at all $k\ge62$. The product of the
+first five losses is strictly smaller, by the row at 62 after
+cancelling the common factors. For longer lengths the new first
+five densities can only increase, every extra density is at least
+$2^{-d}$ and the terminal parameter never increases relative to
+the reference. For the numerical rows, remove powers of two from
+each reciprocal density, leaving $1\le x\le2$. With $z=(x-1)/(x+1)$,
+\[
+ 0\le\log x-2\sum_{j=0}^{25}\frac{z^{2j+1}}{2j+1}
+ \le \frac{2z^{53}}{53(1-z^2)} .
+\]
+Bound $\log 2$ by the same method and compare rational endpoints
+after raising to power $n$. The accompanying program performs these
+inequalities using integers and fractions.
+
+\section*{Scope and assistance}
+The exact arithmetic checks cover the displayed numerical comparisons,
+the aligned three-label recurrences and the finite sweep from 62 to
+1024. The accompanying Lean file treats selected algebraic and
+congruence deductions. The analytic transfer and the full theorem
+are not formalized here. This work was developed with AI assistance
+from OpenAI Codex in the derivations, independent computational and
+mathematical checks, and preparation of the manuscript. No independent
+human review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{periodic}
+Z.~J.~Lewis, \emph{Periodic components in constructions of
+progression-free sets}, 2026.
+\href{https://github.com/ZachL111/erdos-142/tree/51801158fdfaca691de9aa423e6a38eec4c5013b/periodic-lifts}{Source at 51801158}.
+\bibitem{six}
+Z.~J.~Lewis, \emph{Tier-6 lower bounds for progression-free sets},
+2026. \href{https://github.com/ZachL111/erdos-142/tree/51801158fdfaca691de9aa423e6a38eec4c5013b/tier-six-lifts}{Source at 51801158}.
+\bibitem{donahue}
+A.~S.~Donahue, \emph{Campaign V67}, Rankin and Tier-7 coefficient
+file, \href{https://github.com/0thernes/erdos-142-battlespace-campaign-v67/blob/7a72d7859c03cd3903e19af727a130c497574a74/CampaignV67/RankinM14AndTier7M40.lean}{revision 7a72d785}, lines 93--110.
+\end{thebibliography}
+\end{document}

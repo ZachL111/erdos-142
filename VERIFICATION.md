@@ -101,6 +101,10 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 The formal files print axiom reports for selected declarations. The reports contain only standard Lean foundational axioms. The checks neither replace expert review nor formalize the main asymptotic bounds in full.
 
 <!-- lean-status:begin (generated; do not edit by hand) -->
+## Period-six checks
+
+Run `python3 -I -B period-six-lifts/verify.py` for the [finite checks](period-six-lifts/verification.txt) and `sh period-six-lifts/lean/check.sh` for the [five Lean deductions](period-six-lifts/lean/check-output.txt). The [reproduction instructions](period-six-lifts/) distinguish the arithmetic checks from the paper's proof of the analytic transfer. The full result has no Lean verification claim.
+
 ## Lean proofs
 
 Generated on 19 December 2026 from the [status table](https://github.com/ZachL111/lean-proofs/blob/3ca5866d22426c969046dabbd81bb665df4c8abd/STATUS.md) of the Lean development at commit `3ca5866`. A statement counts as proved in full when a Lean 4 theorem states it as the paper does, the proof depends on no axioms beyond Lean's standard three, and the Lean statement was compared with the paper by a reviewer that did not write the proof. The reviewers were AI models; expert review remains open. Counts include lemmas. A line says nothing about statements it does not count as proved.

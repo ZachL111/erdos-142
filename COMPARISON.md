@@ -137,6 +137,12 @@ In [Periodic components, Theorem 1](periodic-lifts/periodic-lifts.pdf), [Tier-4 
 
 The [script](coefficients.py) takes the exact rational factors and block lengths defining the densities across all 62 lengths $k = 3, \dots, 64$ and evaluates this expression at high precision (recorded in [coefficients.txt](coefficients.txt)). The [general Rankin manuscript](rankin-constants/manuscript.md) bounds growth with $k$ and does not assign practical numerical constants to individual small lengths.
 
+## Period-six lifts
+
+The [period-six paper](period-six-lifts/period-six-lifts.pdf) uses binary logarithms and $n=\lceil\log_2 k\rceil$. A smaller coefficient in the loss $C_k(\log_2 N)^{1/n}$ gives a larger asymptotic lower bound at fixed length. At $k=64$ the new coefficient is below 14.371019593 and the reference coefficient exceeds 14.371652500.
+
+Section 5 starts with [Donahue's five lift parameters at revision 7a72d785](https://github.com/0thernes/erdos-142-battlespace-campaign-v67/blob/7a72d7859c03cd3903e19af727a130c497574a74/CampaignV67/RankinM14AndTier7M40.lean#L93-L110). The reference uses $2^{-d}$ for further lift degrees. It shares the terminal inputs at 62 through 64 and subsequently uses $1/2$ at powers of two and $1$ elsewhere. Beyond 128 this is our extrapolation. The [exact sweep](period-six-lifts/verify.py) compares 963 lengths with that one rule. It does not establish priority over all other constructions. Earlier tables retain their original dates and parameters.
+
 ## What remains open
 
 A solution requires an independently specified, eventually positive $f_k(N)$ with $r_k(N)/f_k(N)\to1$ for every fixed $k\ge3$. A proposed formula $f_k(N)=N2^{-g_k(N)}$ requires $\log_2(N/r_k(N))=g_k(N)+o(1)$. Current upper and lower estimates do not even put the three-term loss at one common power of the logarithm.

@@ -285,3 +285,18 @@ if __name__ == "__main__":
         certified_tier6,
         D(6) * (D(2) ** D("2.5")),
     )
+
+    # Keep the historical tables above and print strict bounds separately.
+    from pathlib import Path
+    from runpy import run_path
+
+    lifts = run_path(str(Path(__file__).with_name("period-six-lifts") / "verify.py"))
+    print("\nPeriod-six lifts (binary logarithms, selected lengths)")
+    print("   k    power    strict coefficient upper bound")
+    for k in (62, 63, 64, 65, 66, 67, 68, 127, 128, 129, 256, 257, 512, 513, 1024):
+        n = (k - 1).bit_length()
+        densities = tuple(lifts["stage"](k, 2**j) for j in range(n - 1))
+        gamma = lifts["terminal"](k, 2**(n - 1))
+        _, upper = lifts["interval"](densities, gamma)
+        whole, frac = divmod(upper, lifts["scale"])
+        print(f"{k:4}     1/{n:<2}    {whole:3}.{frac:09}")
