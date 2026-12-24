@@ -1,0 +1,35 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Affine.lean
+'Sampling.monotone' depends on axioms: [propext]
+'Sampling.dot_positive' depends on axioms: [propext, Quot.sound]
+'Sampling.dot_plus' depends on axioms: [propext, Quot.sound]
+'Sampling.dot_times' depends on axioms: [propext]
+'Sampling.dot_lesser' depends on axioms: [propext, Quot.sound]
+'Sampling.dot_choose' depends on axioms: [propext, Quot.sound]
+'Sampling.Formula.lower' depends on axioms: [propext, Quot.sound]
+'Sampling.Formula.leaf' depends on axioms: [propext, Quot.sound]
+'Sampling.Formula.transport' depends on axioms: [propext]
+'Sampling.Formula.transport_two' depends on axioms: [propext, Quot.sound]
+'Sampling.Formula.bisect' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Columns.lean
+'Sampling.Column.assemble' depends on axioms: [propext]
+'Sampling.seventh' does not depend on any axioms
+'Sampling.seventh_floor' depends on axioms: [propext, Quot.sound]
+'Sampling.cap_bound' depends on axioms: [propext, Quot.sound]
+'Sampling.hinge' depends on axioms: [propext, Quot.sound]
+'Sampling.allocation' depends on axioms: [propext, Quot.sound]
+'Sampling.budget' depends on axioms: [propext, Quot.sound]
+
+Inputs.lean
+
+Totals.lean
+'Sampling.column_1' depends on axioms: [propext]
+'Sampling.column_2' depends on axioms: [propext]
+'Sampling.column_3' depends on axioms: [propext]
+'Sampling.column_4' depends on axioms: [propext]
+'Sampling.column_5' depends on axioms: [propext]
+'Sampling.column_6' depends on axioms: [propext]
+
+Checked the affine rules, the predictor, the seventh column and all six tables.

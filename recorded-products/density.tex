@@ -1,0 +1,319 @@
+\section{Optimizing the product}\label{density}
+
+\subsection{One graph per bin}
+
+Take the maximizing offers in Section~\ref{offers} on the
+initial pattern with fixed tie breaking. Put all slots taking
+the aggregate offer in a set \(D\), including \(K\). The
+aggregate symbol is the entire subword, with its multiplicity
+as a frequency. A slot taking \eqref{raw} will be called a
+raw high, even if its treatment later changes. An individual
+center with terminal exponent \(v_i\) is called intermediate,
+and the other type external. Take prices with arbitrarily
+small fixed reserves, keeping the chosen roles. A price
+smaller than a reserve can be replaced by zero. All further
+loss parameters will be small compared with these reserves.
+
+Use the bins of \eqref{incidence}, writing \(X_0=X\) for
+the whole-word deficit there. Also bin
+\(-\log_L\Prb_0(U_D)\) at mesh \(k/Q\), with upper endpoint
+\(\Gamma\). This is an unconditional marginal, even though
+the choice of subset is made on a pattern. The tail above
+\(T_D+k/\sqrt Q\) has probability at most
+\(2^kL^{-k/\sqrt Q}\) simultaneously for all subsets.
+Remove it, so
+\[
+ x_D=T_D-\Gamma\ge-o(k).
+\]
+There are at most \(L^\Gamma\) observed aggregate symbols.
+In a translate of the box on the original axes with at
+most \(L^{1.60}\) extra axes and log width
+\(w_D+L^{\zeta/3}\), their number is at most \(L^{d_D}\),
+where
+\begin{equation}\label{aggregatecount}
+ d_D=\Gamma-\tfrac12\sum_{i\in D}(B_i-t)+o(k).
+\end{equation}
+Indeed, apply the projected form of \eqref{event} to
+the translate and use the probability floor \(L^{-\Gamma}\)
+of each such symbol. As in \PS, Section~9, use a uniform
+error here making \(d_D\ge0\). Use a single dummy of zero
+price for the empty aggregate.
+
+Discard bins of probability below \(L^{-\delta_L k}\),
+where \(\delta_L\) tends to zero sufficiently slowly to make
+this probability loss \(o(1)\). There are \(L^{o(k)}\) bins
+including the patterns. Each remaining bin has
+\(L^{T-X_0+o(k)}\) edges, one for each of its tuples.
+The log amplitude on a bin is \(b_0+o(k)\), where
+\begin{equation}\label{binamp}
+ 2b_0=z-T+X_0+o(k).
+\end{equation}
+None of the choices below relaxes the requirement that a
+nonzero coefficient be on an actual edge of this bin.
+
+\subsection{Admissible products}
+
+Keep the original axes \(\mathcal A\) and the common list
+through \(a\), denoted by \(\mathcal A_a\). At level \(j\)
+allow at most \(jD_*\) further axes and log width \(w(j)\),
+where
+\[
+ 0\le j\le\lceil kQ\rceil,\qquad
+ D_*=\lceil k L^{\xi-\eta/2}\rceil,\qquad
+ w(j)=w_a+(j+1)L^{\zeta/8}.
+\]
+Here \(w_a\) is the common width through \(a\) of \PS,
+Section~5, and \(\eta>0\) is taken small after the strict
+gaps. The new axes number \(o(kL^{A+a})\) since
+\(k=L^{\nu+o(1)}\) and \(\nu\le n\). The whole width
+increase is \(o(\mathcal L)\). The fixed base axes do
+not enter a one-step charge.
+
+Use subalphabets of observed letters or subwords in the
+fixed bin, except for the specified raw low padding.
+Each factor is uniform for the purpose of counting density.
+A padded letter of coefficient zero still counts in the
+denominator but contributes nothing to a character sum. Use the
+following choices, with local log sizes \(V_i\).
+\begin{enumerate}
+\item A raw low with \(u_i<a\) keeps its original price and
+the nominal alphabet, padded with zeros. On the observed
+letters it has the low representation through \(a\).
+\item Each raw high or individual center can have an
+arbitrary unrestricted subalphabet. If its reserved
+initial price is \(H_i\), give it price
+\begin{equation}\label{unrestricted}
+ f_i=\big(H_i-(\beta-\delta)(B_i-V_i)\big)_+ .
+\end{equation}
+Choose \(0<\delta<\beta-1\) sufficiently small that
+\(\delta B_1\) is below all price reserves. These prices
+satisfy \(0\le f_i\le V_i\). In particular the raw caps
+are below \(B_i\), since \(B_i\ge A+u_i-\tau_0\)
+on raw highs, and \(R_a\le A+a-2n\).
+\item An individual center may instead have its whole
+subalphabet in one translate of the level box. Keep one
+fixed offset outside the modulus. For log size \(b\)
+give this cell price \(F_i(b)\), the maximum over the
+choices of \(C',j'\) in \eqref{individual}, with
+\(j'=A-w\), of
+\begin{equation}\label{internal}
+ \left[(b-a-n-g_i)_+
+       +C'\min\{g_i,(g_i+j'-B_i+b)_+\}
+       -(\gamma b-2a_0)_+\right]_+ .
+\end{equation}
+Include \(C'=0\). There is no division of an individual
+alphabet into several nonsingleton cells. A single test
+at the eventual size suffices for \eqref{internal}.
+\item On any disjoint sets of raw highs and individual
+positions allow packets. One packet replaces all the
+unrestricted factors on its set by a single alphabet of
+at most \(\lfloor L^{r_p}\rfloor\) distinct joint words,
+with price \(\gamma\) times its log size. It needs no
+box condition at this step. If \(M_p\) is the sum of
+packet log sizes, count \(L^{M_p}\) in the denominator
+of the density. In a physical comparison we must add
+the axes for their sums. These axes, \(O(kL^{r_p})\)
+in number, are separate from the optimization budget.
+\item For the aggregate choose any subalphabet of log
+size \(V_D\) partitioned into cells, each of log size
+\(b_D\) and contained in a translate of the level box.
+The cell index has log size \(\Lambda=V_D-b_D\).
+The price is
+\begin{equation}\label{agg}
+ f_D=\lambda(V_D-d_D)+(1-\lambda)(b_D-d_D)_+ .
+\end{equation}
+This price can be negative.
+\end{enumerate}
+
+For later use, each function \eqref{internal} and the
+maximum \(F_i\) are nondecreasing and \(\beta\)-Lipschitz,
+with \(0\le F_i(b)\le b\). Indeed \(0\le C'\le1-\gamma\).
+A positive bonus starts above \(a+n+g_i\) since
+\[
+ B_i-a-n-2g_i>A-w
+\]
+for \(w>a+n\), by the actual bound on \(2g_i\).
+On the positive branch the slopes before subtracting
+the last hinge are \(1\) or \(1+C'\). At zero size
+the price vanishes. The bound by \(b\) uses \(C'g_i\le g_i\).
+
+Write \(\rho_*\) for the fraction of edges in the current
+product. At each level maximize
+\begin{equation}\label{objective}
+ \Phi=\beta\log_L\rho_*+\gamma M_p+\sum f_i,
+\end{equation}
+where the sum includes all prices outside packets,
+including \eqref{agg} and any prices \eqref{internal}.
+The maximum is over nonempty products containing an edge.
+Let \(P_{\rm bin}\) be the sum of the nominal offers in
+\eqref{ttest} on the pattern. Start with observed alphabets,
+unrestricted individual choices and singleton aggregate
+cells. Counting the edges gives log density at least
+\(-X_0+x_D\) plus all log size drops from \(B_i\) and
+\(\Gamma\), up to \(o(k)\). At singleton cells the
+aggregate price loses at most \(\lambda\) times its log
+size drop. All other price losses are at most \(\beta\)
+times the drops plus the reserved errors. Thus
+\begin{equation}\label{initial}
+ \Phi\ge P_{\rm bin}-\beta X_0+\beta x_D-o_*(k).
+\end{equation}
+The maxima are finite, nondecreasing and \(O(k)\) in
+absolute value. Fix a maximizing product on a level with
+increase to the next level \(O(1/Q)\). Write \(\Prb_*\)
+for the uniform probability on its edges. We use this one
+law before observing any attempted ranks or statuses.
+
+\subsection{Restriction inequalities}
+
+On unrestricted positions a restriction of log size
+loss \(p\) has probability at most \(L^{-\delta p/\beta}\)
+by \eqref{objective}. Simultaneously prescribing the
+letters on any such subset \(J'\) has probability at most
+\[
+ L^{-V_{J'}+f_{J'}/\beta},\qquad
+ V_{J'}=\sum_{i\in J'}V_i,\quad f_{J'}=\sum_{i\in J'} f_i.
+\]
+A zero-priced coordinate can therefore be fixed and
+averaged back at no price. More generally, an event on
+this projection of probability \(L^{-p}\), with log
+support at most \(h\), satisfies
+\begin{equation}\label{packet}
+ f_{J'}\ge \beta(V_{J'}-h-p)
+   +\gamma\min(h,r')-\gamma\log_L2,\qquad
+ r'=\log_L\lfloor L^{r_p}\rfloor .
+\end{equation}
+Indeed partition the support into at most
+\(2L^{(h-r')_+}\) groups with log sizes \(m_l\le r'\).
+Making one group a packet gives, by exact maximality,
+a probability at most
+\(L^{-V_{J'}+f_{J'}/\beta+(1-\gamma/\beta)m_l}\).
+Sum by H\"older using \(\sum L^{m_l}\le L^h\).
+This argument uses no displacement for the newly chosen
+packet and incurs no loss from changing levels.
+
+In fact a zero-priced unrestricted position is a singleton.
+For \(0<V_i\le r'\), making it one packet without reducing
+the alphabet would increase the objective by \(\gamma V_i\).
+At \(V_i>r'\) use \eqref{packet} on the entire alphabet
+with \(p=0\) to obtain \(f_i\ge\gamma(r'-\log_L2)>0\).
+This does not apply to a merged internal cell. At zero
+price there we can fix its displacement and use Jensen
+when averaging it back.
+
+
+\subsection{Merging aggregate cells}
+
+Retain the aggregate indices of optimizing marginal at
+least \(L^{-\Lambda-k/\sqrt Q}\), losing probability \(o(1)\).
+Write
+\[
+ e=(d_D-b_D)_+,\qquad x=\Lambda-e,\qquad
+ f_D=(b_D-d_D)_++\lambda x.
+\]
+For any fixed choice of at most \(D_*\) extra axes on top
+of the level list, take width at most
+\(w(j)+L^{\zeta/8}/2\). Let \(N_l\) count the retained
+indices in such a box about the center of retained index
+\(l\). A center is the translating point of its cell.
+Then
+\begin{equation}\label{centerhist}
+ L^{-\Lambda}\#\{l:\log_L N_l\ge h\}
+       \le L^{-(h-e)_+/\beta+o(k)} .
+\end{equation}
+To see this, take a maximal disjoint collection of the
+neighborhoods with at least \(L^h\) indices. Attach the
+other qualifying indices to intersecting neighborhoods,
+leaving each selected neighborhood intact. Cut each group
+into blocks of size \(\lceil L^h\rceil\), losing at most
+half in total to remainders. Restrict to the retained
+blocks, of total fraction \(L^{-p}\) in the full index
+alphabet. A block lies in a doubled box. Merging it into
+one cell therefore fits the next level, including the
+old displacements. The density loses at most \(k/\sqrt Q\)
+in log units by the marginal floor. In \eqref{agg} the
+price increases by at least
+\(-\lambda p+(1-\lambda)(h-e)_+\). Hence
+\(\beta p\ge(h-e)_+-o(k)\), as asserted.
+
+Binning \(\log_L N_l\) at mesh \(k/Q\) in
+\eqref{centerhist} gives
+\(\sum_l L^{(\log_L N_l-e)/\beta}\le L^{\Lambda+o(k)}\).
+For any law of an index \(l\) on the retained set with
+entropy \(H\) in base \(L\), the log-sum inequality gives
+\(\E\log_L N_l\le e+\beta(\Lambda-H)+o(k)\).
+After adding independent noise whose support differences
+fit this box, the posterior has at most \(N_l\) possibilities
+at a true \(l\). Thus the score of the center is at least
+\begin{equation}\label{aggfirst}
+ (1+\beta)(H-\Lambda)+x-o(k).
+\end{equation}
+This estimate is for each law, with multiplicities. In
+particular there is no hypothesis of separation of the
+aggregate centers.
+
+\subsection{Testing an individual center}\label{whole}
+
+Consider an unrestricted individual center of positive
+price \(f_i\). Temporarily suppress \(i\). Let
+\(J_0'=(\gamma B-2z_0)_+\) denote its terminal loss.
+We can take the reserved \(H_i\) so that \(P'=H_i+J_0'\)
+satisfies
+\begin{equation}\label{subtests}
+ F(B)>P',\qquad F(B+E-P')>P'\quad(P'>E)
+\end{equation}
+with a fixed reserve. At \(B\) choose \(w=w_0\) in
+\eqref{internal}. For the second test use the trial giving
+the chosen minimum in \eqref{individual}. Substitute
+\(b=B+E-P'\), bound the bonus below by the minimum of
+\(C'g\) and \(C'(g+j'+E-P')\), and subtract the larger
+of \(0,\gamma b-2a_0\). Requiring a strict inequality
+on these four expressions gives exactly the last two
+lines of \eqref{individual}. Decreasing \(P'\) to allow
+the intermediate cap preserves both inequalities.
+
+Set \(q=(f_i+J_0'-E)_+\). By \eqref{subtests},
+\begin{equation}\label{qtest}
+ F(V_i-q)>f_i+J_0'
+\end{equation}
+with a fixed reserve. For \(q>0\) use
+\(V_i-q=B+E-P'+(\beta-\delta-1)(B-V_i)\).
+For \(q=0\) use the Lipschitz bound and the reserve
+above \(\delta B_1\).
+
+Retain the letters of optimizing marginal at least
+\(L^{-V_i-1/\sqrt Q}\). If \(L^{V_i-p}\) of these
+letters have total probability \(m\) and fit in one
+translate on the next level, using this whole cell
+in \eqref{objective} gives
+\begin{equation}\label{wholecompare}
+ \beta(\log_L m+p)+F(V_i-p)\le f_i+o(1).
+\end{equation}
+Thus \(p\ge q+\rho_1\) for a fixed \(\rho_1>0\), by
+the floor, \eqref{qtest} and the Lipschitz bound. Also
+\(m\le L^{-q-\rho_2}\) for fixed \(\rho_2>0\), since
+\(p+F(V_i-p)/\beta\) is nondecreasing and already gives
+this estimate at \(q\).
+
+Fix any additional common path list of \(o(D_*)\) axes.
+Use \(h_0\) just above \(v_i+\nu\) for an intermediate
+position and just above \(1\) externally. Choose \(s_0'\)
+just below \(E\) with \(s_0'+h_0<\xi+\nu-\eta/2\).
+Fix a tie rule using only these lists and the optimizer.
+Delete groups of retained letters lying in one translate
+on these lists with at most \(L^{h_0}\) further axes per
+group, at width \(w(j)+L^{\zeta/8}/3\), whenever their
+count exceeds \(L^{V_i-q-s_0'+\eps_1}\).
+Here \(\eps_1>0\) is arbitrarily small.
+There cannot be \(\lceil L^{s_0'}\rceil\) disjoint
+deletions. Their union fits a single step, by adjoining
+all their further axes and one translating axis per group.
+Its count would contradict \(p\ge q+\rho_1\).
+The entire deleted set therefore fits that step and has
+probability at most \(L^{-q-\rho_2}\).
+On what remains every such count has exponent at most
+\(V_i-q-E\) plus an arbitrarily small loss. An upper
+bound below one leaves no letters, which would contradict
+the floor loss and the deleted mass estimate. These are
+statements for a fixed list against the original optimizing
+probability. We next justify the use of random lists
+containing information about the word.

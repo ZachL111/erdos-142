@@ -1,0 +1,590 @@
+\section{Removing the observations}\label{reversal}
+
+We finish the proof of Proposition~\ref{weighted}. We
+will retain the weight of the actual edges through all
+the maxima used to eliminate observations. In particular
+no conditional law at an empirically chosen index is
+asserted to be an optimizer.
+
+\subsection{Moving the packets}
+
+Fix a status and the exceptional arguments, with the
+payments of Section~\ref{histories}. At a fixed blank
+path let \(e\) be a packet vector and \(o\) all remaining
+discrete arguments, including each rank at which a true
+letter is evaluated. Write \(t_e,f_o\) for their frequency
+sums. Use \(P(e,o)\) for the coefficients after removing
+the separate path exclusions. They have modulus at most
+\(C_1^k\), vanish off the actual graph and use no
+auxiliary observation except through an argument being
+evaluated. Write \(I(o)\) for the fraction of packet
+vectors incident at \(o\). Coincident frequency images
+of two different incident packet vectors at the same
+\(o\) are impossible. Their full word images are the
+original separated family at a common translation.
+
+Let \(b_C\) be the Haar mass of the regular host \(C\),
+\(v_C=\ind_C/b_C\), and use
+\(d\rho(x)=\mu(y+x)v_C(x)\,dx/S_C\) as in \PS,
+Section~10. Narrow to a regular \(C'\) on the packed
+axes and the packet axes with log width \(w_D+O(Q^2)\).
+Use the extra \(Q^2\) on each axis after the polynomial
+buffers, so \(C-C'\subset C^+\), the small regular
+enlargement, and
+\(m_e=\E_{u\sim v_{C'}}\chi_{t_e}(u)=1+o(1)\)
+uniformly. By the physical comparison of \PS,
+Section~10, the logarithmic cost of \(S_{C'}/S_C\)
+is \(O(1+kL^{r_p}/m_0+(w_D+O(Q^2))/W)=o(kQ)\).
+The original positive majorant \(\pi_C\) of integral
+one dominates \(\ind_{C^+}/b_C\) up to a constant.
+
+At translation \(h\) put
+\[
+ c_h(o)=\chi_{f_o}(h)\E_e
+        \frac{P(e,o)\chi_{t_e}(h)}{\overline{m_e}} .
+\]
+For fixed \(x\), averaging \(c_{x-u}(o)\chi_{f_o}(u)\)
+in \(u\sim v_{C'}\) recovers exactly the packet mean
+at \(x\). The separate exclusion factors commute with
+this identity. By Jensen and \(h=x-u\) the original
+square integral is bounded by a constant times
+\[
+ \frac{S_{C'}}{S_C}
+ \int \pi_C(h)\int
+   \left|\E_o c_h(o)\chi_{f_o}(u)
+                \,\ind_{\rm exclusions}(o)\right|^2
+                   d\lambda_{C',y+h}(u)\,dh ,
+\]
+using the prescribed empirical means where appropriate.
+Indeed the inner density is \(\mu(y+h+u)v_{C'}(u)/S_{C'}\).
+Only the indicator of \(C^+\) and the factor \(1/b_C\)
+are needed outside it. This step has no normalization
+by an unknown probability of a translate.
+
+The original separation kills the cross terms against
+\(\pi_C\), giving
+\begin{equation}\label{packetmass}
+ |c_h(o)|\le C_2^k I(o),\qquad
+ \E_{\pi_C}|c_h(o)|^2\le C_2^{2k}L^{-M_p}I(o).
+\end{equation}
+For a sufficiently large fixed \(D_1\) define
+\[
+ K_h(o)=\max\{|c_h(o)|^{2/\gamma}I(o)^{-\tau/\gamma},
+                     L^{-D_1k}I(o)\}
+\]
+when \(I(o)>0\), and zero otherwise. We have
+\begin{equation}\label{K}
+ |c_h(o)|^2\le I(o)^\tau K_h(o)^\gamma,\qquad
+ \E_{\pi_C}K_h(o)\le L^{-M_p+o(k)}I(o).
+\end{equation}
+For the second bound use \eqref{packetmass} on two
+powers and the supremum on the others. The resulting
+exponent \(2/\gamma-1-\tau/\gamma=1/\gamma\)
+of \(I\) is at least one. The additional floor is
+admissible since \(M_p=O(k)\). Every nonzero \(K_h\)
+or nonzero mean over a subproduct is between \(L^{-O(k)}\)
+and \(L^{O(k)}\) at fixed cutoff. The weights do not
+contain root variables, empirical lists or exclusion
+indicators. They are evaluated at specified discrete
+arguments, including individual ranks.
+
+\subsection{A weighted empirical inequality}
+
+Here is the finite inequality we need. Take independent
+empirical means \(A_i\) on \(d\le k\) spaces, each formed
+from \(N_0\) independent samples of a law with mean
+operator \(P_i\). A sample has a uniform discrete index
+of cardinality \(m_i'\), with an optional mark conditional
+on it. For subsets write \(P_D,A_D\) for product means.
+For a family of at most \(\exp(Cq)\) scalar functions
+\(f_b\), \(q\ge2\) integral, use nonnegative weights
+\(w_b\) on just the discrete indices. Require \(f_b=0\)
+at zero weight and interpret \(0/0\) as zero. Put
+\(w_b^0=P_{[d]}w_b\) and
+\[
+ R_D=\sup_{b,t_D}
+   \frac{|P_{D^c} f_b(t_D)|^2}{(P_{D^c}w_b(t_D))^\gamma},
+\]
+using essential suprema on marks. Then
+\begin{equation}\label{empirical}
+ \E\max_b\frac{|A_{[d]} f_b|^2}{(w_b^0)^\gamma}
+ \le \exp(O(k)+C)\sum_{D\subseteq[d]}R_D
+      \prod_{i\in D}\frac{q}{N_0}
+              \left(1+\frac q{N_0}(m_i')^\gamma\right).
+\end{equation}
+
+To prove this expand \(A_i=P_i+(A_i-P_i)\), bounding
+the square by \(2^d\) times the sum of squares. For
+\(F=P_{D^c}f_b\) symmetrize the centered factors on
+\(D\) with second samples and independent signs on
+each pair. By Jensen and the triangle inequality this
+costs at most \(2^{|D|}\) in \(L^{2q}\). For the resulting
+signed averages, conditional on the lists the squared
+\(L^{2q}\) norm in the signs is bounded by
+\((C_3q/N_0)^{|D|} A_D |F|^2\).
+This follows successively from the scalar sign moment
+bound of \PS, Section~10, applying triangle in \(L^q\)
+to the sums of squares.
+
+For nonnegative \(g\),
+\[
+ \|A_i g\|_q\le C_4(P_i g+(q/N_0)\sup g).
+\]
+For \(0\le g\le1\) the exponential moment of the sum
+is at most \(\exp((e-1)N_0P_i g)\) by the chord for
+the exponential. The excess of the sum over this
+log bound has positive part with \(L^q\) norm at most
+\(q\), by tail integration. Rescale. Condition on
+the other lists, and use that a supremum of a mean
+is bounded by the mean of the suprema. Iterating gives
+\[
+ \|A_D |F|^2\|_q\le
+ C_4^{|D|}\sum_{S'\subseteq D}(q/N_0)^{|S'|}
+        P_{D\setminus S'}\sup_{t_{S'}}|F|^2 .
+\]
+Each last factor is at most
+\(R_D(w_b^0)^\gamma\prod_{i\in S'}(m_i')^\gamma\):
+use the weight bound, bound its supremum over these
+indices by its mean times their number, and use
+concavity. No cardinality of the marks is charged.
+Divide by the normalizer and bound the maximum over
+\(b\) by summing \(q\)-th powers, giving \eqref{empirical}.
+This proof also holds under conditioning that fixes
+the displayed functions and laws.
+
+\subsection{Physical comparison on the new host}
+
+Fix the packet translation, path, masks and specified
+observations when needed. Use \(X\) with measure
+\(\lambda_{C',y+h}\), retaining its mass at most one.
+We recall the order of physical comparisons of \PS,
+Section~10, to check the hypotheses after narrowing.
+Shift to \(X_1=X+U_1\) by independent normalized
+restriction to a regular host on the first axes through
+all first draws, at width \(w_*+Q^2+O(1)\). Its
+majorant is denoted by \(\pi_1\). For every sum \(f\)
+of first draws, low letters and internal displacements,
+move its character to \(X_1\), dividing by
+\(\E\chi_f(U_1)=1+o(1)\). The denominator is uniformly
+bounded away from zero and depends only on the discrete
+arguments. We carry this bounded multiplier outside the
+definition of \(K_h\).
+
+At an observed frequency \(\gamma'\) use a root \(R'\)
+tilted from uniform by
+\(1+\tfrac12\operatorname{Re}(\chi_{\gamma'}(X)\overline{R'})\).
+Then \(4R'\) has conditional mean the character. Use
+fresh independent roots at the individual auxiliary
+observations, including repeated indices. Use uniform
+dummy roots at nulls. Throughout, a displayed auxiliary
+observation includes its visible sampled index. These
+indices have the same blank laws in both comparisons.
+We condition on them for the support calculations.
+The hidden places of insertion are forgotten. The current
+indices are integrated with their marks in
+\eqref{empirical}. Jensen gives the upper comparison
+of squares. The factors \(4^{O(k)}\) cost \(o(k)\)
+in the exponent. In every reference the two point
+densities are
+\[
+ \pi_{C'}(X)\pi_1(X_1-X)
+\]
+where \(\pi_{C'}\) is the small-enlargement majorant on
+the narrowed packet host. Its Fourier support uses just
+the original and packet axes at \(w_D+O(Q^2)\).
+For subsequent narrowings by \(r''\) axes at width
+\(w''\) the mass comparison costs
+\(\exp(O(1+r''/m_0+w''/W))\) as in \PS.
+The maximum log radius increase uses the current
+nominal radii. There are \(O(kL^{r_p})\) axes beyond
+the old ones at \(C'\), already accounted for in
+\eqref{packetmass} and the shift, and \(r_p+\nu<A\).
+
+For the external comparison use all auxiliary roots
+\(Z'\). The physical law of \(X,X_1,Z'\) is bounded
+by \(O(e^L)\) times the corresponding reference with
+the same tilts. Here one can use
+\(\mu\le e^L,\ S_{C'}\ge1\) and the majorants of
+the two restrictions. Discard the part with marginal
+density on \(X_1,Z'\) below \(e^{-L}\) against its
+reference. It has mass at most \(e^{-L}\).
+The remaining conditional density costs \(O(e^{2L})\).
+The reference conditional Fourier support of \(X\)
+is contained in
+\begin{equation}\label{cond}
+ \supp\widehat\pi_{C'}-\supp\widehat\pi_1+
+ \langle\text{individual observed frequencies}\rangle_{\pm},
+\end{equation}
+where the last term uses coefficients \(0,1,-1\).
+No bound on a normalizing denominator is needed, since
+Fourier coefficients of a probability have modulus at
+most one. This support fits the external test in
+Section~\ref{shuffle}, without the full later lists.
+
+For a later stage \(w\), denote the roots of all retained
+ordinary high ranks there by \(Y_w\), those on the
+intermediate alphabets there by \(V_w'\), and the
+auxiliary roots by \(Z'_w\). Use orders above
+\(2\lceil L^w\rceil+2\) on the low vector and
+\(4p_H+3\) on ordinary high vectors, where
+\(p_H=2k\lceil L^a\rceil\). Auxiliary marks may use
+the latter order. Use the following marginal:
+\begin{equation}\label{marginal}
+ X_1,\qquad Z'_{<w},\qquad V_w',\qquad Y_{\ge w}.
+\end{equation}
+In its reference, integrated in \(X\), the whole
+high vector is independent uniform and independent
+of the other displayed observations. Indeed a term
+in the tilt expansion containing any high factor
+requires a signed combination of distinct high ranks.
+The last participating high draw is then in its
+prohibited box. All preceding high draws are on its
+earlier axes, the intermediate letters lie in the
+through-\(w\) box, and repetitions of the earlier
+auxiliary observations use at most polynomial
+coefficients. The two Fourier supports fit the
+width buffers. A stage's high roots and its own
+auxiliary copies never occur together in this test.
+
+
+Up to exceptional mass \(\exp(-\Omega(kL^a))\), the
+density of \eqref{marginal} against this reference is
+at most \(\exp(O(kL^w))\). This is a statement on
+the joint experiment, including the independent choice
+of masks. We give the details of the powers since the
+first shift and the axes of \(C'\) precede this comparison.
+
+First include only observations through \(w\), allowing
+the full group of ordinary high roots there. Convolve
+\(X\) with a regular narrowing on the through-\(w\)
+axes. Use log width above both that stage's width and
+\(w_*+Q^2\) by a sufficiently large constant times
+\(Q\), within the next buffer. All tested tilts change
+in product by a factor \(1+o(1)\), since each is at
+least \(1/2\), their number is polynomial and individual
+phase errors are arbitrarily small inverse powers.
+The normalized restriction for the first shift is
+dominated by twice its majorant after such a translation.
+The mass comparison on the convolution costs
+\(\exp(O(kL^w))\) by the \(O(kL^{A+w})\) axes and the
+width bounds. This proves the unmasked estimate.
+
+At a subsequent high group \(b>w\), compare first its
+full vector of length \(N'_b\), then any at most
+\(M'=\lfloor L^{1.92}\rfloor\) specified coordinates
+of it. For the former include all axes through \(b\).
+For the latter use the axes through \(w\) with the
+intervening retained frequencies and just the specified
+coordinates added. Keep the same initial and intervening
+observations in both comparisons. In the original
+prefix distribution discard for this estimate the part
+of density below \(\exp(-kL^a)\) against its probability
+reference. Its mass is at most that threshold.
+Dividing by the prefix density elsewhere gives the
+following conditional log bounds, for a fixed constant
+\(C_5\),
+\[
+ H'=C_5 kL^b,\qquad
+ B'=C_5\left(kL^w+\sum_{w<b'<b} kL^{(a+b')/2}
+                                    +L^{1.92-A}\right).
+\]
+The conditional tilt on the next coordinate, even after
+partial observations, has only the first harmonics by
+mixing over \(X\). The reference for that group is uniform.
+The proportion retained has order \(p'\asymp L^{(a-b)/2}\).
+In the notation of \SL, Lemma~10.1, we have
+\[
+ (M')^2\gg N'_b H',\qquad
+ (p')^2H'\asymp kL^a,\qquad p'B'=O(kL^w).
+\]
+Indeed \(A/2+S+n<1.92\), \(1.92-A=.283<a\),
+and each intervening term after multiplying by \(p'\)
+is \(O(kL^a)\). Every nonempty full group has more
+than \(M'\) coordinates. We may condition on the
+specified mask sizes in each list at cost \(\exp(O(kQ))\)
+as in \PS, Section~10. The new mask is independent
+of the prefix before comparison. Thus the lemma gives
+the claimed density bound by multiplying conditional
+likelihoods over the finitely many stages. All exceptional
+masses have been estimated in the untruncated laws.
+We take the intersection only after these estimates.
+
+Starting with the first axes alone and no auxiliary
+observations gives the same conclusion with \(w=a\)
+for the marginal on \(X_1\) and all the later high
+roots, relative to
+\[
+ p_1(X_1)\ \text{ times uniform later high roots},
+ \qquad p_1=\pi_{C'}*\pi_1 .
+\]
+In particular \(\supp\widehat p_1\subseteq
+\supp\widehat\pi_{C'}\). Both comparisons use full
+ordinary lists generated before masking. Neither
+conditions on successful insertions.
+
+\subsection{Normalized maxima}
+
+At fixed packet translation and blank ordinary path
+with its masks, for a collection \(J'\) of arguments
+already specified, write
+\[
+ K_{J'}(o_{J'})=\E_{o_{(J')^c}} K_h(o).
+\]
+These are ordinary uniform means with the full
+denominators, including all the retained ranks when a
+list is used. At each step take the maximum over the
+specified arguments of the squared modulus of the
+remaining normalized polynomial divided by
+\(K_{J'}(o_{J'})^\gamma\). Factors of modulus bounded by
+a constant per specified argument may be removed at
+cost \(\exp(O(k))\). At a zero denominator the numerator
+vanishes. The initial normalizer
+\((\E_o K_h)^\gamma\) remains outside all these
+estimates. None of these weights samples the empirical
+indices in place of the full means.
+
+First separate the external centers and the aggregate
+index. On the retained external marginal apply conditional
+Hölder with \(p=\lceil L/k\rceil\). Its density cost
+after the root is \(\exp(O(k))\). In the expanded
+moment keep only returns allowed by \eqref{cond}.
+For each specified external word the remaining coefficient
+is bounded by the square root of the next maximum times
+\(K_{J'}^{\gamma/2}\), where \(J'\) adds these external
+arguments. This is possible because the remaining
+polynomial is evaluated at \(X_1\) and the auxiliary
+marks, with the external character removed. The external
+exclusions restrict the available letters in the
+return. Apply \eqref{outerreturn}, using
+\(\E_{o_{J'}} K_{J'}=\E_o K_h\). This pays the prices
+of the external centers and \(\lambda x\) on the
+aggregate. The restrictions on their fixed indices
+can now be dropped from the maximum. Enlarge the
+nonnegative integral on the remaining variables back
+to their original physical marginal.
+
+Take an intermediate stage \(w\) in decreasing order.
+Larger-stage exclusions have already been removed.
+The current exclusions see only earlier auxiliary
+indices, and earlier stages cannot inspect the current
+samples. Condition on \(X,X_1\), the earlier auxiliary
+observations and the already restored higher high
+vectors. The samples at this stage with their fresh
+marks are independent, the marks being tilted at \(X\).
+Apply \eqref{empirical} to them all at once, with
+\(q=\lceil C_6 kQ\rceil\). The number of discrete
+choices in all maxima is \(L^{O(k)}\) at fixed cutoff.
+Use \(w_b\) equal to the mean of \(K_h\) at the fixed
+arguments and the current indices over every still
+unspecified argument. Its full mean is the current
+normalizer before the power \(\gamma\), and the
+means on the right in \eqref{empirical} are exactly
+the new ones. A centered mark at a specified index
+is a bounded scalar and can be removed when taking
+the supremum. Each centered position pays at least
+\[
+ \min\{R_a,\ 2R_a-\gamma\log_L m_i'\}-O(\eta)-o(1),
+\]
+since \(q/N_0\le L^{-R_a+2\eta+o(1)}\). For a later
+high \(m_i'=m_w\), and
+\(\gamma(A+(a+w)/2)<R_a\) by the stated ranges.
+This covers its entire capped price without another
+charge for incidence. For an intermediate center
+\(m_i'=L^{V_i}\le L^{B_i}\), giving its reserved price
+by Section~\ref{offers}. No root cardinality enters
+this calculation.
+
+In the uncentered means the expectation of four times
+the mark gives the character at \(X\). Restore the
+uniform sum over its retained ordinary ranks or its
+whole center alphabet. Conditional Jensen, also valid
+for a maximum of weighted squares, permits the factors
+\(4Y_w\) and \(4V_w'\) in these sums. Introduce dummy
+coordinates if necessary so that \eqref{marginal}
+can be used with the same groups for every subset of
+centered positions.
+
+
+Use the good submeasure of \eqref{marginal}. Discard
+the part of its marginal on \(X_1,Z'_{<w},Y_{\ge w}\)
+of density below \(\exp(-kL^a)\) against the corresponding
+reference. Its mass is at most that threshold. Given
+the retained values, the conditional density ratio for
+\(V'_w\) is at most \(\exp(O(kL^w))\). Use Hölder at
+\(p=\lceil L^w\rceil\). We can sum the \(2p\)-th
+powers over the current maxima at cost \(L^{o(k)}\)
+after taking the root. In the reference, once \(X\)
+has been integrated out, the high vector is independent
+of the other variables in \eqref{marginal}. Hence the
+conditional reference for the low vector can be obtained
+by mixing its tilts over the reference for \(X\) given
+just \(X_1,Z'_{<w}\). Its moment is supported on the
+return box \eqref{cond} with only the earlier sampled
+frequencies. Indeed in a \(2p\)-th moment a root
+exponent of absolute value above one gives zero, and the
+remaining Fourier factors give the corresponding signed
+sum, with multipliers of modulus at most one.
+Only the individually sampled earlier frequencies
+need be included from the ordinary high lists.
+No full list is added to this box.
+
+Apply \eqref{outerreturn} to these uncentered intermediate
+centers, with the mean of \(K_h\) at their indices and
+the already specified arguments. It pays their \(f_i\).
+The uniform mean of this weight over those indices is
+exactly the old conditional weight. Thus the estimate
+retains a normalized maximum with all center indices
+of this stage specified. Remove their separate exclusions
+and enlarge the integral back to the full physical
+marginal on \(X_1,Z'_{<w},Y_{\ge w}\). It can again be
+realized from the original \(X,X_1\) with the indicated
+tilts. No auxiliary copies from this or any higher stage
+remain. This proves the induction step, also if we
+need only the empirical estimate and no low return.
+
+All the negligible masses above may be charged with
+trivial bounds \(L^{O(k)}\) on squared maxima, including
+their normalizers. Indeed \(kL^a\gg kQ\) and
+\(L\gg kQ\). There are only finitely many stages,
+and \(2^{O(k)}\) choices of centered subsets.
+
+\subsection{The last high and low sums}
+
+Use the notation of \eqref{slices}. At a first high
+success use fresh roots tilted at \(X_1\), by conditional
+Jensen. Set \(m_i'=N_0\) there and \(m_i'=m_w\) at
+each later high still in \(I\). By the comparison after
+\eqref{marginal}, the good law has density at most
+\(\exp(O(kL^a))\) against the reference consisting of
+\(p_1(X_1)\), first tilts there and uniform independent
+later high roots. Its reference high marginal is uniform
+product by signed avoidance of the first draws on the
+packed and packet axes. Exceptional joint mass can be
+converted into exceptional masks and conditional errors
+by Markov, with a reduction in the exponential constant.
+
+On any at most \(\lfloor L^{1.5}\rfloor\) high coordinates
+the good marginal has density \(O(1)\) against uniform.
+Indeed dominate by the untruncated law, move the first
+tilts from \(X_1\) to \(X\) at cost \(1+o(1)\), and
+narrow on just the packed and packet axes with those
+individual frequencies at width \(w_D+O(Q^2)\).
+The mass comparison costs \(O(1)\) since \(1.5<A\).
+Signed avoidance, using the last participating draw
+over all the ordinary lists, gives the uniform marginal
+in this comparison. We have made no conditioning on
+\(X_1\) here.
+
+Now \((A+S)/2+n<1.5\), so the length test of
+\RP, Lemma~6.4, holds even with upper length
+\(L^{A+S+o(1)}\). The full density cost is
+\(\exp(O(p_H))\) and \(kQ=o(p_H)\). For each fixed
+inner word \(v'\) and fixed arguments in the maxima, put
+\[
+ K'(v')=\E_w K_h(w,v')
+\]
+with these arguments understood. Since \(I(o)=M(w,v')\)
+on this array, \eqref{K} and Hölder give
+\[
+ \E_w|c_h(w,v')|^2\le W(v')^\tau K'(v')^\gamma .
+\]
+This bounds the squared coefficient norm of the high
+polynomial before dividing by the rank lengths by
+\(C_7^k\prod_{i\in I}m_i'\) times the right hand side.
+There is at most one argument per rank vector at the
+fixed remaining values. This bound includes the first
+shift divisor, the bounded mark factors and the original
+proposal ratios. Apply the polynomial tail in that lemma
+with this norm. Except on high mass \(L^{-Ck}\)
+for any desired \(C\), the squared modulus after division
+by the lengths is at most
+\[
+ L^{a|I|/2+o_*(k)}
+      W(v')^\tau K'(v')^\gamma\bigg/\prod_{i\in I}m_i'.
+\]
+As in \PS, Section~10, using \(p_H=2k\lceil L^a\rceil\)
+allows the loss from fewer than \(k\) active slots,
+since \(|I|\log(k/|I|)=O(k)\) in nats. The estimate
+is direct for \(I\) empty and for zero norm. Increase
+the constant in the tail for a simultaneous bound over
+the \(L^{O(k)}\) choices of the other arguments at fixed translation
+and path. We take no supremum over translations.
+
+Drop also high marginal likelihood of the good measure
+below \(\exp(-kL^a)\) against uniform. Apply conditional
+Hölder at \(p=\lceil L^a\rceil\) to \(X_1\). The density
+cost after taking the root is \(\exp(O(k))\). We may
+again sum over the maxima inside the moment. Every
+nonconstant term of the first tilt vanishes in the
+reference integral. Otherwise the last participating
+first draw belongs to the box on earlier draws, the
+first low and internal axes and the Fourier support
+of \(p_1\), with at most \(2pk\) low or internal terms.
+This is prohibited by the ordering and the \(C_0Q\)
+buffer of Section~\ref{histories}. The constant term
+uses only the packed and packet support in the low
+return. Apply \eqref{innerreturn} with
+\(G_0=W^\tau(K')^\gamma\). The factor \((\E_{v'}K')^\gamma\) on the right
+equals the denominator of the current maximum.
+
+Thus each remaining high pays \(\log_L m_i'-a/2\)
+as well as its part of \(\tau Z\). These log payments
+are \(A+a/2-n-2\eta+o(1)\) on the first lists and
+\(A+w/2-2\eta+o(1)\) on later lists. Section~\ref{pays}
+then accounts for all raw prices and all internal
+cells, including the internal part of the aggregate.
+The total common loss is \(\tau Y_0\). The exceptional
+high and ordinary path sets may be estimated trivially,
+taking \(C\) sufficiently large after the cutoff.
+
+\subsection{Averaging the weight}
+
+Before averaging \((\E_oK_h)^\gamma\) back, the
+squared estimate has therefore paid \(\sum f_i\)
+up to \(\tau Y_0+o_*(k)\). Reinsert the exceptional
+letters by their full means, with the likelihood cost
+in Section~\ref{histories} and lost prices
+\(O(B_1\epsilon_2 k)\). Jensen allows the power
+\(\gamma\) outside all the remaining averages, including
+the original translation. By \eqref{K} the mean of
+the weight is at most
+\[
+ L^{-M_p+o_*(k)}\,\rho_* .
+\]
+Indeed after integration in \(h\) it suffices to
+average the incidence \(I(o)\) in the original graph.
+At prescribed successful ranks, a specified nonnull
+value has conditional probability at most
+\(L^{-V_i+\eta}\) by exposing proposals chronologically,
+without conditioning on any exclusions or successes.
+The masks are independent of those proposals. Thus
+averaging the uniform rank means, the other uniform
+arguments and the actual packet incidence costs at most
+\(L^{\eta k}\) times the original edge fraction. The
+bound remains valid for a restricted status by dropping
+indicators in this nonnegative count.
+
+Cauchy's inequality against the helper and
+\eqref{lowerpair} now give
+\[
+ 2b_0+2\log_L\rho_*
+ \le -\sum f_i+\tau Y_0
+       +\gamma(\log_L\rho_*-M_p)+o_*(k).
+\]
+The trivial exceptional terms are negligible relative
+to this pairing by the \(O(k)\) log bounds on retained
+bins. By \eqref{objective} and \eqref{initial},
+using \(x_D\ge-o(k)\),
+\[
+ P_{\rm bin}\le -2b_0+\beta X_0+\tau Y_0+o_*(k).
+\]
+Average over bins. By \eqref{binamp} and the identities
+of Section~\ref{shared}, this gives
+\[
+ \E_0 P_{\rm bin}
+ \le 2z+Y+\beta(V-Y)+\tau Y+o_*(k)
+ =\mathcal B-\gamma V+o_*(k).
+\]
+The discarded bins have negligible total contribution
+by the uniform \(O(k)\) bounds. This proves
+Proposition~\ref{weighted}.

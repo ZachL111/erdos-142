@@ -1,0 +1,235 @@
+\section{The common data and two of the five tests}\label{shared}
+
+Use the first column for which \(n\ge\nu\).
+\[
+\begin{array}{c|rrrrrrr}
+ n&.001&.004&.009&.017&.030&.046&.182\\
+ t&1.00001&.99905&.99605&.99105&.98305&.97005&.95455
+\end{array}
+\]
+In particular \(t>v\) also at the endpoints. Set
+\(l_*=2A-t-10^{-7}\), and use a large fixed cutoff \(B_1\)
+on the log sizes. The first six columns have a finite set of
+cuts with least \(s_0=.378\) and greatest \(S\), given in
+\texttt{cuts.tsv}. The last column uses the single cut \(A/3\).
+The column and supported tests below and the estimates
+in Sections~\ref{erasure} and \ref{power} apply only to
+the first six columns.
+
+\subsection{Records and labels}
+
+Apply \PS, Sections~4 and 5, on the obtained tuple law.
+We describe the convention for the resulting data and
+check the changes of parameters. Use \(r=A-20\eps\) for
+the box powers with sufficiently small fixed \(\eps>0\).
+Quantities \(o_*(k)\) include errors bounded by arbitrarily
+small constants times \(k\) at fixed \(B_1\), in the
+parameter order given at the end. We display separately
+any cost bounded by a constant times \(k/B_1\), with
+constant independent of \(B_1\).
+
+Restrict by probability \(L^{-o(k)}\) as there and use
+the resulting squared-amplitude law \(\Prb_0\), with
+expectation \(\E_0\). With \(z=\log_L\sum |T_x|^2\) on
+the restricted family, write
+\[
+ V=T-3z,\qquad Y=H_L(U)-3z,\qquad
+ F=2z-T+tk,\qquad \mathcal B=2z+2V .
+\]
+The direct cubic bound gives \(V\ge Y\ge0\).
+The list price at exponent \(v\) is at most \(2z+o(k)\)
+by \PS, Section~3, so \(F\ge(t-v)k-o(k)>0\) eventually.
+We have
+\[
+ 2\E_0\log_L|T_x|=z-H_L(U),\qquad
+ 3tk-T=2V+3F,\qquad \mathcal B=2tk-2F .
+\]
+
+Use joint tolerance \(.30\) in the first six columns
+and \(.37\) in the last. In both cases
+\(2\nu<\eps_J<l_*-t\) with a fixed gap, as required
+for the repeated restrictions of \PS, Section~4.
+In particular the probability bound on \(q\ge2\)
+available letters has exponent
+\(-\sum B_i+(q-1)t+q\eps_J\).
+For the classification restart and disjoint group tests,
+\(t<r<A\) with a fixed lower gap. Lists of at most
+\(O(kL^r)\) additional axes fit the reserve at
+\eqref{event}. Thus the class construction and simultaneous
+neighborhood tests of \PS, Sections~4 and 5, apply with
+these powers. In particular the individual interpolation
+power \(U_*=A-t/2-n\) in the first six columns is
+greater than \(1.0909\) and exceeds \(t\).
+A choice of \(8\chi>0\) below \(U_*-1\) is available
+for the short word bound. We reserve power \(1.60<A\)
+for aggregate tests requiring \(1.30+\nu+8\chi<1.60\).
+The near-\(A\) union tests still use \(r\), independently
+of this smaller allowance.
+
+The initial pattern \(\Theta\) is determined by the tuple
+and specifies the classes, labels and the set \(K\) of
+omitted positions, including sizes above \(B_1\). Then
+\[
+ H_L(\Theta)=o(k),\qquad
+ \E_0|K|\le 3tk/B_1+o(k).
+\]
+Write \(C_i=r+g_i\) for the covering power of a
+classified position and put
+\[
+ D_i=(3A+3g_i-2B_i)_+,\qquad d_*=(3A-2l_*)_+ .
+\]
+For actual tests \(g_i\ge0\) and
+\(2g_i\le B_i+t+2\nu-2A+46\eps\).
+The record and cubic bounds give
+\[
+ \E_0\sum_{i\notin K} D_i\le V+o_*(k),\qquad
+ \E_0\sum_{i\notin K}(2g_i-B_i+l_*)_+\le o_*(k).
+\]
+On the retained typical patterns the same size of error
+covers truncating \(D_i\) from above at \(d_*\).
+The truncation of \(g_i\) itself is reserved for the
+numerical comparison after all the rank tests.
+
+Recall also the incidence estimate. Use a bin at the
+initial pattern with \(X\) the lower endpoint of
+\(T+\log_L\Prb_0(U)\) at mesh \(k/Q\). Write \(Y_0=V-X\),
+increasing to zero if negative, at cost \(o_*(k)\).
+After a simultaneous exceptional deletion, at any set \(J'\)
+of classified slots and fixed complementary letters the
+number of words present on \(J'\) is at most
+\begin{equation}\label{incidence}
+ L^{T_{J'}-\sum_{i\in J'}D_i+Y_0+o_*(k)} ,
+ \qquad T_{J'}=\sum_{i\in J'}B_i .
+\end{equation}
+Here \(\E_0 X=V-Y+o(k)\), \(\E_0 Y_0=Y+o_*(k)\).
+This is the complement argument of \PS, Section~4.
+All subsequent subsets inherit the count. In particular
+the single \(Y_0\) is for the whole subset in one word.
+
+Order the nonomitted letters by increasing high label
+\(u_i\), then by index. The last high cut is \(u_i\),
+taken as zero if none, and the next cut is \(v_i\),
+taken as \(S\) if high through \(S\). A high at \(u_i>0\)
+has \(B_i>A+u_i-\tau_0\) before rounding, where
+\(0<\tau_0<10^{-8}\) is smaller than the fixed power
+reserves, chosen after the mesh and before \(\eps\).
+The axes \(\mathcal A_b\) for low letters through cut
+\(b\) number at most \(L^{A+b+\nu-\tau_0+o(1)}\).
+Keep the width \(w_b-C_0Q\) in the simultaneous count
+on the remaining high letters, with \(C_0\) sufficiently
+large relative to the fixed cutoff and menu. The count at lower powers in \PS,
+Section~5, uses a finite mesh, including positive powers
+below \(s_0\) when requested. The union through each
+\(w\) fits in \(O(kL^{A+w+o(1)})\) added axes, with
+the same log width spacings
+\(\mathcal L=kQ^3L^{\zeta/8}\) between rounds.
+The bound \(S+n\le.987\) keeps the total rank
+\(O(m_0L)\). Wide observation boxes can have log width
+\(o(kW)\). Individual return estimates will still start
+from the prescribed narrower support boxes.
+
+Use the common predictors
+\[
+ d_i=(B_i+\log_L\Prb_0(U_i\mid\Theta,U_{<i}))_+,\qquad
+ Y_K=\E_0T_K-H_L(U_K\mid\Theta,U_{K^c}) .
+\]
+The prefix excludes \(K\). We have \(Y_K\ge0\),
+\(0\le d_i\le B_i\) and
+\begin{equation}\label{balance}
+ V=Y+Y_K+\E_0\sum_{i\notin K}d_i+o(k)
+\end{equation}
+by the chain rule and the bounded mean cost of discarding
+the negative parts.
+
+\subsection{The column and supported tests}
+
+For a cut \(a\) put \(J=\{i\notin K:u_i<a\}\) and
+\(I=\{i\notin K:u_i\ge a\}\). Let \(h_i=A+u_i/2\).
+At the cuts for a column test use
+\[
+ \lambda_c=\frac{2(a-n)}{3A/2},\quad
+ r_c=\frac{A+(a+S)/2}{a},\quad
+ \theta=\frac{\lambda_c^2}
+ {(r_c+1/2-1/(2r_c)+\lambda_c)(2-\lambda_c)} ,
+\]
+\[
+ y=(1+\theta)(1-\lambda_c),\qquad
+ \sigma=(2\theta/\lambda_c-1-\theta)(1-\lambda_c).
+\]
+The column estimate is
+\begin{align}
+ &(\lambda_c-(2-\lambda_c)\theta)V+y(Y+Y_K)
+   +\E_0\sum_{i\notin K} C_i(a)\le\mathcal B+o_*(k),
+                                                        \label{ctest}\\
+ C_i(a)&=
+ \begin{cases}
+  (1+\theta/3)B_i-(1+\theta)
+      (a+g_i+(\lambda_c B_i-2(a-n))_+),& i\in J,\\
+  h_i+y d_i+\sigma(d_i-h_i-a/2+.00005)_+,& i\in I .
+ \end{cases}\notag
+\end{align}
+Here \(C_i(a)\) with an argument denotes the price.
+
+For a supported test use \(1/2<a<c_2\) and
+\(e_i=n(1+g_i/U_*)\). For \(i\in I\) form the minimum
+\(P_i^*\) of
+\[
+ h_i+a/2,\qquad B_i-\max(c_2,v_i)-(1-c_2)e_i
+\]
+and the following additional entries whenever applicable,
+\[
+ A+(u_i+c_2)/2-n \quad(u_i\ge c_2),\qquad
+ 2(B_i-e_i)/3 \quad(u_i=S).
+\]
+Then
+\begin{equation}\label{ztest}
+ V+\E_0\left[\sum_{i\in J}(B_i-a-(1-a)e_i)
+        +\sum_{i\in I}(P_i^*-d_i)_+\right]\le\mathcal B+o_*(k).
+\end{equation}
+
+Use the proofs of \PS, Sections~6 through 8, with these
+substitutions. The real order projection comparison used
+there is also discussed in \cite{D}. We check the ranges.
+In the first sampling experiment pool the initial list
+over all classes at a fixed slot and label. The one-match
+bound uses \(t+.60+n<A+.378\), the higher match sum
+uses the joint tolerance and its fixed gaps, and
+\[
+ A/2+S+n\le1.8055<1.92<A+.378,\qquad
+ 1.92-A=.283<.378,\qquad (A+S)/2+n<1.5<A .
+\]
+Thus the successive masks, including the conditional
+small-coordinate bounds and the final high marginal,
+have the stated reserves. For the repeated-copy trace
+test on the actual column and supported cuts,
+\[
+ A+a-(A+a/2)/1.99>(A+S/2)/2+n .
+\]
+Indeed \(a\ge.47\) here. The left side exceeds \(1.16\)
+and the right side is at most \(1.107\).
+The first retained length at a high exceeds the flag
+cutoff in \eqref{ctest}, with \(2\tau_0<.00005\).
+At every column test
+\(1/r_c<\lambda_c<(1+1/r_c)/2\), as required for the
+projection bound, and \(r_ca=A+(a+S)/2\) cancels the
+length contribution. The lower powers in the column
+permutation counts use the actual tagged alphabet, with
+\(a+\nu<1\) and the signed spans on the original axes.
+
+For the supported test, \(2a/v>1\) supplies the full
+unit of prefix credit on the initial low word. It is
+used once. The later copies use the support without
+that credit. At each later test \(c\) with last high
+\(w\ge c\), the reserve
+\((w-c)/2+n-\nu+\delta'/2-2\eta\) is positive even at
+\(w=c,\nu=n\), for the small price reserve \(\delta'>0\)
+and \(\eta<\delta'/4\). The initial high bound includes
+the cap \(A+(u_i+c_2)/2-n\) when \(u_i\ge c_2\), including
+when \(c_2-a<2n\). This is the first repetition cap of
+\PS, Section~8. The last label includes the full product
+bound as well. The residual estimates use
+\(e_i\le n B_i/(2U_*)+O(\eps)\) from the actual class
+bound. The powers \(a,c_2,S\) lie strictly below \(v\),
+and the word extension has rank power
+\(1+8\chi+o(1)<U_*\). This verifies the changes in
+\eqref{ctest} and \eqref{ztest}.

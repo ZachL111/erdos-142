@@ -1,0 +1,314 @@
+\section{A test on squared amplitudes}\label{erasure}
+
+In each of the first six columns we prove
+\begin{equation}\label{otest}
+ V+\E_0\sum_{i\notin K}\{A+\max(g_i,u_i/2)\}
+    \le\mathcal B+o_*(k).
+\end{equation}
+The estimate in \PS, Section~11 has \((V+Y)/2\) where we
+have \(V\). The gain here is half of \(T-H_L(U)\).
+We optimize a sum of squared amplitudes, allowing a small
+set of joint words as one restriction. We also change the
+size of the coordinate test in each group of the mask estimate.
+
+\subsection{A fixed record}
+
+Let \(s_0\) be the first common cut. Use \(8n<s_0\) and
+\(S+n<1\). On the separated support of \(\Prb_0\) apply a record
+\(G\) which gives the pattern, the omitted letters, and
+the multiset of covering indices in each class on those
+remaining positions where \(g_i\ge u_i/2\).
+By \PS, Section~4,
+\[
+ H_L(G)\le
+ \E_0\left[T_K+\sum_{\rm recorded}(B_i-C_i)\right]+o_*(k).
+\]
+This time the record uses one copy. On each fiber the
+unrecorded positions are raw, with high labels
+\(b_i=u_i\in[s_0,S]\). Every represented frequency \(x\)
+is a fixed translate of the sum of its raw letters up to an
+error in a common box. The latter has \(O(kL^r)\) extra axes
+at relative log width \(w_D+2L^{\zeta/3}+O(Q)\) in the
+original convention. Multiple frequencies can have the same raw
+entries. Write \(a_x\) for their actual squared amplitudes,
+including the common gap factor.
+
+We will show on each such fiber that
+\begin{equation}\label{energy}
+ \log_L\sum_x a_x
+      \le\sum_{\rm raw}(B_i-A-b_i/2)+o_*(k).
+\end{equation}
+Indeed applying the log-sum inequality conditionally then
+gives
+\[
+ z\le H_L(G)+\E_0\sum_{\rm raw}(B_i-A-b_i/2)+o_*(k).
+\]
+Since \(C_i=r+g_i\), this gives \eqref{otest} by
+\(T-z=\mathcal B-V\).
+
+\subsection{Restrictions in packets}
+
+Fix a small \(h>0\), then \(0<\delta<1/10\) with
+\(\delta B_1<h/4\). Choose a power \(r_1<A\) with
+\(A-r_1<h/4\), and set
+\(r'=\log_L\lfloor L^{r_1}\rfloor\).
+A packet on some raw slots allows at most
+\(\lfloor L^{r_1}\rfloor\) joint words on them.
+They need not form a product. We may impose any number of
+packets on disjoint sets of slots, removing these slots
+from the raw set. Add one axis per permitted word for
+its sum, so its contribution is absorbed along with the
+previous error. In total this adds \(O(kL^{r_1})\) axes.
+On each remaining raw slot we may restrict its alphabet
+arbitrarily. For the current log size \(V_i\), put
+\(y_i=B_i-V_i\) and
+\[
+ R_i=B_i-A-b_i/2+h-\delta y_i,\qquad F_i=V_i-R_i .
+\]
+We have \(R_i\ge s_0/2\) by the high size bound, taking
+the original slacks small enough.
+
+For positive restricted energy \(W'\) maximize
+\begin{equation}\label{energymax}
+ \log_L W'-\sum_{\rm remaining}R_i.
+\end{equation}
+The packet slots have no cost in this expression.
+Retain all frequencies allowed by the restrictions, with
+their original weights. The choices are finite. Normalize
+the weights at this maximum to a probability \(P\).
+A subset of a remaining alphabet of relative size \(L^{-p}\)
+has probability at most \(L^{-\delta p}\) by further restriction.
+For \(D\) among the remaining slots use subscripts for sums
+over \(D\). Any event on these letters supported on at most
+\(L^H\) words has
+\begin{equation}\label{packetcap}
+ P(\text{event})\le 2L^{(H-r')_+-R_D}.
+\end{equation}
+Partition its words into at most \(2L^{(H-r')_+}\) packets.
+Each has probability at most \(L^{-R_D}\) by imposing
+that one packet in \eqref{energymax}.
+
+In particular \(V_i>r'\) and \(F_i\ge r'-\log_L2\) by
+using the entire current alphabet. This gives
+\(y_i\le b_i/2-h/3\) eventually. Choose a fine fixed mesh
+and a power \(w_i\) on it with
+\(b_i-y_i-9d\le w_i\le b_i-y_i-6d\), taking the mesh
+spacing \(d\) much smaller than \(h\) and the original
+high size slack much smaller than \(d\). Thus
+\[
+ w_i>s_0/2,\qquad V_i\ge A+w_i+5d,\qquad
+ F_i\le A+w_i/2-h/2-y_i/2 .
+\]
+Order the positions by increasing \(w_i\) with a fixed
+tie break.
+
+\subsection{Controlling the past proposals}
+
+Use the proposal procedure of \PS, Section~11. At each
+position take \(\lceil L^{A+w_i}\rceil\) independent
+half-null proposals, uniform on the current alphabet when
+nonnull. Test against the centered box at width
+\(w_D+4L^{\zeta/3}\) on the original axes, the record
+and packet axes and every earlier nonnull proposal, even
+a rejected one. Stop accepting in this list at forbidden
+count \(L^{V_i-d}\). The proposed insertion of the actual
+letter at a uniform retained rank puts null there on failure.
+Masks are independent and the prohibitions ignore them.
+After integrating the mask this rank is uniform on the full
+list. We show that the expected number of failures is \(o(k)\)
+under \(P\) and the path coins.
+
+For each current power \(w\) make auxiliary arrays of length
+\(M'=\lceil L^{A+w}\rceil\) for positions through that power.
+Each array has one copy of its actual letter at a uniform
+index and otherwise independent uniform letters, with coins
+independent between positions given the letters. Share these
+arrays over the tests at this power. For the test at \(i\)
+enlarge the prohibitions by using the entire original blank
+lists through this power and the auxiliary arrays of earlier
+positions. This contains all actual pre-attempt draws, since
+the only changes to a blank path are true letters and nulls.
+For the count of large sets alone one may include all the
+arrays through this power. The rank is \(O(kL^{A+w})\)
+and \(B_i-b_i+w+4d\le V_i-2d\). By the simultaneous
+high count of \PS, Section~5, large sets occur in
+\(o(k)\) positions on every path. There are finitely many
+powers. The same argument gives zero large sets eventually
+if \(k\) is bounded.
+
+For the small sets we compare the earlier auxiliary arrays
+to independent blank arrays at a typical value of the target.
+Write \(\ell=A+w_i\). For all earlier \(j,l\) with
+\(j\ne l\), there are small fixed \(\epsilon,\rho'>0\)
+such that
+\begin{align}
+ \ell-\epsilon+r'-F_i-F_j&>\rho',\notag\\
+ 2(\ell-n-\epsilon)+r'-F_i-F_j-F_l&>2n+\rho',\notag\\
+ \ell-n-\epsilon-F_j&>\rho'. \label{energygaps}
+\end{align}
+The first uses \(A-r_1<h/4\). In the second, after
+subtracting \(2n\), we have at least
+\(s_0/2-4n-2\epsilon-(A-r')-9d/2\)
+by \(w_i+y_i\ge s_0-9d\). Take the small parameters
+inside the gap \(s_0/2-4n>0\). The third follows from
+\(w_i>s_0/2\).
+
+At this target temporarily delete, for each nonempty set
+\(J'\) of predecessors, atoms on \(D=\{i\}\cup J'\) of
+mass exceeding \(L^{-V_D+d_{J'}}\), where
+\[
+ d_{J'}=
+ \begin{cases}
+  \ell-\epsilon & |J'|=1,\\
+  |J'|(\ell-n-\epsilon)& |J'|\ge2 .
+ \end{cases}
+\]
+If the deleted event has mass \(L^{-p}\), its log count
+is at most \(H=V_D-d_{J'}-p\). When \(H\ge r'\),
+\eqref{packetcap} would imply
+\(F_D\ge d_{J'}+r'-\log_L2\), contradicting
+\eqref{energygaps}, using the third inequality for any
+additional predecessors. Otherwise the mass is at most
+\(2L^{-R_D}\), summable to \(o(1)\) over the subsets.
+
+At the given value of \(U_i\) call a predecessor value
+heavy if its original conditional mass is larger than
+\(L^{-V_j+\ell-n-\epsilon}\). Discard also tuples with
+two heavy predecessors. A specified pair \(j,l\) has
+this property on at most \(L^H\) triples, where
+\(H=V_i+V_j+V_l-2(\ell-n-\epsilon)\), by counting at
+each value of \(U_i\). Its mass is at most
+\(2L^{-2n-\rho'}\) for \(H\ge r'\), and at most
+\(2L^{-3s_0/2}\) otherwise. Again the union costs \(o(1)\).
+
+Finally omit target values of original marginal below
+\(L^{-V_i-\epsilon/2}\) or retaining less than half
+their conditional probability. This costs \(o(1)\) per
+target. For a retained target let \(q\) be the conditional
+law of the surviving predecessors. For \(|J'|\ge2\)
+its atoms on \(J'\) have mass at most
+\(2L^{-V_{J'}+d_{J'}+\epsilon/2}\).
+For a singleton, write \(q_j\) for its marginal. Then
+\[
+ \E_{u\sim q}\sum_{j<i} L^{V_j-\ell}q_j(u_j)
+ \le 2L^{-\epsilon/2}+2kL^{-n-\epsilon}.
+\]
+Indeed at most one predecessor is heavy on each tuple.
+For it use the first atom deletion. For the others use
+at most twice the original conditional masses.
+
+For a single auxiliary array with specified letter, the
+density against the independent uniform array is the
+number of matches times \(L^{V_j}/M'\). The mean product
+of two such densities at letters \(x,y\) is
+\[
+ 1-1/M'+(L^{V_j}/M')\ind_{\{x=y\}} .
+\]
+Expand over two independent draws from \(q\). The
+singleton terms cost \(o(1)\) by the last estimate, and
+the higher terms are bounded by
+\[
+ 2L^{\epsilon/2}\sum_{l\ge2}\binom{k}{l}
+                    L^{-(n+\epsilon)l}=o(1).
+\]
+Thus the joint law differs from the independent blank law
+by \(o(1)\) in total variation. Integrate with respect to
+the surviving subprobability of the target, bounded by its
+original marginal. In the blank experiment a small
+forbidden set is independent of the target and costs at
+most \(L^{-\delta d}\) by the restriction estimate.
+This proves the asserted failure bound on the original law.
+
+\subsection{A separate coordinate cutoff for each power}
+
+Take small \(a_0>0\) below the least \(w_i\) and retain
+\(m_i=\lceil L^{A+(w_i+a_0)/2}\rceil\) ranks by a uniform mask
+on each full list. At a fixed remaining raw word the sum of
+squared amplitudes over compatible frequencies satisfies the
+common shift bound of \PS, Section~11. Indeed the error box
+above has extra rank
+\(O(kL^r+kL^{r_1})=o(km_0)\) and the same width as there.
+Narrow the existing radii of \(C\) and nominal radii
+\(\exp(-w_D)\) on the extra axes by
+\(M^{-100}\exp(-3L^{\zeta/3})\) and regularize.
+Thus for a common distribution of shifts and unit helpers
+the sum is bounded by \(L^{o(k)}\) times the mean squared
+normalized amplitude at the raw sum plus the fixed translate.
+This step only uses the original separation.
+
+At a fixed blank path the sum of these new squared amplitudes
+over accepted retained ranks, one in each successful list,
+has expectation in the masks at most
+\(L^{a_0 l/2+o_*(k)}\) for \(l\) successes. We specify
+the change in the proof of \PS, Section~11, since using
+a single coordinate cutoff below \(A\) need not work now.
+For the group at power \(w\), use
+\[
+ r_w=A/2+w+\nu+\eta
+\]
+as the exponent of the short restriction, where
+\(0<\eta<\min(A/2-n,(A-S)/2,1-S-n)\).
+The short size is smaller than one full list, and its
+square dominates the product of the full coordinate count
+\(O(kL^{A+w})\) and full log cost \(O(kL^w)\), with
+a power to spare. The conditional comparison with the prefix
+has log cost
+\[
+ O\left(kL^{a_0}+\sum_{w'<w}kL^{(w'+a_0)/2}
+                   + L^{r_w-A}\right)
+\]
+by the same narrowing on the indicated coordinates.
+Multiplying the last term by the retention fraction gives
+\(O(L^{\nu+\eta+(w+a_0-A)/2})=o(kL^{a_0})\).
+The other terms cost \(O(kL^{a_0})\) after this multiplication.
+The square of the retention fraction times the full cost is
+\(O(kL^{a_0})\). Thus the successive mask comparison gives
+the same final density bound and exponential exceptions
+as there. The short restriction uses the actual \(\nu\),
+including when \(n>\nu\). All ranks remain \(O(m_0L)\).
+
+The final small marginals are taken separately on the
+untruncated law with exponent \(1.5<A\). The required
+inequality is \((A+(S+a_0)/2)/2+n<1.5\).
+Thus the polynomial tail comparison of \RP, Lemma~6.4,
+with moment \(k\lceil L^{a_0}\rceil\) and root order four
+times this moment plus three, gives the displayed squared
+bound by duality exactly as in \PS, Section~11. Last-draw
+avoidance is at width \(w_D+4L^{\zeta/3}\), containing the
+new majorant support with polynomial slack. First average
+in the masks for each shift.
+
+For this and the later use of the polynomial tail,
+the negative log likelihood step in \RP, Lemma~6.4,
+requires only an upper bound. To include possible zero
+conditional masses, write \(g=d\lambda_i/d\pi_i\) for
+the conditional density on a positive prefix in its band
+argument. The calculation is
+\[
+ \E_{\lambda_i}\exp((-\log g)_+)
+ =\pi_i(0<g<1)+\int_{\{g\ge1\}}g\,d\pi_i\le2 .
+\]
+The expectation is taken on the support of \(\lambda_i\).
+Iteration gives the stated band estimate even when a
+conditioning event has deleted some root values.
+
+Reverse the proposals. At each success this costs
+\(2L^{V_i}/m_i\) times the sum over matching accepted
+retained ranks. Each failure costs at most two and its
+letter may be given in full. Keeping statuses with at most
+\(\epsilon_2 k\) failures retains \(1-o(1)\) of \(W'\)
+for fixed \(\epsilon_2>0\), by the failure estimate.
+Sum first at fixed failed letters and successful ranks,
+using the shift bound and then the mask comparison.
+The log cost of the status count is \(o(k)\), so
+\[
+ \log_L W'\le\sum_{\rm remaining}V_i
+      -\sum_{\rm remaining}(A+w_i/2)
+      +O(\epsilon_2 k)+o_*(k).
+\]
+If no slots remain the shift bound alone suffices.
+Every remaining \(F_i\le A+w_i/2\). Hence
+\eqref{energymax} is at most \(O(\epsilon_2 k)+o_*(k)\).
+Compare to the choice without restrictions and let
+\(\epsilon_2,h\) decrease with the other slacks chosen
+inside them. This proves \eqref{energy} and \eqref{otest}.

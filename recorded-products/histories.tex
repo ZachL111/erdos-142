@@ -1,0 +1,385 @@
+\section{Two tests on the list histories}\label{histories}
+
+We construct an ordinary sampling experiment, then insert
+true letters in it. For an ordinary failure test we may
+enlarge the earlier sets, using even observations not made
+on the path. In contrast the exclusion of a center must
+use the shorter list of actual observations. We treat
+these two probability estimates separately.
+
+\subsection{Scheduling the draws}
+
+Use only unrestricted positions of positive price for
+attempts. A packet is a single factor from now on.
+Put \(N_0=\lceil L^{\xi-2\eta}\rceil\).
+For a raw high write \(y_i=B_i-V_i\) and \(q_i=u_i-a\).
+At \(y_i\ge q_i-10d\) send it to the first selection.
+Otherwise assign it to a stage on the fixed mesh with
+\[
+ u_i-y_i-9d\le w\le u_i-y_i-7d,\qquad w>a.
+\]
+Here \(d\) is a fixed small mesh spacing as in the
+simultaneous high count, taken before \(\tau_0,\eps,\eta\).
+The entire current alphabet in this second case was high
+at \(u_i\). Also include every intermediate center at
+stage \(v_i\). Order the distinct stages increasingly.
+There is no ordinary draw on a center, an aggregate,
+a packet or an original raw low.
+
+\stephead{First selection}
+Adjoin the packet axes. On the positions in this selection
+with \(V_i\le\xi-3\eta\) adjoin all their letters and make
+the positions low. On the others use the greedy procedure
+of \PS, Section~9, with threshold \(L^{V_i-\eta}\),
+\(\lceil k/Q\rceil\) participating positions and up to
+\(6kN_0\) further axes per step. More precisely, use
+\(\lceil Q\rceil\) widths starting at \(w(j)+C_0Q\) with
+spacing \(C_0Q\). At each width move all the entries
+in a centered box of this kind whenever it captures
+the threshold in that many remaining positions, adding
+its axes. The sum of removed fractions bounds the number
+of moves by \(O(QL^\eta)\). Choose a width \(w_*\)
+whose moved entries have expected count \(O(k/Q)\)
+under \(\Prb_*\), and undo the subsequent widths.
+Entries moved earlier are low. Those moved at \(w_*\)
+are exceptional. The high remainder fails the move test
+at \(w_*\). Mark portions, low or high, of size below
+\(L^{V_i-\eta/2}\) exceptional at expected cost \(o(k)\)
+by \eqref{unrestricted} and the restriction inequality.
+The low displacements fit at \(w_*-C_0Q\) including
+those on the optimizer axes. The rank here beyond those
+axes, including a fixed multiple of the first list lengths,
+is
+\[
+ O(kL^{r_p}+kL^{\xi-3\eta}+kQL^{\xi-\eta}+kN_0)
+       =o(D_*).
+\]
+
+\stephead{Ordinary paths}
+For each surviving large first high portion make a list of \(N_0\) independent
+uniform proposals on that portion. A later raw high uses
+\[
+ N_w=\lceil L^{A+w-2\eta}\rceil,\qquad
+ m_w=\lceil L^{A+(a+w)/2-2\eta}\rceil
+\]
+proposals and retained ranks respectively. Its proposals
+are uniform on its entire current alphabet. Choose the
+retained ranks by a uniform subset independently on each
+list, retaining all first ranks. At each rank prohibit the
+centered box on the current axes and all earlier nonnull
+draws, including those earlier in this list. Stop accepting
+in the list at forbidden count \(L^{V_i-\eta}\). Output
+the proposal when allowed, otherwise null. The calculation
+of the ordinary path ignores all masks.
+
+Use width \(w_*\) for the first draws. Keep all earlier
+axes and draws through stage \(w\), adding the original
+common axes through \(w\). Every intermediate center of
+this stage lies in the resulting box since the actual
+letter was low by \(v_i=w\). Use the width ordering of
+\PS, Section~9, starting above \(w_*+2Q^2\), placing
+the intermediate stages with \(O(Q^2)\) buffers between
+successive rounds. At a common cut start above its
+chosen width with a further \(O(Q^2)\) buffer. Each
+prohibition precedes \(w_{u_i}-C_0Q\) on the attempted
+positions. This is possible since \(u_i>w\) and the
+additional gaps fit in \(\mathcal L\). The rank through
+\(w\) is \(O(kL^{A+w})\). We have
+\[
+ V_i\ge A+w+5d,\qquad B_i-(u_i-w)+4d\le V_i-2d .
+\]
+Thus the simultaneous high count in \PS, Section~5, on
+the realized axes gives \(o(k)\) stops, pathwise, summed
+over the finite menu. The first selection gives the same
+conclusion by its failed move test.
+
+\stephead{Auxiliary observations}
+At each later raw high take \(N_0\) independent samples
+with replacement from the retained rank indices, and at
+each intermediate center \(N_0\) such samples from its
+letter indices. These lists are independent given the
+masks in the blank experiment. The center removal of
+Section~\ref{whole} uses the first selection axes, all
+first draws, and the frequencies indicated by the
+auxiliary samples at strictly earlier stages. For an
+external center use all stages. Nulls need no axes.
+These additions beyond the first selection have rank
+\(O(kN_0)=o(D_*)\). In particular the longer ordinary
+lists at later powers do not enter this removal.
+
+Sample an edge under \(\Prb_*\). At a first high whose
+letter is in the high portion, attempt it at a uniform
+rank. At a later raw high choose a uniform hidden place
+in the auxiliary list, and attempt the letter at the
+indicated rank. Replace the proposal by the target when
+allowed. On failure leave the draw blank, meaning use
+the ordinary rule without this insertion. At an
+intermediate center plant the true index at one uniform
+hidden place in its auxiliary list. All hidden choices
+are independent and then forgotten. Lists not attempted
+are drawn as before. In particular a first position that
+is low on this edge supplies no insertion. Compute the
+exclusions on the resulting paths.
+
+\subsection{Ordinary failures}
+
+For a target at the first selection put \(\ell=\xi\),
+and for a later ordinary target put \(\ell=A+w\).
+Every potential attempted raw position \(j\) up to
+and including this target satisfies, with a fixed gap,
+\begin{equation}\label{historycap}
+ f_j<C_\ell=\tfrac12(\beta\ell+\gamma r_p).
+\end{equation}
+For its own stage use the last sampling cap of
+\eqref{raw} when \(y_j\ge q_j-10d\), losing at most
+\(10\beta d+\delta B_1\) from this substitution.
+Otherwise the preceding cap there loses at most
+\(9\beta d/2\), since \(\beta-\delta>\beta/2\).
+Both losses are within the reserved amount. Apply
+monotonicity in \(\ell\) for earlier stages. All
+potential attempt sizes are at least \(\xi-3\eta\),
+the current size at least \(\ell-3\eta\).
+In the actual rows \(.2\le\gamma\le.285\),
+\(r_p<.58,\ \ell>2.012,\ n\le.046\). In particular
+\begin{equation}\label{triple}
+ \beta(\ell-8n)>3\gamma r_p,\qquad
+ 2(\ell-2n)>3C_\ell/\beta,\qquad
+ \ell-C_\ell/\beta>n .
+\end{equation}
+The first two inequalities are equivalent.
+
+Given the edge, use additional independent arrays at
+each stage on every potential raw predecessor. Pad each
+such array to length \(\lceil L^b\rceil\), \(b=\ell-2\eta\),
+with one actual letter at a uniform hidden index and
+otherwise independent uniform letters from the entire
+current alphabet. This includes even a potential first
+predecessor inactive on the edge. To test one target,
+enlarge its prohibitions by using all independent blank
+proposal arrays through this stage and these new arrays
+on the predecessors. They include every true earlier draw.
+Do not include the target's own planted array in this
+test. For counting large sets only, include all the
+new arrays through the stage using the same coins.
+The first rank allowance \(6kN_0\) covers these lists.
+At every later stage the rank is still \(O(kL^{A+w})\).
+Thus the large sets, of size at least \(L^{V_i-\eta}\),
+occur at \(o(k)\) targets on each path. An independently
+drawn target has probability at most
+\(L^{-\delta\eta/\beta}\) of being in a given smaller
+set. We prove that the use of the actual enlarged
+arrays adds \(o(1)\) to this last estimate.
+
+Fix the target \(i\) before observing its value.
+Choose a small \(\epsilon>0\) with \(2\eta,\epsilon\)
+within the strict gaps of \eqref{historycap} and
+\eqref{triple}. Delete target values of marginal below
+\(L^{-V_i-\epsilon}\). For each predecessor \(j\)
+discard temporarily the event of a joint atom of \(i,j\)
+above \(L^{-V_i-V_j+b-2\epsilon}\).
+If the event has probability \(L^{-p}\), its log support
+is at most \(h=V_i+V_j-b+2\epsilon-p\).
+For \(h\ge r'\), \eqref{packet} contradicts
+\(f_i+f_j<\beta(b-2\epsilon)+\gamma r'-\gamma\log_L2\).
+Otherwise the same inequality gives
+\[
+ p\ge V_i+V_j-b+2\epsilon+
+   \frac{\beta(b-2\epsilon)-f_i-f_j-\gamma\log_L2}{\gamma}.
+\]
+This exceeds \(n\) by a fixed gap, since the fraction
+is greater than \(-r'\) and \(V_i+V_j-b\ge\xi-6\eta\).
+The sum of discarded probabilities is \(o(1)\).
+
+Call a predecessor value heavy if its original conditional
+probability given the target exceeds
+\(L^{-V_j+b-n-\epsilon}\). For two different predecessors
+\(j,l\) at most \(L^{V_i+V_j+V_l-2(b-n-\epsilon)}\)
+triples have both heavy, by counting at each target
+value. The exact atom bound and \eqref{triple} give
+total probability over all pairs at most
+\[
+ O(k^2)L^{-2(b-n-\epsilon)+3C_\ell/\beta}=o(1).
+\]
+Remove these triples, then target values retaining less
+than half their conditional mass. These are deletions
+solely in the probability estimate.
+
+At a remaining target let \(q\) be the conditional law
+of the surviving predecessors. Pointwise on that support
+\[
+ \sum_j L^{V_j-b}q_j(U_j)
+ \le 2L^{-\epsilon}+2kL^{-n-\epsilon}.
+\]
+For the one possible heavy value use the pair deletion
+and the marginal floor. For every other value use at
+most twice the original conditional mass. For a set
+\(J'\) of \(l\ge2\) predecessors the atom bound gives
+\[
+ L^{V_{J'}-lb}q_{J'}(U_{J'})
+       \le 2L^{\epsilon+(l+1)C_\ell/\beta-lb}.
+\]
+The sum of these upper bounds is \(o(1)\), by summing
+the geometric series starting at \(l=2\) with ratio
+\(kL^{C_\ell/\beta-b}\) and using \eqref{triple}.
+Expand the second moment of the mixture density on the
+planted arrays as in Section~\ref{erasure}. A match
+on \(J'\) contributes at most the expectation of the
+left side, and the singleton sum was just bounded.
+Thus the density has second moment at most \(1+o(1)\),
+giving total variation \(o(1)\). Integrate against the
+surviving target subprobability, dominated by its
+original marginal, and restore the deleted mass.
+This proves \(o(k)\) expected ordinary failures without
+conditioning on the outcomes in earlier lists.
+
+
+\subsection{The center exclusion under insertion}
+
+For one intermediate or external target \(i\) use the
+history prescribed for that test, with no outcomes or
+exclusion indicators imposed. The observed positions
+can be raw attempts and earlier intermediate centers.
+None is the target itself. Aggregate indices do not
+generate such observations. Write \(R'=R_a\) and take
+\(q\) as in \eqref{qtest}. We have
+\[
+ f_i\le E+q,\quad E\le R'-a+n,\qquad f_j\le R'
+\]
+for every observed position \(j\). In particular we
+impose no such cap on the external target.
+
+Put \(d_1=R'+q-\rho_0\) with sufficiently small fixed
+\(\rho_0>0\). Discard for this estimate any tuple on
+which the \(i,j\) atom exceeds \(L^{-V_i-V_j+d_1}\)
+for some \(j\). For an event of probability \(L^{-p}\)
+at one \(j\), use \eqref{packet} with
+\(h=V_i+V_j-d_1-p\). If \(h\ge r'\) then
+\[
+ \beta d_1+\gamma r'-f_i-f_j
+ \ge a-n-\gamma(A-2n+.001)+(\beta-1)q
+           -\beta\rho_0-o(1)>0
+\]
+with a strict gap by the row conditions, a contradiction.
+In the other case the packet inequality and
+\(V_i+V_j\ge f_i+f_j\) give
+\[
+ \gamma p\ge (1-\gamma)(2d_1-f_i-f_j)-o(1)
+ \ge (1-\gamma)(a-n+q-2\rho_0)-o(1)>\gamma n
+\]
+with a fixed gap. Hence the union has probability \(o(1)\).
+
+At a target value \(u\) use the subprobability \(\mu_u\)
+of observed letters after this deletion divided only by
+the original marginal of \(u\). Use zero below the marginal
+floor of Section~\ref{whole}. The single and multiple
+atom bounds are
+\[
+ \mu_{u,j}(x)\le L^{-V_j+d_1+o(1)},\qquad
+ \mu_{u,J'}(x_{J'})\le
+      L^{-V_{J'}+(f_i+|J'|R')/\beta+o(1)} .
+\]
+The latter uses simultaneous exact fixing.
+
+On the blank law \(B'\) through this cutoff, including
+masks, proposals for the observed ranks and auxiliary
+samples, write \(D_t\) for the insertion
+density at the specified observed letters \(t\), with
+hidden indices averaged out. For two choices of letters,
+\begin{equation}\label{cross}
+ \int D_tD_{t'}\,dB'\le
+ \prod_j\left(1+\frac{2L^{V_j}}{N_0}\ind_{\{t_j=t'_j\}}\right).
+\end{equation}
+Indeed at a given ordinary rank with proposal alphabet
+\(A_j\) the likelihood for \(x\) when attempted is
+\[
+ |A_j|\ind_{\{x\ \mathrm{allowed},\ \mathrm{proposal}=x\}}
+            +\ind_{\{x\ \mathrm{forbidden}\}} .
+\]
+After stopping every proposal is forbidden. An inactive
+attempt has likelihood one. Integrate in
+reverse order with both sets of ranks specified. A single
+insertion at a rank has conditional mean one. Two at a
+coincident rank have mean product at most
+\(1+L^{V_j}\ind_{\{x=x'\}}\). At first attempts the
+collision probability is \(1/N_0\). At a later raw high
+on the same blank auxiliary list it is
+\(1/N_0+(1-1/N_0)/m_w\le2/N_0\) because \(w>a\).
+These comparisons apply with the masks fixed. Ordinary
+blank paths ignore the auxiliary lists, so after this
+backward integration we can average the auxiliary indices
+and use the analogous one-array estimate on the center
+plants. This proves \eqref{cross} without conditioning
+on success.
+
+For \(D_u'=\int D_t\,d\mu_u(t)\) the order-one terms
+in the expansion of \(\int(D_u')^2dB'\) are at most
+\(O(k)L^{d_1-\xi+2\eta+o(1)}\le L^{q-\rho_0/2}\).
+Here \(\eta\) is sufficiently small after \(\rho_0\).
+For all higher terms the bound is
+\[
+ L^{(q+R')/\beta+o(1)}
+  \sum_{l\ge2}\big(2k L^{R'/\beta-\xi+2\eta}\big)^l.
+\]
+At \(l=2\) the exponent is at most
+\(q/\beta-(2-3/\beta)R'+4\eta+o(1)\), strictly below
+\(q\), and the ratio decays by a fixed power.
+Thus the second moment is at most \(1+O(L^{q-\rho_3})\)
+for some fixed \(\rho_3>0\). For each blank path the
+excluded union in Section~\ref{whole} has probability
+at most \(L^{-q-\rho_2}\) under the original marginal.
+Cauchy's inequality on that marginal times \(B'\)
+gives probability at most
+\[
+ \left((1+O(L^{q-\rho_3}))L^{-q-\rho_2}\right)^{1/2}=o(1)
+\]
+under insertion, apart from the \(o(1)\) prior deletions.
+This includes \(q=0\).
+
+\subsection{Reversing the successful ranks}
+
+Keep the edges with conditional probability at least
+\(1/2\) of at most \(\epsilon_2 k\) exceptional bounded
+positions and no discarded aggregate index. Include as
+exceptions the discarded portions, failed attempts, low
+marginal tails and excluded letters. The expectation
+bounds show that we keep a fraction \(1-o(1)\) for
+fixed \(\epsilon_2>0\). Divide by this conditional
+probability when imposing the good event, and align
+phases with the actual amplitudes. Normalize counting
+by the full product size in this optimizer, including
+the actual packet sizes. The pairing thus has log
+modulus at least
+\begin{equation}\label{lowerpair}
+ b_0+\log_L\rho_*-o(k).
+\end{equation}
+Use the fixed helper. In upper bounds for this pairing
+we can drop the factor \(e^{-\Delta}\le1\).
+
+Expand by exact status patterns. Their number is
+\(L^{o(k)}\). Fix exceptional bounded arguments before
+squaring and average them back at their full nominal
+cost. Even at a successful insertion of a now fixed
+letter the likelihood costs at most \(L^{V_i}\),
+including after averaging the hidden index. A failed
+attempt has the indicator of a prohibition, bounded by
+one. A fixed intermediate plant also costs at most
+\(L^{V_i}\). Thus the extra squared cost can be bounded
+by \(L^{2B_1\epsilon_2 k}\), once per exceptional
+position. There is no such payment on the aggregate.
+
+At a first success, summing out the target replaces
+its uniform letter mean by a uniform rank mean, with
+multiplier \(|A_j|/L^{V_j}\le1\) and a nonnull indicator.
+At a later success use the empirical mean of the same
+expression. At an intermediate plant take the empirical
+letter mean. An ordinary low portion keeps the denominator
+\(L^{V_i}\) even if it has fewer letters. At fixed
+arguments these coefficients and the original edge
+test use no hidden index. The exclusion on a center
+is a separate indicator of its letter with dependence
+on the earlier samples specified above. No other
+letter or displacement is inspected by that indicator.
+An exceptional fixed argument contributes only a
+bounded path factor after the indicated payment.
+All ensuing averages are on blank paths, with masks
+independent of the full ordinary draws.

@@ -1,0 +1,179 @@
+\section{The estimate and the common law}\label{setting}
+
+Let \(r_3(N)\) denote the largest size of a subset of
+\(\{1,\ldots,N\}\) without a nonconstant three-term arithmetic
+progression. Use \(A=1637/1000\).
+
+\begin{theorem}\label{main}
+For each \(0<\omega<1/4\), every positive integer \(N\) and
+every nonempty set \(E\) of the above kind,
+\[
+ \log N\ll_\omega (3+\log(N/|E|))^{2+A+\omega}.
+\]
+Consequently, for each fixed \(0<\beta<1000/3637\) there is
+a \(c_\beta>0\) such that
+\(r_3(N)\le N\exp(-c_\beta(\log N)^\beta)\) for all
+sufficiently large \(N\).
+\end{theorem}
+
+This decreases the exponent denominator by \(1/50\) from
+\cite{PS}, including its previous threshold \(1000/3657\)
+in the range. The new endpoint itself and an asymptotic
+equivalent for \(r_3(N)\) remain open.
+
+There are three changes to the proof in \cite{PS}. In
+Section~\ref{erasure} we work directly with squared
+Fourier amplitudes. Restricting a few positions to a
+small set of joint possibilities now gives a useful
+bound on high conditional probabilities. In
+Section~\ref{power} we apply the reciprocal estimate
+after raising a character sum to a high power. In
+Sections~\ref{offers} through \ref{reversal} we return to the
+incidence graph of the frequency representation. We keep
+a fractional power of its density through both the
+empirical test and a permutation estimate. A single
+observation can improve one of the estimates at the
+expense of another. We keep the costs separate until
+the last section.
+
+\subsection{Scales}
+
+We use the notation of the projected sums, shorter lists
+and replica-permutation papers \cite{PS,SL,RP}.
+We give the changes in the analytic
+estimates and the details of the new tests. References to
+the arguments in those papers are at the stated inputs
+below. In particular all later uses of the physical
+comparison will have specified supports, ranks and width
+budgets.
+
+Suppose the first assertion fails. Apply the interval
+reduction of \PS, Section~1, with the present \(A\),
+using a subinterval of length at most \(\lfloor e^{L^6}\rfloor\)
+and a prime cycle of order between twice and four times its
+length. We have an oversized sequence in odd order groups
+with \(\log_2|G|\le M=L^8\),
+\(\log|G|/(m_0 WL^2)\) tending to infinity,
+\(m_0=L^A,\ W=L^\omega,\ Q=\log L\), and density at most
+\(e^L\) on a progression-free support. Here and below
+the density of a probability is relative to normalized
+Haar measure. Take \(0<\zeta<\omega/3\). Use natural logs
+and the noise and support conventions of \PS, Section~1.
+In particular \(h_N(X)=H(X+N)-H(N)\) with independent \(N\).
+Subscript \(L\) on entropy or information means division by \(Q\).
+A supporting box uses the nominal radii of the specified axes.
+New axes have nominal radius one unless explicitly narrowed.
+
+\subsection{Reaching the same law on all the projections}
+
+Use the argument of \PS, Sections~2 and 3, with
+\[
+ \bar\nu=.182,\qquad R_0=1.20,\qquad R=1.62,\qquad
+ 1.60<t_c<1.61,\qquad d_0=1.22,\qquad \delta_0=.185 .
+\]
+Here \(\delta_0\) is the largest increase of the short
+length exponent. We check the dependence on these choices.
+
+\begin{enumerate}
+\item We have \(1-A/2=.1815<\bar\nu<1/2\) and
+\(R+\bar\nu<2,\ R<A\). The entry rank \(L^{1.20+.05}\)
+is \(o(m_0)\), a support exponent strictly between
+\(\bar\nu\) and \(1/2\) is available and the errors
+at exponent \(2\bar\nu-1\) vanish. The first chord keeps
+\(1.10<1.20\). The resulting entropy unit is \(\kappa Q\)
+with \(\inf\kappa>0\) and, on a subsequence,
+\(\log_L\kappa\to\nu\in[0,.182]\). Set \(v=1-\nu\).
+\item At \(J_0=\lceil\log(2+Q)\rceil\) the two rank budgets
+are
+\[
+ B_{\rm opt}=\lfloor\kappa m_0/J_0\rfloor,\qquad
+ B_{\rm mid}=\lfloor L^{R+\nu}/(100J_0)\rfloor .
+\]
+In particular \(2B_{\rm mid}=o(B_{\rm opt}/J_0)\).
+Use the same adjacent optimization levels and the single
+binned law in the middle optimization. The change in the
+supremum over the levels is bounded. At a point \(t_c\)
+of finite derivative the interpolations to \(t_c<u<R\)
+require \(O(\kappa Q L^{u+8\chi})\) added axes, with
+\(8\chi<\min(R-u,\zeta/3)\). They fit with a power to spare.
+No two optimizing laws at the same height are identified.
+\item Use lengths at powers \(v,v+.01,v+\delta_0\) and
+the probe at \(d_0\). The estimates for the posterior pair
+and the fillers use
+\[
+ 2\nu+d_0\le1.584<1.60,\qquad v+\delta_0\le1.185<d_0.
+\]
+Thus the product of any of these lengths with
+\(O((1+\kappa)^2)\), even with fixed log powers, is
+little-oh of the long length. The two marginals of the
+pair are the prescribed ones. Keep the fixed observation,
+minimal witness, and mass bound from the entropy telescope
+of \SL, Sections~4 and 5, as in \PS. For the preliminary
+degree, \(d_0-v-\nu=.22\). For the change of representatives,
+\(\delta_0>\nu,\ d_0>v+\delta_0\) and
+\(v+3\delta_0+.03\le1.585<R\).
+Thus both lifts and the changes of table in \SL,
+Section~6 fit. Keep the bounded and growing multiplicity
+arguments distinct as in that section.
+\item The optimization allows a different translate,
+host and helper at the next level. The transfer in \PS,
+Section~3, uses \(2B_{\rm mid}\) additional axes before
+spending the reserve \(\lfloor B_{\rm opt}/(6J_0)\rfloor\).
+The log width spacing \(L^{2\zeta/3}\) admits the packing
+loss \(O(Q^2L^{\zeta/2}+Q)\) and both projection
+enlargements \(2L^{\zeta/3}+O(Q^4)\).
+In particular the sampling size used to bound each
+attained alphabet is \(\lfloor m_0/J_0^3\rfloor\),
+of log size \(A-o(1)\) in base \(L\).
+The middle power \(1.62\) would be insufficient here.
+The common entropy scale change is made on completed covers
+with the same slow diagonal as there.
+\end{enumerate}
+
+We recall the resulting objects, now in base \(L\).
+The narrowed regular host \(C\) has rank \(O(m_0L)\).
+Write \(\mathcal A\) for the axes before narrowing,
+\(w_D=L^\zeta+o(L^\zeta)\) for the packing width,
+\(\rho=\lambda_{C,y}\) for the measure of mass at most one,
+and \(\Delta\ge0\) for the global gap of \RP, Section~3.
+There is one helper of unit \(L^2(\rho)\) norm with
+normalized amplitudes \(T_x\), its Fourier coefficients
+against \(\rho\) times \(e^{-\Delta}\). On a separated
+family of nonzero amplitudes the frequency and the word of
+its chosen representation determine each other. The image
+of a word \(U\) is the sum of its letters up to a fixed
+shift. There are \(k=L^{\nu+o(1)}\) slots of log sizes \(B_i\)
+with
+\[
+ T=\sum_i B_i=O(k),\qquad B_i\ge2A-v-o(1).
+\]
+Denote the law proportional to \(|T_x|^2\) there by \(p_*\).
+There is a selected integer \(s=L^{v+o(1)}\) such that
+for every law \(q\) on these words, \PS, Section~3 gives
+\begin{equation}\label{project}
+ \frac{h_{N,L}(S_s(q))}{s}
+    \ge T-vk-2\KL(q\Vert p_*)/Q-o(k)
+\end{equation}
+where \(S_s\) is the sum of \(s\) independent images.
+Here \(N\) can have support in a translate of the box at
+\(w_D+2L^{\zeta/3}+O(Q^4)\) with at most
+\(\lfloor B_{\rm opt}/(6J_0)\rfloor\) additional axes.
+The corresponding bound on any projection uses just the
+sum of its \(B_i\), the number of its positions and the
+marginal of \(p_*\).
+
+For \(t>v\) as chosen below and an event of probability
+\(\pi>0\) under \(p_*\) giving a representation by
+at most \(k\) lists
+of log sizes \(b_j\) with admissible displacement, we also
+have
+\begin{equation}\label{event}
+ 2\log_L\pi+(T-tk)-\sum_j(b_j-t)_+\le o(k).
+\end{equation}
+We use the same rank allowance and leave room within the
+stated widths for summing the displacements and absorption.
+This weaker form follows by dropping the nonnegative
+term for the decrease in the number of slots in \PS,
+Section~3. These tests are uniform for the actual
+configuration, including after restriction to probability
+\(L^{-o(k)}\).

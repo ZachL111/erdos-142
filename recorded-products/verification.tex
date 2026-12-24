@@ -1,0 +1,61 @@
+\section*{Verification and AI assistance}
+
+There are two support choices worth recording when
+checking the dependencies. First, Section~\ref{setting}
+uses the count argument of \SL, Sections~4 to 6, through
+the selection in \PS. At the three lengths take the union
+of the tests on the same observation, removing duplicates.
+Choose the successive tolerances slowly enough that the
+sum of the three fixed constants in the mass bounds is
+at most \(Q^{1/4}\). Thus the mass is at most
+\(\kappa Q^{1/4}=o(\kappa Q)\). The proof uses both
+the price bound and the small conditional entropy of
+the physical sum. It does not join optimizers obtained
+from separate existence assertions.
+
+Second, in Sections~\ref{power} and \ref{shuffle} the
+initial lift depends on the actual box to be absorbed.
+As in \SL, Section~7.1, for coefficient bounds \(b_i\ge1\)
+on at most \(M^4\) axes take independent uniform integer
+noise with half widths \(\lceil M^{200} b_i\rceil\)
+and project the sum. Using a fixed representative in the
+box, the information cost is bounded in nats by
+\(\sum_i b_i/\lceil M^{200}b_i\rceil\le M^{-196}\)
+by counting the enlarged integer intervals. Translation
+does not change the estimate. Use a factor
+\(\lceil M^{200}\rceil\) for each successive widening.
+The \(O((\log M)^2)\) steps and the next such sequence
+add only \(O(Q^3)\) to the specified starting log width.
+An absorption inequality alone would give no control
+over the initial width.
+
+The rational data are in \texttt{cuts.tsv} and
+\texttt{weights.tsv}. The companion program
+\texttt{verify.py} checks the fixed power comparisons,
+\eqref{coeffs}, the last column and all the triangles
+in the proof of \eqref{margin}. Its controls include
+an expression positive at every original vertex which
+vanishes on an interior section. It also reconstructs
+the integer data and six column statements in the
+Lean supplement and checks both files byte for byte.
+
+The Lean~4.33.1 supplement checks the parameter tables,
+global coefficients and the separate seventh case.
+It proves the slope allocation bound, the signed
+budget calculation and the affine lower bound and
+bisection rules for triangles, in homogeneous integer
+coordinates. Python checks the particular subdivision
+and its terminal inequalities. The translation from
+the prices to the program, the analytic proof and the
+use of the cited papers require mathematical review.
+Theorem~\ref{main} has not been formalized in Lean.
+
+Zachary J. Lewis is the sole human author. Codex (OpenAI)
+assisted with the arguments, writing, computation and
+verification. A separate model-assisted review examined
+the analytic dependencies, reconstructed the comparisons
+and inspected the verification algorithm. Earlier work
+in the cited series includes contributions from GPT-6.3
+Astra and Codex (OpenAI), Gemini~4 Neon (Google) and
+Claude Fable~5.2 (Anthropic). This preprint has had
+no independent human peer review.

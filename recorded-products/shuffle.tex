@@ -1,0 +1,536 @@
+\section{Signed sums with two weights}\label{shuffle}
+
+The experiment will be removed in reverse order. We
+first prove the estimates for returning arrays used at
+each removal. A signed return with \(2p\) rows means that
+the sum of their images with \(p\) signs of each kind is
+in the prescribed box, allowing a fixed translate.
+We use all preimages. The normalization of a \(2p\)-th
+moment below is the \(p\)-th root, so it estimates a square.
+
+\subsection{Rates for single symbols}
+
+For a symbol of log size \(b_i\), write \(H_i\) for its
+entropy under any specified law. The rates below are lower
+bounds for the score of a sum of independent copies of
+its image, divided by the length and expressed in base
+\(L\). They are uniform over the law and hold also for
+the reflected image. The required form is
+\begin{equation}\label{singlerate}
+ (2-\mu_i)(H_i-b_i)+P_i-o_*(m_i),\qquad
+ \gamma\le\mu_i\le1 ,
+\end{equation}
+where \(m_i=1\) on bounded symbols and \(m_i=k\) on
+the aggregate. In a test with moment exponent \(z'\)
+the lengths needed have exponents at most \(z'+\nu\)
+and \(z'\), respectively, including polylogarithmic
+factors. We use two successive lift sequences as in
+\PS, Section~7. The second starts by absorbing the top
+of the first. Together they cost \(O(Q^3)\) in log width
+with \(M^{200}\) between lifts. The first sequence will be
+for whole words and the second for individual symbols.
+
+\stephead{Aggregate}
+For the internal symbol of log size \(b_D\) use
+\(\mu_i=1,\ P_i=(b_D-d_D)_+\) at \(z'=a\). The posterior
+count is bounded by \eqref{aggregatecount}, on the packed
+axes at \(w_D+O(Q^4)\) including the packet axes, with a
+fixed translate for the cell. Apply the full difference
+argument of \PS, Section~10.1, with successive powers
+\(1.17,1.20,1.30\). The largest extension fits since
+\(1.30+\nu+8\chi<1.60\) for small \(\chi>0\).
+This gives the stated rate at all required lengths.
+
+For the index use \(b_i=\Lambda,\ \mu_i=\gamma,\
+P_i=\lambda x\) at \(p=\lceil L/k\rceil\).
+At width \(w(j)+O(Q^4)\) allow the common path axes
+of Section~\ref{whole}. By \eqref{aggfirst} the initial
+score is at least
+\[
+ (1+\beta)(H_i-D')-o(k),\qquad D'=\Lambda-x/(1+\beta).
+\]
+Take the chord to terminal exponent \(2.002\). At the
+balanced terminal sum use the full difference argument
+with powers \(2.004,2.006,2.010\), giving the rate
+\(H_i-D'-o_*(k)\). Both extensions, the lifts and
+the common axes fit \eqref{centerhist} since
+\(2.010+8\chi<\xi-\eta/2\) and \(8\chi<\zeta/16\).
+For clarity, the full difference argument chooses a dyadic
+between the first two of the three powers where the
+difference between the per-letter balanced score and the
+one-letter information is \(O(k/Q)\). On each observation
+fiber the sum lies in a translate of the noise support.
+At the third power interpolation preserves a fixed positive
+fraction of the initial slope for the needed shorter
+lengths. Transport on the fiber bounds the mean marginal
+entropy by the threshold plus \(o_*(k)\) because the
+conditional total correlation per letter is \(O(k/Q)\).
+This gives the terminal rate by monotonicity, also for
+the previous internal use with threshold \(\min(b_D,d_D)\).
+The chord at requested exponent at most one retains
+over half of its first endpoint, giving slope at least
+\(1+\beta/2\ge\beta\). Use nonnegativity on a negative
+difference to obtain \(\beta(H_i-\Lambda)+\lambda x\).
+The two aggregate prices add to \eqref{agg}.
+
+\stephead{Individual centers}
+Use \(\mu_i=1,\ b_i=V_i\), on the retained support
+outside the exclusion, at \(z'=v_i\) for intermediate
+centers and \(p=\lceil L/k\rceil\), \(z'=1-\nu\)
+externally. By the final count in Section~\ref{whole}
+the planted comparison of \PS, Section~10.1, gives
+\[
+ H_i-V_i+q+E-o_*(1)
+ \ge H_i-V_i+f_i+(\gamma V_i-2z_0)_+-o_*(1).
+\]
+Here \(h_0>z'+\nu\) allows for the additional axes.
+Use the last two terms \(f_i+(\gamma V_i-2z_0)_+\)
+for \(P_i\). This calculation for a center is required
+only when its empirical index is averaged out, or when
+it remains an external letter. A fixed intermediate index
+will have its own cost.
+
+\stephead{Bounded internal symbols}
+Here \(z'=a\). Start on the packed axes with the packet
+axes and width \(w_D+O(Q^4)\). There are \(O(kL^{r_p})\)
+packet axes, with \(r_p<a\). Neither the optimizing list
+nor the later path axes are in this start.
+For a raw low chosen for a tagged comparison the symbol
+is the letter with its source slot. On the pooled class
+use the count of \PS, Section~5, at \(x=a\), with
+\(L^{a+\nu+\eps}\) further axes, giving log multiplicity
+at most \(a+\nu+g_i+6\eps\). The planted comparison
+gives rate \(H_i-a-\nu-g_i-o_*(1)\) on this pooled
+alphabet. We account for the tags below.
+
+On any one untagged internal alphabet, including a
+selected low portion or a whole translated cell of
+log size \(b\), put \(B=B_i,\ g=g_i,\ p'=B-b\).
+For every indicated \(w>a+n\) set
+\[
+ j'=A-w,\quad c_w=1-(a+n)/w,\quad
+ I=c_w\min\{g,(g+j'-p')_+\}.
+\]
+We claim \eqref{singlerate} with \(\mu_i=\gamma\) and
+\begin{equation}\label{innerprice}
+ P_i=(b-a-n-g)_++I .
+\end{equation}
+The unbonused case follows from the same planted count,
+since \(H_i\le b\) and scores are nonnegative.
+
+We spell out an extension needed when \(w\le t\).
+In the initial trims of Section~\ref{shared} use also
+the finitely many powers \(x=w-\nu>0\). On a test
+extension by at most \(L^{w-\chi'}\) axes, with a fixed
+small \(\chi'>0\), count the letters \(N_z\) of the
+slot and class in a neighborhood of \(z\) on the
+support differences. The multiplicity test just used
+gives \(\log_L N_z\le w+g+o_*(1)\). At mesh thresholds
+\(d'>0\) bounded away from zero we may require
+\begin{equation}\label{onecount}
+ \log_L\#\{z:\log_L N_z\ge d'\}
+ \le\max\{B-j'-d',w+g\}+o_*(1).
+\end{equation}
+Indeed repeat the untagged removal of \PS, Section~5,
+on this one slot before the later restrictions. If
+the desired bound fails by \(5\chi''\), take maximal
+disjoint neighborhoods and attach the remaining qualifying
+letters, giving disjoint groups in doubled translates.
+Remove their union. In up to \(\lceil L^{A-w-\chi''}\rceil\)
+operations the union of the axes fits the group test of
+rank \(L^{r-\eps}\) in \PS, Section~4, by choosing
+\(21\eps<\chi'+\chi''\).
+For total removed size \(L^{B-p''}\) the group test
+of \PS, Section~4, implies either
+\(p''\ge d'-o_*(1)\) or both
+\(p'',d'\ge (B-t)/2-o_*(1)\).
+In the latter case there are at most \(L^{t+o_*(1)}\)
+group representatives. Add their axes in this rank
+\(L^r\) comparison, where \(t<r\). The class bound
+then gives total removed size at most \(L^{A+g+o_*(1)}\).
+These two bounds preclude reaching the stated number
+of operations. They also make the removed occurrence
+negligible by the singleton bound, using
+\(B-A-g\ge(B-t)/2-\nu-O(\eps)>0\).
+Take the internal tolerances below \(\chi''\), and the
+mesh near zero sufficiently fine. This argument only
+extends the untagged estimate. It puts no such list of
+representatives in the smaller \(w\) test.
+
+Assume \(I>0\), so \(b>a+n+g\).
+Take \(c'=1-(a+\nu)/w\ge c_w\) and \(D_2=w+g\).
+Apply the two endpoint argument of \PS, Section~7,
+using a terminal exponent just below \(w\) and above
+\(a+\nu\). Use the count at \(x=w-\nu\) in the
+balanced decrement and planted comparison. There is
+room for the two decrement powers below \(w\), and all
+support differences and lifts fit inside
+\(w_D+3L^{\zeta/3}/4\). This gives the terminal rate
+\(H_i-D_2-o_*(1)\). At the first endpoint use
+\(H_i-\E\log_L N_z\). Apply the chord to the actual
+law and then bin the neighborhood sizes. To deduce
+\eqref{innerprice} it suffices, in a bin of log count
+\(d'\) and conditional entropy \(h\), to show
+\[
+ \tau h+c'd'+(1-c')D_2
+       \le \tau b+a+n+g-I+o_*(1).
+\]
+At \(d'\) near zero use \(I\le c'g\).
+If \(h\le B-j'-d'\), use \(h\le b\) and \(c'\le\tau\)
+to get \(\tau h+c'd'\le\tau b+c'(p'-j')\).
+This suffices by the definition of \(I\).
+In the remaining case \eqref{onecount} gives
+\(h,d'\le D_2+o_*(1)\). Use
+\begin{align*}
+ &\tau b+a+\nu+g-\beta D_2-\tau(g+j'-p')\\
+ &\qquad=\tau(B-A-2g)+a+\nu-w\ge-o_*(1)
+\end{align*}
+by \(w\le a+\tau(A-t-2n)\) and the actual class bound.
+Since \(\tau\ge c_w\) this suffices as well.
+The bin index entropy is negligible, which proves
+the claim.
+
+
+\subsection{The ordinary rank count}
+
+Fix the masks on the blank experiment.
+Write \(I\) for the positions of high successes whose
+ordinary rank averages are still present, and \(J\)
+for a subset of the low raw positions on which we
+will use the tags. A high index fixed during an empirical
+estimate is outside \(I\). For a raw position put
+\[
+ D_i'=(D_i^0-y_i)_+,\qquad y_i=B_i-V_i ,
+\]
+with \(y_i=0\) on an original raw low. Let \(w\)
+denote the vector of the rank indices in \(I\) and \(v'\)
+the vector of inner letters. These comprise the raw low
+letters and the internal symbols in the cells, including
+the aggregate at its specified index. Other arguments
+are fixed at their actual discrete values. Use the
+nominal log sizes \(b_i\) in the inner product, so in
+particular \(b_i=V_i\) for the low raw letters even when
+we keep only a portion.
+
+Let \(M(w,v')\) be the fraction of packet vectors
+giving an edge of the bin at those arguments. With no
+packets there is one empty vector. Nulls and incompatible
+arguments contribute zero. Use no path exclusions in
+this definition. Write \(W(v')=\E_w M(w,v')\), with
+ordinary uniform rank means, keeping null ranks in
+their denominators. For bounded internal symbols put
+\[
+ l_i=(\gamma b_i-2a_0)_+,\qquad
+ \tau d'_i=
+ \begin{cases}
+ \min\{\tau D_i',(a_0-\gamma b_i/2)_+\},&i\in J,\\
+ 0,&i\notin J .
+ \end{cases}
+\]
+On the aggregate put \(l_i=d'_i=0\). Set
+\[
+ Z=\sum_{i\in I}D_i'+\sum_{i\in J}d'_i-Y_0 .
+\]
+For every subset \(S'\) of inner positions, at every
+fixed choice of their letters, we have
+\begin{equation}\label{slices}
+ \E_{v'_{(S')^c}} W(v')
+       \le L^{-Z+\sum_{i\in S'}d'_i+o_*(k)}
+\end{equation}
+simultaneously apart from blank probability \(L^{-Ck}\)
+for any prescribed fixed \(C\).
+
+Here are details verifying the application of the rank
+count of \PS, Section~10. Fix packet words and all
+inner letters except \(F'=J\setminus S'\).
+In \(p'=\lceil Q\rceil\) copies of the sum over these
+letters, at each \(i\in I\) group the copies using
+the same rank. If there are \(j_i\) distinct ranks,
+the probability of prescribed nonnull values at those
+ranks is at most
+\(L^{-\sum_I j_i(V_i-\eta)}\), by chronological
+exposure including the first-portion size loss.
+In copy order, previously occupied ranks have fixed
+letters. Assign new rank values and the free low letters
+with zero \(D_i'\) at their current sizes. Use
+\eqref{incidence} on all the remaining new positions
+of this copy at once. At positive \(D_i'\) the cost
+is at most \(V_i-D_i'\) per position and just one
+\(Y_0+o_*(k)\) per copy. Thus after the rank means and
+normalization the correction for repetitions in the
+log bound is
+\[
+ -\sum_{i\in I}(p'-j_i)(\log_L m_i'-D_i')\le0 ,
+\]
+where \(m_i'=N_0\) at first draws and \(m_i'=m_w\)
+at a later draw of stage \(w\). All these exponents
+exceed \(d_*\) with fixed gaps. The partitions cost
+at most \((p')^{p'k}\). Take the root and apply Markov
+with an additional \(C'k/Q\) in the log bound. Choosing
+\(C'\) sufficiently large permits a union over the
+\(L^{O(k)}\) choices of fixed arguments, subsets and
+statuses, including the packet words. The estimate at
+fixed masks is uniform, so we may integrate in the masks.
+Averaging over free uncharged letters and packet words
+now gives \eqref{slices}, since \(d_i'\le D_i'\)
+on \(J\). This proof includes empty \(J\) or \(I\).
+
+\subsection{Two uses of a column permutation}
+
+Let \(T'=\sum b_i\) for the inner symbols. Use any law
+\(q\) on their product supported on \(W>0\), with
+marginals \(q_i\), and write
+\[
+ H_i=H_L(q_i),\quad M_i=b_i-H_i,\quad
+ m_i(x)=\max(1,L^{b_i}q_i(x)).
+\]
+Take \(l=L^{a+o(1)}\) independent rows, with \(l\)
+at least \(\lceil L^a\rceil\), and independently permute
+the rows of each column uniformly. This preserves the
+sum of the images. Let \(G\) be the increase of joint
+entropy in base \(L\) divided by \(l\).
+We claim
+\begin{equation}\label{gain}
+ 2G+\sum_i\mu_i M_i
+ \ge \tau(Z+\E_q\log_L W)+\gamma(T'-H_L(q))
+             -\sum_i l_i-o_*(k)
+\end{equation}
+when \(\mu_i=1\) on \(J\) and \(\gamma\le\mu_i\le1\)
+elsewhere.
+
+As in \PS, Section~10, \(G\ge\KL(q\Vert R_q)/Q-O(k/Q)\),
+where \(R_q\) chooses an independent uniform row index
+in each column of the original array and reads those
+letters. Indeed, condition on the column histograms.
+The permuted columns are independent uniform arrangements
+with those counts, each with entropy at least \(l\)
+times the empirical entropy less \(l\) nats. The original
+conditional entropy is at most \(l\) times the first-row
+conditional entropy. By exchangeability the difference
+therefore controls the mean conditional divergence from
+the product of empirical marginals. Forgetting the
+histograms gives the assertion.
+
+Use the following test in the variational inequality
+for divergence, evaluating all probabilities at the
+indicated letters of \(v'\):
+\[
+ f(v')=
+ \left(\frac{L^Z W(v')}{\prod_{i\in J}m_i(v'_i)}\right)^{\tau/2}
+ \left(\frac{L^{T'} q(v')}{\prod_i m_i(v'_i)}\right)^{\gamma/2}.
+\]
+In the mixture \(R_q\) partition the columns by equal
+row indices. A partition of defect \(d'\), the number
+of columns less the number of blocks, has probability
+at most \(l^{-d'}\). Given the partition, the blocks
+are independent with the block marginals of \(q\).
+Apply H\"older with weights \(\tau,\gamma\) to the
+two square roots.
+
+For the first root let \(S'\) be the union of the
+nonsingleton blocks. Fix these and all the uncharged
+singletons. Drop the penalties except on the remaining
+singletons. On them
+\(q_i/\sqrt{m_i}\le\sqrt{L^{-b_i}q_i}\).
+Cauchy's inequality and \eqref{slices} give a bound
+\(L^{\sum_{S'}d'_i/2+o_*(k)}\) for the first expectation.
+For the second root choose an anchor of greatest \(b_i\)
+in each block, always taking the aggregate in its own
+block. Bound \(q(v')\) by the marginal of its anchor
+vector, discard the nonanchor penalties and integrate
+out the nonanchors. The anchors are independent in
+this component. The same elementary inequality leaves
+the affinity of the anchor marginal with the product
+of its marginals, at most one. The cost of this second
+root is therefore at most \(L^{\sum_{\rm nonanchor} b_i/2}\).
+
+For a block \(B'\) of \(j\ge2\) bounded positions
+with anchor \(i_*\), the joint cost satisfies
+\begin{align*}
+ \tau\sum_{B'}d'_i+\gamma\sum_{B'\setminus\{i_*\}} b_i
+ &\le \frac{2(j-1)}{j}
+               \sum_{B'}(\tau d'_i+\gamma b_i/2)\\
+ &\le 2(j-1)a_0+\sum_{B'}l_i .
+\end{align*}
+In the aggregate block use
+\(\tau d'_i+\gamma b_i\le2a_0+l_i\) on the other
+positions. Singletons cost nothing. There are at most
+\(2^{O(k)}(Ck)^{d'}\) partitions with defect \(d'\),
+by specifying the least indices of the blocks and
+assigning the others. Since \(a_0+\nu\le a\), summing
+gives
+\[
+ \log_L\E_{R_q} f\le \tfrac12\sum_i l_i+o_*(k).
+\]
+On the true law
+\(\E_q\log_L m_i\le M_i+O(1/Q)\) by the negative
+part bound, including on the aggregate. Substituting
+the test proves \eqref{gain}.
+
+\subsection{Transport and the signed return}
+
+Permute the charged columns \(J\) once more within
+each class in each row, with uniform independent
+permutations. Use distinct slot tags. With \(j\) such
+columns the tags recover the permutation, so the
+joint entropy increase is \(\log_L(j!)\) per row.
+The sum of marginal entropies increases by at most
+\(j\log_L j\), by giving the source. In the transport
+inequality of \PS, Section~7, with \(\mu_i=1\) on
+these columns the correction is at least
+\(2\log_L(j!)-j\log_L j\). Summed over the fixed
+number of classes this is at least \(\nu|J|-o(k)\):
+the loss from \(\sum j\log(k/j)\) is \(O(k)\)
+in nats. This pays for the \(\nu\) in the tagged
+alphabet. Thus in this calculation use the effective
+price \(P_i=b_i-a-g_i\) on \(J\). All other marginal
+laws are unchanged.
+
+Put \(P'=\sum_i(P_i-l_i)\). Apply the individual
+transport of \PS, Section~7, to this permuted array.
+Its entropy per row is the original one plus the
+permutation gains. The total scale is \(O(kl)\),
+so the required lengths have precisely the powers
+used in \eqref{singlerate}. The score per row at
+the top word lift is at least, up to \(o_*(k)\),
+\begin{align*}
+ 2H_L(q)-2T'+2G+\sum_i\mu_i M_i+\sum_i P_i
+ &\ge \beta(H_L(q)-T')+P'\\
+ &\qquad+\tau(Z+\E_q\log_L W)
+\end{align*}
+by \eqref{gain}. The individual lift starts by
+absorbing the support of that word lift. Take \(l\)
+large enough for all required polylogarithmic factors.
+For smaller lengths the same estimate holds by
+positive-sum monotonicity. The whole word may be
+reflected as well.
+
+For \(p=\lceil L^a\rceil\) take an arbitrary dependent
+array law \(R''\) on the returning \(2p\) words,
+with row marginals \(q_j\) supported on \(W>0\).
+The last displayed rate is valid for every posterior
+row law. Its last expectation is linear in that law
+and the log weight is \(O(k)\) on its positive support.
+Apply the transport at the word scale \(k\). The
+initial lift absorbs the return support. With error
+\(o_*(pk)\) this gives
+\begin{equation}\label{dependence}
+ 2H_L(R'')+\tau\sum_j\E_{q_j}\log_L W
+ \le 2p(\beta T'-P'-\tau Z)+\gamma\sum_j H_L(q_j).
+\end{equation}
+In particular the information charge for dependence
+is still twice the total correlation. The entropy
+sum on the right is over the individual marginals.
+
+Suppose a nonnegative squared weight \(G_0(v')\)
+is at most \(W(v')^\tau K'(v')^\gamma\), with
+\(K'\ge0\). Add \(\gamma\sum_j\E_{q_j}\log_L K'\)
+to both sides of \eqref{dependence}, using only
+positive terms. Apply
+\(H_L(q_j)+\E_{q_j}\log_L K'\le\log_L\sum K'\)
+separately for each \(j\). The variational formula
+for the weighted count on returning arrays yields
+\begin{equation}\label{innerreturn}
+ L^{-2T'}\left(\sum_{\rm return}
+       \prod_{j=1}^{2p}\sqrt{G_0(v'_j)}\right)^{1/p}
+ \le L^{-P'-\tau Z+o_*(k)}(\E_{v'}K')^\gamma .
+\end{equation}
+Here and below the unmarked mean on discrete arguments
+is uniform with the stated nominal denominators.
+In particular we have not permuted a dependent array
+to assert this signed estimate.
+
+
+\subsection{A return of centers}
+
+There is a companion statement for a product of centers
+with moment exponent \(z'\), using only their retained
+alphabet at the specified observations. Use \(T'=\sum b_i\)
+for its total nominal log size. Put the aggregate first
+when present. Write \(l_i'=(\gamma b_i-2z')_+\) on bounded
+positions and zero on the aggregate. With \(p=\lceil L/k\rceil\)
+externally and \(p=\lceil L^{z'}\rceil\) at the intermediate
+stages, for arbitrary nonnegative \(K'\) we have
+\begin{equation}\label{outerreturn}
+ L^{-2T'}\left(\sum_{\rm return}
+       \prod_{j=1}^{2p} K'(v'_j)^{\gamma/2}\right)^{1/p}
+ \le L^{-\sum(P_i-l_i')+o_*(k)}(\E_{v'}K')^\gamma .
+\end{equation}
+Use only supported returns in the sum. In this formula
+the squared cost is at most \(L^{-\sum f_i+o_*(k)}\)
+times the weight factor, with aggregate index part
+\(\lambda x\), because \(z_0\le z'\).
+
+Indeed in the independent column permutation of
+\(l=L^{z'+o(1)}\) rows, the conditional divergence given
+histograms can instead be expanded along the columns.
+Comparing one column to its prefix, the mixture of
+the two conditional marginals in product is
+\(P/l+(1-1/l)P'\), where \(P\) is their joint law
+and \(P'\) the product of the marginals. This follows
+by drawing independent row indices for the two parts.
+For the prefix the empirical distribution averages to
+the conditional prefix law and for the column it is
+already fixed by the histogram. Use \(l\ge L^{z'}\)
+and \(\widetilde\gamma_i=\min(\gamma,2z'/b_i)\),
+equal to \(\gamma\) at \(b_i=0\). As in \SL,
+Section~13, the divergence test
+\[
+ L^{(\widetilde\gamma_i/2)
+           \min(\log_L(dP/dP'),b_i)}
+\]
+has mean at most two against the mixture. Its truncation
+loss in the logarithm is \(O(1/Q)\) by the bound by
+single-letter surprisal. Thus twice the permutation
+gain is at least the sum of \(\gamma\) times the
+prefix informations less \(\sum l_i'+O(k/Q)\),
+since each such information is at most \(b_i\)
+and the aggregate has none. Together with
+\(\sum\mu_i M_i\) this covers
+\(\gamma(T'-H_L(q))-\sum l_i'-O(k/Q)\).
+The two transports now give \eqref{outerreturn} exactly
+as in \eqref{dependence}, with the terms in \(Z,\log W\)
+absent. This calculation does not require that all
+sums of the center frequencies be different.
+
+\subsection{What each bounded position pays}\label{pays}
+
+On a bounded raw low in the inner word take the better of
+the tagged and untagged tests at the current size \(b=B-y\).
+The tagged saving in \(P'+\tau Z\),
+before the common \(-\tau Y_0\), is
+\[
+ b-a-g+\min\{\tau(D^0-y)_+,\,a_0-\gamma b/2,\,
+                                    2a_0-\gamma b\}.
+\]
+This is \(b-a-g+\tau d'_i-l_i\), also when the last
+hinge is positive. The untagged one with \(w=w_0\) gives
+at least \(L_2(y)\) of Section~\ref{offers}, or we can
+fix the letter at zero price and average back by Jensen.
+This choice is before the signed calculation, independently
+of the incidence weight. A merged cell is always untagged
+and has exactly the alternatives needed for
+\eqref{internal}. For a whole cell of zero price its
+fixed displacement is absorbed into the translation.
+
+For the original low \(y=0\). For a raw high that became
+low at the first selection, \(y\ge u-a-10d\).
+Both \(L_1(y)\) and \(L_2(y)\) are nonincreasing in
+the size loss with downward slope at most \(\beta\).
+For the first use \(1+\tau=\beta\) and the increase
+of \(H_y\). For the second use \(1+c\le\beta\).
+Thus restoring \(\beta y\) covers \(L_0(u-a)\)
+up to the mesh error. The actual restoration in
+\eqref{unrestricted} differs by at most \(\delta B_1\).
+
+In \eqref{innerreturn}, every high still averaged over
+its ranks contributes \(\tau D_i'\) through \(Z\).
+As shown next the independent-root calculation pays
+\(A+a/2-n\) for the first list and \(A+w/2\) at a
+later power, up to small losses. In the first case
+restoring \(\beta y\) covers \(A+u/2-n+\tau D_i^0\)
+since \(\beta-\tau=1\) and \(y\ge u-a-10d\).
+In the second use \(w\ge u-y-9d\), with the same
+conclusion. A later rank held fixed in the empirical
+estimate will instead pay the cap \(R_a\) on its own,
+with no incidence gain assigned to it.

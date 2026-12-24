@@ -1,0 +1,209 @@
+\section{Combining the estimates}\label{comparison}
+
+The seventh column was treated in \eqref{seventh}.
+We give the remaining finite comparison and its proof.
+
+\subsection{The signed combination}
+
+The six rows of \texttt{cuts.tsv} give \(n,t\) and the
+successive cuts. In \texttt{weights.tsv} each row gives
+\(n\), the type, the cut \(a\), a parameter and a weight.
+The parameter is \(c_2\) on \(\mathrm Z\) and \(\gamma\)
+on \(\mathrm T\). Unused fields are zero. Treat every
+decimal as a rational number. Normalize all weights in
+a column by the sum on the five test types
+\(\mathrm C,\mathrm Z,\mathrm O,\mathrm R,\mathrm T\).
+The two auxiliary rows \(\mathrm b,\mathrm s\) have
+normalized weights \(b,s'\). Write \(w_j>0\) for each
+normalized test weight. The following table lists the
+coefficients to be summed with those weights, using each
+row's own parameters. The final column is the coefficient
+on the log size of an omitted letter.
+\[
+\begin{array}{c|c|cccc}
+ &\text{estimate}&V&Y&Y_K&B_i\ (i\in K)\\ \hline
+ \mathrm C&\eqref{ctest}&\lambda_c-(2-\lambda_c)\theta&y&y&0\\
+ \mathrm Z&\eqref{ztest}&1&0&0&0\\
+ \mathrm O&\eqref{otest}&1&0&0&0\\
+ \mathrm R&\eqref{rtest}&2a&1-2a&0&2/3\\
+ \mathrm T&\eqref{ttest}&\gamma&0&0&\lambda/2
+\end{array}
+\]
+Denote the four column sums by \(v_1,y_1,z_1,o_1\),
+and the contribution of type \(\mathrm T\) to \(o_1\)
+by \(o_T\). Put \(\alpha=v_1+s'-b\). The rational
+inputs satisfy
+\begin{equation}\label{coeffs}
+ 0<b<4/3,\quad s'<0,\quad
+ \min\{\alpha,y_1-s',z_1-s',o_1-b/2\}>1/25000 .
+\end{equation}
+
+At one active letter with label \(u,v_i\), abbreviate
+\(B=B_i,\ g=g_i,\ d=d_i\). For the price of this letter
+in each test use the expression inside the expectation,
+with the high case at \(a\) if and only if \(u\ge a\).
+Write \(p(B,g,d)\) for the weighted sum of these prices.
+Use \(D=(3A+3g-2B)_+\) for \(D_i^0\). We claim
+\begin{equation}\label{margin}
+ p(B,g,d)+\alpha D-s'd+b(3t-B)/2-2t>1/8000
+\end{equation}
+at each label on the whole domain
+\begin{equation}\label{domain}
+ B\ge B_*=\max(l_*,A+u-10^{-7}),\qquad
+ 0\le 2g\le B-l_*,\qquad 0\le d\le B .
+\end{equation}
+This includes \(u=0\) with \(v_i\) the first cut, and
+\(u=S\) with \(v_i=S\).
+
+Assume \eqref{margin} for the moment. In the weighted
+sum of the five tests, add \(s'\) times the left side
+of \eqref{balance} minus its three terms on the right.
+By \eqref{coeffs} we may discard the remaining \(Y,Y_K\)
+terms. Use \(\E_0\sum_{i\notin K}D_i\le V+o_*(k)\)
+on \(\alpha V\), and write the rest as
+\(bV=b(3tk-T-3F)/2\). Now, only for this numerical
+comparison, clip \(g_i\) from above at \((B_i-l_*)/2\).
+This costs \(o_*(k)\) in total expectation by
+Section~\ref{shared} since the finitely many prices
+are Lipschitz in this variable. The lower size bounds in
+Sections~\ref{setting} and \ref{shared} give \eqref{domain}.
+There \(3A+3g-2B\le3A-3l_*/2-B/2\le3A-2l_*\), so
+\(D\le d_*\) as used above.
+
+Subtract \(\mathcal B=2tk-2F\). Writing \(m_i\) for
+the left side of \eqref{margin}, we obtain
+\begin{align*}
+ &(2-3b/2)F+\E_0\sum_{i\notin K}m_i\\
+ &\quad+\E_0\sum_{i\in K}
+ \{(o_1-b/2)B_i-o_Tt+3bt/2-2t\}
+ \le O(\E_0|K|)+o_*(k).
+\end{align*}
+The coefficient on each omitted size is positive even
+if the sum of omitted sizes has order \(k\). The
+remaining constant per omission is bounded independently
+of \(B_1\). The active terms exceed
+\((k-\E_0|K|)/8000\) when there are active positions.
+Thus \(\E_0|K|\le 3tk/B_1+o(k)\) and eventual positivity
+of \(F\) give the contradiction.
+
+\subsection{Removing the predictor variable}
+
+We prove \eqref{margin} by exact lower bounds.
+Fix a label. The only terms involving \(d\) are
+\[
+ -s'd+\sum_{\mathrm C,\ u\ge a} w_j
+ \{y_j d+\sigma_j(d-q_j)_+\}
+ +\sum_{\mathrm Z,\ u\ge a}w_j(P_j^*-d)_+ ,
+ \qquad q_j=A+(u+a)/2-.00005 .
+\]
+Each \(\sigma_j<0\), with \(y_j+\sigma_j>0\).
+The part before the last sum is the minimum of increasing
+lines \(c+\ell d\). Start with \(c=0\) and
+\(\ell=-s'+\sum w_j y_j\) over the high column tests.
+Visit their \(q_j\) in increasing order, replacing
+\((c,\ell)\) by
+\((c-q_j w_j\sigma_j,\ell+w_j\sigma_j)\) and keeping
+each line, including the first. This gives the minimum
+because a negative multiple of a positive part is the
+lesser of zero and the same multiple of its argument,
+and the active thresholds form an initial segment.
+
+For each such line allocate its slope among the high
+supported tests, in decreasing order of \(a\), breaking
+ties by increasing \(c_2\). Give a test the lesser \(r_j\)
+of its weight and the slope not yet used. Then
+\[
+ c+\ell d+\sum w_j(P_j^*-d)_+
+       \ge c+\sum r_j P_j^* \qquad (d\ge0).
+\]
+Indeed \(r_jd+w_j(P_j^*-d)_+\ge r_jP_j^*\) and any
+unused slope contributes a nonnegative term.
+Take the minimum of these lower bounds. This eliminates
+\(d\), without any assertion about which supported
+price is greatest. On the raw terms of type \(\mathrm T\)
+we also use \(j_0>S-a\), so the bonus at
+\(y=(u-a)_+\) is \(cg\).
+
+\subsection{Proof by triangles}
+
+Subtract \(1/8000\) from the left side of \eqref{margin},
+make the preceding substitution and divide by \(B\).
+Use coordinates \(h=1/B,\ g'=g/B\). The resulting
+expression is continuous and piecewise affine, with
+the domain extended to the closed polygon
+\[
+ 0\le h\le1/B_*,\qquad 0\le g'\le(1-l_*h)/2 .
+\]
+At \(h=0\) the expressions are evaluated after
+homogenization. In particular every original constant
+\(c\) becomes \(ch\) and \(B\) becomes one.
+Split initially at \(g'=2/3-Ah\), clipped between
+the two bounds on \(g'\). The breakpoints in \(h\)
+are \(1/(3A/2)\) and \(1/(6A-3l_*)\), clipped at
+the right endpoint. Between consecutive abscissae
+use the diagonal from lower left to upper right on
+each strip, omitting triangles of zero area.
+
+Push all negative multipliers to the inputs, interchanging
+minimum and maximum when changing sign. At a triangle
+represent an affine lower bound by its three vertex
+values. The rules are as follows.
+\begin{enumerate}
+\item Start with the actual triples of signed affine inputs.
+Use the indicated nonnegative multiples and addition.
+\item For a minimum take entrywise minima. The affine
+interpolant is below both lower bounds throughout.
+\item For a maximum take one whole triple with larger
+sum, choosing either at equality. This uses the same
+operand everywhere on this triangle.
+\end{enumerate}
+If all entries of the resulting triple are positive,
+the bound holds throughout the closed triangle. Otherwise
+bisect the edge of largest \(4(\Delta h)^2+(\Delta g')^2\)
+and apply the rules anew on the two children. In
+homogeneous integer coordinates use the sum of the
+two endpoints for the midpoint, doubling the other
+coordinates to retain the common denominator.
+The check terminates as follows.
+\[
+\begin{array}{c|rrrrrr}
+ n&.001&.004&.009&.017&.030&.046\\ \hline
+ \text{terminal triangles}&3257&3732&3691&2830&1699&1978\\
+ \text{greatest depth}&17&22&17&16&13&16
+\end{array}
+\]
+The program \texttt{verify.py} implements the preceding
+rules in integer arithmetic with rational input. Hence
+\eqref{margin} is a strict lower bound over all sizes,
+including arbitrarily large \(B\).
+
+\subsection{Order of choices}
+
+The columns, their cuts, all price menus and their
+strict power inequalities are fixed first. Choose
+\(B_1\) so that the omitted count costs less than a
+small fraction of the margins, then choose the price
+reserves and the error allowances at this cutoff.
+Use the finite recursion choices of \PS, Section~8,
+for the supported tests, with the required repetition
+bounds for subsequent stages. Take \(\delta\) sufficiently
+small relative to the price reserves, and the auxiliary
+meshes, deletion thresholds and history tolerances
+sufficiently small in order. In particular the upper
+bound \(\xi-\eta/2\) on one step still exceeds the
+required powers after the fixed rank buffers are added.
+Use a common finite refinement for the neighborhood
+tests, leaving the actual price cuts fixed. Take
+\(\tau_0\) small relative to all required lower cut
+gaps and then \(\eps\) small relative to the fixed
+slacks, including those of the additional group tests
+in Section~\ref{shuffle}. All of these choices precede
+the limit in \(L\) on the selected subsequence. This
+also covers bounded \(k\), for which an exceptional
+count \(o(k)\) is eventually zero.
+
+The contradiction in each column proves the first
+assertion of Theorem~\ref{main}. Given
+\(0<\beta<1000/3637\), take \(\omega>0\) with
+\(\beta(2+A+\omega)<1\) and invert the bound for large
+\(N\). This gives the second assertion.

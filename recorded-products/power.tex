@@ -1,0 +1,273 @@
+\section{A reciprocal estimate after taking a power}\label{power}
+
+This section uses all the letters of a word at once. First we
+estimate the information retained by a sum of many words, using
+a narrow noise. Then we make a record on selected positions of
+all the words together. A much wider noise is allowed on this
+side of the comparison. Its axes depend on the record.
+
+In one of the first six columns fix an indicated cut
+\(a\), with \(0<a<v\).
+Let \(J\) consist of the nonomitted positions low at \(a\), and
+\(I\) of the remaining nonomitted positions. Define
+\[
+ e_i=n(1+g_i/U_*),\qquad U_*=A-t/2-n,\qquad
+ H_i'=B_i-a .
+\]
+We will prove
+\begin{align}
+ &2aV+(1-2a)Y
+    +\E_0\left[\tfrac23 T_K+
+       \sum_{i\in J}H_i'+
+       \sum_{i\in I}\max\{\tfrac23 H_i',\min(H_i',A+g_i)\}
+       -(1-a)\sum_{i\notin K}e_i\right]\notag\\
+ &\hspace{26mm}\le\mathcal B+O(\E_0|K|)+o_*(k).
+ \label{rtest}
+\end{align}
+In particular the coefficient on \(Y\) can be negative.
+We will retain its sign in the final test. No later high
+designation is used for this bound.
+
+\subsection{Two endpoints, including the omitted letters}
+
+On an initial pattern refine the full bin of the tuple by the
+surprise of its projection on \(K\). Use the original marginal
+of \(\Prb_0\) on the indicated index set. Denote the bin
+parameters by \(X,\Gamma\), so that on the bin
+\[
+ \log_L\Prb_0(U)=-T+X+o(k),\qquad
+ \log_L\Prb_0(U_K)=-\Gamma+o(k).
+\]
+For instance, take mesh \(k/Q\) and discard the lower
+probability tails below \(L^{-T-k/\sqrt Q}\) and
+\(L^{-T_K-k/\sqrt Q}\). Counting and a union bound over
+at most \(2^k\) projections give discarded mass \(o(1)\).
+Its entropy is \(o(k)\) by the full support bound. The
+additional bin entropy is \(o(k)\), since \(T=O(k)\).
+Thus, up to \(o(k)\),
+\[
+ X\ge0,\qquad x_K:=T_K-\Gamma\ge0,\qquad \E_0 X=V-Y .
+\]
+The full word probability in the exact separated law before
+the restriction is at least \(L^{-T+X-o(k)}\).
+
+Take an arbitrary law \(q\) on the words of this bin.
+Use \(S_j(q)\) for the sum of \(j\) independent images.
+As in \PS, Sections~3 and 7, for each admissible noise \(N'\)
+we have at the selected terminal length \(s=L^{v+o(1)}\)
+\begin{equation}\label{rterminal}
+ \frac{h_{N',L}(S_s(q))}{s}\ge
+ 2H_L(q)-T-vk+2X-o_*(k).
+\end{equation}
+Indeed the divergence from the exact law in base \(L\)
+is at most \(T-X-H_L(q)+o(k)\).
+At the one-letter end we claim, with
+\(E=\sum_{i\notin K}e_i+t|K|\),
+\begin{equation}\label{rstart}
+ h_{N',L}(S_1(q))\ge 2H_L(q)-T-E+2x_K-o_*(k).
+\end{equation}
+Here we need \(N'\) on the support boxes of the short word
+estimate of \PS, Section~7, allowing the word extension
+described below.
+
+We justify the contribution of \(K\). If it is nonempty
+regard the \(K\)-word as one letter of scale \(k\).
+All its possible values in the bin have original marginal
+mass at least \(L^{-\Gamma-o(k)}\). In a fixed support
+difference box of the test let \(N_z\) count the neighbors
+of letter \(z\), including itself and counting distinct
+letters with the same image. Then
+\begin{equation}\label{rballs}
+ \log_L\#\{z:N_z\ge L^d\} + d
+      \le 2\Gamma-T_K+t|K|+o(k)
+\end{equation}
+for \(d\ge0\) with a nonempty set on the left.
+
+To see this take a maximal disjoint collection of the
+indicated neighborhoods, disjoint as sets of letters.
+All the indicated letters belong to their doubled boxes.
+Include in the union of doubled boxes every letter of the
+bin projection which belongs to those boxes. Write \(L^h\)
+for the resulting count, with \(h\ge d\). The number of
+centers is at most \(L^{h-d}\). On an event of probability
+at least \(L^{h-\Gamma-o(k)}\) the whole \(K\)-sum is
+therefore given by a list of these centers and a displacement.
+The other positions can be kept in full. The test inequality
+of \PS, Section~3, gives
+\[
+ 2(h-\Gamma)+T_K-t|K|-(h-d-t)_+\le o(k).
+\]
+Since \(2h-(h-d-t)_+\ge h+d\), this proves
+\eqref{rballs}. All centers are used in a single test and
+all displacements are in the same enlarged box.
+
+Bin \(\log_L N_z\) with mesh \(k/Q\).
+For any law \(q_K\) on these letters,
+\[
+ H_L(q_K)+\E_{q_K}\log_L N_z
+       \le 2\Gamma-T_K+t|K|+o(k).
+\]
+Observation in the corresponding noise leaves conditional
+entropy at most the second term on the left. The one-letter
+lower bound is therefore
+\(2H_L(q_K)-T_K-t|K|+2x_K-o(k)\).
+This also holds up to \(o_*(k)\) for the rate through every
+fixed power of \(Q\). Use the clipped interpolation with a
+cap of order \(kQ\) above the log size, terminal at a small
+fixed positive power, and the trivial nonnegative rate there.
+The coefficient of that endpoint tends to zero. The
+extension has rank below \(L^{1.60}\), and the starting
+width plus the extension and the fixed enlargements fits
+the projection test. More explicitly, the incoming word
+extension below has power \(1+8\chi+o(1)\). Choose
+\(1+8\chi<\min(U_*,1.60)\), \(8\chi<\zeta/16\),
+with slack, and take the aggregate terminal power
+\(\eta>0\) with \(\nu+\eta+8\chi<1.60\).
+Log widths above \(w_D\) are \(O(Q^4+L^{8\chi})\).
+These allowances include the support differences in the
+one-letter bound. No axes from the low labels have been used.
+
+Apply the transport inequality of \PS, Section~7, to this
+aggregate at scale \(k\) and the active letters at scale
+one. The aggregate needs only the polylogarithmic lengths
+just treated. Each active letter uses the individual chord
+there at power \(\nu\), giving cost at most \(B_i+e_i\)
+after the marginal entropy charge. This proves
+\eqref{rstart}. For empty \(K\) use just the active letters.
+
+\subsection{Taking correlated copies}
+
+The word chord now has terminal an even dyadic in
+\([s/(2Q),s/Q]\). Its extension rank is
+\(O(kQ L^{v+8\chi})=L^{1+8\chi+o(1)}\).
+The comparison of this balanced terminal with \(s\) positive
+summands in \PS, Section~7 costs \(o(k)\) per letter, since
+the ratio of the lengths is \(O(1/Q)\).
+Interpolating \eqref{rstart} and \eqref{rterminal} gives
+the positive rate, through \(L^a\) times fixed powers of \(Q\),
+at least \(2H_L(q)-D-o_*(k)\), where
+\[
+ D=T+ak+(1-a/v)(E-2x_K)-2(a/v)X.
+\]
+The endpoint quantities are \(O(k)\), so the interpolation
+coefficients may be taken at their limits.
+
+Write \(p=\lceil L^a\rceil\) and \(R'\) for any joint law
+on \(p\) words of the same bin. Let \(S_p\) denote their
+sum of images. At the original narrowed host \(C\) we get
+\begin{equation}\label{rpower}
+ h_{N_C,L}(S_p)\ge 2H_L(R')-pD-o_*(pk).
+\end{equation}
+In fact the word estimate applies to every posterior on
+the given support. Use transport again with \(p\) letters of
+scale \(k\). Start its ladder at the actual support of
+\(N_C\), using the first lift to absorb this noise. The
+active and aggregate transport in \eqref{rstart} began
+above the support of the resulting word extension.
+The two ladder widenings cost \(O(Q^3)\) each within the
+width allowances already specified.
+
+\subsection{What to disclose}
+
+Fix a subset \(D'\subset I\) by the original pattern.
+Use the covering indices of \PS, Section~4, on these
+positions. For each class, make a single histogram over all
+\(p\) words together. Retain neither the row nor the slot
+tag in the record \(G\). In a class with \(l>0\) positions
+in \(D'\), upper log size \(b\) and covering power \(C_i\),
+there are at most
+\[
+ \binom{\lceil4kL^{b-C_i}\rceil+pl}{pl}
+\]
+possibilities. Per occurrence the log cost in base \(L\)
+is at most \((b-C_i-a)_++O(\log_L(2k/l))\).
+The class menu is fixed. Thus
+\begin{equation}\label{rrecord}
+ H_L(G)/p\le\sum_{i\in D'}(B_i-C_i-a)_++o_*(k).
+\end{equation}
+On a fiber all the disclosed frequencies have their
+sum in a translate of a box using the union of the
+recorded axes. The extra rank is \(O(pkL^{r})\),
+and summing the errors costs \(O(Q)\) in log width.
+Here \(r=A-20\eps\).
+
+At each value of \(G\) choose a symmetric lift \(Q_G\)
+absorbing that box and the low sums at \(a\).
+Use just the common axes through \(a\), the original
+ones and those of the current record. The extra rank
+beyond \(C\) is
+\[
+ r'=O(pkL^r)+L^{A+a+\nu-\tau_0+o(1)}=o(pkm_0).
+\]
+Since \(a+\nu<1\), the total is \(O(m_0 L)\).
+The extra log width is \(O(w_D+kQ^3L^{\zeta/8})=o(kW)\).
+Including the lift itself costs another \(O(Q)\).
+
+For a unit square helper \(f\) for the original physical
+measure \(\rho\), write \(Z_f=(\rho f)^\wedge\). Under
+the conditional law use the reciprocal noise comparison
+in \RP, Section~3, at \(1/3\). The applicable version is
+the one with an explicit upper bound on the costs of
+the comparison hosts. The width here need not be \(o(W)\).
+Each of those hosts increases the rank by at most \(r'\)
+and the maximum log radius cost by
+\(O(w_D+kQ^3 L^{\zeta/8}+\log^2 M)=o(kW)\).
+Thus in the notation of that comparison we may take
+\(K_{\max}=P(1/3)+c(C)+r'/m_0+o(k)\).
+Normalizing from the measure on \(C\) to \(\rho\)
+as in the global cubic bound of \RP\ gives
+\[
+ h_{N_C,L}(S_p\mid G)
+    + 2\E\log_L |e^{-\Delta}Z_f(S_p)|
+ \le \tfrac13\E_G h_{Q_G,L}(S_p\mid G=g)+o_*(pk).
+\]
+The noise on the right is fresh on each fiber. This
+inequality is needed only on nonzero amplitudes.
+Restoring the unconditional score on the left costs
+\(I_L(S_p+N_C;G)\le H_L(G)\). Before the factor \(1/3\), the score on the right
+is at most
+\[
+ p\sum_{i\in (I\setminus D')\cup K}(B_i-a)+o(pk),
+\]
+by disclosing the remaining individual histograms.
+The histogram bound is uniform for unbounded \(B_i\)
+as well. In particular we charge the cost of \(G\)
+in full, and use \eqref{rpower} before conditioning on \(G\).
+
+\subsection{From the power to the initial law}
+
+For coefficients of modulus at most one form the sum \(P_b\)
+of the corresponding characters over the bin.
+The expansion of \(P_b^p\) is indexed by ordered words.
+Dualizing against \(f\), taking absolute values and using
+the log-sum formula on these ordered words gives
+\begin{align*}
+ \frac1p\log_L\|e^{-\Delta}P_b^p\|_{L^2(\rho)}^2
+ \le D+\sum_{i\in D'}(B_i-C_i-a)_+
+    +\tfrac13\sum_{i\in(I\setminus D')\cup K}(B_i-a)+o_*(k).
+\end{align*}
+Indeed \eqref{rpower} supplies twice the entropy of
+the law in the log-sum formula. Reflect all signs
+together if needed. The zero sum has the bound directly.
+Since \(\rho\) has mass at most one and \(\Delta\ge0\),
+the left side bounds \(\log_L\|e^{-\Delta}P_b\|_{L^2(\rho)}^2\)
+from above. Choose \(D'\) where the first of the two
+displayed debits is smaller. Subtracting from \(2T\)
+gives the prices in \eqref{rtest}, with the following
+adjustments before averaging. Use \(C_i\) in place of
+\(A+g_i\), replace \(1-a\) by \(1-a/v\), add
+\(2(a/v)X+2(1-a/v)x_K\), and allow a loss
+\(O(|K|)+o_*(k)\). The first adjustment costs at most
+\(20\eps k\). The second improves the saving.
+
+Finally choose phases against the fixed helper defining
+the tuple law. For a bin of probability \(\pi\) under that
+law, the log of the sum of the absolute amplitudes is at
+least the conditional entropy plus the conditional mean
+of the log amplitude. On averaging its double this gives
+at least \(H_L(U)+z-o(k)\), since the bin entropy is
+\(o(k)\). Thus the mean saving is at most
+\(2T-H_L(U)-z=\mathcal B-Y\), up to the stated errors.
+Use \(x_K\ge-o(k)\), \(\E_0 X=V-Y+o(k)\) and
+\(V-Y\ge0\) to replace \(2a/v\) by \(2a\) on this
+last mean. This proves \eqref{rtest}.

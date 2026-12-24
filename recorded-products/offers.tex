@@ -1,0 +1,139 @@
+\section{A weighted test at one sampling power}\label{offers}
+
+At a cut \(a\) in one of the first six columns choose
+a parameter \(0<\gamma<1/2\) from the table. We use
+\(\beta=2-\gamma\) locally for a density coefficient,
+and write \(\tau=1-\gamma\). Put
+\[
+ a_0=a-n,\quad r_p=a-.001,\quad
+ \xi=A+a-n,\quad R_a=\xi-n,\quad
+ w_0=\min\{a+\tau(A-t-2n),\,a/\gamma\},
+\]
+\[
+ c=1-(a+n)/w_0,\qquad j_0=A-w_0,\qquad
+ \lambda=\beta/(1+\beta).
+\]
+For a slot of log size \(B=B_i\) put
+\[
+ u=u_i,\quad g=g_i,\quad X=B-a-n-g,\qquad
+ D^0=\min(D_i,d_*).
+\]
+We retain \(\nu\) in the arity of a comparison and
+use the upper endpoint \(n\) in the stated costs.
+
+\subsection{The available prices}
+
+For every slot there is an aggregate price
+\[
+ \lambda(B-t)/2.
+\]
+An omitted slot must use it. On each other slot
+let \(T_i(a,\gamma)\) be the greatest of this price and the
+applicable prices below. The decisions may vary between
+slots at the initial pattern.
+
+\stephead{Raw letters}
+Define
+\begin{align*}
+ H_y&=a_0-\gamma(B-y)/2,\\
+ L_1(y)&=B-y-a-g+
+         \min\{\tau(D^0-y)_+, H_y,2H_y\},\\
+ L_2(y)&=X-y+c\min\{g,(g+j_0-y)_+\}
+                       -(\gamma(B-y)-2a_0)_+,\\
+ L_0(y)&=\beta y+\max\{L_1(y),L_2(y)\}.
+\end{align*}
+For \(u<a\) use \(L_0(0)\).
+For \(u\ge a\), with \(q=u-a\), use
+\begin{equation}\label{raw}
+ \min\left\{R_a,\ A+u/2-n+\tau D^0,\
+ \frac{\beta(A+u)+\gamma r_p}{2},\
+ \frac{\beta\xi+\gamma r_p}{2}+\beta q,\
+ L_0(q)\right\}.
+\end{equation}
+The third and fourth terms are used to control earlier
+observations. We will not need the inequality \(R_a>A+S/2\).
+
+\stephead{An individual center}
+For given \(E,z_0\), use any of
+\[
+ w=w_0,\quad
+ w=\min(w_0,w'),\qquad
+ w'\in\{.64,.71,.78,.85,.92,.99,1.05,1.12\}
+\]
+above \(a+n\). Put \(C'=1-(a+n)/w,\ j=A-w\).
+Also allow \(C'=0\) with \(j\) immaterial.
+For this choice take the minimum of the following
+expressions, using both \((l,K_l)=(0,0),(\gamma,2a_0)\)
+in the last two lines,
+\begin{align}
+ &X+cg-(\gamma B-2a_0)_+,\notag\\
+ &\frac{X+E+C'g-l(B+E)+K_l}{2-l},\notag\\
+ &\frac{X+E+C'(g+j+E)-l(B+E)+K_l}{2+C'-l}.
+                                                        \label{individual}
+\end{align}
+Take the largest such minimum \(P\) and put
+\[
+ H(E,z_0)=P-(\gamma B-2z_0)_+ .
+\]
+On any bounded active slot allow \(H(\xi-1,1-n)\).
+If \(a\le u<S\) also allow
+\[
+ \min\{H(\xi-v_i,v_i),\,R_a,\,2R_a-\gamma B\}.
+\]
+A nonpositive option may always be discarded.
+
+\begin{proposition}\label{weighted}
+ At each indicated pair \(a,\gamma\),
+ \begin{equation}\label{ttest}
+ \gamma V+\E_0\left[\sum_{i\notin K}T_i(a,\gamma)
+       +\frac{\lambda}{2}\sum_{i\in K}(B_i-t)\right]
+       \le\mathcal B+o_*(k).
+ \end{equation}
+\end{proposition}
+
+The next four sections prove this proposition. There are three
+points at which the coefficient \(\gamma\) matters. A small
+set of joint possibilities on some positions is retained
+as a packet instead of prescribing just one letter.
+An estimate for the conditional distribution of a list
+history pays for such a packet. The resulting prediction
+gain has to survive averaging a character sum over the
+packet, even when the sum has a filter that depends on the
+other letters. We give the order of the comparisons.
+
+\subsection{The seventh column}
+
+This case is separate. Use the last-column version of
+\PS, Sections~9 and 10, at \(a=A/3,\ \xi=A+a\),
+with the common data of Section~\ref{shared}. It gives
+\begin{equation}\label{seventh}
+ \E_0\left[
+ \sum_{i\notin K}\min\{A+a/2,\ B_i-a-g_i+D_i^0\}
+      +\sum_{i\in K}(B_i-t)/3\right]\le\mathcal B+o_*(k),
+\end{equation}
+where \(D_i^0=\min(D_i,d_*)\).
+Here \(t=.95455,\ n=.182\), and
+\[
+ 2n<.37<l_*-t,\quad t+.74+n<A+a,\quad
+ n<a/2,\quad a-n>d_*,\quad a+n<1.
+\]
+Use only the first attempt, a raw low alternative and
+the ordinary aggregate. There are no individual centers
+or empirical comparisons. The single-slot rank power
+\(1.60\) includes \(1.30+\nu+8\chi\) for small \(\chi\),
+and \(2.05<A+a\) for the outer powers.
+The last small marginal uses \((A+a)/2+n<1.5<A\).
+The signed span of the internal array fits the original
+support tests with \(a+\nu<1\). Its shuffle uses
+\(a-\nu>d_*\). Thus the indicated comparisons of \PS\
+apply with their actual support ladders. The final
+surplus follows from
+\[
+ B-g+(3A+3g-2B)_+\ge 3A/2,\qquad
+ 7A/6-2t>.0007 .
+\]
+The first inequality follows by minimizing the two
+linear pieces over \(g\ge0\). The total truncation
+loss is \(o_*(k)\), and the expected omitted count is
+\(O(k/B_1)+o(k)\). Since \(\mathcal B<2tk\), choosing
+\(B_1\) large gives a contradiction.

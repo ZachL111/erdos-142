@@ -1,0 +1,11 @@
+Last column passed. Price excess 11/15000
+Cut, rank and coefficient comparisons passed.
+Negative controls and positive bisection controls passed.
+Lean data and statements match the exact input tables.
+n 1/1000 margin 1/8000 leaves 3257 depth 17
+n 1/250 margin 1/8000 leaves 3732 depth 22
+n 9/1000 margin 1/8000 leaves 3691 depth 17
+n 17/1000 margin 1/8000 leaves 2830 depth 16
+n 3/100 margin 1/8000 leaves 1699 depth 13
+n 23/500 margin 1/8000 leaves 1978 depth 16
+All closed polygons passed. Total terminal triangles 17187
