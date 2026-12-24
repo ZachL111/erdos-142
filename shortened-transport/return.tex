@@ -1,0 +1,214 @@
+\section{Returning to a translated box}\label{sec:return}
+
+We next establish the return estimate used for the physical
+lists. Its scope depends on the support of the noise at which
+a sum is tested. The ability of a noise to absorb a given
+box places no upper bound on its support. We therefore specify
+the lifts and prove the estimate we use instead of invoking
+\RP, Lemma~6.6(b).
+
+For a finite list \(D\) of group elements let
+\(\langle D\rangle_{\pm}\) be all sums with coefficients
+in \(\{-1,0,1\}\), one coefficient per occurrence.
+
+\begin{lemma}\label{planted}
+Let \(E\) be a nonempty subset of a finite abelian group,
+\(j\ge1\), \(R'\ge2\) integers, and let \(f_i\) be maps from
+finite alphabets \(V_i\) to the group, with
+\(\log|V_i|\le b\). Suppose for every list \(D\) of at most
+\(jR'\) group elements that
+\begin{equation}\label{translatecount}
+ \#\{x\in V_i:f_i(x)\in E-E+\langle D\rangle_{\pm}\}
+                 \le e^{d_i},\qquad d_i\ge0 .
+\end{equation}
+If \(Z=(Z_i)_{i\le j}\) is any joint law whose image sum lies
+in one fixed translate of \(E\), then
+\[
+ H(Z)\le\sum_i d_i+j\log2+
+             \frac{b}{\log R'}\big(\TC(Z)+j\log2\big).
+\]
+In particular the counts are of symbols, with their full
+multiplicities under the maps.
+\end{lemma}
+
+\begin{proof}
+Select indices \(I_i\) independently uniformly in \([R']\),
+independently of \(Z\). Place \(Z_i\) in cell \((i,I_i)\)
+of an array \(V\) and fill the other cells in row \(i\)
+independently from the \(i\)th marginal, using independent
+randomness throughout. Compare the joint law of array and
+indices with the construction from the product of the marginal
+laws. At the indices, the selected cells can be read and the
+other probabilities cancel. Thus the divergence is precisely
+\(\TC(Z)=\sum_i H(Z_i)-H(Z)\). In the comparison the indices
+are independent of the array. Consequently
+\[
+ H(I\mid V)\ge j\log R'-\TC(Z).
+\]
+Order cells first by row, then by column. Call a cell free if
+its image lies outside \(E-E+\langle D\rangle_{\pm}\) with
+\(D\) the list of images of the strictly earlier cells.
+Let \(C_i\) indicate freeness of the selected cell in row \(i\),
+and put \(g=\sum_i\Prb(C_i=1)\).
+
+Given the array, the indicators and the indices on the
+nonfree rows, there is at most one possible index vector.
+Otherwise take the last cell in the symmetric difference of
+two possible selections. It is free. Subtract their two
+admissible sums, cancelling the common cells. The coefficient
+of the last cell has modulus one and the difference of sums
+belongs to \(E-E\), which is symmetric. Thus its image belongs
+to \(E-E\) plus the signed span of the preceding cells, a
+contradiction. It follows that
+\[
+ H(I\mid V)\le j\log2+(j-g)\log R',
+ \qquad g\log R'\le\TC(Z)+j\log2 .
+\]
+
+In row \(i\) give all indices and the cells strictly preceding
+the selected cell. The mean conditional entropy of \(Z_i\)
+is exactly \(H(Z_i\mid Z_{<i})\), since the other disclosed
+samples are fresh. Pay \(\log2\) for \(C_i\). In the nonfree
+case \eqref{translatecount} bounds the log number of choices
+by \(d_i\), and in the free case it is at most \(b\).
+Sum over rows and use the bound on \(g\).
+\end{proof}
+
+\begin{proposition}\label{iidreturn}
+Let \(N\) be an independent noise supported in \(E\).
+Use one map \(f\), one alphabet with log size at most \(B Q\)
+and one bound \(d\) as in \eqref{translatecount}, for all lists
+through length \(\lfloor L^a\rfloor\), with \(a,B>0\) fixed.
+For independent \(X_i\) of any common law \(q\) on the alphabet,
+and \(0\le v'<a\) fixed, uniformly for
+\(1\le l\le L^{v'+o(1)}\),
+\begin{equation}\label{ret}
+ \frac1l h_N\left(\sum_{i=1}^l f(X_i)\right)
+                 \ge H(q)-d-O_{a,v',B}(1).
+\end{equation}
+The same holds with \(f\) replaced by \(-f\).
+\end{proposition}
+
+\begin{proof}
+Choose \(v'<v_1<v_2<a\) and \(0<\rho<a-v_2\), at fixed
+fractions of the available gap. Put \(R'=\lfloor L^\rho\rfloor\).
+Let \(S_j=\sum_{i\le j}f(X_i)\), \(O_j=S_j+N\),
+\(e_j=h_N(S_j)/j\) and \(b_j=I(X_1;O_j)\).
+The successive increments of \(h_N(S_j)\) are \(b_j\) and are
+nonincreasing by data processing. Thus \(e_j\) is nonincreasing
+and lies between zero and \(BQ\). Telescoping over the
+\(\gg Q\) consecutive dyadic \(j\) in \([L^{v_1},L^{v_2}]\)
+gives one with \(e_j-e_{2j}=O(1)\). The choice may depend on \(q\).
+Since \(j b_j\ge h_N(S_{2j})-h_N(S_j)\),
+\[
+ \TC(X^j\mid O_j)=j(e_j-b_j)
+       \le 2j(e_j-e_{2j})=O(j).
+\]
+At every observed value the image sum lies in a translate
+of \(-E\), with the same difference set. Apply
+Lemma~\ref{planted} there and average, using
+\(jR'\le\lfloor L^a\rfloor\) and \(BQ/\log R'=O(1)\).
+This gives \(H(X^j\mid O_j)\le jd+O(j)\), whence
+\(e_l\ge e_j\ge H(q)-d-O(1)\). The count condition is
+unchanged by negation.
+\end{proof}
+
+\subsection{The amount of space used by the noise}
+On at most \(M^4\) axes of nominal radii \(r_i\le1\) take a
+box with coefficient bounds \(\exp(w+C Q)/r_i\), where \(C\)
+is fixed and \(w\ge0\). Use projected independent uniform
+integers of half widths
+\[
+ a_{i,0}=\left\lceil M^{200}\exp(w+C Q)/r_i\right\rceil,
+ \qquad a_{i,l+1}=\lceil M^{200}\rceil a_{i,l}.
+\]
+Use levels \(0,\dots,J+1\), \(J=\lceil(\log M)^2\rceil\),
+and level \(J+2\) as the last noise \(R_*\).
+One may start the next such construction on unchanged axes
+at this last level. After a bounded number of constructions
+the log half widths, including differences of support, are
+at most \(w+O_C(Q^3)-\log r_i\).
+
+Indeed any element of the initial box has a deterministic
+representative with absolute coefficients at most
+\(b_i=\lfloor\exp(w+C Q)/r_i\rfloor\). With independent lifted
+noise of half widths \(A_i\), information on such an element
+in the sum is at most
+\[
+ \sum_i\log\frac{2(A_i+b_i)+1}{2A_i+1}\le\sum_i b_i/A_i .
+\]
+This follows by data processing from the integer sum and the
+exact entropy of the independent noise. The same argument
+applies conditionally and to a translated box. For level zero
+on the input, or any later level on an earlier one, the cost
+is at most \(M^{-196}\). This verifies the absorption inequalities
+of \RP, Proposition~2.8 at tolerance \(1/\log M\).
+
+\begin{lemma}\label{dependentreturn}
+Take \(l\) positions with possibly different maps and alphabets
+of log size \(O(Q)\). At \(R_*\) suppose the individual estimates
+\eqref{ret} hold with \(d_i=O(Q)\) for every marginal law,
+through length \(l(KQ)^K\) for every fixed \(K\).
+For any joint law \(Z\) on the letters,
+\[
+ h_{R_0}\left(\sum_{i=1}^l f_i(Z_i)\right)
+    \ge \sum_i\big(H(Z_i)-d_i\big)-2\TC(Z)-o(lQ).
+\]
+Here \(R_0\) denotes the initial noise in the preceding
+construction, unrelated to the cell rank exponent.
+\end{lemma}
+
+\begin{proof}
+Fix \(C'>2,\ 1<\lambda<C'/2\). At \(U=f_i(Z_i)\) consider
+any channel from \(U\) with output \(B'\).
+Conditionally apply \eqref{ret} at its output to the raw
+posterior letter. Since \(I(Z_i;B')=I(U;B')\), the resulting
+lower bound on the mean rate is at least
+\(H(Z_i)-d_i-O(1)-C'I(U;B')\).
+Use \RP, Proposition~2.8 with that intercept,
+\(D_*=l\), a sufficiently large constant multiple \(H_0\)
+of \(Q\), \(\eta=1/H_0\), and the levels above.
+The required length inequality holds since
+\(J/\sqrt{\log M}\) dominates \(\log(3C_0H_0)\) for fixed \(C_0\).
+The preceding image sum \(Y\) has initial score at most
+\(lH_0\). Use the channel from \(U\) to \(Y\) given by the
+actual conditional law. The charged information
+\(I(U;Y+R_0)\) is at most \(I(Z_i;Z_{<i})\).
+Telescoping yields
+\[
+ \lambda h_{R_0}\left(\sum_i f_i(Z_i)\right)
+      \ge\sum_i (H(Z_i)-d_i)-C'\TC(Z)-O(l).
+\]
+All rates and the total correlation are \(O(lQ)\).
+Take the large parameter limit at fixed constants before
+letting \(C'\) decrease to two and \(\lambda\) decrease to one.
+\end{proof}
+
+\stephead{Scope of the count}
+At a physical width \(w_D\), a bounded number of the displayed
+constructions have final support differences inside width
+\(w_D+L^{\zeta/3}\). The extra axes for \eqref{translatecount}
+are the elements of \(D\). Combine repeated elements, using
+coefficients bounded by the length of \(D\), well within the
+width margin. The same applies to an element already on the
+old list. Thus a translated count on this augmented list
+through power \(a\) supplies \eqref{ret} through each fixed
+smaller power. For a class of tagged entries across
+\(O(\kappa)\) slots, each of size at most \(L^{B_1}\) for
+fixed \(B_1\), the log alphabet bound is still \(O(Q)\).
+All tags must be counted. The factor contributed by exchanging
+the tags can be reclaimed only after a corresponding exchange
+of positions.
+
+If a further comparison first adjoins \(O(\kappa Q L^{x+8\chi})\)
+axes with \(8\chi<\min(\eps/8,\zeta/16)\), start its next
+construction at \(w_D+L^{\zeta/3}/2\), absorbing the preceding
+enlargement of log width \(w_D+O(Q^3+L^{8\chi})\). Take
+\(a=x+\nu+\eps/2\) and \(v'\) strictly between \(x+\nu\)
+and \(a\). The extra axes already in use plus
+\(\lfloor L^a\rfloor\) number at most
+\(\lfloor L^{x+\nu+\eps}\rfloor\), and the final support
+difference fits width \(w_D+2L^{\zeta/3}\). These checks
+are uniform over the choice of the first axes. They cover
+the bounded classes only. A combined symbol with log alphabet
+of order \(\kappa Q\) requires a separate estimate.

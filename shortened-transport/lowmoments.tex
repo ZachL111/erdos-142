@@ -1,0 +1,197 @@
+\section{Moments of low words}\label{sec:low}
+
+We return to the common labels of Section~\ref{sec:panels}.
+All sets used in one word are fixed on the pattern in question.
+For the next estimates we specify the probability law separately.
+The argument uses a direct permutation of columns. In particular
+the entropy gain used below does not require a multi-letter
+statement of \RP, Lemma~6.9.
+
+\subsection{Independent permutations}
+Let \(V\) range over any product of \(l=O(k)\) classified low
+slots, with prescribed classes, log sizes bounded by \(B_i\)
+in base \(L\), and law \(q\). Two copies with separate tags are
+allowed, with one reflected. Within a copy the maps all have
+the same sign. Use any order of the slots. Choose a test
+\(x\) as in \eqref{paneltrim}, and take \(n\ge L^x\) with
+\(n=L^{x+o(1)}\). For \(n\) independent rows of law \(q\),
+apply an independent uniform row permutation to each column.
+The total sum of the images is unchanged. Let \(G\) be the
+gain in joint entropy in base \(L\) divided by \(n\).
+
+Write \(Z\) for the column histograms. Given \(Z\), the new
+law is the product of uniform column permutations. In a column
+the entropy of a uniform permutation is at least \(n\) times
+the entropy of its empirical distribution minus \(n\) nats,
+by \(n!\ge(n/e)^n\) and \(m!\le m^m\). Each empirical law is
+the conditional marginal of the first row by exchangeability.
+The old conditional entropy is at most \(n H(V\mid Z)\) in
+nats by the same symmetry. Consequently
+\[
+ G\ge \sum_i I_L(V_i;V_{<i}\mid Z)-l/Q.
+\]
+
+For one slot write \(P\) for the joint law of its letter with
+the preceding letters of the row, and \(P'\) for the product
+of these two marginals. The mixture of the products of the
+conditional marginals given \(Z\) is
+\(P/n+(1-1/n)P'\). Indeed choose two independent uniform row
+indices given the array and read the two parts at these
+indices. Given \(Z\), the empirical distribution of the
+current column is fixed. The other empirical distribution
+averages to the conditional prefix law. Unconditionally,
+the readings come from independent rows unless the two indices
+agree. Thus by data processing the conditional information is
+at least \(\KL_L(P\Vert P/n+(1-1/n)P')\).
+
+For any \(0\le\lambda_i\le1\), put
+\(\widetilde\lambda_i=\min(\lambda_i,2x/B_i)\).
+In the variational inequality for this divergence use the
+positive test on the support of \(P\)
+\[
+ f=\exp\left(\tfrac12\widetilde\lambda_i
+                 \min\{\log(dP/dP'),B_i Q\}\right),
+\]
+extended by zero off that support. Its integral against the
+mixture is at most two, by concavity under \(P'\) and
+\(f\le L^x\le n\). The expected truncation loss in the log
+ratio is at most \(1/e\) in nats, since that ratio is bounded
+above in logarithms by the surprisal of the single letter
+and there are at most \(L^{B_i}\) possible letters. Hence
+\begin{equation}\label{columngain}
+ 2G\ge\sum_i\widetilde\lambda_i
+          (H_L(V_i)-H_L(V_i\mid V_{<i}))-O(l/Q).
+\end{equation}
+
+Let \(N_0\) be the initial lift of a ladder whose top obeys
+the count at \(x\). More precisely its support differences,
+together with signed spans of length \(L^{x+\nu+\eps/2}\),
+must fit the tests of \eqref{paneltrim}. Use \eqref{mixedcharge}
+on the permuted array, followed in each row by the independent
+tag permutations of Section~\ref{sec:mixed}. The required lengths
+are \(O(kn)(KQ)^K=L^{x+\nu+o(1)}\), so Proposition~\ref{iidreturn}
+supplies the intercept \(H_L(q_i)-x-\nu-g_i-6\eps\) on each
+whole class. The tag saving removes \(\nu\) per position
+up to \(o(k)\) per row. Thus the normalized score of the
+original \(n\)-fold sum is at least
+\[
+ 2H_L(V)+2G-\sum_i (H_L(V_i)+x+g_i+6\eps)-o(k).
+\]
+Insert \eqref{columngain}, use \(H_L(V_i)\le B_i\) and replace
+\(\widetilde\lambda_i\) by \(\lambda_i\) at cost at most
+\((\lambda_iB_i-2x)_+\). We obtain the lower bound
+\begin{equation}\label{shuffle}
+ \sum_i\left[(2-\lambda_i)H_L(V_i\mid V_{<i})
+       -(1-\lambda_i)B_i-x-g_i-6\eps
+       -(\lambda_iB_i-2x)_+\right]-o(k).
+\end{equation}
+For a balanced sum with \(n\) rows of each sign perform the
+column operation independently for each sign and use the same
+transport on all \(2n\) rows. The normalized estimate is
+unchanged. Empty words satisfy it directly.
+
+\subsection{A bound involving the original word law}
+For the next two tests take parameters satisfying
+\[
+ 0<u<\lambda,\qquad K_c=1-u,\quad x=a/K_c,\quad
+ \lambda_1=\lambda/K_c\le1,\quad x+\nu<1,\qquad
+ \Lambda=\lambda+2u<1 .
+\]
+Put \(\Gamma=3u,\ \lambda'=\Lambda-\Gamma=\lambda-u\).
+Include \(x\) in the finite menu of \eqref{paneltrim}.
+Use \(V=U_J\) for the low word at \(a=s_i\). Take any refinement
+\(\Theta\) of the pattern, possibly randomized, of entropy
+\(o(k)\) in base \(L\), keeping the tuple marginal \(\Prb_0\).
+For a realization of the refinement let
+\(e_\Theta=-\log_L\Prb(\Theta)\) be its surprisal and let
+\(\varrho=\law(V\mid\Theta)\). Define
+\begin{align}
+ b_i&=a+K_c g_i+(\lambda B_i-2a)_+,\qquad
+ D_i^{\rm phys}=(3C_i-2B_i)_+,\notag\\
+ b_\Theta&=\left(T_J-\Delta_v+\sum_{i\in I}D_i^{\rm phys}
+                                      -3e_\Theta\right)_+,\notag\\
+ A_\Theta&=\sum_{i\in J}[(1-\Lambda)B_i+b_i+6K_c\eps]
+                                 +u(T_J-b_\Theta).
+                                                       \label{chordcost}
+\end{align}
+Put \(p=\lceil L^a\rceil\). Fix the ladder of
+Section~\ref{sec:return} on the original pre-narrowing axes
+\(\mathcal A\) only, with \(w=w_D\) and \(C\) there a fixed
+constant large enough that the initial lift absorbs
+\(\supp\widehat\pi_C\). Its last support differences fit at
+width \(w_D+O(Q^3)\). For independent words of common raw law
+\(q\ll\varrho\) and a common choice of sign, the normalized
+score of a sum of dyadic length \(l\le 2p(KQ)^K\)
+at the top noise of this specific ladder is at least
+\begin{equation}\label{chordlaw}
+ (2-\Lambda)H_L(q)-A_\Theta-\Gamma\KL_L(q\Vert\varrho)
+                       -O(\eps k)-o(k).
+\end{equation}
+
+To see this use \RP, Theorem~2.12 at the top noise with
+terminal length \(2n\), \(n\) dyadic in \([L^x,2L^x)\), and
+bit cap above the raw entropy, of size \(O(kQ)\).
+The extension adds \(O(kQ L^{x+8\chi})\) axes and log width
+\(O(Q^3+L^{8\chi})\) with \(8\chi<\min(\eps/8,\zeta/16)\).
+In particular its extra rank is \(o(km_0)\). At the first
+endpoint use \eqref{wordlaw}, giving
+\(b_\Theta-3\KL_L(q\Vert\varrho)-O(\eps k)-o(k)\).
+For the terminal endpoint absorb the extension by an initial
+lift at log width \(w_D+L^{\zeta/3}/2\) on the enlarged axes.
+By Section~1 its score gives a lower bound up to negligible
+error for the score at the extension noise. Its ladder leaves
+the required axis and width margins in \eqref{paneltrim}.
+Use \eqref{shuffle} there with constant \(\lambda_i=\lambda_1\).
+
+Use one middle dyadic length whose half is at least
+\(2p(KQ)^K\) and of order \(p(KQ)^K\). The interpolation
+weight at the terminal endpoint tends to \(a/x=K_c\).
+Replace it by that limit on the actual endpoint scores, which
+lie in \([0,T_J]\), before substituting any possibly unbounded
+divergence. Positive sums of all required lengths dominate the
+normalized balanced estimate as in Section~\ref{sec:mixed}.
+Removing the independent extension also increases the score.
+The entropy coefficient is \(K_c(2-\lambda_1)=2-\Lambda\),
+and \(K_c(\lambda_1 B_i-2x)_+=(\lambda B_i-2a)_+\).
+This proves \eqref{chordlaw}. The constant on the \(\eps\)
+loss stays bounded at the fixed menu.
+
+\subsection{Synthesis}
+Let \(b(v)\ge0\) vanish off the support of \(\varrho\).
+Write \(\mathcal D\) for arrays of \(2p\) low words whose
+balanced signed sum of images is in \(\supp\widehat\pi_C\).
+Then
+\begin{equation}\label{synthchord}
+ \left(\sum_{\mathcal D}\prod_{l=1}^{2p} b(v_l)\right)^{1/p}
+  \le L^{A_\Theta+O(\eps k)+o(k)}
+       \left(\sum_v b(v)^{2/\lambda'}
+                          \varrho(v)^{-\Gamma/\lambda'}\right)^{\lambda'} .
+\end{equation}
+All such sums are over the support of the indicated law.
+Indeed averaging \eqref{chordlaw} over outputs of any channel
+from the signed image costs \((2-\Lambda+\Gamma)I_L\le 2I_L\)
+by the chain rule. Use Lemma~\ref{charge} on a law of such
+arrays with each word of scale \(k\), using the same ladder
+on \(\mathcal A\). Its initial score is negligible. For the row marginals \(q_l\), this gives
+\[
+ 2H_L(\text{array})\le 2p(A_\Theta+O(\eps k)+o(k))
+  +\sum_l\big[\lambda'H_L(q_l)-\Gamma\E_{q_l}\log_L\varrho\big].
+\]
+Apply the log-sum inequality to the law proportional to
+\(\prod_l b(v_l)\) on returning arrays, then separately to
+the row marginals with weights
+\(b(v)^{2/\lambda'}\varrho(v)^{-\Gamma/\lambda'}\).
+This proves \eqref{synthchord}, also trivially for zero total.
+
+The same right side bounds the squared \(L^{2p}\) norm
+of \(\sum_v c_v R_v\) under the low reference \(\pi_R\),
+for Hilbert coefficients of norms at most \(b(v)\) and \(R_v\)
+the product of low roots along the word. In the expansion into
+inner products the net exponent at a single root is between
+\(-p\) and \(p\). Root order greater than \(2p+2\) means
+that after the first harmonic tilt only exponents \(0,\pm1\)
+can contribute. The remaining character integrates to zero
+outside \(\mathcal D\), and the inner products are bounded by
+the products of the norms. For actual characters under
+\(\pi_C\) this last argument needs only the support of its
+Fourier transform.

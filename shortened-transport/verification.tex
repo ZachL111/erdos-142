@@ -1,0 +1,25 @@
+\section*{Verification and AI assistance}
+\addcontentsline{toc}{section}{Verification and AI assistance}
+
+The two tables of decimal weights specify rational numbers. The
+companion program \texttt{verify.py} checks the parameters in
+Section~\ref{sec:assembly}, the slopes on the unbounded intervals,
+the two minima, and nine negative controls. It also reconstructs
+the data and the individual test statements of the Lean supplement.
+Using Lean~4.33.1, the supplement checks the integer comparisons
+for all 61 cuts and the candidate minima in the predictor variable.
+It also proves the price comparison \eqref{convert} with explicit
+errors for lists on a common integer scale. The proofs of the reduction to these comparisons and of the
+analytic estimates are written arguments. The interval theorem
+has not been formalized in Lean.
+
+Zachary J. Lewis is the sole human author. Codex (OpenAI)
+assisted with the arguments, writing, computations and verification.
+A separate model-assisted review reconstructed the numerical
+comparison from the tables and examined the analytic steps,
+including the use of a single law, the list representation and
+the estimates for repeated letters. The paper builds on the
+cited series, to which GPT-6.3 Astra and Codex (OpenAI),
+Gemini~4 Neon (Google) and Claude Fable~5.2 (Anthropic)
+contributed. This preprint has had no independent human peer
+review.

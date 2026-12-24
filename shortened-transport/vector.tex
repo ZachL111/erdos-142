@@ -1,0 +1,518 @@
+\section{A vector estimate with two moments}\label{sec:vector}
+
+We give the version of \MM\ and \VM\ for the shortened, unequal
+lists. We keep the parameters of \eqref{chordcost}. In this
+section \(i\) denotes the scale index and \(j\) an actual high
+slot of label \(b+1\). To simplify the subscripts on a list
+write
+\begin{align*}
+ \ell_j&=A+s_b-2\tau,& H_j&=h_b-2\tau,&
+ \xi_j&=H_j+a/2,\\
+ n_j'&=\lceil L^{\ell_j}\rceil,&
+ m_j'&=\lceil L^{\xi_j}\rceil,&
+ N_j&=\text{size of the full label at this slot}.
+\end{align*}
+Take a fixed integer \(q\ge2\) and
+\(\rho_q=1/q-.0002\) satisfying
+\begin{equation}\label{Wconditions}
+ 0<\rho_q,\qquad
+ \rho_q+(1-\rho_q)/10000<1/q<\lambda',\qquad
+ A+a-\frac{A+a/2}{1.99}>\frac{A+.65/2}{2}+\nu .
+\end{equation}
+The last condition is a sufficient gap for resampling.
+All imposed gaps are strict before taking \(\tau\) small.
+
+Use the second experiment of Section~\ref{sec:insert}. Attempt
+the high slots with \(d_j<\xi_{bi}\), using the nominal exponent
+here. Write \(U_0\) for the skipped set. By Lemma~\ref{failures}
+for fixed \(\delta>0\) we may retain tuples of probability
+\(1-o(1)\) on each of which the probability of at most \(\delta k\)
+failures is at least \(1/2\). For each such tuple keep only exact
+failure sets \(F\) with \(|F|\le\delta k\) and probability at least
+\(\omega_0=2^{-|I|-2}\), before conditioning on masks. The
+remaining probability per tuple is at least \(1/4\).
+For a retained failure set write
+\[
+ S=I\setminus(U_0\cup F),\qquad Z=U_0\cup F\cup K .
+\]
+Here \(S\) indexes successes and \(Z\) indexes frozen letters.
+They have different roles from the sample and status records in
+the first moment test.
+
+For every \(R\subseteq S\) the successful subword has probability
+at least \(\omega_0\) of all successes when attempting just
+its own lists. Indeed delete the other lists, leaving the proposals
+at all non-designated ranks unchanged. Hidden ranks of successful
+lists still permit their targets, inductively, because every past
+nonnull proposal had been included as an axis whether accepted
+or rejected. Removing axes can only shrink the forbidden sets
+and defer a stop. The restricted process has the correct law,
+since the hidden ranks are independent uniform ranks on the
+full lists before conditioning on the masks. Denote by
+\(\mathcal U_R\) the set of words on the full labels meeting
+this probability requirement. This support depends only on
+the indicated lists and threshold, independently of the
+other letters of an edge.
+
+\subsection{A common estimate for repeated lists}
+For a fixed positive integer \(r'\), draw \(r'\) words
+\(u^1,\ldots,u^{r'}\) independently uniformly on the product
+of the full labels on \(R\). Write \(S_R(u)\) for the sum
+of the images along a word. For every coefficient function
+\(|c|\le1\) supported on \(\mathcal U_R^{r'}\),
+\begin{equation}\label{repeated}
+ \int\left|\E_{u^1,\ldots,u^{r'}} c(u^1,\ldots,u^{r'})
+                  \chi_{\sum_l S_R(u^l)}\right|^2 d\lambda
+    \le L^{-r'\sum_{j\in R}H_j+o_{r'}(k)} .
+\end{equation}
+In particular the estimate is for the same support for all
+choices of the coefficients. The case of no lists is immediate.
+
+Reverse the insertion separately on each copy, restricting to
+all successes and dividing by the corresponding success
+probabilities. In a full-label average the factor \(N_j\) in
+the likelihood cancels the denominator. Consequently it suffices
+by Jensen to prove the asserted gain for fixed blank paths,
+with a sum over ranks normalized by \(n_j'\) per list, bounded
+coefficients and zero coefficients at unused ranks. The omitted
+constant \(2^{O_{r'}(k)}\) is \(L^{o_{r'}(k)}\). Each of the
+\(r'\) paths separately avoids nonempty signed relations among
+its occupied positions modulo \(\mathcal A[1.2w_D]\).
+There may be relations between paths.
+
+For any \(m'\) axes \(\beta\) at most \(O_{r'}((m'+1)Q)\)
+of the occupied positions together lie in
+\begin{equation}\label{smallspan}
+ d+\mathcal A[w_D+C Q]+\langle\beta\rangle_{\pm}
+\end{equation}
+for any translate \(d\) and fixed \(C\). In one path, fix
+representations for \(b'\) such positions. Among the
+\(2^{b'}\) subset sums there are at most
+\((b'+1)(2b'+1)^{m'}\) possible vectors of cardinality and
+new coefficients. Equality of the vectors for different
+subsets gives a forbidden relation, since
+\(w_D+CQ+\log(2b'+1)<1.2w_D\). The number of ranks is
+polynomial in \(L\), giving the claimed bound by taking logs
+and summing over paths.
+
+Fix a unit helper in \(L^2(\lambda)\). By duality we need a
+bound for the full average of the absolute Fourier amplitudes
+of this helper times the measure, with unused rank words
+counted as zero. Suppose the average is positive. In this
+paragraph index all repeated positions separately by \(j\).
+Set \(c_*=1.99\) and maximize over subrectangles of positive
+average \(\beta\) the quantity
+\[
+ 2\log_L\beta+\sum_j P_j(v_j),\qquad
+ P_j(v)=(H_j-c_*(\ell_j-v))_+,
+\]
+where \(v_j\) is the log size of the rank alphabet at that
+position. Unused ranks can be removed since \(c_*<2\).
+The maximizing rectangle, under probabilities proportional
+to the amplitudes, satisfies
+\begin{align}
+ \Prb(U_j\in E)&\le (|E|L^{-v_j})^{1-c_*/2},\notag\\
+ \Prb(U_D=z_D)&\le L^{-\sum_{j\in D}v_j+\frac12\sum_{j\in D}P_j(v_j)} .
+                                                        \label{Wrectangle}
+\end{align}
+These follow by restriction, just as in \eqref{exactcore}.
+
+Keep \(j\) with \(v_j>t_j=\ell_j-H_j/c_*\) and process in
+order of increasing \(v_j\). Put \(t_*=\min t_j\).
+Since \(\ell_j-H_j/c_*\) increases with \(s_b\),
+\eqref{Wconditions} gives \(t_*>\max_j H_j/2+\nu\).
+Take \(\delta',\eps'>0\) so small that
+\(2\delta'+\eps'<t_*-\max_j H_j/2-\nu\).
+Resample by the independent proposals, with
+\(\widetilde n_j=\lceil L^{v_j-2\delta'}\rceil\) ranks
+and no mask. The forbidden set is \eqref{smallspan}
+at translate zero on all earlier nonnull proposals, with
+\(C\) large enough to include \(\supp\widehat\pi_C\) in
+the old box. Stop at \(L^{v_j-\delta'}\) forbidden entries.
+In each of finitely many bands of width \(\delta'/2\)
+starting at \(v\), all proposals through that band use at
+most \(O_{r'}(kL^{v-3\delta'/2})\) axes. Each stopped list
+in the band supplies at least \(L^{v-\delta'}\) occupied
+positions of the original paths to that same span. By
+\eqref{smallspan} there are \(o(k)\) stops on each path.
+
+For a target of probability at least \(L^{-v_j-\eps'}\),
+the earlier matching probabilities from \eqref{Wrectangle}
+on a nonempty set \(D\) are bounded by
+\[
+ L^{-\sum_{h\in D}v_h+\frac12\sum_{h\in D}P_h(v_h)
+                              +P_j(v_j)/2+\eps'} .
+\]
+In the variance calculation of Lemma~\ref{failures} the factor
+per match is at most \(2L^{v_h}/\widetilde n_h\).
+On kept slots \(-v_h+P_h(v_h)/2\le-t_*\) since \(c_*<2\).
+Also \(P_j(v_j)\le H_j+o(1)\). Thus the nonempty matching
+terms are bounded by
+\[
+ L^{\max_j H_j/2+\eps'+o(1)}
+    \big[(1+2L^{-t_*+2\delta'})^{O_{r'}(k)}-1\big]=o(1).
+\]
+The constant factor from unmatched rank coincidences is
+\(1+o(1)\). The below-floor mass is negligible and the
+forbidden mass before stopping is at most
+\(L^{-\delta'(1-c_*/2)}\) by \eqref{Wrectangle}. Hence the
+expected number of failures under the amplitude law is \(o(k)\).
+
+Use phases aligning the amplitudes. The normalized pairing on
+paths with at most \(\delta'' k\) failures is at least
+\((1-o(1))\beta\) for every fixed \(\delta''>0\).
+Reverse each such pattern, fixing failed and inactive letters
+as shifts and summing back with their uniform normalizations.
+The new occupied positions are jointly free of signed relations
+modulo \(\supp\widehat\pi_C\) by the last-draw rule. The
+remaining sum uses denominator \(\widetilde n_j\) for each
+success, up to factors \(2^{O_{r'}(k)}\).
+
+To estimate this sum pad the lists to length \(n_j'\) with
+zero coefficients and dummy roots. Use fresh independent
+masks of size \(m_j'\) and write \(p_j=m_j'/n_j'\).
+The original sum is the mask average of the restricted sum
+divided by the product of \(p_j\) over successful lists.
+The high-only estimates of Section~\ref{sec:sampling} apply
+to these fixed configurations. They require only signed
+avoidance, the comparisons on the single frequency axes
+and the bounds for the group sizes. There are \(O_{r'}(k)\)
+lists. In \eqref{projtensor} take \(k'=2r'k\) in place of
+\(k\) and \(p_H=k'\lceil L^a\rceil\). By Jensen on the
+conditional root means and integration of that tail bound,
+each restricted sum on counting coefficients has squared
+norm at most
+\[
+ L^{a l/2+o_{r'}(k)}
+          \sum_{\text{retained words}}|c_{\rm rank}|^2
+\]
+up to negligible errors, with \(l\) successful lists.
+Bad masks and trimmed mass cost exponentially little even
+after the polynomial factors to the power \(O_{r'}(k)\).
+For the tail exception use the trivial bound and choose
+its fixed exponent sufficiently large. The mean count of
+retained words with nonzero coefficient is at most
+\(\prod_j p_j\widetilde n_j\) over the successes. Therefore
+Jensen in the fresh masks saves per successful list
+\[
+ \log_L\widetilde n_j+\log_L p_j-a/2
+ \ge v_j-s_b/2-2\delta'-o(1)
+ \ge P_j(v_j)-2\delta'-o(1).
+\]
+The last inequality uses \(P_j(\ell_j)=\ell_j-s_b/2\)
+and slope \(c_*>1\) on the kept interval. The number of
+failure patterns costs \(2^{O_{r'}(k)}\). Let \(\delta''\)
+and \(\delta'\) decrease to zero after taking limits. This
+bounds the maximum objective by \(o_{r'}(k)\). On the full
+rectangle \(P_j(\log_L n_j')\ge H_j\), proving \eqref{repeated}.
+
+
+\subsection{Weights and the two moment orders}
+At fixed \(\Theta_0\) write \(q_0=\law(V\mid\Theta_0)\).
+Refine by the skipped set, bins of width \(1/Q\) for the
+\(d_j\) and bins of width \(k/Q\) for
+\[
+ x_0=T_J+\log_L q_0(V),\qquad
+ y_K=(T_K+\log_L\Prb_0(U_K\mid\Theta_0,V,U_I))_+ .
+\]
+The overflow \(x_0<-k\) has probability at most \(L^{-k}\)
+and negligible entropy contribution by the support bound.
+The number of resulting bins, including statuses and failure
+sets, is \(L^{o(k)}\). We use any representative of the bins
+up to their indicated errors.
+
+For fixed bin, retained failure set and low word \(v\), take
+coefficients \(b_z(u_S)\) of modulus at most one on the true
+letters, zero off the retained incident edges. Here \(z\)
+denotes a word at \(Z\), distinct from the log weight of
+Section~\ref{sec:packing}. At every fixed \(u_S\),
+\begin{equation}\label{vectorsupport}
+ \sum_z |b_z(u_S)|^2\le L^{T_Z-D_Z+o(k)},\qquad
+        D_Z=y_K+\sum_{j\in U_0}d_j .
+\end{equation}
+Indeed follow the original predictor order. At a skipped slot
+there are at most \(L^{B_j-d_j+O(1/Q)}\) choices at each
+prefix. Give failures at full cost and then use the marginal
+floor encoded by \(y_K\) if it is positive. The predictors
+and \(q_0\) here are the original ones, before this refinement.
+
+On a blank proposal path with masks, the reversed success
+factor at \(j\), inside a uniform average on its full label,
+on a formal letter \(u\) is given by
+\[
+ K_j(u)=\frac{2N_j}{m_j'}\sum_{l\ {\rm retained}}
+   \ind_{\{P_{jl}=u,\ u\ {\rm allowed}\}}\,4Y_{jl}.
+\]
+It includes the root used for its character. For failure
+the factor is \(2/m_j'\) times the number of retained null
+ranks forbidding the target. This is a diagonal factor in
+\(z\) bounded by two, independent of the formal successful
+letters on this path. Let \(C_v=(C_{v,z})_z\) be the vector
+obtained by taking the uniform average of
+\(b_z(u_S)\prod_{j\in S}K_j(u_j)\) and including all failure
+factors. Use counting \(\ell^2\) over \(z\). We claim
+\begin{align}
+ \|e^{-\Delta}C_v\|_{L^{2/\lambda'}({\rm blank},Y;\ell^2)}^2
+     &\le L^{T_Z-D_Z-\sum_{j\in S}a_j+O(\tau k)+o(k)},\notag\\
+ a_j&=\min\{\xi_{bi},(1-\rho_q)h_b+2\rho_q B_j/3\}.
+                                                        \label{vectornorm}
+\end{align}
+The high marginal used in this norm is the original one,
+before any trimming in Section~\ref{sec:sampling}.
+
+\stephead{Rotation and centering}
+First work at the integer moment \(2q\). At fixed path and
+physical point \(x'\), replace each occupied \(4Y_{jl}\) by
+\(\chi_{P_{jl}}(x')R_{jl}\). Here the \(R_{jl}\) are
+independent, of modulus four and mean one, distributed as
+four times a circle variable \(Z'\) of density
+\(1+\operatorname{Re}(Z')/2\) against Haar measure on the
+unit circle. This preserves the moment exactly. In the
+\(q\)-th power of the squared vector norm every net rank power
+is between \(-q\) and \(q\), and the root order exceeds \(q+1\).
+The first harmonic therefore gives precisely these rotated
+moments. No rotation at noninteger order is asserted.
+
+Bound the failed factors in norm by \(2^{|F|}\). Split each
+remaining list average into its centered part and predictable
+mean. Acting on a formal array \(B(u)\) including the character,
+the centered rank is
+\[
+ 2\ind_{\{P_{jl}\ne\varnothing,\ P_{jl}\ {\rm allowed}\}}
+           R_{jl} B(P_{jl})
+       -N_j^{-1}\sum_{u\ {\rm allowed}}B(u).
+\]
+Fix the subset \(D\subseteq S\) of centered lists and put
+\(R=S\setminus D\). The means produce a multiplier \(g(u_R)\)
+of modulus at most one. On the fixed path it is common to
+every \(z\) and independent of the physical point. This uses
+the fact that all true edge restrictions remain in \(b_z\),
+whereas the allowed sets depend only on proposals.
+Take the supremum over such \(g\) outside the physical integral.
+
+For \(r'=1,10000\) use the \(2r'\)-th power of the operator
+norm from bounded \(g\) to \(L^{2r'}(\lambda;\ell^2)\).
+It is convex separately in each centered rank contribution.
+Conditionally on the past a centered rank is dominated for
+convex tests by \(4eR_{jl}B(U_{jl})\), where \(e\) is a fair
+sign and \(U_{jl}\) is uniform on the full label, independently.
+Indeed subtract an independent copy of the uncentered term by
+Jensen, symmetrize the difference by the sign and split its
+two summands by convexity. The indicator of an allowed
+nonnull proposal can then be removed by convexity about zero,
+using an independent uniform letter also at null ranks.
+Apply these replacements backwards in time. Later replacements
+are independent and can be integrated into the convex test.
+Intervening unneeded proposals disappear by marginalization.
+The earlier coefficients at each replacement are fixed by
+the past or formal letters. This proves domination by the
+corresponding norm moment of the operator
+\begin{align*}
+ (\mathsf T g)_z(x')={}&e^{-\Delta}
+       \prod_{j\in D}\frac4{m_j'}\,
+       \sum_{l\in\prod_{j\in D}[m_j']}
+                    \left(\prod_{j\in D}e_{jl_j}R_{jl_j}\right)\\
+ &\hspace{1em}\cdot\E_{u_R} b_z(U_l,u_R)
+       \chi_{S_D(U_l)+S_R(u_R)}(x')g(u_R).
+\end{align*}
+Here retained ranks have been relabeled and \(U_l=(U_{jl_j})_{j\in D}\).
+The expectation is uniform on the full labels at \(R\).
+All these steps hold for any fixed masks.
+
+\stephead{A common Hilbert norm}
+For \(r'=1\) fix the replacement letters in one rank summand
+and a coordinate \(z\). The incident residual sums are
+\(C\)-separated since all other letters are fixed and the
+tuples are packed. For a unit helper the sum of cubes of
+the absolute gap-adjusted Fourier amplitudes on this subset
+is at most one. This follows by taking weights proportional
+to those cubes in the first part of \eqref{changecub}.
+Thus the sum of squared amplitudes over at most
+\(N_R=\prod_{j\in R} N_j\) inputs is at most \(N_R^{1/3}\).
+By duality and Cauchy--Schwarz the squared norm of the
+coefficient acting on \(g\), excluding scalar and rank
+normalizations, is at most
+\[
+ N_R^{-2/3}\E_{u_R}|b_z(U_l,u_R)g(u_R)|^2 .
+\]
+Sum over \(z\) and use \eqref{vectorsupport}. On uniform
+\(L^2\) input the squared operator bound is
+\[
+ L^{-2T_R/3+T_Z-D_Z+O(\tau k)+o(k)} .
+\]
+
+For \(r'=10000\) use the pointwise tensor power
+\((\mathsf T g)^{\otimes r'}\), with output
+\(L^2(\lambda;(\ell^2)^{\otimes r'})\).
+Its squared norm is exactly the \(2r'\)-th power of the
+original vector norm. Each coefficient of this operator on
+\(g^{\otimes r'}\) is the map of \eqref{repeated} on
+\(\mathcal U_R^{r'}\), extended by zero, with an output
+character shift and a multiplier on each input coordinate
+for each \((z_1,\ldots,z_{r'})\). The common support property
+applies to every choice of the centered letters. Drop the
+factor \(e^{-r'\Delta}\le1\).
+
+We recall why a single weight on the inputs suffices before
+choosing the multipliers. If \(V\) is linear from \(\ell^\infty(E)\) for finite \(E\)
+into a Hilbert space, there is a probability \(w\) on \(E\) with
+\[
+ \|Vf\|^2\le C\|V\|^2\sum_{\alpha\in E}w_\alpha|f(\alpha)|^2
+             \quad\text{for every }f .
+\]
+For finitely many \(f_l\) with pointwise sum of squares at
+most one, pad to equality. Take independent standard circular
+Gaussians \(G_l\) and the phase \(F\) of \(\sum_l G_l f_l\)
+pointwise. Orthogonal projection gives
+\(\E F\overline{G_l}=(\E |G_1|)f_l\). Hence Bessel's inequality
+applied to \(VF\) bounds \(\sum_l\|Vf_l\|^2\) by
+\(\|V\|^2/(\E|G_1|)^2\). If the probability inequalities
+failed for a finite family, separation on the probability
+simplex would give a nonnegative combination of the tests
+violating this bound, after absorbing the square roots of
+the coefficients and rescaling by the maximum pointwise
+square sum. Compactness gives the simultaneous weight.
+Mixing it equally with uniform makes it positive at twice
+the constant.
+
+Apply this argument to the common map in \eqref{repeated}.
+By \eqref{vectorsupport} the sum of squared multipliers over
+output coordinates at any input point is at most
+\(L^{r'(T_Z-D_Z)+o_{r'}(k)}\). Apply the weighted estimate
+coordinatewise and sum. Thus each tensor coefficient operator
+on this common \(L^2(w)\) has squared norm at most
+\[
+ L^{r'(T_Z-D_Z-\sum_{j\in R}H_j)+o_{r'}(k)} .
+\]
+Both Hilbert norms used on the input give norm at most one
+to \(g^{\otimes r'}\) for \(|g|\le1\).
+
+\stephead{Trace and interpolation}
+Condition on the replacement letters and the bounded rotated
+variables. Write \(\mathsf M\) for the resulting operator on
+the tensor input, or \(\mathsf T\) at \(r'=1\). Bound the
+mean squared operator norm by
+\[
+ \left(\E_e\operatorname{tr}
+          ((\mathsf M^*\mathsf M)^{Q'})\right)^{1/Q'},
+                     \qquad Q'=\lceil Q\rceil.
+\]
+The dimension of the source, \(L^{O_{r'}(k)}\), is paid once
+in bounding each trace by the product of operator norms times
+this dimension. In each centered list every distinct rank
+in a surviving term must occur at least twice by sign
+averaging. The number of assignments is at most
+\((2r'Q')^{2r'Q'}(m_j')^{r'Q'}\), by first specifying the
+equality partition. The normalization contributes
+\((m_j')^{-2r'Q'}\). Taking the \(Q'\)-th root and then the
+\(r'\)-th root saves \(\xi_j\) per centered list in the
+squared norm. The dimension, partition factors and scalar
+constants together cost \(L^{o_{r'}(k)}\).
+
+The two squared norm savings beyond the common cost
+\(T_Z-D_Z\) are therefore
+\[
+ \sum_{j\in D}\xi_j+2T_R/3,\qquad
+ \sum_{j\in D}\xi_j+\sum_{j\in R}H_j
+\]
+up to \(O(\tau k)+o(k)\). Interpolate this centered term
+with weight \(\rho_q\) at the first endpoint. By
+\eqref{Wconditions} the resulting norm order exceeds \(2q\),
+so it bounds that moment on the subprobability space.
+Sum over centered sets by the triangle inequality, paying
+only \(2^{O(k)}\) and using the lesser saving at each list.
+Undo the exact rotation for the entire vector at order \(2q\).
+Since \(1/q<\lambda'\), this also controls the norm of order
+\(2/\lambda'\), proving \eqref{vectornorm}.
+
+
+\subsection{The vector price}
+Use the initial pattern \(\Theta_0\) for \eqref{chordcost}
+and \eqref{synthchord}, so the word law there is \(q_0\).
+At a fixed bin and failure set sum the transform amplitudes
+over the retained tuples weighted by the probability of that
+failure set for each tuple. Reverse the insertion at fixed
+masks, with phases in \(b_z\) aligning the terms. Restore the
+successful full-label denominators at cost at most \(L^{T_S}\)
+in the unsquared pairing. Apply Cauchy--Schwarz against the
+unit helper and over \(z\), the latter at squared cost
+\(L^{T_Z}\). The conditional mean root identity for the
+remaining characters now gives the vector \(C_v\), with a
+factor at most \(4^{|J|}\) for the low positions and the
+high factors already included in \(K_j\).
+
+Use Jensen over paths and masks and conditional H\"older at
+\(p=\lceil L^a\rceil\) on the good measure of
+Section~\ref{sec:sampling}. The discarded mass and exceptional
+masks are negligible by the trivial \(L^{O(k)}\) bounds.
+Use \eqref{synthchord} with Hilbert coefficients and enlarge
+the resulting nonnegative high integral back to the original
+marginal. This last step is necessary for \eqref{vectornorm}.
+Up to a negligible error, the squared pairing is at most
+\begin{align*}
+ L^{2T_S+T_Z+A_{\Theta_0}+O(\eps k)+o(k)}
+ \E_{{\rm blank},Y}
+  \left(\sum_v \|e^{-\Delta}C_v\|_2^{2/\lambda'}
+                         q_0(v)^{-\Gamma/\lambda'}\right)^{\lambda'} .
+\end{align*}
+Here \(q_0(v)=L^{-T_J+x_0+o(k)}\) on the bin, with at most
+\(L^{T_J-x_0+o(k)}\) words. Jensen for \(\lambda'<1\)
+and \eqref{vectornorm} give the cost
+\(\Lambda(T_J-x_0)+o(k)\) from this weight and the number
+of words. The total frozen-letter cost is \(2T_Z-D_Z+o(k)\).
+Thus the gain compared to the full squared exponent \(2T\)
+is at least
+\begin{equation}\label{Wgain}
+ \sum_{j\in J}(B_j-b_j)+\Lambda x_0-u(T_J-b_{\Theta_0})
+                +\sum_{j\in S}a_j+D_Z
+\end{equation}
+up to \(O((\eps+\tau)k)+o(k)\).
+The final two terms are at least
+\[
+ \sum_{j\in I}\big[a_j+(d_j-\xi_{bi})_+\big]+y_K-O(\delta k)
+\]
+by the skip rule and \(a_j\le\xi_{bi}\).
+
+Sum over the failure sets by the triangle inequality. For
+each kept tuple their probabilities sum to at least \(1/4\).
+For a lower bound on the log of the resulting pairing use
+the log-sum inequality with the original probabilities
+conditioned on each kept bin. After doubling and averaging
+this lower bound is \(H_L(U)+z-o(k)\). Indeed the conditional
+entropy term is twice \(H_L(U)-o(k)\), since the bins have
+entropy \(o(k)\) and the discarded mass is \(o(1)\) on a
+support of log size \(O(k)\) in base \(L\). For the amplitude
+term use \eqref{physicalentropy}, or the pointwise identity
+\(2\log_L|T_y|=z+\log_L\Prb_0(U)\). The overflow contributes
+\(o(k)\) also to the mean of \(x_0\) by counting. Consequently
+the mean of \eqref{Wgain} after the replacement is at most
+\(2z+2\Delta_v-Y\) up to the stated errors and \(O(\delta k)\).
+
+Use \eqref{predictors} for \(\E x_0\), and the inequalities
+\(\E y_K\ge Y_K\) and
+\(\E(T_J-b_{\Theta_0})\le\Delta_v+o(k)\).
+In the sum of
+\[
+ a_j=(1-\rho_q)h_b+2\rho_q B_j/3
+            -[\rho_q(2B_j/3-h_b)-a/2]_+
+\]
+replace \(T_I\) by \(3z+\Delta_v-T_J-T_K\).
+Divide by \(1-\rho_q\), and let \(\delta\) decrease to zero
+at the fixed cutoff. Writing
+\[
+ \theta=\frac{\rho_q}{1-\rho_q},\quad
+ \alpha=\frac{\lambda+u-4\rho_q/3}{1-\rho_q},\quad
+ y_*=\frac{1-\Lambda}{1-\rho_q},
+\]
+we obtain the vector test (W)
+\begin{align}
+ &\alpha\Delta_v+y_*(Y+Y_K)-\tfrac{2\theta}3\E T_K\notag\\
+ &\quad+\E\sum_{j\in J}
+            \left[B_j+\tfrac{\theta}3 B_j-(1+\theta)b_j\right]\notag\\
+ &\quad+\E\sum_{j\in I}\left[
+   h_b-\{\theta(2B_j/3-h_b)-(1+\theta)a/2\}_+
+     +(1+\theta)\{-\Lambda d_j+(d_j-\xi_{bi})_+\}\right]\notag\\
+ &\qquad\le 2z+2\Delta_v+O((\eps+\tau)k)+o(k).       \label{Wbudget}
+\end{align}
+We have kept the sign of each individual predictor term
+throughout.

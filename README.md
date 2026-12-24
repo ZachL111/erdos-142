@@ -4,7 +4,7 @@
 
 [zachthinksmedia@gmail.com](mailto:zachthinksmedia@gmail.com)
 
-[Upper bound (below 1/3.7109)](conditional-columns/conditional-columns.pdf) | [Vector moments](vector-moments/vector-moments.pdf) | [Mixed moments](mixed-moments/mixed-moments.pdf) | [Predictable columns](predictable-columns/predictable-columns.pdf) | [Conditional splitting](conditional-splitting/conditional-splitting.pdf) | [Double compression](double-compression/double-compression.pdf) | [Histogram entropy](histogram-pricing/histogram-pricing.pdf) | [Multiscale restriction](multiscale-restriction/multiscale-restriction.pdf) | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | [Replica-permutation shuffling](replica-permutation/replica-permutation.pdf) | [Tower interpolation (2.505331884337)](tower-interpolation/tower-interpolation.pdf) | [Two-regime tower (2.505331886)](two-regime-tower/two-regime-tower.pdf) | [Linear-slope tower (2.505331897)](slope-memory-tower/slope-memory-tower.pdf) | [Paired quadratic lifts (lengths 5–7)](paired-quadratic-lifts/paired-quadratic-lifts.pdf) | [Eight terms](symmetric-quadratic-lift/symmetric-quadratic-lift.pdf) | [Period-six lifts (lengths 62 and up)](period-six-lifts/period-six-lifts.pdf) | [Tier-6 lifts (lengths 33-64)](tier-six-lifts/tier-six-lifts.pdf) | [Tier-4 lifts (lengths 9-13)](tier-four-lifts/tier-four-lifts.pdf) | [Higher-k lifts (lengths 14-32)](higher-k-lifts/higher-k-lifts.pdf) | [Coupled skipping (1/3.7351)](coupled-skipping/coupled-skipping.pdf) | [Pre-marked tower](premarked-tower/premarked-tower.pdf) | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | [Five-term construction](five-terms/five-terms.pdf) | [Lengths 5-16](periodic-lifts/periodic-lifts.pdf) | [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) | [Fourier coefficients](half-circle/half-circle.pdf) | [Compare the bounds](COMPARISON.md) | [Reproduce the checks](VERIFICATION.md)
+[Upper bound (below 1/3.702)](shortened-transport/shortened-transport.pdf) | [Conditional columns](conditional-columns/conditional-columns.pdf) | [Vector moments](vector-moments/vector-moments.pdf) | [Mixed moments](mixed-moments/mixed-moments.pdf) | [Predictable columns](predictable-columns/predictable-columns.pdf) | [Conditional splitting](conditional-splitting/conditional-splitting.pdf) | [Double compression](double-compression/double-compression.pdf) | [Histogram entropy](histogram-pricing/histogram-pricing.pdf) | [Multiscale restriction](multiscale-restriction/multiscale-restriction.pdf) | [Higher-arity interpolation](higher-arity-interpolation/higher-arity-interpolation.pdf) | [Replica-permutation shuffling](replica-permutation/replica-permutation.pdf) | [Tower interpolation (2.505331884337)](tower-interpolation/tower-interpolation.pdf) | [Two-regime tower (2.505331886)](two-regime-tower/two-regime-tower.pdf) | [Linear-slope tower (2.505331897)](slope-memory-tower/slope-memory-tower.pdf) | [Paired quadratic lifts (lengths 5–7)](paired-quadratic-lifts/paired-quadratic-lifts.pdf) | [Eight terms](symmetric-quadratic-lift/symmetric-quadratic-lift.pdf) | [Period-six lifts (lengths 62 and up)](period-six-lifts/period-six-lifts.pdf) | [Tier-6 lifts (lengths 33-64)](tier-six-lifts/tier-six-lifts.pdf) | [Tier-4 lifts (lengths 9-13)](tier-four-lifts/tier-four-lifts.pdf) | [Higher-k lifts (lengths 14-32)](higher-k-lifts/higher-k-lifts.pdf) | [Coupled skipping (1/3.7351)](coupled-skipping/coupled-skipping.pdf) | [Pre-marked tower](premarked-tower/premarked-tower.pdf) | [Repeated smoothing](repeated-smoothing/repeated-smoothing.pdf) | [Five-term construction](five-terms/five-terms.pdf) | [Lengths 5-16](periodic-lifts/periodic-lifts.pdf) | [Cubic BSG bound](cubic-bsg/cubic-bsg.pdf) | [Fourier coefficients](half-circle/half-circle.pdf) | [Compare the bounds](COMPARISON.md) | [Reproduce the checks](VERIFICATION.md)
 
 Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ without choosing a nonconstant arithmetic progression of length $k$. [Erdos problem 142](https://www.erdosproblems.com/142) asks for an asymptotic formula, first for three terms and then for every fixed length.
 
@@ -14,15 +14,17 @@ Let $r_k(N)$ be the largest number of integers one can choose from $1,\dots,N$ w
 
 ### Three terms
 
-For every fixed $0<\epsilon<1/3.7109$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
+For every fixed $0<\epsilon<1/3.702$ and all sufficiently large $N$, the upper-bound and lower-bound manuscripts give
 
 $$
 N\exp\left(-2.085825612785\sqrt{\log N}\right)
 \le r_3(N)\le
-N\exp\left(-c_\epsilon(\log N)^{1/3.7109-\epsilon}\right).
+N\exp\left(-c_\epsilon(\log N)^{1/3.702-\epsilon}\right).
 $$
 
-The [conditional columns paper](conditional-columns/conditional-columns.pdf) proves this bound for every fixed exponent below $1/3.7109=10000/37109$. It uses an unordered record of translates and conditional probabilities to combine estimates at fourteen scales. The range includes $125/464$ itself. The new endpoint $10000/37109$ remains open.
+The [shorter lists paper](shortened-transport/shortened-transport.pdf) gives the upper bound for every fixed exponent below $1/3.702=500/1851$. It chooses the length of a sum of frequencies according to the entropy per letter. This lets two estimates for the same lists apply at different thresholds. The range includes $10000/37109$ itself. The endpoint $500/1851$ remains open. The [Lean supplement](shortened-transport/lean/) checks the finite comparisons and selected algebra. The analytic argument is a written proof.
+
+The [conditional columns paper](conditional-columns/conditional-columns.pdf) gives the upper bound for every fixed exponent below $1/3.7109=10000/37109$. It uses an unordered record of translates and conditional probabilities to combine estimates at fourteen scales. The range includes $125/464$ itself.
 
 The [vector moments paper](vector-moments/vector-moments.pdf) proved the upper bound for every fixed exponent below $1/3.712=125/464$. It treats predictable letters as coordinates of a vector and uses separate counts for original and sampled columns. The range includes $80/297$ itself.
 
@@ -82,6 +84,7 @@ The [half-circle paper](half-circle/half-circle.pdf) bounds the number of normal
 
 | Paper | Main contribution | Supporting files |
 |---|---|---|
+| [Shorter lists in the three-term progression problem](shortened-transport/shortened-transport.pdf) | Three-term upper bound for every fixed exponent below $1/3.702$ | [Source, exact verifier and Lean checks](shortened-transport/) |
 | [Conditional columns](conditional-columns/conditional-columns.pdf) | Three-term upper bound for every fixed exponent below $1/3.7109$ | [Source, exact verifier and Lean checks](conditional-columns/) |
 | [Vector moments](vector-moments/vector-moments.pdf) | Three-term upper bound for every fixed exponent below $1/3.712$ | [Source, exact verifier and Lean checks](vector-moments/) |
 | [Mixed moments](mixed-moments/mixed-moments.pdf) | Three-term upper bound for every fixed exponent below $1/3.7125$ | [Source, exact verifier and Lean checks](mixed-moments/) |

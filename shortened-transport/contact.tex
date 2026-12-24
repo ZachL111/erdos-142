@@ -1,0 +1,247 @@
+\section{Choosing one law and its observations}\label{sec:contact}
+
+We use a single optimization to produce both the law to be
+covered and its posterior experiment. We shall need stability of
+three specific sum entropies. Those entropies can be stabilized
+after the law has been chosen.
+
+\stephead{One monotone function}
+Use Proposition~\ref{cells} and put \(v=1-\nu\). Within the
+following argument \(t_c\) denotes a length exponent. The \(t\)
+in \eqref{convert} will only be used after we obtain the lists.
+For a law \(q\) on \(E\), an integer \(l\) and a noise \(D\) put
+\[
+ \Phi_l(q,D)=h^{-1}\big(c_1 F_w(q)-b_l(q,D)\big).
+\]
+Use \(\lfloor L^{R+\nu}\rfloor=B\) and \(J=\lceil Q^2\rceil\).
+At level \(0\le j\le J\) take the supremum of \(\Phi_l\) over
+all laws and full lifts on the base with at most
+\(B_j=\lfloor B(1+2j/J)/3\rfloor\) further axes at log width
+\(w_j=L^\zeta+2jL^{\zeta/2}\). There are finitely many lists
+to test at fixed \(L\). These quantities are bounded, since
+\(\log|E|\) and \(\max|\log w_x|\) are \(O(h)\). The next
+level permits the same list and absorbs the preceding lift.
+Thus any drop is \(O(M^{-190}/h)\).
+
+At each of the first \(\lfloor Q\rfloor\) rationals \(u\) of a fixed
+enumeration of \((0,R)\) take \(l=\lceil L^u\rceil\).
+The total increase over all these tests and levels is \(O(Q)\).
+Choose one adjacent pair, called minus and plus, with summed
+positive increase \(o(1)\). Pass to a subsequence on which the
+two suprema have the same limit at every rational. These limits
+are nondecreasing in \(u\), since \(b_l\) decreases. Denote their
+right-continuous extension by \(\mathcal M\), using the right
+limit also at a rational jump. At each continuity point \(u\)
+the two suprema converge to \(\mathcal M(u)\) for every
+\(l=L^{u+o(1)}\), by squeezing between rationals.
+
+In particular we have the uniform bound
+\begin{equation}\label{phiplus}
+ \Phi_l(q,D)\le \mathcal M(u)+o(1)
+\end{equation}
+whenever \(D\) is supported in a translated box on a
+plus-admissible list with log width at most \(w_+-C_3 Q\),
+for a sufficiently large absolute \(C_3\). Indeed the plus
+lift absorbs the support after recentering. This argument
+applies even when the choices vary along a subsequence.
+At every rational \(u>v\) test \(p_*\) of Proposition~\ref{cells}
+on a minus lift. Since \(l\ge s\) eventually,
+\(b_l\le g_s\le C_2 h+o(h)\), so
+\(\mathcal M(u)\ge c_1-C_2\) throughout \(v<u<R\).
+
+Choose \(1.60<t_c<1.61\) where \(\mathcal M\) has a finite
+derivative \(D_*\ge0\), using almost everywhere differentiability
+of monotone functions. There are arbitrarily small fixed
+\(e>0\) for which \(t_c+e\) is a continuity point and
+\begin{equation}\label{derivative}
+ \mathcal M(t_c+e)-\mathcal M(t_c)=(D_*+o_{e\to0}(1))e .
+\end{equation}
+Only these exponents will be used.
+
+\stephead{A law with uniform letter costs}
+At \(l_0=\lceil L^{t_c}\rceil\) take an optimizer \(p_0,T_-\) on
+the minus level. On positive mass, bin the surprise
+\(-\log p_0(x)\) up to \(\log|E|+h\), and \(\log w_x\), in
+intervals of length \(\sqrt h\). Use one more bin for the
+surprise tail, which has mass at most \(e^{-h}\).
+The label has entropy \(O(\log(2+h))=o(h)\).
+With \(l_1=\lceil Q\rceil l_0\), the conditional laws \(p_a\)
+of the bins satisfy
+\begin{equation}\label{binmean}
+ \sum_a p_0(a)b_{l_1}(p_a,T_-)\le b_{l_0}(p_0,T_-)+o(h),
+\end{equation}
+where \(p_0(a)\) here denotes bin probability.
+
+To see this, put \(D_0=T_-+S_{l_0-1}(p_0)\) and
+\(D_1=T_-+S_{l_0}(p_0)\), and write
+\(d(x)=\KL(\law(D_0+\gamma(x))\Vert\law(D_1))\).
+For any law \(q\) supported on the same positive letters,
+\[
+ l_1 b_{l_1}(q,T_-)
+ \le h_{T_-}(S_{l_1}(q))
+ \le (l_0-1) H(p_0)+l_1\E_q d .
+\]
+For the second inequality first add the independent padding
+\(S_{l_0-1}(p_0)\) to the total, which can only increase entropy.
+Charge the padding first, then add one \(q\)-letter at a time.
+With all other new letters omitted the increment is at most
+\(\E_q d\) by using \(D_1\) as the trial output law.
+The mean of \(d\) under \(p_0\) is exactly the right hand
+information in \eqref{binmean}. This proves the estimate.
+
+The mean loss in \(F_w\) is precisely the label entropy. The
+upper bound \eqref{phiplus} applies to each bin at \(l_1,T_-\),
+and the tail makes an \(o(1)\) contribution to the mean objective.
+Choose a nontail bin law \(p\) attaining
+\(\mathcal M(t_c)+o(1)\). After passing to limits we have,
+uniformly on its support,
+\begin{align}
+ -\log p(x)&=\alpha h+o(h), & \log w_x&=\xi h+o(h),\notag\\
+ F_w(p)/h&\longrightarrow z_*=\alpha+\xi, &
+ b_{l_1}(p,T_-)/h&\longrightarrow b=c_1z_*-\mathcal M(t_c).
+ \label{contactdata}
+\end{align}
+Here \(1-c_0/c_1\le z_*\le1\) by the bounds on the function
+and on total weight, and \(0\le b\le C_2\).
+In particular \(\log|\supp p|=\alpha h+o(h)\).
+Every law on this support pays only \(c_1\) times its entropy
+deficit from the uniform law, up to \(o(h)\), in the term
+\(c_1F_w\).
+
+In fact \(b>0\). Fix \(t_c<u<R\). Apply \RP, Theorem~2.12
+starting from the symmetric \(T_-\), with terminal dyadic length
+in \([L^u,2L^u)\), middle dyadic length
+\(d\in[2\lceil Q\rceil l_1,4\lceil Q\rceil l_1)\), and bit cap
+\(\lceil\log_2 |E|\rceil+1\). Choose
+\(8\sigma<\min(R-u,\zeta/3)\). The extra rank is
+\(O(hL^{u+8\sigma})\) and the log width increase is
+\(O(Q+L^{8\sigma})\). Thus \eqref{cub} bounds the one-letter
+score from below by \(3z_*h-o(h)\), since
+\((r_0+B+O(hL^{u+8\sigma}))/m_0=o(h)\). The cap does not
+clip that score. The middle rate is at most \(g_{d/2}(p,T_-)\),
+which is at most \(bh+o(h)\) by bounding the first \(l_1\)
+increments by \(H(p)\) each and the rest by \(b_{l_1}(p,T_-)\).
+The interpolation bound gives
+\begin{equation}\label{bpos}
+ b\ge 3z_*(1-t_c/u)>0 .
+\end{equation}
+
+\stephead{Stability at three lengths}
+Write \(d_1=\lceil L^{.01}\rceil,\ d_2=\lceil L^{.15}\rceil\).
+The three lengths are \(s,sd_1,sd_2\) with the actual \(s\) in
+\eqref{arity}. Starting from the axes of \(T_-\), allow
+\(j\lfloor(B_+-B_-)/Q^2\rfloor\) more axes and log width
+\(w_-+jL^{\zeta/2}/Q^2\) at \(1\le j\le\lfloor Q^{1/4}\rfloor\).
+At each level minimize
+\[
+ h^{-1}\sum_{a\in\{s,sd_1,sd_2\}} g_a(p,N)
+\]
+over full lifts \(N\). The minima are bounded and nonincreasing
+up to the negligible absorption errors. Choose a pair of consecutive
+levels with drop \(o(1)\), and take a minimizing lift \(N\) at
+the first. Every extension \(G\) supported on this list and
+at most \(L^{R+\nu-c}\) new axes with added log width at most
+\(L^{\zeta/2-c}\), for fixed \(c>0\), that absorbs \(N\) at
+information cost \(o(1)\) or contains it as an independent factor,
+satisfies
+\begin{equation}\label{three}
+ g_a(p,G)=g_a(p,N)+o(h)\qquad (a=s,sd_1,sd_2).
+\end{equation}
+Indeed each score can only decrease up to \(o(h)\).
+A full lift at the next level on the combined list absorbs
+\(G\), giving a lower bound on the sum by minimality there.
+The rank and width increments at one level dominate the indicated
+powers. The same argument works with uniform fixed margins.
+
+Use the actual error
+\[
+ n=\lceil Q\rceil l_1,\qquad
+ T=T_0+N_1+\cdots+N_n ,
+\]
+where \(N_i\) are independent copies of \(N\) and \(T_0\) is a
+polynomial widening on the same axes absorbing their sum.
+For every \(l\ge l_1\) of exponent \(t_c\), and noise \(U\)
+absorbing \(T_-\) or having such an independent factor, within
+the bounds of \eqref{phiplus}, we have
+\begin{equation}\label{allb}
+ b_l(p,U)=bh+o(h).
+\end{equation}
+The lower bound follows from \eqref{phiplus} and \eqref{contactdata},
+and the upper bound by degradation and absorption.
+These allowances include \(T\), sums of at most four such errors,
+and \(O(Q^3)\) successive polynomial widenings from their boxes.
+
+\stephead{Posterior concentration}
+Take independent letters \(X_i\) of law \(p\), put
+\(O_l=S_l(p)+U\), and define
+\(f_l(y,o)=\Prb(X_1=y\mid O_l=o)/p(y)\) on positive support.
+The conditional mean of \(\log f_l(X_1,O_l)\) at \(X_1=x\)
+is the divergence of the observation law at \(x\) from the
+unconditional observation law. Under \eqref{allb} these means
+are \(bh+o(h)\) in mean absolute deviation. Indeed if a set of
+mass bounded away from zero had means at most \((b-\delta)h\)
+for fixed \(\delta>0\), conditioning \(p\) on it would lose
+\(o(h)\) in free energy by \eqref{contactdata}. The padding
+argument of \eqref{binmean}, now from \(l\) to
+\(\lceil Q\rceil l\), would bound its new increment by
+\((b-\delta)h+o(h)\), violating \eqref{phiplus}. The lower
+tail bound, nonnegativity of the means and \eqref{allb}
+give the mean absolute bound. At exponent \(t_c+e\) of
+\eqref{derivative} the same proof gives the lower tail bound
+with \(b\) replaced by \(b+\mathcal M(t_c)-\mathcal M(t_c+e)\).
+
+At \(l=n,\ U=T\), split the \(n-1\) nontarget letters as equally
+as possible. Give each part the same single target and its own
+independent copy of \(T\). A common observation contains the target
+once, both remainders and both noises. From either partial
+observation it is obtained by independent addition. It is also a
+degradation of the full \(O_n\) with just the first noise.
+All four target informations equal \(bh+o(h)\).
+Under any of these degradations the difference of information
+densities is a log likelihood ratio with mean \(o(h)\) and
+expected negative part at most \(1/e_{\rm nat}\), where
+\(e_{\rm nat}=\exp(1)\). Its mean absolute value is \(o(h)\).
+The two partial observations are independent conditional on the
+target. Conditional Jensen therefore compares either partial
+density logarithm to the other one's conditional mean in
+\(L^1\) at cost \(o(h)\).
+
+Let \(Y\) be a fresh draw from the target posterior given \(O_n\).
+The joint law of \(Y,O_n\) is unchanged. We have proved the
+first of the following three estimates
+\begin{equation}\label{post}
+ \E|\log f_n(Y,O_n)-bh|=o(h),\qquad
+ I(Y;T\mid X^n)=o(h),\qquad \TC(X^n\mid O_n)=o(nh).
+\end{equation}
+For the second use a wider independent lift \(G\) absorbing \(T\).
+By \eqref{allb}, \(I(Y;O_n+G)=bh+o(h)\), while
+\(I(Y;O_n+G\mid X^n)\le h_G(T)=o(1)\).
+Since \(I(Y;X^n,T)=I(Y;O_n)\), this proves the claim.
+For the third, conditional total correlation is
+\(h_T(S_n)-n b_n(p,T)\) by independence of the original letters.
+Again bound the first \(l_1\) increments by \(H(p)\).
+
+For each fixed \(e\) as in \eqref{derivative}, we also have an
+actual degradation of \(O_n\) to an observation \(O_m\) of
+length \(m=L^{t_c+e+o(1)}\), with
+\begin{equation}\label{later}
+ \log f_m(Y,O_m)\ge
+ (b+\mathcal M(t_c)-\mathcal M(t_c+e)-o(1))h
+ \quad\text{with probability }1-o(1).
+\end{equation}
+Take \(l_j=1+2^{j-1}\lceil L^{t_c+e}\rceil\) for
+\(1\le j\le\lfloor\sqrt Q\rfloor\), with errors \(U_j=T+G_j\).
+Here \(G_j\) are independent full widenings and \(G_{j+1}\)
+absorbs a sum of two \(U_j\) errors. Two independent trials
+conditional on the target at level \(j\) have a common degradation
+with one target, both remainders and noises and an additional
+independent \(U_{j+1}\). Its information differs from
+\(b_{l_{j+1}}(p,U_{j+1})\) by \(o(1)\) by absorption.
+Thus adjacent drops are bounded below by \(-o(1)\) and have
+total \(O(h)\). Choose one of size \(o(h)\). The same
+conditional Jensen comparison at this pair yields concentration
+around the conditional mean at the first length. Its lower tail
+was bounded above. Take \(m\) at that length, append fresh letters
+to the original list and add \(G_j\) to its \(T\).
+The resulting \(Y,O_m\) has exactly the required target law,
+since this operation is a channel on \(O_n\).

@@ -1,0 +1,232 @@
+\section{Combining the estimates}\label{sec:assembly}
+
+We now prove Proposition~\ref{physical}. All decimals in this
+section, including those in the two accompanying tables, are
+exact rationals. For \(0\le\nu\le .004\) use
+\texttt{weights-small.tsv} with \(t=1.00001\). For
+\(.004<\nu\le .1495\) use \texttt{weights-large.tsv} with
+\(t=.9965\). Each line gives a test type, a scale \(a\), a
+mass and the parameters \(u,\lambda,q\), with zero in unused
+fields. In (C) use \(\lambda=2a/P_*\) as before. Divide every
+mass, including the one marked \(\mathrm b\), by the sum of
+the masses excluding \(\mathrm b\). The divisors are
+\(1-4\cdot 10^{-13}\) and \(1-10^{-13}\), respectively.
+Denote the resulting
+weights by \(w_i\) for the tests and \(b\) for the last line.
+In particular \(\sum_i w_i=1\). Use \(w_T,w_P\) for the two
+tail weights, with \(w_P=0\) in the second range.
+
+\subsection{The contribution of one slot}
+For (M), (W) and (C) use the scales in the table together with
+\(.65\) as the menu of Section~\ref{sec:panels}. The cut \(s\)
+of a slot of label \(j\) is zero if \(j=1\), and \(s_{j-1}\)
+otherwise. This slot is high in precisely the tests with
+\(a\le s\). Write
+\[
+ h_s=A+s/2,\quad
+ D=(3A+3g-2B)_+,\qquad U=B-A/3-g,\qquad H=7A/6 .
+\]
+Here \(B\) is the log size of the original alphabet of the slot,
+\(d\) is its predictor from \eqref{predictors} and \(g\) is its
+class parameter. The label need not be its slot index.
+
+For a slot outside \(K\), use the following tail contributions,
+with \(n=.004\):
+\begin{equation}\label{tailsum}
+ F_T=\max\{\min(H,U),(B-t)/3\},\qquad
+ F_P=\max\{\min(H-n,U),2(U-n)/3\}.
+\end{equation}
+Indeed in \eqref{tailbudget} choose either of the indicated
+assignments according to the pattern. Replacing a positive part
+by its argument only decreases the contribution. In both tests
+place all of \(K\) in \(\mathcal R_0\). In particular this choice
+is made separately in the two inequalities, without altering the
+tuple law. The scale \(A/3\) for this use of \eqref{paneltrim}
+does not insert an extra label.
+
+Here are the coefficients for the three other types. The
+coefficient of \(\Delta_v\) is denoted by \(\alpha_i\).
+On (M) and (W) use \(\Lambda=\lambda+2u\). In the (W) line
+\(\rho_q=1/q-.0002\). On (C) put \(u=0\) and use the constants
+of Section~\ref{sec:column}, in particular \eqref{Cconstants}.
+\[
+\begin{array}{c|ccc}
+        &\mathrm M&\mathrm W&\mathrm C\\ \hline
+ \theta_i&0&\rho_q/(1-\rho_q)&\theta\\
+ \alpha_i&\lambda+u&(\lambda+u-4\rho_q/3)/(1-\rho_q)&\alpha_C\\
+ y_i&1-\Lambda&-\Lambda/(1-\rho_q)&y_C\\
+ z_i&-1&1/(1-\rho_q)&(\kappa'-1-\theta)(1-\lambda)
+\end{array}
+\]
+The pair \(y_i,z_i\) is used only for the high predictor. In
+particular the negative \(y_i\) in (W) does not multiply \(Y\)
+or \(Y_K\). Define \(\beta_i=\lambda j_0/P_*\) for (C) and zero
+otherwise, with \(j_0=.26\). For a low slot put
+\begin{align}
+ F_i={}& B+\theta_i B/3-(1+\theta_i)
+      \big[a+(1-u)g+(\lambda B-2a)_+\big]\notag\\
+      &\quad +(1+\theta_i)\beta_i(2P_*-2B-j_0/2)_+ . \label{lowtable}
+\end{align}
+For a high slot put \(f_i=h_s+a/2\), decreased by \(.00005\)
+in (C). Let \(R_i(d)=(d-f_i)_+\), truncated above by \(h_s\)
+in (M) only. Put
+\begin{equation}\label{hightable}
+ F_i=h_s+y_i d+z_i R_i(d)
+      -\ind_{\mathrm W}\big(\theta_i(2B/3-h_s)
+                          -(1+\theta_i)a/2\big)_+ .
+\end{equation}
+The term \(uD\) in the high part of (M) is kept separately.
+In sums a subscript \({\rm row}\) ranges over all the (M),
+(W) and (C) lines. Define
+\begin{align}
+ \alpha&=\sum_{\rm row} w_i\alpha_i-b,\qquad
+ \alpha(s)=\alpha+\sum_{\rm high\ M} w_i u_i ,\notag\\
+ \Phi_s(B,g,d)&=\alpha(s)D+\tfrac b2(3t-B)-2t
+        +w_T F_T+w_P F_P+\sum_{\rm row}w_i F_i .   \label{phitable}
+\end{align}
+
+\subsection{Why this is the required sign}
+Add the estimates \eqref{tailbudget}, \eqref{Mbudget},
+\eqref{Wbudget} and \eqref{Cbudget} with the given weights.
+The coefficients of \(Y,Y_K\) are nonnegative. The common
+right hand side before errors is \(2tk-2\rho k\). Use
+\eqref{identities} for the portion \(b\Delta_v\), which yields
+\(\sum_j b(3t-B_j)/2-3b\rho k/2\). The combined coefficient
+of \(\rho k\) on the left is \(2-3b/2>0\) and
+\(\rho k\ge-o(k)\). By \eqref{cubicsurplus}, the remaining
+\(\alpha\Delta_v\), with \(\alpha>0\), is at least the expected
+sum of \(\alpha D\) outside \(K\) up to \(O(\eps k)+o(k)\).
+Here we used \(A-r=20\eps\).
+
+The contribution on \(K\), after subtraction of \(2t\) per slot,
+is at least the sum there of
+\[
+ \left[\frac{w_T+w_P}{3}-\frac b2
+              -\frac23\sum_{\mathrm W} w_i\theta_i\right]B
+       +3bt/2-2t-(w_T+w_P)t/3 .
+\]
+The bracket is positive. In particular even the positions with
+\(B>B_1\) cost at most a constant per omission, independently of
+\(B_1\). Together we obtain
+\begin{equation}\label{targetsum}
+ \E_0\sum_{j\notin K}\Phi_{s(j)}(B_j,g_j,d_j)
+       \le O(\E_0 |K|)+O((\eps+\tau)k)+o(k).
+\end{equation}
+We may first clip \(g_j\) as in \eqref{classsurplus}, at cost
+\(O(\eps k)+o(k)\) by the fixed Lipschitz constants. The
+finite estimate we require is
+\begin{align}
+ &B\ge B_{\min},\quad 0\le g\le u_0+\sigma(B-B_{\min}),
+                  \quad d\ge0,\notag\\
+ &u_0=2\cdot 10^{-7},\qquad \sigma=1/2+10^{-7},\notag\\
+ &\Phi_s(B,g,d)>
+ \begin{cases}
+ .00054&\text{in the first range},\\
+ .00166&\text{in the second range}.
+ \end{cases}                                               \label{target}
+\end{align}
+The inequality must hold for every cut, including zero.
+
+\subsection{A finite rational calculation}
+We give details of the reduction to the checks in
+\texttt{verify.py}. No mesh estimate is needed.
+At a fixed cut the dependence on \(d\) is additive. Check
+\[
+ \sum_{\rm high}w_i\big(y_i+z_i\ind_{i\notin{\rm M}}\big)\ge0.
+\]
+This is the final slope in \(d\). It suffices to minimize
+\(\sum_{\rm high}w_i(y_i d+z_i R_i(d))\) at zero, each \(f_i\)
+and each \(f_i+h_s\) of type (M), since the function is continuous
+and affine in between. With no high rows it is identically zero.
+
+At fixed \(B\), all terms other than \(\alpha(s)D\) are
+nonincreasing in \(g\). Once \(D\) is positive the slope of the
+total is bounded below by
+\[
+ 3\alpha(s)-w_T-w_P-\sum_{\rm low}w_i(1+\theta_i)(1-u_i)>0 .
+\]
+This checks the worst possible slopes of both maxima in
+\eqref{tailsum}. Thus it suffices to use
+\[
+ g_*(B)=\min\{u_0+\sigma(B-B_{\min}),(2B/3-A)_+\}.
+\]
+The slope of \(g_*\) changes at \(P_*\) and at
+\[
+ E=\frac{A+u_0-\sigma B_{\min}}{2/3-\sigma}.
+\]
+At \(g_*\), \(U\) is continuous and strictly increasing,
+with \(U(P_*)=H\). In (T) the first term wins up to
+\(B_T=t+3H\), since \(B-A/3\ge (B-t)/3\) up to \(P_*\)
+on our domain. In (P) the cap is reached at \(P_*-n\).
+The second term wins after \(U=3(H-n)/2+n>U(E)\), at
+\[
+ B_P=\frac{3(H-n)/2+n+A/3+u_0-\sigma B_{\min}}{1-\sigma}.
+\]
+Consequently the only points needed for the \(B\) test are
+\begin{equation}\label{Bknots}
+ B_{\min},\quad P_*-j_0/4,\quad P_*,\quad E,\quad B_T,
+ \qquad P_*-n,\ B_P\ \text{if }w_P>0.
+\end{equation}
+In fact between successive points in sorted order all terms
+are affine except the negatives of positive parts of affine
+functions in \eqref{lowtable} and \eqref{hightable}. Each such
+negative is concave, so the minimum on a closed interval is
+attained at an endpoint. Beyond the final point the same
+concavity holds, with eventual slope
+\begin{align*}
+ -b/2+w_T/3+2w_P(1-\sigma)/3
+   &-\tfrac23\sum_{\rm high\ W}w_i\theta_i\\
+ {}+\sum_{\rm low} w_i
+    &\left[1+\theta_i/3-(1+\theta_i)
+                     ((1-u_i)\sigma+\lambda_i)\right]\ge0 .
+\end{align*}
+A concave, eventually affine function with this slope cannot
+fall anywhere on the final ray.
+
+All comparisons just used, including the inequalities on the
+parameters, are checked with the rational entries of the two
+tables. The minimum values at the indicated points are as follows,
+with only the last column rounded down to eight places.
+\[
+\begin{array}{c|c|c|c|c}
+ t&s&B&d&\text{excess}\\ \hline
+ 1.00001&.65&B_P&4.284&.00054938\\
+ .9965&.51&P_*&0&.00166692
+\end{array}
+\]
+For the first row \(B_P=702551502880303/149999970000000\).
+These bounds give \eqref{target}. Only finite arithmetic is
+involved in the checks. In particular the transition from
+\eqref{targetsum} to these tests is an analytic argument.
+
+By \eqref{pattern} and \eqref{target}, \eqref{targetsum}
+is impossible. Take \(B_1\) sufficiently large to handle the
+fixed cost per omitted slot, then take \(\tau\) sufficiently
+small, then \(\eps\) sufficiently small, and finally let \(L\)
+tend to infinity on the subsequence. The coefficient of the
+omission cost and the lower bound in \eqref{target} both
+precede the choice of \(B_1\). This proves
+Proposition~\ref{physical}.
+
+\subsection{Returning to the interval}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose \eqref{int} fails. Pass to the oversized sequence of
+Section~1 and apply Proposition~\ref{cells}. On the subsequence
+of Proposition~\ref{cover}, put \(z_0=\log_L w(E_0)\).
+By \eqref{covered} and the choice of the contact,
+\(z_0\ge(1-c_0/c_1)\kappa-o(\kappa)\).
+Use \eqref{shortcubic} and Proposition~\ref{physical} on
+the original lists. Now \(v\le t\) in both ranges, so
+\eqref{convert} and \eqref{vprice} give
+\[
+ C_2+o(1)\ \ge\ P(v)/\kappa\
+       \ge (3-v/t)(1-c_0/c_1)-o(1)>c_0
+\]
+for large \(L\), by the strict margin in Section~1. This
+contradicts \(C_2<c_0\). The comparison uses no lower bound
+on the rate of growth of \(\kappa\), only the positive lower
+bound in Proposition~\ref{cells}. For the exponential form
+choose \(0<\omega<1/4\) with \(\beta(2+A+\omega)<1\),
+apply \eqref{int} to a set of maximum size and absorb the
+additive constant \(3\) for large \(N\).
+\end{proof}

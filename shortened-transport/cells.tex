@@ -1,0 +1,422 @@
+\section{A uniform sum estimate at shorter length}\label{scells}
+
+For a finite positive weight vector \(a\) let
+\(F_a(q)=H(q)+\E_q\log a\). Fix
+\[
+ 2<2\lambda<C<C_2<c_0 .
+\]
+All constants in this section may depend on these choices.
+\begin{proposition}\label{cells}
+Under the oversized hypothesis there is a subsequence with the
+constituents, geometry and recovery of \RP, Theorem~3.18(i),(v).
+In detail, there is a cell alphabet \(E\), with weights \(w\) and
+images \(\gamma\), and a scale \(h=\kappa Q\) with
+\(\inf\kappa>0\), \(\log_L\kappa\) tending to
+\(\nu\in[0,\bar\nu]\). We can suppose that \(\kappa\) tends to
+a limit in \((0,\infty]\). The cell weights sum to at most \(e^{h+1}\),
+\(\log|E|=O(h)\) and \(|\log w_x|=O(h)\). For some law \(p_*\)
+on \(E\) we have \(F_w(p_*)\ge h-o(h)\).
+The base list consists of the original host axes and at most
+\(r_0=hL^{R_0}\) new axes. For every law \(q\) on \(E\),
+\begin{align}
+ 3 F_w(q)&\le h_D(\gamma(X)) +6(r+r_0)/m_0+o(1),\qquad X\sim q,
+       \label{cub}\\
+ g_s(q,N)&\le C_2 h+o(h),\quad s=L^{1-\nu+o(1)}. \label{arity}
+\end{align}
+Here \(D\) is any independent displacement in a translate of a box
+of relative log width \(o(W)\) on the base and \(r\) additional axes,
+uniformly for a common width allowance. In \eqref{arity} there is
+one integer \(s\) for the entire alphabet. The noise \(N\) may be
+any full lift on the base of relative log width at least \(L^\zeta\),
+also with arbitrary independent extra summands.
+\end{proposition}
+
+\begin{proof}
+\stephead{The separated support}
+We use \RP, Proposition~3.15 with the constants of Section~1.
+It supplies the separated weights \(a_x=e^{-2\Delta}|Z(x)|^2\)
+of the unit square helper at a regular host \(H\), with \(\Delta\ge0\).
+The cubic inequality on the original support is \eqref{cub}
+with \(r_0=0\), the original images \(x\), and \(r\le M^2/2\).
+We have \(\max a_x\le L^{-.6}\), \(\sum a_x^{3/2}\gg1\) and
+\(\log|\supp a|\le L^{\bar\nu+o(1)}\).
+
+Fix \(0<\tau<.1\). Remove the contents of any translate of
+a box of log width \(2L^\zeta\) on the old and at most
+\(L^{R_0}\) extra axes containing remaining weight exceeding
+\(L^{-\tau}\). Any first \(\lceil 2L^\tau\rceil\) such
+boxes can be merged by including the translations among the
+axes, using \(O(L^{R_0+\tau})=o(m_0)\) additional axes and a
+log width \(2L^\zeta+O(Q)\) including absorption. Applying
+the original cubic inequality to the law proportional to the
+weight on their union would give total weight at most \(1+o(1)\).
+Thus the procedure terminates earlier. The loss of \(3/2\) mass
+is \(o(1)\). On the remaining set \(\Gamma\), for any displacement
+\(D\) in one such translated box, we have
+\begin{equation}\label{trim}
+ h_D(X)\ge F_a(q)+\tau Q \qquad (X\sim q,\ \supp q\subseteq\Gamma).
+\end{equation}
+In fact, given \(X+D\) we may use Gibbs' inequality on its
+reflected translate of the box.
+
+As in the proof of \RP, Theorem~3.18, let \(\pi\) be the
+probability proportional to the squared majorant of the host.
+Its Fourier support \(\Omega\) fits a polynomial box on the old
+axes. The normalized host measure has mass at most one and is
+dominated by \(2e^L\pi\). The polynomial \(Y_*\) on \(\Gamma\)
+with moduli \(a_x\) and phases aligned with the helper has
+host \(L^2\) norm at least \(e^\Delta\sum a_x^{3/2}\ge c>0\)
+by Cauchy--Schwarz. We can take \(c<1\) fixed.
+As \(\|Y_*\|_\infty\le e^{o(L)}\), it follows that
+\begin{equation}\label{largeY}
+ \pi\{|Y_*|\ge c/2\}\ge \exp(-L-o(L)).
+\end{equation}
+
+\stephead{An initial channel}
+Take an old-axis full lift \(P_0\) absorbing \(\Omega\) with
+log width \(O(Q)\). Write \(s_0=\lambda/C<1/2\) and for a
+nonnegative coefficient envelope \(b\) define
+\[
+ \log N_\theta(b)=\max_p\{F_b(p)-\theta h_{P_0}(p)\}
+ \qquad(0<\theta<1),
+\]
+on its positive support, with \(N_\theta(0)=0\).
+Here \(h_{P_0}(p)\) means the score of an independent draw from
+\(p\). A maximizer \(p\) at \(s_0\) for nonzero \(b\) is positive
+there, since adding a missing atom of mass \(u\) gains
+\(u\log(1/u)+O(u)\) in entropy and increases the score by at
+most the binary entropy of \(u\). With
+\(u_x=\KL(\law(x+P_0)\Vert p*P_0)\), differentiation gives
+\[
+ b_x=N_{s_0}(b)p_x\exp(s_0 u_x).
+\]
+Indeed the derivative of the output entropy in a direction of
+total mass zero pairs that direction with \(u_x\).
+For any trial law \(q\) on this support,
+\(\E_q u=h_{P_0}(q)+\KL(q*P_0\Vert p*P_0)\). Hence
+\(F_b(q)=\log N_{s_0}(b)-\KL(q\Vert p)+s_0\E_q u\).
+Using data processing gives both
+\[
+ N_{1/2}(b\ind_{\{u>T\}})\le e^{-(1/2-s_0)T}N_{s_0}(b)
+ \quad\text{and}\quad
+ h_{P_0}(q)\le T\ \text{if }\supp q\subseteq\{u\le T\}.
+\]
+For the first bound, the sum of \(\KL(q\Vert p)\) and
+\(h_{P_0}(q)/2\) is at least \(\E_q u/2\).
+Any polynomial with moduli bounded by \(b\) has \(L^2(\pi)\)
+norm at most \(e^{1/2}N_{1/2}(b)\). Expand the square in absolute
+values and use Gibbs on pairs \(X,X'\) of frequencies with
+difference in \(\Omega\). Given \(X'\) the noisy observation
+\(X+P_0\) costs at most one nat. Thus
+\(I(X;X')\ge h_{P_0}(X)-1\), and we may average with the bound
+in the other direction.
+
+Take \(T=K_0 L\) with fixed \((1/2-s_0)K_0>1\).
+There is a pair \(U,B\), with \(U\) in \(\Gamma\) and all laws
+on \(\supp B\) having \(P_0\)-score at most \(T\), such that
+\begin{equation}\label{initial}
+ H(U\mid B)+\E\log a_U-s_0\{h_{P_0}(B+U)-h_{P_0}(B)\}
+ \ge\log(c/4).
+\end{equation}
+Otherwise \(N_{s_0}(a*b)\le(c/4)N_{s_0}(b)\) whenever the support
+of \(b\) has this score bound. To see it, split the optimizing
+sum at each value with probabilities proportional to \(a_U b_B\).
+The objective is the input objective plus the left side
+of \eqref{initial}. Starting at the constant one, repeatedly
+multiply by \(Y_*\), using the convolution envelope and keeping
+\(u_x\le T\) at every step. The retained and discarded polynomials
+at step \(j\), denoted by \(P_j,D_j\), have \(L^2(\pi)\) norms
+at most \(e^{1/2}(c/4)^j\) and
+\(e^{1/2-(1/2-s_0)T}(c/4)^j\), respectively.
+On the set in \eqref{largeY} use
+\(1=P_j/Y_*^j+\sum_{i=1}^j D_i/Y_*^i\) at \(j=\lceil3L\rceil\).
+The triangle inequality contradicts \eqref{largeY}.
+
+Choose an old-axis lift \(D_0\) absorbing the difference set
+of the support of \(P_0\). At \(Y=B+P_0\) with fresh \(P_0\)
+we may replace the conditional entropy in \eqref{initial} by
+\(H(U\mid Y)\), since the conditioning is degraded. The score
+difference becomes \(H(Y+U)-H(Y)\). Every law of \(Y\) on
+\(\supp B+\supp P_0\) has \(D_0\)-score at most \(T+o(1)\).
+Indeed choose any split \(Y=B'+E\), first reveal \(B'+P_0'\)
+with a fresh lift, then absorb \(E-P_0'\). An input maximizing
+the \(D_0\)-score on this support has output \(q_0\) satisfying
+\(\KL(\law(y+D_0)\Vert q_0)\le T+1\) everywhere on the support.
+An uncovered output gives infinite one-sided derivative and
+otherwise the derivative toward \(y\) is its output divergence
+minus capacity. For any such input \(Y\), put \(S=Y+D_0\),
+\(u(y)=\KL(\law(y+D_0)\Vert\law(S))\).
+Jensen's inequality and then concavity give
+\begin{equation}\label{initialpen}
+ \E e^{u(Y)/L}
+ \le e^{(T+1)/L}\E\left[\left(\frac{q_0(S)}{\Prb(S)}\right)^{1/L}\right]
+ \le e^{(T+1)/L}.
+\end{equation}
+Here \(\Prb(S)\) is the probability mass at the sampled value.
+
+
+\stephead{Selecting a useful entropy scale}
+Put \(a'=e^{\sqrt Q}a\). Now allow any pair \((U,Y)\) on
+\(\Gamma\times\widehat G\), retaining the definitions of \(S,u\).
+Set
+\[
+ \begin{gathered}
+ Z=Y+U,\quad T'=Z+D_0,\quad
+ f=H(U\mid Y)+\E\log a'_U,\quad \Delta_Y=H(Z)-H(Y),\\
+ r=Cf-\lambda\Delta_Y,\qquad \Phi(y)=e^{u(y)/L},\qquad P=\E\Phi(Y).
+ \end{gathered}
+\]
+We temporarily use \(Z\) for this sum. Maximize \(r-P\).
+Continuity follows from \(u(y)\le-\log\Prb(Y=y)\) on positive
+atoms, bounding the cost of atoms tending to zero. By
+\eqref{initial} and \eqref{initialpen} the maximum is at least
+\(C\sqrt Q-O(1)\).
+
+At a maximum tilt by the likelihood \(V=\Phi(Y)/P\).
+Use primes on information quantities at the tilt and write
+\(J=\E V^2,\ D=\E' \log V\le\log J\). Along the segment
+toward this tilt the kernel of \(U\) given \(Y\) is fixed.
+For a random variable \(F\) write \(D_F\) for the divergence
+of its tilted marginal from its original one. The derivative
+of \(r\) is \(r'-r+\lambda(D_Y-D_Z)\le r'-r+\lambda D\).
+The derivative of \(P\) is
+\[
+ P(J-1)-\frac P L\{\E[\E(V\mid S)^2]-1\}
+ \ge P(1-1/L)(J-1).
+\]
+This follows by differentiating the denominator in \(u(y)\)
+and averaging the resulting score \(\E(V\mid S)-1\) under
+the tilt. Optimality gives
+\[
+ \sqrt Q+PJ\ll r'\le(C+\lambda)\log|\Gamma|+C\sqrt Q .
+\]
+For the lower bound use \(P\ge1\) and \(D\le\log J\), and
+for the upper bound use \(|\Delta'_Y|\le H'(U)\).
+Thus \(D=o(r')\) and \(\E'\Phi=PJ\le L^\beta\) eventually
+for any fixed \(\bar\nu<\beta<1/2\).
+
+For any variable \(F\) let \(u_F(x)\) be the divergence of
+\(x+D_0\) from the output at \(F\), always using the original
+law. Let \(U^*\) be an independent copy of \(U\) given \(Y\).
+Consider
+\[
+ g=u_Z(Z)-u(Y),\qquad g^*=u_{Y\mid U^*}(Y)-u(Y).
+\]
+We have \(\E e^{|g|},\E e^{|g^*|}\le 2|\Gamma|\).
+For \(g\) use conditional Jensen on the log of the ratio
+\(\Prb(S=s)/\Prb(T'=s+x)\) at \((s,x)=(Y+D_0,U)\).
+The joint atom is bounded by the denominator, and for the
+inverse ratio by the numerator. Sum first at fixed \(x\).
+For \(g^*\) the ratio is
+\(\Prb(S=s)/\Prb(S=s\mid U^*=x)\), with mean at most one
+and inverse mean at most \(|\Gamma|\). At the tilt the
+corresponding half-exponential moments are at most
+\(\sqrt{2J|\Gamma|}\) by Cauchy--Schwarz. Splitting the tail
+at \(4\log(2J|\Gamma|)+4\) gives
+\[
+  \E'[g^2 e^{|g|/L}]=O((1+\log(J|\Gamma|))^2)=o(L)
+\]
+and the same for \(g^*\).
+
+Write \(P(F)=\E\exp(u_F(F)/L)\) for the untilted functional
+and \(\Delta'_0=H'(T')-H'(S),\ i'_0=I'(U;S)\).
+Taylor's formula now gives
+\begin{align*}
+ P(Z)-P &\le (P/L)(\Delta'_0+D+o(1)),\\
+ \E P(Y\mid U^*)-P &\le (P/L)(-i'_0+D+o(1)).
+\end{align*}
+Indeed the first linear term inside the parentheses is
+\(\E'g=\Delta'_0+D_{T'}-D_S\).
+The second is \(-i'_0-D_S\) plus the mean divergence of the
+conditional laws of \(S\) given \(U^*\), bounded by \(D\).
+
+Set \(e=I(U;Y)-I(U;Y+U^*)=I(U^*;Y\mid Z)\ge0\).
+Shifting \(Y\) by \(U^*\) increases \(f\) by \(e\) and
+\(\Delta_Y\) by at most \(2e\). For the latter assertion,
+subtract the successive increments in entropy and use
+\[
+ H(U^*\mid Z+U^*)\ge H(U^*\mid Z+U^*,U)
+ =H(U\mid Z)-I(U;U^*\mid Z)=H(U\mid Z)-e .
+\]
+Conditioning the original pair on \(U^*\) leaves \(f\)
+unchanged on average and increases \(\Delta_Y\) by \(e\).
+Comparing these two trials with the maximum yields
+\[
+ 0\le(C-2\lambda)e\le(P/L)(\Delta'_0+D+o(1)),
+ \qquad (P/L)(i'_0-D-o(1))\le\lambda e .
+\]
+For \(f_0=H'(U\mid S)+\E'\log a'_U\) and \(F_0=f_0+i'_0\),
+adding \(D_0\) increases tilted conditional entropy by
+\(e_0=I'(U;Y)-i'_0\) and the entropy increment by at most
+\(e_0\), by conditioning on \(U\). Therefore
+\[
+ C f_0-\lambda\Delta'_0\ge r'+(C-\lambda)e_0,\quad
+ \Delta'_0\ge-D-o(1),\quad
+ i'_0\le D+\lambda(\Delta'_0+D)/(C-2\lambda)+o(1).
+\]
+It follows that \(f_0\gg\sqrt Q\) and \(F_0=O(f_0)\).
+
+\stephead{First partition}
+In the tilted law partition the values of
+\(V_x=\log(a'_x/\Prb'(U=x))\) into the nonpositive range,
+\((0,1]\), dyadic intervals \((H_i/2,H_i]\) up to the first
+endpoint at least \(L^2\), and an overflow bin. Call the index
+\(I\), with masses \(p_i\). Use \(f_i,F_i,i_i,\Delta_i\) for
+the four quantities \(f_0,F_0,i'_0,\Delta'_0\) conditional on
+bin \(i\). We have
+\[
+ \begin{aligned}
+ \sum p_i f_i&=f_0-H'(I\mid S),&
+ \sum p_i F_i&=F_0-H'(I),\\
+ \sum p_i\Delta_i&=\Delta'_0-I'(I;T')+I'(I;S),&
+ \Delta_i&\ge-i_i .
+ \end{aligned}
+\]
+The last estimate follows by conditioning both entropies on
+\(U\). Also \(F_i=\E'[V_U\mid I=i]+\log p_i\).
+Write \(R_i=C_2 f_i-\lambda\Delta_i,\ N_-=\sum p_i(F_i)_-\).
+Since \(R_i\le C_2 F_i-(C_2-\lambda)i_i\),
+\[
+ \sum p_i(R_i)_+\ge(C_2-C)f_0+C_2N_- -O(\log Q).
+\]
+On the ordinary dyadic bins \(\sum p_i H_i\le2(F_0+N_-)\)
+by the formula for \(F_i\). Positive contributions from
+\(H_i\le Q^{1/4}\) and \(V_U\le1\) are \(O(1+Q^{1/4})\).
+Overflow has mass at most \(|\Gamma|\exp(\sqrt Q-L^2)\), and
+all bins with \(p_i<L^{-3}\) contribute \(o(1)\) in total
+by \(R_i\le C_2(\log|\Gamma|+\sqrt Q)\).
+Consequently for some fixed \(c'>0\) there is an ordinary bin
+\(B_*\) of mass at least \(L^{-3}\) with
+\[
+ H=H_i>Q^{1/4},\quad R_i\ge c'H,\quad
+ H=O(\log|\Gamma|+\sqrt Q),\qquad \sum_{B_*} a'\le e^H .
+\]
+In this step \(H\) denotes a bin endpoint.
+
+\stephead{The arity attached to the first bin}
+For the tilted conditional law \(\xi\) of \(Y\) in this bin,
+\(h_{D_0}(\xi)\le\E_\xi u\le L\log(PJ/p_i)=O(LQ)\).
+Choose a widened old lift \(D_1\) absorbing \(D_0\). Then
+\(h_{D_1}(S\mid I=i)\le h_{D_0}(\xi)+2 h_{D_1}(D_0)\)
+in the tilted law. Apply \RP, Proposition~2.8 with input
+and record \(U\) in this bin, trivial label, first noise \(D_1\),
+scale \(H\), slope \(C_2\), \(C_0=C_2\), and
+\(D_*=C_4 LQ/H\) for a large enough constant \(C_4\).
+Take \(0<\delta_*,\eta_*<1\) with \(\delta_*+\eta_*<c'\).
+Use \(\lceil(\log M)^2\rceil+1\) widenings by \(M^{300}\)
+and one further top noise \(D_*\!{}^{\,\rm top}\), denoted by
+\(D_f\) below. The total relative log width is \(O(Q^3)\).
+The absorption inequalities hold at error \(1/\log M\),
+and the number of rungs times \(1/\sqrt{\log M}\) exceeds
+\(\log(3C_0/\eta_*)\) for large \(L\).
+
+Let \(n=\lceil K LQ/H\rceil\), with
+\(K\ge C_4(K_{\rm tr}/\eta_*)^{K_{\rm tr}}\) for the transport
+constant \(K_{\rm tr}\). If every law on \(B_*\) satisfied
+\(g_n(q,D_f)\ge C_2 F_{a'}(q)-\delta_*H\), this would hold
+at every shorter dyadic by monotonicity. Applying it at each
+channel posterior gives the required transport hypothesis with
+intercept \(C_2 F_i-\delta_*H\le C_0 H\), since the mean
+entropy loss is the channel information. The conclusion at
+channel \(S\) bounds \(C_2 f_i-\lambda\Delta_i\) after adding
+\(D_1\) by \((\delta_*+\eta_*)H\). But its change is
+\[
+ (C_2-\lambda)I'(U;S\mid S+D_1,I=i)
+  +\lambda I'(U;T'\mid T'+D_1,I=i)\ge0 ,
+\]
+as is seen by writing the entropy increment as a difference
+of two mutual informations. This contradicts \(R_i\ge c'H\).
+Keeping this very bin, maximize \(C_2F_a(q)-g_n(q,D_f)\) on
+it and denote a maximizer by \(p\). Put \(F=F_a(p)\). Then
+\begin{equation}\label{firstbin}
+ C_2 F-g_n(p,D_f)\ge\delta_*H-C_2\sqrt Q,\qquad F\le H-\sqrt Q .
+\end{equation}
+
+\stephead{Second partition}
+In fact \(F\gg Q\). Otherwise, on any subsequence with \(F\le Q\),
+apply the clipped interpolation of Section~1 to \(p\), starting at
+\(D_f\), with cap \(\lceil 10Q/\log 2\rceil\) bits, terminal
+dyadic exponent \(w\) strictly between 1 and \(R_0\), and
+\(8\sigma<\min(R_0-w,\zeta/3)\). The extension fits \eqref{trim}
+since it has \(O(QL^{w+8\sigma})\) extra axes and log width
+\(O(Q^3+L^{8\sigma})\). At a dyadic in \([2n,4n)\) the
+coefficient on the first term is at least \(1-1/w+o(1)\).
+The lower bound \(F+\tau Q\) is below the cap, and
+\(F\ge-\sqrt Q\) by \eqref{firstbin}. Consequently
+\[
+ (1-1/w+o(1))(F+\tau Q)\le C_2 F+o(Q).
+\]
+This proves the claimed lower bound, hence \(H\gg Q\), and
+the first lower bound in \eqref{firstbin} is at least
+\(\delta_*H/2\) eventually.
+
+On the support of \(p\) put
+\[
+ V'_x=\log(a_x/p_x),\quad \rho_j=D_f*p^{*j},\quad
+ s_x=\KL(\law(x+\rho_{n-1})\Vert\rho_n).
+\]
+Differentiating on that face gives
+\(C_2 V'_x-s_x=C_2 F-b_n(p,D_f)\ge\delta_*H/2\).
+Some unit bin \(B_h=\{x:h\le V'_x<h+1\}\) with integer
+\(h\ge\lfloor F/2\rfloor\) has mass at least \(e^{-\sqrt h}\).
+Otherwise the upper tail of the expectation is bounded by
+\(\sum_{j\ge\lfloor F/2\rfloor}(j+1)e^{-\sqrt j}=o(1)\),
+contradicting \(\E_p V'=F\). The two partitions are linked by
+\[
+ e^{h-\sqrt h}\le\sum_{B_h}a\le\sum_{B_*}a\le e^{H-\sqrt Q}.
+\]
+It follows that \(h\asymp H\). Pass to a subsequence as in the
+statement and take \(s=\lceil nQ\rceil=L^{1-\nu+o(1)}\).
+For any law \(q\) on \(B_h\),
+\[
+ g_s(q,D_f)\le(n/s)g_n(p,D_f)+\E_q s_x\le C_2 h+o(h).
+\]
+Indeed add \(n-1\) independent \(p\)-letters first. Their cost
+is at most \(n g_n(p,D_f)\). Each subsequent \(q\)-letter
+costs at most the mean divergence to the fixed reference
+\(\rho_n\) after that padding, by data processing.
+
+\stephead{Cells}
+Apply the same interpolation to \(p\) conditioned on \(B_h\),
+with cap \(\lceil C_5h/\log 2\rceil\) bits,
+\(C_5=2c_0/(1-1/w)+10\), and middle length in \([2s,4s)\).
+The first coefficient tends to \(1-(1-\nu)/w\ge1-1/w\).
+The upper bound at the middle length rules out clipping at
+the first term. Thus the first score at the extended noise
+\(D\) is at most \(C_5 h\), with at most \(r_0\) new axes
+and log width \(o(L^\zeta)\).
+
+Except on mass \(1/16\), the divergence of \(x+D\) from
+the output law is at most \(16 C_5 h\). The output mass
+of \(x+\supp D\) is then at least \(e^{-16 C_5 h}\).
+Sampling \(\lceil e^{24 C_5 h}\rceil\) centers from that law
+therefore covers mass at least \(7/8\) for some list. Assign
+the covered frequencies disjointly to qualifying centers and
+discard cells of weight less than \(e^{-(32C_5+2)h}\).
+The loss of probability is \(o(1)\), since on \(B_h\)
+\(\log(a_x/p(x\mid B_h))=h+O(\sqrt h)\).
+Each remaining weight has log at most \(2r_0/m_0+o(1)=o(h)\)
+by the original cubic bound after absorption on that cell.
+Total weight is at most \(e^{h+1}\). Push the retained
+and renormalized probability to the cells. Its free energy
+\(F_w\) is at least \(h-o(h)\) by Gibbs on each cell.
+
+Lift any law on the cells proportionally to \(a\) inside each.
+Its free energy is unchanged. For \eqref{arity} first disclose
+the original \(s\)-sum plus \(D_f\). The discrepancy to the
+sum of cell centers has log width \(o(L^\zeta)\), including
+the factor \(s\) and the old lift. Absorbing it proves the
+assertion. Conversely for \eqref{cub} first disclose the cell
+center plus the test noise and use a wider lift to absorb
+the discrepancy to the original frequency. This costs the
+displayed rank penalty if \(r+r_0\le M^2/2\). Otherwise this
+penalty already exceeds \(3F_w(q)\le3(h+1)\).
+The constituents have exactly the separation and displacement
+properties required for the translated square-helper recovery
+of \RP, Proposition~3.15(ii) for the prescribed regular
+narrowings with \(Q\le w_D=o(W)\) and tested sets inside the
+displacement window there. We use the recovery assertion of
+\RP, Theorem~3.18(v) only in this setting. In particular, when
+a cell displacement must be included, we take the window
+large enough to contain it.
+\end{proof}

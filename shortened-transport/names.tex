@@ -1,0 +1,721 @@
+\section{The price at the shorter length}\label{sec:names}
+
+\begin{proposition}\label{cover}
+After passage to a further subsequence, there are a subset
+\(E_0\subset\supp p\), a translation \(c\), finite lists
+\(V_1,\dots,V_l,V_*\) and a centered box \(\mathcal D\) such that
+\begin{align}
+ \gamma(E_0)&\subset c+V_1+\cdots+V_l+V_*+\mathcal D,\notag\\
+ \log_L\sum_{x\in E_0}w_x&=z_*\kappa+o(\kappa),\qquad
+ l=O(\kappa).                                               \label{covered}
+\end{align}
+With \(B_i=\log_L|V_i|\), including the extra list \(V_*\),
+\begin{equation}\label{vprice}
+ \sum_i B_i=O(\kappa),\qquad
+ \sum_i(B_i-v)_+\le C_2\kappa+o(\kappa),\qquad v=1-\nu .
+\end{equation}
+The axes beyond the original host number at most
+\(L^{R+\nu+o(1)}=o(\kappa m_0)\). The relative log width in
+the conventions of \RP, Section~6, is
+\(L^\zeta+o(L^\zeta)\).
+\end{proposition}
+
+\subsection{Producing a name for each part}
+Use \eqref{smallmass} on \(\supp p\), with \(d_0=1.30\).
+A letter \(x\) carries the set \(W_0(x)\) of all tests it passes.
+The expected cardinality is \(o(h)\). Each further naming rule
+is deterministic and each new name decodes to a collection of
+old ones. Hence histograms, which count occurrences with
+multiplicity, still determine \(C_a\) at every length \(a\).
+
+We give the argument of \HP, Proposition~5.1 with its error
+estimates also when \(\kappa\) stays bounded. Apply just the
+finite preprocessing in \RP, Lemma~5.12(a) at sample size \(s\),
+threshold \(K_0=\lceil h\rceil\), multiplier two. This codes an
+oversized row by its letter and merges tests on simultaneous
+occurrences. Write \(W'\) for the resulting set, \(\pi_y\)
+for its frequencies, and \(T_a(W')\) for its histogram. Every
+nonempty name implies one of the original tests. From
+\eqref{contactdata} the maximum surprise of a raw letter is at
+most \(C' h\). With \(\tau_0=\Prb(|W_0|>K_0)=o(1)\) the two
+finite estimates give
+\begin{align*}
+ s^{-1}H(T_s(W')\mid C_s)
+ &\le H_2(\tau_0)+\tau_0 C'h+(1+\log2)\E|W_0|=o(h),\\
+ \sum_{y\in W'(x)}(-\log\pi_y-\log(8K_0s))&\le-\log p(x).
+\end{align*}
+Here \(H_2\) is binary entropy in nats. Each summand in the
+second line is at least
+\((d_0-v-\nu+o(1))Q=(.30+o(1))Q\). Thus the degree is
+\(O(\kappa)\) and the sum of the surprises is \(O(h)\) at
+each letter.
+
+Take a minimum cost deterministic partition of these preliminary
+names in \HP, Theorem~1.2. Use an integer degree cap
+\(K\asymp\kappa\), \(K\ge1\). The parameter \(D\) there is
+\(O(Q)\), so the error \(O(K\log D)\) is \(o(h)\). Let \(\Pi\)
+denote the final name set, \(\rho_\lambda\) its positive
+frequencies, and \(u_\lambda=\lfloor-\log\rho_\lambda\rfloor\).
+The joint bound of that theorem and the preceding estimates give
+\begin{align}
+ \Prb(I\subseteq\Pi)&\le e s^{|I|-1}\prod_{\lambda\in I}\rho_\lambda
+ \qquad (I\ne\varnothing),                                  \label{joint}\\
+ \sum_{\lambda}\rho_\lambda(u_\lambda-\log s)
+ &\le s^{-1}H(C_s)+o(h)\le C_2 h+o(h).                       \label{fullprice}
+\end{align}
+In particular the first bound with \(I=\Pi(x)\ne\varnothing\)
+and the lower probability \(p(x)\) give
+\[
+ |\Pi(x)|=O(\kappa),\qquad \sum_{\lambda\in\Pi(x)}u_\lambda=O(h),
+ \qquad u_\lambda\ge(d_0+o(1))Q.
+\]
+There are \(O(\kappa e^u)\) names at price \(u\), by the expected
+degree bound. The rounding costs only \(O(\kappa)=o(h)\) per letter.
+
+Write \(\mathcal T_a\) for the name histogram and use any
+subcollection \(J\). For \(d=1,d_1,d_2\) we have
+\begin{equation}\label{saturation}
+ (sd)^{-1}H(\mathcal T_{sd}|_J)
+   =\sum_{\lambda\in J}\rho_\lambda(u_\lambda-\log(sd))+o(h).
+\end{equation}
+Indeed \(sd_2\max\rho_\lambda=o(1)\), since \(v+.15<d_0\).
+The bound by geometric entropy at each marginal gives the upper
+estimate with error \(O(\kappa)\). At \(s\), recover \(C_s\)
+and use \eqref{fullprice} to get equality up to \(o(h)\) for the
+full family. Subtract the complement's upper bound. At \(sd\),
+the \(d\) separate histograms can be restored by giving one block
+index per occurrence in canonical order, with entropy cost at
+most \(sd\log d\sum_{\lambda\in J}\rho_\lambda\). This proves
+\eqref{saturation}. Pair counting shows that occurrences after
+the first of each name have expected count \(o(\kappa)\) and
+expected price \(o(h)\) per letter. Indeed each bound before
+discarding repeats is multiplied by at most
+\(sd_2\max\rho_\lambda/2\). Finally \eqref{reversible} gives
+\begin{equation}\label{namedphysical}
+ h_N(S_{sd}\mid\mathcal T_{sd})=o(sdh)
+\end{equation}
+by recovery and conditioning.
+
+\subsection{Selection of the cutoff}
+If \(\kappa\) stays bounded then all \(u_\lambda=O(Q)\) and we
+take all names low. Otherwise, for each positive integer \(j\)
+pass diagonally to limits
+\[
+ t_j=\lim h^{-1}\sum_{u_\lambda\le jQ}\rho_\lambda u_\lambda .
+\]
+These numbers increase to a finite limit. Take \(B\) integral
+tending to infinity sufficiently slowly that \(B=L^{o(1)}\)
+and the truncated moment at the moving index \(B\) differs
+from \(t_B\) by \(o(1)\). Call prices up to \(BQ\) low and the
+others high. In units \(Q\), low prices are uniformly integrable
+for the measure assigning mass \(\rho_\lambda/\kappa\) to each
+name. Indeed the limiting upper tail above \(j\) is at most
+\(\lim_{b\to\infty}t_b-t_j\). The high count is uniformly
+\(O(\kappa/B)\) per letter.
+
+For these two classes let \(P_0,P_1\) be the two pieces of the
+sum in \eqref{fullprice}. Equation~\eqref{saturation} for
+the two classes and their union gives all three entropy estimates
+at each length, including \(o(sh)\) mutual information of
+the two row histograms. Also \eqref{joint} implies the setup
+bound \(4^{|I|}\prod_{\lambda\in I}s e^{-u_\lambda}\).
+Together with \eqref{namedphysical}, these are the inputs of
+\RP, Theorem~5.16 with row length \(s\) and row count \(d_2\).
+The required inequalities hold with
+\[
+ \delta=.15>\nu,\quad \eps_0=\eps_1=.01<\delta,\qquad
+ v+3\delta+\eps_1+2\eps_0\le1.48<R .
+\]
+Only the general implication of that theorem is used. The
+stability and width requirements hold by \eqref{three} and the
+room left there. In the next subsection we detail the extension
+to bounded degree. We require the conclusion only along the
+resulting subsequence.
+
+\subsection{The two noises in private interpolation}\label{twonoises}
+We specify the parameters of \RP, Theorem~2.16, in both
+applications of the covering argument, including the ones
+inside \RP, Lemma~5.15 and Theorem~5.16. Write \(A'\) for
+the common record and let \(d'=L^{\lambda+o(1)}\) count the
+summands \(Y_j\) with labels \(F_j\). Use \(R'\) for the actual
+fresh lift in the small score estimate on the total sum.
+For the starting noise in interpolation use a second
+symmetric full lift \(N'\), chosen from the same data on the
+same axes, with coefficient widths enlarged by a polynomial
+as in Section~1 to give \(h_{N'}(R')=o(1)\). The lifts are
+conditionally independent. One cannot infer this last bound
+just by using two independent copies of the same lift.
+
+If \(b\ge1\) bounds \(\log|\supp(Y_j\mid A'=a')|\) uniformly,
+the required background estimate holds on every fiber.
+\[
+ h_{N'}\left(\sum_{l<j}Y_l+R'\mid A',F_{<j}\right)
+ \le (j-1)b+o(1)\le 2d'b .
+\]
+Indeed give the preceding summands and then use the lift
+comparison. Take \(D_{\rm bg}=d'\), \(H_{\rm bg}=2b\)
+and \(u_{\rm unif}=b\) in nats, increasing the polynomial
+ambient bit bound \(M_1\) as needed. The column, row and
+final letter applications respectively take
+\[
+ (d',b)=(md,O(h)),\qquad(d_1,O(mh)),\qquad(m,O(h)).
+\]
+For a column, its letter and the assignments of at most
+\(O(\kappa)\) occurrences to polynomially many addresses have
+log support \(O(h)\). For a row use the \(m\) letters at
+fixed record, and for the last application one letter.
+
+For a fixed terminal exponent \(\gamma>\lambda\), take dyadic
+lengths \(K\asymp L^{(\lambda+\gamma)/2}\),
+\(q\asymp L^\gamma\). Then \(\log(K/d')\) tends to infinity
+and \(\log(2K)/\log q\) stays bounded away from one. Thus
+total score and conditional total correlation \(o(d'b)\)
+give mean private score \(o(b)\) by that theorem. The rank
+charge is at most \((1+b/\log 2)qM_1^{\sigma_{\rm int}}\).
+The second lift adds only \(O(Q)\) to the log width, including
+when the axes are chosen equivariantly from the record.
+All such choices are made at a fixed number of iterations
+before passing to a slow diagonal.
+
+In rounding comparisons at cuts use part (a) of \RP,
+Lemma~2.17 with polynomial parameter \(b_{\rm round}\ge
+4M_1^2\), large enough for summation over all cuts and columns.
+Here \(2\log|G|/b_{\rm round}<1/2\), so only the small-error
+estimate is needed. Choose the map for each earlier summand
+at the common record and pilot. The comparison for a later
+cut is a noisy value of that earlier summand after the known
+subtractions using the revealed labels. Apply part (a) with
+the resulting error, which can be dependent, and then use
+that giving the labels can only lower decoding entropy. This
+does not require those subtractions to be known at the pilot
+alone.
+
+\subsection{Address information in the growing case}\label{addresses}
+We specify the interpretation of the matching and refresh
+arguments of \RP, Lemmas~5.13 to 5.15 and Theorem~5.16.
+Here \(m=s,\ d=d_2,\ n=md\) are the local row parameters.
+Use occurrence ordinals in canonical order in the histograms,
+with fresh independent tie breaking in matching equal copies.
+In the common record include owner, matched column and ordinal
+for each high occurrence, and where needed the ordinal inside
+its matched cell. This costs \(O(Q)\) per occurrence, hence
+\(o(nh)\). Include the actual values of the omitted low names
+and their two addresses. Their Kraft prices sum in expectation
+to \(o(nh)\), as does the \(O(Q)\) overhead per omitted occurrence.
+Mark an active low entry when it is globally unique and retained.
+These rules respect the two permutation symmetries.
+
+For input row \(i\), let \(T_i\) be the low histogram,
+\(M_i\) its multiset of omissions, and \(B_{ij}\) the active
+name or a blank. Then
+\[
+ T_i=M_i+\operatorname{hist}(B_{i,*}),\qquad
+ \{\text{active names at }i\}=T_i-M_i .
+\]
+The second equality is of multisets, with every nonzero
+multiplicity one. Recovering column positions in this direction
+would be false. Even with one distinct low name per row and
+no omissions, permuting the columns preserves all input
+histograms. We give the details of why only these two identities
+are needed.
+\begin{itemize}
+\item A positioned prefix and the omissions give the prefix
+histograms. A proposed history first uses those histograms to
+test for hits. The pilot uses the actual positioned columns.
+In the entropy charge for a prefix of relative length \(\theta\),
+include a column address of cost \(O(Q)\) with every active
+occurrence. Together with its name price this has expected
+cost \(O(\theta nh)+o(nh)\). In the prediction step, keep the
+union factor \(d\) for the per-cut error \(L^{-10(1+\delta)}\).
+The result is still negligible.
+\item Within a predicted set of columns, the table changes
+the baselines by summing the overwrites indexed by names in
+\(T_i\). A retained name is globally unique, and so cannot
+also be an omission or a name in another row. The positions
+used are those of the proposed entries and the columns
+themselves. Later the refresh samples a fresh order directly
+from the histogram.
+\item In thinning a conditional pool, its size factor
+\(\exp(o(Q))\) allows a positive excess of \(o(Q)+O(1)\)
+per hit by integration of the exponential tail. On a miss
+use the full name count \(O(\kappa e^u)\) at price \(u\),
+so the charge is the actual price plus \(O(Q)\) and a tail
+of bounded mean. Uniform integrability gives total error
+\(o(mh)\). Force only retained names in the original pool,
+and empty oversize outputs by postprocessing.
+\item In the change of representatives in Theorem~5.16,
+bad occurrence ordinals suffice when the old histogram is
+given. In a score conditioning without it, send the actual
+bad low name by its Kraft code and its input owner, with
+repeats. The expected total price, including \(O(Q)\) per
+occurrence, is \(o(n_1h)\) at array size \(n_1\) by the same
+uniform integrability. High values are already in the given
+high histograms.
+\end{itemize}
+
+\subsection{A bounded number of names per letter}
+We give the details needed to apply the proof of \RP,
+Theorem~5.16 when \(\kappa\) has a positive finite limit. We
+also specify the information retained about column addresses.
+Throughout this subsection \(m=s,\ d=d_2,\ n=md,\ h\asymp Q\).
+The number of possible names is polynomial, each letter carries
+at most a constant number, there are \(O(Q)\) price classes and
+there are no high names. Write \(T_i\) for the histogram in
+input row \(P_i\), and \(P_0\) for the price per letter as above.
+
+\stephead{Matched columns}
+Use the input records \(K_i\) and pools of \RP, Lemma~5.13.
+In particular the pairs \((P_i,K_i)\) are independent copies.
+Put \(a_\lambda=s_{u_\lambda} Q\),
+\(c_\lambda=u_\lambda-\log m-a_\lambda\ge0\),
+\(\tau=\E\sum_{\lambda\in T_i}a_\lambda\), with occurrences
+counted with multiplicity. The input requirements are
+\begin{gather}
+ H(T_i\mid K_i)=\tau+o(mh),\qquad
+ I(P_i;K_i\mid T_i)=o(mh),                                   \label{pool}\\
+ |\mathcal P_u(K_i)|\le m\exp(s_u Q+o(Q)),\quad
+ \Prb(J\subseteq\mathcal P(K_i))\le
+       \exp\left(-\sum_{\lambda\in J}c_\lambda+o(Q)\right)
+       \quad(1\le|J|\le2),                                   \notag
+\end{gather}
+with \(o(m)\) expected missed occurrences. Here \(\mathcal P\)
+is the union of the class pools. Draw the second table at
+the combined histogram and the noisy physical sum, independently
+of the input at these data. Permute the second table uniformly
+into \(n\) columns and match names uniformly within multiplicities.
+
+The new letters are marginally iid. Given these letters, the
+owner addresses of their names determine \(T^d\). The entropy
+of the addresses conditional on the new letters is therefore at
+least \(n j_0\log d-o(nh)\), where \(j_0=\E|\Pi|\).
+Indeed the redraw and permutation cost at most the entropy of
+the combined histogram plus the conditional physical score
+in \eqref{namedphysical}. Now use \eqref{saturation} on the
+input rows and on their union. A second address in one column
+equal to a previous one can be coded by a pointer of bounded
+cost, saving \(\log d-O(1)\) compared to naming its row.
+Use one flag per position. Thus cells with more than one
+occurrence contain \(o(n)\) occurrences in mean. Discard these,
+global repetitions and pool misses, retaining only globally
+unique names in singleton cells in their owners' pools.
+The common record \(W_{\rm om}\) of omitted occurrences with values
+and addresses costs \(o(nh)\) by the polynomial bounds.
+Use a permutation invariant rule for ties, with independent
+uniform choices as needed.
+
+Let \(B_{ij}\) denote a retained name or a blank, and \(Z^j\)
+the raw letter with its retained column. The recovery needed
+here and in the growing case has two directions. The common
+record and the addressed entries of row \(i\) recover \(T_i\).
+Conversely the record and \(T_i\) identify the set of active
+names of this row. Their positions in the columns are supplied
+by the addressed entries or by the later proposals. No recovery
+of those positions from the input histogram alone is used.
+
+At \(\mathbf K=(K_i)_i\), the column total correlation is
+\(o(nh)\). For completeness take as reference \(\rho\) one
+raw letter with a uniform subset of its names injected
+uniformly into \([d]\). The address entropy just proved gives
+\(\KL(\law(Z^1,\ldots,Z^n)\Vert\rho^n)=o(nh)\), since
+the omitted addresses can be restored at cost \(o(nh)\).
+Also the information of the array on \(\mathbf K\) is at most
+\(n P_0-d\tau+o(nh)\) by \eqref{pool}, \eqref{namedphysical}
+and the cost of the omission flags. At \(\mathbf K\) form a
+finite measure \(\mu_{\mathbf K}\) by restricting \(\rho\) to
+assignments in the pools and weighting by
+\(\exp(\sum_{\rm assigned} c_\lambda)\).
+Its expected mass is at most \(e^{o(h)}\) by row independence.
+The summed expected log weights are \(nP_0-d\tau+o(nh)\).
+Gibbs' inequality on the single columns therefore gives
+\[
+ \sum_j \E\KL(\law(Z^j\mid\mathbf K)\Vert\rho)
+              \ge nP_0-d\tau-o(nh).
+\]
+Subtract from the joint bound. This proves the total correlation
+claim and gives an upper bound \(o(h)\) on the mean log density
+of a uniform column relative to \(\mu_{\mathbf K}\).
+
+\stephead{Predicting a single name}
+For the \(\mu_{\mathbf K}\)-mass \(m_{\lambda i}\) of columns
+with \(\lambda\) assigned to row \(i\),
+\begin{equation}\label{single2}
+ \E_{\mathbf K}\sum_{\lambda,i}d e^{a_\lambda}
+                                m_{\lambda i}^2\le e^{o(h)}.
+\end{equation}
+Take two independent reference columns. Integrating the pool
+tests by the one- and two-name bounds leaves, apart from a
+factor \(e^{o(h)}\), at most \(e^{c_\lambda}\) for each label
+assigned to the same row twice. Bound all shared labels by
+\(e^{u_\lambda-\log m}\), absorbing the factor \(e^{a_\lambda}\)
+of the tested one. The chance of address agreement for this
+specified label is \(1/d\) by the second injection. There are
+boundedly many choices of the tested label and of the shared
+subset of the first letter. Apply \eqref{joint} to this subset
+in the second letter, cancelling the product of the bounds.
+This proves \eqref{single2}.
+
+Use the comparison assumptions of \RP, Lemma~5.13(b), with
+\(D^j\) empty and \(\mathbf K^*=\mathbf K\). At a cut
+\(p<\lfloor\theta d\rfloor\), \(0<\theta<1/2\), for a uniform
+column \(j\), condition on \(\mathbf K\), the common data \(C\),
+its prefix \(B_{\le p,j}\) and the comparison \(V_{pj}\).
+For each suffix row \(l\), let \(r_l\) be its conditional
+probability of being active. Test labels with conditional
+probability exceeding \(r_l\exp(-a_\lambda+\eta Q)\).
+Here and below \(\eta>0\) in this subsection is a separate
+tolerance that goes to zero after \(\theta\).
+
+The chance of any entry in the prefix is \(O(\theta)\) by
+symmetry. On the empty prefix compare the actual column to
+\(\mu_{\mathbf K}\), keeping the actual law of
+\((j,\mathbf K,C)\) and the actual conditional comparison
+kernel at that column's prefix. The mean log density for the
+whole comparison is bounded above by \(o(h)\) from the preceding
+single-column bound, \(H(C)=o(nh)\), conditional total
+correlation and the comparison information hypothesis. Indeed
+\(\sum_j I(Z^j;C\mid\mathbf K)\le H(C)+
+\TC((Z^j)_j\mid\mathbf K)\).
+The reference mass is at most \(e^{o(h)}\).
+Fix the comparison using the empty prefix. Each price in each
+row supplies at most \(\exp(a_\lambda-\eta Q)\) candidates.
+The reciprocal weights \(d^{-1}e^{-a_\lambda}\) over the tests
+sum to at most \(e^{-\eta Q+o(Q)}\). Cauchy and
+\eqref{single2} bound the reference mass of an empty prefix
+with a hit by \(e^{-\eta Q/2+o(Q)}\). Hence the actual
+probability is \(o(1)\) by the two-event divergence inequality
+and \(h\asymp Q\). There are boundedly many entries even on
+the discarded events. Suffix symmetry puts at most
+\((O(\theta)+o(1))/(d-p)\) expected hits at the next row.
+
+Use the conditional mode of the history as in \RP\ to compute
+\(q_{ij}(\lambda)\), the predictive probability given
+\(\mathbf K,C\) and the actual history at \(i=p+1\).
+The mode errors have negligible sum under the stated prediction
+hypothesis. At the predicted history there are at most
+\(e^{a_\lambda-2\eta Q}\) candidates per price with
+\(q_{ij}>e^{-a_\lambda+2\eta Q}\). The chance of one of these
+failing the preceding test and occurring is at most
+\(r_i L^{-\eta+o(1)}\). Sum over \(j,p\) and charge \(O(Q)\)
+per occurrence. For
+\[
+ w_{ij}(\lambda)=\min(q_{ij}(\lambda),e^{-a_\lambda+2\eta Q}),
+ \quad Z_i(\lambda)=\sum_j w_{ij}(\lambda),\quad r=\lfloor\theta d\rfloor,
+\]
+this proves
+\[
+ \E\sum_{i\le r,j:B_{ij}\ne\varnothing}
+          \log\frac{q_{ij}(B_{ij})}{w_{ij}(B_{ij})}
+             \le O(\theta^2)nh+o_L(nh).
+\]
+The other prediction bound follows by the independent pilot
+in \RP. Sample each column with probability \(L^{-\eta}\)
+and reveal it at total entropy \(o(nh)\). Whenever
+\(Z_i(\lambda)>e^{-a_\lambda+4\eta Q}\), the sampled sum
+divided by the clipping level has mean above \(L^\eta\).
+Chernoff's inequality with the polynomial union bound detects
+all such pairs with probability \(1-o(1)\) at threshold
+\(e^{-a_\lambda+3\eta Q}/2\) in the unscaled sum.
+The sum of sampled weights over labels is at most
+\(m L^{\eta/2}\) on all but \(o(d)\) rows in mean, by Markov's
+inequality. Thus the flagged list per price has size at most
+\(m e^{a_\lambda-2\eta Q}\) on these rows.
+
+Given \(\mathbf K,C\) and this pilot, the row histograms retain
+joint entropy at least \(d\tau-o(nh)\). Splitting the multiset
+code into flagged and remaining names saves at least \(\eta Q\)
+per flagged occurrence for \(a_\lambda\ge\eta Q\), up to
+\(o(nh)\) total overhead. Indeed, with class counts \(r_u\)
+of sum \(O(m)\) the count cost is \(O(Q^2)\) per row and
+\(\sum r_u\log_+(m/r_u)=O(m\log(2+Q))\); the same estimates
+hold for split classes. Pool misses cost \(O(Q)\) each.
+For smaller \(a_\lambda\) the list itself has \(o(m)\) members,
+summed over these prices, and repeats are negligible. Thus
+the expected total flagged count is \(o(n)\), giving
+\[
+ \E\sum_{i\le r,j:B_{ij}\ne\varnothing}
+       (a_{B_{ij}}+\log Z_i(B_{ij})-4\eta Q)_+=o_L(nh).
+\]
+
+
+\stephead{Producing the comparisons and changing the table}
+We spell out the use of \RP, Lemma~5.15 with the preceding
+bounded version of Lemma~5.13. Suppose the input sum of a row
+is, up to fixed and \(K_i\)-private boxes, a \(K_i\)-shift
+plus a sum of representatives \(b_{\lambda,K_i}\) over \(T_i\).
+Assume the fixed axes contain those of \(N\), and the private
+rank is at most \(L^{\rho+o(1)}\) with \(\rho+\delta<R\).
+For a cut \(p\) take
+\[
+ Y_{pj}=\gamma(X_j)-
+             \sum_{l>p:B_{lj}\ne\varnothing} b_{B_{lj},K_l},
+ \qquad F_{pj}=B_{\le p,j}.
+\]
+At \(\mathbf K\) alone the columns are exchangeable. The pairs
+\((Y_{pj},F_{pj})\) have conditional total correlation \(o(nh)\)
+and log support \(O(h)\) at each record. With \(N_p\) a
+polynomially widened symmetric lift on the fixed and suffix
+private axes, we have
+\[
+ h_{N_p}\left(\sum_jY_{pj}\mid\mathbf K,(F_{pj})_j\right)=o(nh).
+\]
+Indeed give the omission record, recovering the prefix histograms.
+Independent noisy observations of the prefix sums cost at most
+\(p\,h_N(S_m\mid\mathcal T_m)=o(nh)\) in the score comparison
+by subadditivity and freshness of their errors. The two matched
+sums differ by a difference of two \(N\)-errors. The suffix
+representatives cancel except at the disclosed omissions. All
+remaining displacements are absorbed by the widening.
+
+Apply \RP, Theorem~2.16 as in the prefix step of Lemma~5.15,
+with background \(n\), a uniform cap \(O(h)\) in nats,
+terminal exponent strictly between \(v+\delta\) and
+\(v+\delta+\eps_0/2\), and a fixed interpolation slack so
+small that the ambient power costs at most \(L^{\eps_0/4}\)
+and \(o(L^{\zeta/2})\) in log width. The history noises have
+mean private score \(o(h)\) per column. All these bounds are
+uniform over cuts, by applying the estimates to a sequence of
+worst cuts. Average over an initial fraction tending to zero
+slowly to select one prefix length \(o(n)\) per cut with score
+\(o(h)\) on each subsequent column, by exchangeability.
+Disclose the longest such prefix of raw column records and
+the omissions as \(C\), at entropy cost \(o(nh)\).
+For each cut keep the noise given by its own prefix and choose
+it invariantly under suffix permutations, using the same
+minimization on each orbit of the suffix records. The input
+pairs and suffix lists on which the minimization relies are
+unchanged by permutation of those owners. Off the disclosed
+prefix, use \(Y_{pj}\) plus fresh independent copies of this
+noise as comparisons, and constants on the prefix. Giving the
+rest of the pilot and the omissions can only decrease the
+output entropy in the score and leaves the fresh error entropy
+unchanged. This verifies the summed comparison information
+bound. Cut zero can use a constant comparison.
+
+Take the rounded maps of \RP, Lemma~2.17 for \(Y_{lj}\),
+constant on the pilot, on the fixed, suffix and all new
+interpolation axes. The latter union has rank at most
+\(L^{v+2\delta+\eps_0}\). Use a polynomial stability factor
+larger than \(4M_1^2\), with \(M_1\) the polynomial ambient
+bit bound, increased as needed to make the total conditional
+history entropy at each cut at most \(L^{-10(1+\delta)}\).
+The earlier \(Y_{lj}\) are recovered from \(Y_{pj}\) by
+subtracting known representatives at \(l<a\le p\).
+Every noise at a later cut is covered by the earlier
+rounding box, so the same subtractions on a comparison predict
+all earlier roundings to the stated precision. In these
+applications use a polynomial widening of the displacement
+boxes for sums of polynomially many errors. This costs
+\(O(Q)\) additional log width. Write \(E_{ij}\) for a rounding,
+\(A_{ij}=(B_{ij},E_{ij})\), \(R_{p,j}=A_{\le p,j}\) for
+the history, and \(A_i=(A_{ij})_j\).
+
+All columns can be used for the proposals since there are no
+high names. Use the records
+\[
+ D_i^+=(\mathbf K,C,A_{<i},P_{<i}),\qquad
+ D_i^-=(\mathbf K,C,(R_{i-1,j})_j).
+\]
+In particular \(D_i^-\) is determined by \(D_i^+\).
+At cut \(i-1\), conditional on \(\mathbf K,P_{<i}\), the
+disclosure of \(C\), preceding retained entries and comparisons
+costs \(O(\theta)nh+o_L(nh)\) in information on the suffix.
+The expected number of preceding entries is \(O(\theta)n\)
+by symmetry. For the comparisons use the sum of individual
+output entropies, subtracting at least the entropies of the
+fresh errors conditional on all inputs. The history prediction
+bound then pays for the remaining roundings. The suffix rows
+were independent given \(\mathbf K,P_{<i}\) and the disclosures
+are symmetric in them. Hence for \(i\le r\),
+\[
+ I(P_i;D_i^+\mid K_i)\le O(\theta)mh+o_L(mh).
+\]
+We also have
+\begin{equation}\label{seedcost}
+ \sum_{i\le r}\left[\sum_j H(A_{ij}\mid\mathbf K,C,R_{i-1,j})
+                   -H(A_i\mid P_i,D_i^+)\right]
+                    \le r\tau+o_L(nh).
+\end{equation}
+In fact the sum of the first terms is bounded by
+\(H(A_{\le r}\mid\mathbf K,C)+o(nh)\) by the total correlation
+bound, since giving \(C\) increases it by at most \(H(C)\).
+Generate the input rows at their respective records and
+histograms by independent seeds independent of \(\mathbf K,T^d\).
+Adjoining \(T^d\) shows that their total information about
+\(C,A_{\le r}\) at \(\mathbf K\) is \(o(nh)\), since the only
+further input dependence is through the noisy sum in
+\eqref{namedphysical}. Given the seeds and earlier entries,
+the preceding rows are recovered using the omission record.
+Revealing \(T_i\) costs at most \(\tau+o(mh)\) and gives
+\(P_i\). This proves \eqref{seedcost} by the chain rule.
+
+At \(D_i^-\) propose independent baseline roundings in all
+columns under their conditional laws at a blank, and for each
+name select a column proportionally to \(w_{ij}(\lambda)\),
+then propose its rounding under the corresponding conditional
+law at that name. The laws here are computed from
+\(\law(A_{ij}\mid\mathbf K,C,R_{i-1,j})\). Use independent
+proposals and arbitrary defaults at zero mass. Override the
+true blanks with their roundings and each active name with
+its actual column and rounding. Denote the resulting record
+by \(F_i^0\). Given \(P_i,D_i^+\), the active names are
+known. Thus these overrides recover \(A_i\) exactly, and the
+other proposals keep their independent reference laws.
+Comparing to the original proposals gives
+\begin{align*}
+ I(P_i;F_i^0\mid D_i^+)
+ &\le \sum_j H(A_{ij}\mid\mathbf K,C,R_{i-1,j})-H(A_i\mid P_i,D_i^+)
+ \\[-1pt]
+ &\quad+\E\sum_{j:B_{ij}\ne\varnothing}
+ \left(\log\frac{q_{ij}(B_{ij})}{w_{ij}(B_{ij})}
+                      +\log Z_i(B_{ij})\right).
+\end{align*}
+The term \(-a_\lambda\) in the second prediction bound
+cancels \(r\tau\) in \eqref{seedcost} up to \(o(nh)\).
+The remaining costs sum to
+\(O(\eta\theta+\theta^2)nh+o_L(nh)\).
+Taking \(L\) large first, then \(\theta\) small and then
+\(\eta\) small on a diagonal, choose an early row with
+\(I(P_i;D_i^+,F_i^0\mid K_i)=o(mh)\).
+
+The representative for a retained name is its proposed
+rounding less the baseline at its proposed column. Use zero
+for omitted names. The sum over the true row plus all baseline
+roundings equals the sum of the selected cut's roundings,
+as the occupied cells are singletons. At the larger record
+\((D_i^+,F_i^0)\) we know the baselines, preceding input sums,
+pilot images, suffix shifts and omitted suffix contributions.
+This locates the row sum minus its new representatives up
+to the matched errors, suffix displacements and rounding errors.
+A fresh symmetric lift on these axes gives score \(o(mh)\)
+also at \((D_i^-,F_i^0)\), paying at most
+\(I(P_i;D_i^+,F_i^0\mid K_i)\) for dropping information.
+Fix a fiber of \(\mathbf K_{-i}\) preserving the information
+and score bounds by averaging, without changing
+\((P_i,K_i)\). The suffix private axes are now fixed, of
+added rank at most \(L^{\rho+\delta+o(1)}\). The remaining
+private rank is at most \(L^{v+2\delta+\eps_0}\).
+Adjoin just one noisy value of the residual to the smaller
+record to obtain the new shift. This adds \(o(mh)\) information,
+as required for \eqref{pool}.
+
+\stephead{Redistribution and extraction}
+Start with the actual row histogram as record, its names
+as pools and \(s_u=0\). The single and pair pool bounds
+follow by a union over positions, using \eqref{joint} within
+a position. Take zero initial representatives and use one
+noisy value of the sum, by \eqref{namedphysical}.
+Thinning to smaller exponents uses Step~1 of the proof of
+\RP, Theorem~5.16. Here is the error estimate needed there.
+Condition on class counts and independently randomize the
+ordering within each multiset. For the successive name
+probabilities at the current record the signed expected
+sum of surprises less \(\log m+a_\lambda\) is \(o(mh)\).
+Indeed ordering adds the expected \(\log\) factorials of the
+class counts, up to the cost \(o(mh)\) of repeats, and the
+class count code above shows that this addition differs from
+the total expected length times \(\log m\) by \(o(mh)\).
+The positive part of the discrepancy costs \(o(Q)\) per
+entry inside the pools by integrating the probability tail
+using their size, and the misses cost \(o(mh)\) in total by
+the polynomial alphabet bound. Thus the sum of absolute errors
+has expectation \(o(mh)\). Retain entries with surprise at
+least \(\log m+a_\lambda-o(Q)\) at a sufficiently slow cutoff.
+Testing backwards over the \(O(m)\) positions gives conditional
+single and pair bounds \(e^{-a_\lambda+o(Q)}\) and the product
+for distinct names. Independent thinning coins of probabilities
+\(e^{a'_\lambda-a_\lambda}\), forced at retained occurrences,
+therefore give the pool bounds at \(a'\). Emptying oversized
+classes at a slowly enlarged \(e^{o(Q)}\) overhead loses only
+\(o(m)\) expected occurrences, by Markov and the \(O(Q)\)
+class count. Comparing to unforced coins costs at most
+\(\tau-\tau'+o(mh)\) in added information. The multiset code
+gives the reciprocal entropy bound.
+
+Apply the table change, then redistribute over \(d_1\)
+independent owners as in Step~2 of that proof. For fixed small
+\(\xi_0>0\) the update with \(q_L=(\log d_1)/Q\) is
+\[
+ s'_u=\min\{s_u+q_L,(u-\log m)/Q-\xi_0\}.
+\]
+First thin to \(s'_u-q_L\), so that
+\(c_\lambda\ge\log d_1+\xi_0 Q\), then increase by \(q_L\).
+The thinned exponent is nonnegative since
+\(u/Q\ge d_0+o(1)>v+\eps_1+\xi_0\).
+Union pools meet the new single and pair bounds by independent
+owners. Only \(o(md_1)\) expected occurrences are missed by
+their owner or can also be supplied by a different pool,
+since the latter probability is at most \(L^{-\xi_0+o(1)}\).
+Their values and owners can be given at cost \(O(Q)\) each,
+also in the physical score comparison. Given the records and
+the combined histogram these corrections restore the owners'
+histograms. Thus the information of the redrawn rows about
+the records is bounded by the combined histogram entropy
+minus \(d_1\tau^-\) plus \(o(md_1h)\) by \eqref{namedphysical}.
+Here \(\tau^-\) uses the intermediate exponents \(s'_u-q_L\).
+With \(j_0=\E|\Pi|\) the new value is
+\(\tau'=\tau^-+m j_0\log d_1\). Indeed \eqref{saturation}
+writes the information bound as
+\[
+ md_1(P_0-j_0\log d_1)-d_1\tau^-+o(md_1h)
+       =d_1(mP_0-\tau')+o(md_1h).
+\]
+The individual multiset codes give the reverse bound in sum.
+The rows are independent before conditioning, so we obtain
+\eqref{pool} at the increased exponents and conditional total
+correlation \(o(md_1h)\) by subtraction, using symmetry of
+the output rows. The representative of the first compatible
+owner works for the total sum up to the disclosed corrections
+and absorbed errors. Apply \RP, Theorem~2.16 to the row
+residuals at the records with bit cap \(O(mh)\) and terminal
+exponent in \((\eps_1,\eps_1+\eps_0/2)\).
+The added axes number at most \(L^{v+\eps_1+\eps_0}\) on
+top of the union of the \(d_1\) private sets. Consequently
+the next table change has
+\(\rho+\delta\le v+3\delta+\eps_1+\eps_0<R\).
+Select a row with small private score, including prior row
+history in its record at cost \(o(mh)\) by the total
+correlation bound, and again give one noisy residual.
+
+The prices divided by \(Q\) are bounded in this case. A fixed
+number of these steps therefore reaches exponents
+\((u-\log m)/Q-\xi_0\). Taking \(\xi_0\) slowly to zero
+gives final row information \(o(mh)\). Step~3 of \RP,
+Theorem~5.16 now applies directly. In the last private sum
+comparison the background is \(m\), bit cap \(O(h)\) and
+terminal exponent just above \(v\). The conditional total
+correlation of the letters is at most the final row information.
+This gives a one-letter record of information \(o(h)\), one
+shift and the sum of its low representatives up to the stated
+boxes. For clarity in the fiber restriction, the letter's price
+in units \(h\) is bounded and nonnegative, of mean \(P_0/h\).
+With tolerance tending to zero sufficiently slowly there is
+probability at least \(e^{-o(h)}\) of price at most
+\(P_0+o(h)\) and conditional surprise at least \(\alpha h-o(h)\).
+Indeed Markov gives a probability at least a constant times the
+price tolerance, while the positive information density has
+expectation \(o(h)+1\) and \eqref{contactdata} holds uniformly.
+Fix the record and the sorted price pattern, of entropy
+\(O(\log Q)\) and polynomially many choices in \(Q\).
+At least \(\exp(\alpha h-o(h))\) letters remain. One may
+use the entire price class in a list for each pattern entry,
+even for repeated prices, since the overhead is \(O(1)\)
+per list. There is one common shift. This proves the bounded
+version of the general cover implication.
+
+\begin{proof}[Conclusion of Proposition~\ref{cover}]
+For growing \(\kappa\) take the general cover conclusion of
+\RP, Theorem~5.16. For bounded \(\kappa\) take the conclusion
+just proved. In both cases \(\log|E_0|=\alpha h+o(h)\), so
+\eqref{contactdata} gives the required log weight. The nominal
+log sizes \(w'_i\) of the ordinary lists satisfy
+\(w'_i\ge(d_0+o(1))Q\) and
+\[
+ \sum_{i=1}^l(w'_i-vQ)+\log|V_*|\le P_0+P_1+o(h).
+\]
+The extra list is charged in full. Use \eqref{fullprice},
+\(l=O(\kappa)\) and the upper bounds on actual sizes to get
+\eqref{vprice}. The fixed and private enlargements are by a
+power below \(R+\nu\) beyond the original axes of \(N\), with
+added log width \(o(L^{\zeta/2})\). Include the original cell
+axes and constituent displacements to get the stated allowances.
+\end{proof}

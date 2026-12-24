@@ -1,0 +1,242 @@
+\section{A projection on the sampled words}\label{sec:projection}
+
+For the last family of estimates we need an approximation
+of a tensor on an arbitrary coordinate subspace. We give
+the argument of \CS, Section~4 with the real interpolation
+order used in \VM\ and independently by Donahue \cite{D}.
+Donahue's projection lemma in Section~2 of that note assumes
+\(\lambda\le1/2\). We include the band calculation up to
+\((r_*+1)/(2r_*)\) as in \VM. It is important here to
+bound the lengths by their actual retained maximum.
+For \(a\in[.46,.65]\) put
+\[
+ \Xi=A+(a+.65)/2,\quad r_*=\Xi/a,\quad
+ t'=1-1/(2r_*),\qquad p=\lceil L^a\rceil .
+\]
+In this section let \(h\le k\) be the number of successful
+lists and \(H_0=ah/2\). Write \(\|\cdot\|_{\rm HS}\)
+for Hilbert--Schmidt norm. On each list take coordinates
+\(X_{ij}\) in roots of unity of order at least three, with
+list sizes \(m_i\le L^{\Xi+o(1)}\). Let \(\pi\) denote uniform
+product on all these coordinates and \(\sigma\) a measure
+of mass at most one satisfying
+\[
+ \sigma\le e^{O(kp)}\pi,\qquad
+ \sigma_P\le O(1)\pi_P\quad(|P|\le L^{1.5}).
+\]
+The second condition concerns sets of individual coordinates.
+On counting coefficients on words let
+\(\mathsf T u=\sum_w u_w\prod_i X_{i,w_i}\), with output
+measured under \(\sigma\).
+
+\begin{proposition}\label{highproj}
+For \(1/r_*\le\lambda\le(r_*+1)/(2r_*)\) and
+\(0\le b\le C_b k\) for fixed \(C_b\), on any coordinate
+subspace there is an orthogonal projection \(P\) such that
+\begin{align}
+ \operatorname{rank}P&\le L^{b+o(k)},\qquad
+ \|\mathsf T P\|_{\rm HS}^2\le L^{H_0+t'b+o(k)},\notag\\
+ \|\mathsf T(1-P)\|_{\ell^2\ {\rm to}\ L^{2/\lambda}}^2
+       &\le L^{H_0-\lambda b/(r_*+1)+o(k)}              \label{highprojbound}
+\end{align}
+where \(1\) in the last line denotes the identity on that
+subspace. All errors are uniform over subspaces and depths.
+\end{proposition}
+
+\begin{proof}
+Empty subspaces are immediate, and for \(h=0\) one can take
+the full projection on the subspace. For positive \(h\) and
+mass at most \(L^{-Dk}\) with \(D\) sufficiently large use the
+zero projection by the trivial supremum bound \(L^{O(k)}\).
+Otherwise normalize to a probability \(\mu_*\). Its full
+comparison still costs \(e^{O(kp)}\), and the small marginal
+cost is now \(O(1)L^{Dk}\). Estimates on this probability
+give the desired estimates on the subprobability.
+
+\stephead{Two concentration bounds}
+Set \(q=\lceil Q\rceil\). For fixed vectors \(b_i\) on any
+subset of lists,
+\begin{equation}\label{linearproduct}
+ \left\|\prod_i\langle b_i,X_i\rangle\right\|_{2q,\mu_*}
+                    \le L^{o(k)}\prod_i\|b_i\| .
+\end{equation}
+Indeed use the nonnegative polynomial majorants from the
+proof of \eqref{rootmoment}, with power
+\(M_*=\lfloor L^{1.5}/(2k)\rfloor\) and target moment \(2q\).
+We have \(M_*\ge\sqrt{2q m_i}\) since \(\Xi/2+\nu<1.5\).
+For unit vectors multiply the majorants for the single
+slots. Every product term is nonnegative on at most
+\(kM_*\) coordinates. The comparison to product uniform
+is therefore paid only once. After the root the total loss
+is at most \((O(1)L^{Dk})^{1/(2q)}(C\sqrt q)^h=L^{o(k)}\).
+
+The second bound uses only the full comparison. We recall
+the conditional decomposition of \CS, Section~3. In order
+of the slots there are projections, selected using the
+preceding slots and the current vector, with
+\(X_i=a_i+\eta_i\) the projected and remaining parts. Then
+\[
+ \sum_i\|a_i\|^2\le Ckp\quad
+    \text{except on mass at most }e^{-kp},\qquad
+ \|\langle\eta_D,B\rangle\|_{2q,\mu_*}
+         \le (Cq)^{|D|}\|B\|
+                                                        \tag{*}
+\]
+for each fixed tensor \(B\), with \(\eta_D=\bigotimes_{i\in D}\eta_i\).
+
+For a proof, at each prefix start with projection zero.
+At a node stop if the conditional \(2q\)-norm of every unit
+linear form orthogonal to the projection is at most
+\(K=C_0 q\). Otherwise there are such a direction and a level
+\(R\ge K/2\) for which the probability \(d\) of modulus
+at least \(R\) is at least
+\((K/(2R))^{2q+2}/(q+1)\), by integration of the tail.
+Test this event. On a hit add the direction to the projection.
+Continue under the conditional law on either outcome.
+A hit raises rank and a miss reduces finite support, so the
+tree terminates. At the leaves apply the stopping bound to
+the projected test direction in the orthogonal complement.
+This gives the one-slot residual moment after averaging.
+Iterate from the last slot of \(D\) backwards, using the
+triangle inequality in \(L^q\) for squared norms of the
+contracted slices, to obtain the second part of \((*)\).
+
+For fixed projections \(P'\), the uniform law on a slot satisfies
+\[
+ \E_{\pi_i} e^{c\|P'X_i\|^2}\le e^{C\operatorname{rank}P'}
+\]
+with absolute constants, by the subgaussian tail of a unit
+linear form and a \(1/2\)-net of size at most
+\(5^{2\operatorname{rank}P'}\) in the range. Let \(E\) be the
+sum of projected energies, \(D_0\) the hit count, \(J_0\)
+the sum of \(R^2\) on hits, and \(\ell\) the total surprisal
+in nats of the answers given their respective histories.
+Then \(J_0\le E\) and \(D_0\le4E/K^2\). With \(c'=c/8\)
+and \(C_0\) large,
+\(\sqrt{1-d}+\sqrt d\,e^{-c'R^2}\le1\) by the lower bound
+on \(d\). Hence
+\[
+ \E_{\mu_*}e^{\ell/2-c'J_0}\le1,\qquad
+ \E_\pi e^{cE-CD_0-\ell}\le1 .
+\]
+For the second inequality at each prefix sum over leaves
+with weights their conditional probabilities under \(\mu_*\).
+Drop each leaf indicator after fixing its projection, and
+use the fixed projection estimate. Impossible paths get zero
+weight. Markov on both estimates, transferring the second
+by the full density bound, gives
+\(\ell\le2c'E+4kp\) and \(cE-CD_0-\ell\le O(kp)\)
+except on mass at most \(2e^{-2kp}\). Taking \(4C/K^2\le c/4\)
+gives the energy bound. This proof works unchanged on a
+conditional probability satisfying the same full comparison.
+
+\stephead{The product kernel}
+On the full word space use the adjoint for \(L^2(\mu_*)\)
+and put \(\mathsf K=\mathsf T\mathsf T^*\). Write
+\(q'=q/(q-1)\). Up to an error exponentially small in
+\(kp/q\) both from \(L^{q'}\) to \(L^q\) and in
+Hilbert--Schmidt norm, this is a sum of at most \(3^h\)
+kernels \(B\), each with some \(0\le f\le h\), satisfying
+\begin{equation}\label{twokernel}
+ \|B\|_{L^{q'}\ {\rm to}\ L^q}\le L^{H_0-af/2+o(k)},\qquad
+ \|B\|_{\rm HS}\le L^{H_0+(\Xi-a)f/2+o(k)} .
+\end{equation}
+We give the verification because the two endpoints use
+different information on the list sizes.
+
+Write \(X_S\) for the tensor product on a subset of slots.
+Expand the first copy of the product kernel by \((*)\),
+using projected terms at \(S\) and residual terms on its
+complement \(J\). In the second copy condition on the full
+vectors at \(S\), denoted collectively by \(t\). Discard
+marginal densities below \(e^{-kp}\) against product.
+The conditional law on \(J\) then has full comparison
+\(e^{O(kp)}\). Apply \((*)\) on that law with projected set
+\(D\subseteq J\) and remainder \(F=J\setminus D\), \(f=|F|\).
+A term of the kernel, up to indicators of the two energy
+bounds and the density test, is
+\[
+ \langle a_S(x),X_S(w)\rangle\,
+ \langle\eta_J(x),a'_D(w)\otimes\eta'_F(w)\rangle .
+\]
+Primes refer to the decomposition conditional on \(t\).
+The discarded terms have size \(L^{O(k)}\) on sets of product
+measure \(O(e^{-kp})\) per term. Their \(L^q\) norm bounds both
+error norms. On the retained sets each product of \(j\)
+projected terms has norm at most
+\((Ckp/j)^{j/2}\le L^{aj/2+o(k)}\), with value one at zero.
+
+At fixed \(t\) integrate \(a'_D\otimes\eta'_F\) times a test
+function \(g(w)\) and the second indicator. The resulting
+tensor has norm at most
+\(L^{a|D|/2+o(k)}\|g\|_{q'\mid t}\).
+Indeed pair against a unit tensor sliced in an orthonormal
+basis on \(D\). Use Cauchy--Schwarz with the projected norm
+bound and then the residual moment in \((*)\) for the slices,
+summing their squares in \(L^{q/2}\). For the remaining
+integral use H\"older in \(t\). Its unit tensor direction is
+now fixed given \(t\). In the product measure of \(x,t\)
+the first factor has \(2q\)-norm at most
+\(L^{a|S|/2+o(k)}\) by \eqref{linearproduct} at fixed \(x\).
+The contraction of \(\eta_J(x)\) with the unit direction has
+\(2q\)-norm \(L^{o(k)}\) by \((*)\) at fixed \(t\).
+This proves the first bound of \eqref{twokernel}. For the
+second use the same product estimate with the direction
+fixed at \(w\) and the norm bound
+\(L^{a|D|/2+o(k)}\prod_{i\in F}\sqrt{m_i}\) on its tensor.
+This proves the stated estimate for unequal lengths.
+
+\stephead{Removing directions}
+By summation and duality,
+\(\|\mathsf T\|_{\ell^2\ {\rm to}\ L^q}^2
+=\|\mathsf K\|_{L^{q'}\ {\rm to}\ L^q}\le L^{H_0+o(k)}\).
+For each kernel in \eqref{twokernel} remove its first
+\(\lceil L^b\rceil\) right singular directions in \(L^2\),
+or all if fewer. The common orthogonal complement
+\(\mathcal D\) has codimension at most \(L^{b+o(k)}\).
+There the \(L^2\) output of each kernel on unit \(L^2\)
+inputs is bounded by \(L^{H_0+((\Xi-a)f-b)/2+o(k)}\).
+Interpolate with the \(L^q\) output bound to \(L^{2r_*}\).
+The weight at the first endpoint is \(1/r_*+o(1)\).
+The exponent is
+\[
+ H_0-b/(2r_*)+(\Xi-r_*a)f/(2r_*)+o(k)
+      =H_0-b/(2r_*)+o(k).
+\]
+This holds also for the sum since \(3^h=L^{o(k)}\).
+
+On the right singular space of \(\mathsf T\) for squared
+singular values at most \(L^{H_0-b/(r_*+1)}\), interpolate
+the \(L^2\) and unrestricted \(L^q\) bounds to get squared
+gain \(\lambda b/(r_*+1)\) at \(L^{2/\lambda}\).
+Split the larger squared values into dyadic bands of size
+\(L^{H_0-v}\) with \(-o(k)\le v\le b/(r_*+1)\).
+On a band let \(\mathcal J\) invert \(\mathsf T^*\)
+from its right to the corresponding left singular space.
+Impose \(\mathcal J u\in\mathcal D\) there. This costs
+codimension at most \(L^{b+o(k)}\) per band. Since
+\(\mathsf T u=\mathsf K\mathcal J u\) and
+\(\|\mathcal J\|\ll L^{(v-H_0)/2}\), the squared gains
+at \(2,2r_*\) are \(v,b/r_*-v\) up to \(o(k)\).
+At \(2/\lambda\) the gain is therefore at least
+\[
+ \frac{(2r_*\lambda-r_*-1)v+(1-\lambda)b}{r_*-1}
+       \ge \frac{\lambda b}{r_*+1}.
+\]
+Here we used both restrictions on \(\lambda\). There are
+\(O(1+kQ)\) bands, so the triangle inequality and the
+codimension sum preserve the exponents.
+
+Finally interpolate the operator and Hilbert--Schmidt
+bounds for each full kernel to Schatten \(2r_*\) norm.
+The exponent is at most
+\(H_0+(\Xi-r_*a)f/(2r_*)+o(k)=H_0+o(k)\).
+By summation this controls the \(2r_*\)-norm of the squared
+singular values of \(\mathsf T\). Thus their sum on a
+projection of rank \(L^{b+o(k)}\) is at most
+\(L^{H_0+t'b+o(k)}\) by H\"older. Project the removed
+space orthogonally onto the specified coordinate subspace
+and let \(P\) be the projection onto its image there.
+The complementary vectors in that subspace meet every
+condition imposed above. This proves \eqref{highprojbound}.
+\end{proof}

@@ -1,0 +1,555 @@
+\section{Two estimates for large alphabets}\label{sec:tails}
+
+There are two ways to use a slot whose alphabet is too large
+to profit fully from a sampled list. One uses a single letter
+for the whole remaining word. The other retains distinct
+alphabets, requiring a stronger stability estimate per slot.
+We give both arguments at once. Put
+\[
+ a=A/3,\qquad \Xi=A+a,\qquad H=A+a/2.
+\]
+Include \(x=a\) among the tests in \eqref{paneltrim}.
+
+\begin{proposition}\label{tailprop}
+Choose disjoint sets \(\mathcal C,\mathcal R,\mathcal R_0\)
+by the pattern \(\Theta_0\). The first two must be outside
+\(K\). The slots in \(\mathcal R_0\) will be treated as one
+letter. Allow either
+\[
+ \text{\rm(T)}\quad n_c=0,\ \mathcal R=\varnothing,
+ \qquad\text{or}\qquad
+ \text{\rm(P)}\quad n_c=.004,\ \nu\le .004 .
+\]
+Write \(H'=H-n_c\) and \(\Xi_0=\Xi-n_c\). Then
+\begin{align}
+ Y+\E_0\bigg[
+  &\sum_{i\in\mathcal C}\min\{H',(B_i-a-g_i)_+\}
+   +\sum_{r\in\mathcal R}\frac23(B_r-a-g_r-n_c)
+        \notag\\
+  &\hspace{2em}+\frac13\sum_{i\in\mathcal R_0}(B_i-t)_+
+                \bigg]\ \le\
+       2z+2\Delta_v+O((\tau+\eps)k)+o(k).
+                                                   \label{tailbudget}
+\end{align}
+One may omit any slot from all three sets. The coefficient
+of the displayed parameter error is independent of \(B_1\).
+\end{proposition}
+
+\subsection{The finite optimization}
+Condition on \(\Theta_0\) and bins of width \(k/Q\) in the
+surprisals in base \(L\) of the full tuple and of
+\(U_{\mathcal R_0}\). Use the original \(\Prb_0\)-marginal
+on the indicated set, before conditioning on the pattern.
+Discard for this calculation full surprises above \(T+k\)
+and marginal surprises above \(T_{\mathcal R_0}+k/\sqrt Q\).
+By counting, these cost probability at most
+\(L^{-k}+2^k L^{-k/\sqrt Q}=o(1)\), allowing for all subsets.
+Their entropy contribution in base \(L\) is \(o(k)\) by the
+total log support bound. The remaining bins, including the
+pattern, have entropy \(o(k)\).
+
+In a nonempty bin let the number of tuples be \(L^{T-X}\).
+Write \(|T_y|=L^{b+o(k)}\) and the marginal probabilities
+of the aggregate words as \(L^{-\Gamma+o(k)}\).
+Put \(x=T_{\mathcal R_0}-\Gamma\ge-o(k)\).
+Every translate of a box of log width \(w_D+L^{\zeta/3}\) on
+\(\mathcal A\) with up to \(L^{1.64}\) added axes contains
+images of at most \(L^{D_0}\) different observed aggregate
+words, where
+\begin{equation}\label{aggcap}
+ D_0=\Gamma-\tfrac12\sum_{i\in\mathcal R_0}(B_i-t)_++o(k).
+\end{equation}
+Indeed apply \eqref{erase} on the original law, allowing for
+the \(L^{-o(k)}\) restriction giving \(\Prb_0\). The marginal
+floor in the bin converts this into a count with multiplicity.
+Take the error uniformly large enough that \(D_0\ge0\).
+There are at most \(L^{\Gamma+o(k)}\) such words overall.
+Include a single dummy if the aggregate is empty. Set
+\(\mathcal R^+=\mathcal R\cup\{0\}\) and take
+\(D_r=a+\nu+g_r+6\eps\) for \(r\in\mathcal R\).
+
+Average over the slots outside the three sets to fix them
+on a fiber with at least
+\(L^{T_{\mathcal C}+T_{\mathcal R}+T_{\mathcal R_0}-X}\)
+tuples. Call these tuples edges. Start with their projected
+alphabets and use the notation
+\[
+ v_i=\log_L|\text{alphabet at }i| \quad(i\in\mathcal C),
+ \qquad V_r=\log_L|\text{alphabet at }r|\quad(r\in\mathcal R^+).
+\]
+If \(\beta\) is their edge density in the product, initially
+\[
+ \log_L\beta\ge -X+x+
+     \sum_{\mathcal C}(B_i-v_i)+\sum_{\mathcal R}(B_r-V_r)
+                 +\Gamma-V_0 .
+\]
+
+At level \(j\) choose nonempty subalphabets with a nonempty
+set of induced edges. For each \(r\in\mathcal R^+\) partition
+its subalphabet into \(L^{\Lambda_r}\) cells of equal size
+\(L^{b_r}\), so \(\Lambda_r=V_r-b_r\). Here and below exponents
+of cardinalities denote their exact logarithms. Represent
+the image of a letter \(u\) in cell \(l\) by
+\[
+ c_{r,l}+\eta_{r,u}.
+\]
+All displacements \(\eta_{r,u}\) must fit in one centered
+box on \(\mathcal A\) with at most \(jD_{\rm rank}\) extra
+axes and log width \(w_j\), where in this section
+\[
+ D_{\rm rank}=\lceil k L^{\Xi_0-\tau/2}\rceil,\qquad
+ w_j=w_D+(j+1)L^{\zeta/8}.
+\]
+Use levels zero through \(\lceil Q\rceil\) in (T) and zero
+through \(\lceil kQ\rceil\) in (P). At each level maximize
+\begin{align}
+ \Phi=2\log_L\beta
+   &+\sum_{i\in\mathcal C}\min\{H',(v_i-a-g_i)_+\}
+       \notag\\
+   &+\sum_{r\in\mathcal R^+}
+       \left(\frac23(V_r-D_r)+\frac13(b_r-D_r)_+\right).
+                                                        \label{tailphi}
+\end{align}
+All axes added here have nominal radius one, and the choices
+are finite. At level zero use singleton cells. The density bound,
+the unit Lipschitz constant of each core term, \eqref{aggcap}
+and \(\nu\le n_c\) when \(\mathcal R\ne\varnothing\) give
+\begin{equation}\label{phistart}
+ \Phi_{\max,0}\ \ge\ \text{bracket in \eqref{tailbudget}}
+                    -2X+2x-O(\eps k)-o(k).
+\end{equation}
+In this calculation \(V_0\le\Gamma+o(k)\).
+
+The maxima are nondecreasing and \(O(k)\) in absolute value
+by the initial bound and the log size bounds. Fix a maximizer
+at a level \(j\) where the next increase is \(O(k/Q)\)
+in (T) and \(O(1/Q)\) in (P). Reuse \(v_i,V_r,\beta\) for
+this maximizer, and let \(\mathbb P\) be uniform on its edges.
+Exact maximality at this level implies
+\begin{align}
+ \mathbb P(U_i\in F)&\le (|F|L^{-v_i})^{1/2}
+                         &&(i\in\mathcal C),\notag\\
+ \mathbb P(U_D=u_D)&\le L^{-\sum_{i\in D}v_i+H'|D|/2}
+                         &&(D\subseteq\mathcal C). \label{exactcore}
+\end{align}
+For the first inequality restrict the alphabet to \(F\).
+The loss in the core term is at most the log size decrease.
+For the second fix the indicated letters and bound the loss
+at each by \(H'\). In each case the change in log density
+is the log probability plus the log size decrease.
+
+\subsection{One extra level and all center laws}
+Use scale \(u_r=1\) at \(r\in\mathcal R\) and \(u_0=k\).
+Retain the center indices with marginal probability under
+\(\mathbb P\) at least \(L^{-\Lambda_r-u_r/\sqrt Q}\).
+The expected number excluded among the ordinary positions is
+at most \(k e^{-\sqrt Q}=o(k)\), and the aggregate is excluded
+with probability \(o(1)\).
+Write
+\[
+ e_r=(D_r-b_r)_+,\qquad D_r^*=(2\Lambda_r+e_r)/3 .
+\]
+In any centered box on the current axes extended by at most
+\(D_{\rm rank}\) axes, at width at most \(w_j+L^{\zeta/8}/2\),
+let \(N_l\) count the retained indices whose centers lie in
+the translate by \(c_{r,l}\). Then for \(d\ge0\)
+\begin{equation}\label{cluster}
+ L^{-\Lambda_r}\#\{l\text{ retained}:\log_L N_l\ge d\}
+      \le L^{-(d-e_r)_+/2+o(u_r)}.
+\end{equation}
+To see this, choose a maximal disjoint family of the indicated
+neighborhoods of indices. Keep each chosen neighborhood as a
+group and assign the remaining indicated indices outside the
+union to intersecting neighborhoods. Each group has at least
+\(\lceil L^d\rceil\) members, and all its centers are in the
+doubled box about the chosen center. Subdivide into blocks of
+exactly \(\lceil L^d\rceil\) indices, dropping less than half
+of each group. There remain at least half as many indices as
+originally indicated. All are retained, even if they were not
+all indicated.
+
+If the surviving fraction of all indices is \(L^{-p'}\),
+its edge mass is at least \(L^{-p'-u_r/\sqrt Q}\). Restrict
+this position and coalesce each block into one cell. The log
+density loses at most \(u_r/\sqrt Q\), the size exponent falls
+by \(p'\), and the internal exponent increases by at least
+\(d\). The doubled box and old displacements fit at the next
+level. The increase in \(\Phi\) is therefore at least
+\[
+ -2u_r/\sqrt Q-2p'/3+(d-e_r)_+/3 .
+\]
+It is at most \(o(u_r)\) in either version, proving
+\eqref{cluster}. This is the reason for using the longer
+optimization in (P).
+
+Bin \(\log_L N_l\) at mesh \(u_r/Q\). Since
+\(\Lambda_r=O(u_r)\), \eqref{cluster} gives
+\[
+ L^{-\Lambda_r}\sum_{l\ {\rm retained}}
+       L^{(\log_L N_l-e_r)/2}\le L^{o(u_r)} .
+\]
+The log-sum inequality yields
+\(\E_q\log_L N_l\le e_r+2(\Lambda_r-H_L(q))+o(u_r)\)
+for every law \(q\) on retained indices. For any independent
+noise \(N\) with support differences in the box just tested,
+the indices possible after observing the noisy center number
+at most \(N_l\) at the true index \(l\). Hence
+\begin{equation}\label{centerprice}
+ h_{N,L}(\pm c_{r,l})\ge3(H_L(q)-D_r^*)-o(u_r),
+             \qquad l\sim q .
+\end{equation}
+This uses index multiplicity even for equal centers. It is a
+one-letter estimate, uniform over posterior laws.
+
+
+\subsection{Sampling just the core}
+We now use fresh lists in this optimization. Put
+\(\xi'=\Xi_0-2\tau,\ n'=\lceil L^{\xi'}\rceil,\ p'=\lceil L^a\rceil\).
+Exclude from the experiment any core slot of zero current
+price in \eqref{tailphi}. Its letter will be fixed in the
+final estimate, without an attempted insertion. All remaining
+core slots have \(v_i>a+g_i\).
+
+Preassign all core slots with \(v_i\le\Xi_0-3\tau\) to be
+low by adjoining their entries as axes. For the others run
+the one-round version of Section~\ref{sec:panels}, starting
+on the current axes including those of the optimization.
+Use thresholds \(L^{v_i-\tau}\), at least \(\lceil k/Q\rceil\)
+participating slots, and at most \(2kn'\) added axes per
+move. Use \(\lceil Q\rceil\) levels spaced by \(C_0Q\)
+starting at \(w_j+C_0Q\), with \(C_0>B_1+10\).
+By the same counting there are \(O(QL^\tau)\) moves. Stop
+at a level of expected occurrence \(O(k/Q)\) under \(\mathbb P\)
+and undo the later moves. Discard occurrences at the stop.
+Those before the stop are low, the remaining ones high.
+Labels with fewer than \(L^{v_i-\tau/2}\) members can be
+discarded at cost \(O(L^{-\tau/4})\) probability per slot by
+\eqref{exactcore}. Low terms and internal displacements fit at
+width \(w_{\rm stop}-C_0Q\), with
+\(w_{\rm stop}=w_j+O(Q^2)\). The rank added since level \(j\),
+including all draws below, is
+\begin{equation}\label{corespace}
+ O(kL^{\Xi_0-3\tau}+kQ L^{\Xi_0-\tau}+kn')=o(D_{\rm rank}).
+\end{equation}
+
+For every possible high label generate a blank list of length
+\(n'\) by the allowed-set rule of Section~\ref{sec:blank},
+using the box at \(w_{\rm stop}\) on the current axes and all
+previous draws. Stop and pad with nulls when at least
+\(L^{v_i-\tau}\) entries are forbidden. There are fewer than
+\(\lceil k/Q\rceil\) stops on every path. For an actual high
+target use a uniform hidden rank, forcing the target if it is
+allowed there, otherwise using a blank draw and marking a failure.
+Other ranks use the blank rule.
+
+Here and in later sampling arguments we need a bound on the
+history at the attempted rank. In this case, given the history
+before the list, its likelihood relative to blank for target \(x\)
+is
+\begin{equation}\label{blankdensity}
+ 1+\frac1{n'}\sum_{l=1}^{n'}
+       (|A_l|\ind_{\{\mathrm{draw}_l=x\}}-\ind_{\{x\in A_l\}}),
+\end{equation}
+where \(A_l\) is the allowed set, empty on null ranks.
+The increments are martingale differences under the blank rule.
+The conditional mean of the product for two targets \(x,x'\)
+is at most \(1+(L^{v_i}/n')\ind_{\{x=x'\}}\), by expanding
+and conditioning at the later rank. An unattempted list has
+likelihood one.
+
+Fix the current target at a slot \(i\) with marginal probability
+at least \(L^{-v_i-\eps'}\) under \(\mathbb P\).
+Take two independent words under this conditioning. When the
+first is fixed, the probability of a match at every slot of a
+nonempty set \(D\) of earlier attempts is at most
+\[
+ L^{-\sum_D v_h+(|D|+1)H'/2+\eps'}
+\]
+by \eqref{exactcore}. Integrating the product of the two path
+likelihoods backwards, expanding over sets of matched lists
+and using \((|D|+1)/2\le |D|\), bounds the variance of the
+mixture history likelihood by
+\[
+ L^{\eps'}\big[(1+L^{H'-\xi'})^k-1\big]=o(1)
+\]
+for \(0<\eps'<\xi'-H'-\nu=a/2-2\tau-\nu\). Such a constant
+exists in both cases. The earlier ranks of the current list
+are blank given the designated rank. Thus the history comparison
+costs \(o(1)\) in total variation, uniformly for those targets.
+Targets below the floor cost at most \(L^{-\eps'}\) probability
+per slot. Before stopping a forbidden set on a blank path costs
+at most \(L^{-\tau/2}\) marginal probability by \eqref{exactcore}.
+Summing, and using the deterministic stop bound, gives \(o(k)\)
+expected failures. We used the full uniform edge law before
+conditioning on which centers or labels were retained.
+
+Fix \(\delta>0\). Up to a loss of \(o(1)\) probability there is
+a retained aggregate index, at most \(\delta k\) excluded ordinary
+tail indices, at most \(\delta k\) discarded core positions and
+at most \(\delta k\) failed attempts. Select one pattern of
+these sets and of the realized labels by averaging, losing
+at most a factor \(2^{O(k)}\) in the edge and path probability.
+Keep the realized low slots \(J'\), the successful high slots
+\(I'\) and the retained tails \(\mathcal R'\subseteq\mathcal R^+\).
+The other letters, including any zero-price core letters, will
+be fixed and summed back at their full cardinalities. No
+probabilistic history estimate is used on this new conditioning.
+
+\subsection{The two signed counts}
+Write \(h_s=|I'|\). Fix a blank path and a vector of retained
+center indices. Consider \(2p'\) rows, half with each sign,
+of low letters from \(J'\) and internal letters in those
+cells from \(\mathcal R'\). Require the signed sum of the
+low images and displacements to be in \(\supp\widehat\pi_C\).
+The log count in base \(L\) is at most
+\begin{equation}\label{innercount}
+ p'\left[\sum_{i\in J'}(v_i+a+g_i+6\eps)
+        +\sum_{r\in\mathcal R'}(b_r+\min(b_r,D_r))\right]+o(p'k).
+\end{equation}
+
+Indeed take the uniform law on such arrays if there are any.
+Use \eqref{signedcount} with \(c=1\), on a ladder starting
+on the original packed axes at \(w_D+O(Q)\). For ordinary
+letters all required lengths are at most
+\(O(kp')(KQ)^K=L^{a+\nu+o(1)}\). For low core letters use
+\eqref{paneltrim} at \(x=a\) and Proposition~\ref{iidreturn}
+with the tagged class, using any fixed intermediate exponent
+between \(a+\nu\) and \(a+\nu+\eps\). For a bounded internal
+letter the center is fixed. Thus the same translated count
+applies after subtracting the center, with allowance
+\(\min(b_r,D_r)\) in base \(L\). The top differences of support
+fit at width \(w_D+O(Q^3)\). For the aggregate use
+\eqref{aggcap} with the center fixed. A noisy image allows at
+most \(L^{\min(b_0,D_0)}\) possibilities whenever the support
+difference fits the tested box. This gives \eqref{letterpart}
+with \(c_*=1\) on scale \(k\). Apply the recovery argument with
+\[
+ (v_1,v_2,v_3)=(1.17,1.20,1.30),\qquad
+        8\chi<\min(.10,\zeta/16).
+\]
+Indeed \(1.30+\nu+8\chi<1.64\) and \(a+\nu<1.17\).
+The required rank and width fit even after including support
+differences. Permute the tagged core slots in each class of
+each row as in Section~\ref{sec:mixed}. The saving removes
+\(\nu\) per core slot up to \(o(k)\) per row. There is no such
+permutation on the internal letters. This proves \eqref{innercount}.
+
+For the second count put \(\mathcal A'\) equal to the axes at
+the end of core selection together with the nonnull draws.
+Set \(w'=w_{\rm stop}+Q^2\). Form a regular host \(D'\)
+on \(\mathcal A'\) by multiplying nominal radii by
+\(M^{-100}e^{-w'}\) and regularizing by a common factor in
+\([1,2]\). Its majorant probability \(\pi_{D'}\) has Fourier
+support within \(\mathcal A'[w'+O(Q)]\). Put \(p_0=\lceil L/k\rceil\).
+The log count of \(2p_0\) rows of retained center indices
+whose balanced signed sum of center images belongs to
+\(\supp\widehat\pi_{D'}\) is at most
+\begin{equation}\label{outercount}
+        2p_0\sum_{r\in\mathcal R'}D_r^*+o(p_0 k).
+\end{equation}
+
+Use \eqref{signedcount} with \(c=2\) on the ladder absorbing
+this last box. To verify \eqref{allrates} at its top, apply
+\RP, Theorem~2.12 to one center position of scale \(u_r\)
+with bit cap \(\lceil C_H u_r Q/\log 2\rceil\) and terminal
+dyadic length of exponent \(2.02\). At the extension noise
+the first endpoint is bounded below by \eqref{centerprice}.
+For the terminal endpoint use the recovery argument with
+\[
+ (v_1,v_2,v_3)=(2.05,2.09,2.14),\qquad
+  8\chi<\min(.10,\zeta/16,\Xi_0-\tau/2-2.14).
+\]
+It gives \(H_L(q)-D_r^*-o(u_r)\) from \eqref{centerprice}
+with \(c_*=3\). The two extensions together add
+\(O(kQ L^{2.14+8\chi})\) axes and \(O(Q^3+L^{8\chi})\) log
+width, also for support differences. With \eqref{corespace}
+these fit the one-step reserve in \eqref{cluster}. This test
+is separate for each posterior. At all required lengths
+\(n\le O(kp_0)(KQ)^K=L^{1+o(1)}\) the chord parameter
+at \(2n\) is less than \(1/2\). Thus the coefficient on
+\(H_L(q)-D_r^*\) is at least \(3(1-\theta)+\theta\ge2\).
+Use nonnegativity for a negative difference and the positive
+comparison at half the balanced length. Removing the extension
+gives \eqref{allrates} with \(F(q)=2H_L(q)-2D_r^*\).
+This proves \eqref{outercount}.
+
+
+\subsection{Pairing the two tests}
+The extra rank beyond the packed axes in the construction of
+\(D'\) is \(O(kQ L^{\Xi-\tau/2})\) in (T), and
+\(O(k^2 Q L^{\Xi-.004-\tau/2})\) in (P). Both are
+\(o(k L^\Xi)\), including at \(\nu=.004\) in (P). The total
+rank is \(O(m_0L)\) since \(a+\nu<1\). In both cases
+\[
+ w'=O(w_D+kQ L^{\zeta/8}+Q^2)=o(kW).
+\]
+We need the price of the added width divided by \(W\) to
+be \(o(k)\). In particular we do not invoke the reciprocal
+cubic estimate at this enlarged width. The host price and
+convolution argument of \eqref{tiltprice} gives
+\begin{equation}\label{tailmass}
+ v_{D'}\le2\pi_{D'},\qquad
+ d\mu'=d(\lambda*v_{D'})\le
+       \frac{S_{D'}}{S_C}\frac{\ind_{C^+}}{b_C}\,dx
+                \le \exp(O(kp'))\,d\pi_C .
+\end{equation}
+Here \(\lambda\) is the same physical measure as in
+Section~\ref{sec:sampling}. Indeed \(w'-w_D\gg Q\),
+\(C+D'\subseteq C^+\), and the rank increase divided by
+\(m_0\) is \(o(kL^a)\). Each sampled high, low and internal
+character differs from one by \(O(L^3 e^{-Q^2})\) on \(D'\).
+This follows by summing phase errors on the axes using the
+\(Q^2\) buffer in \(w'\).
+
+For a vector of center indices \(l\), let \(c(l)\) be the sum
+of their centers and \(Z_l\) the product of the cells. Use
+\(w\) for sampled high rank words, \(v\) for low words and
+\(z'\in Z_l\) for the internal tuple. Write \(S_H,S_J\)
+for the corresponding sums and \(E(z')\) for the sum of
+the displacements. With any coefficients of modulus at most
+one, zero on null words, consider
+\[
+ P(x)=\sum_l\chi_{c(l)}(x)
+       \sum_{w,v,z'\in Z_l}^{\prime}
+        b_{wvz'}\chi_{S_H(w)+S_J(v)+E(z')}(x) .
+\]
+The prime means only \(z'\) is restricted by \(Z_l\).
+Divide each inner coefficient by the mean of its character
+on \(D'\). This changes it by a factor \(1+o(1)\) uniformly.
+Call the new coefficients \(\widetilde b\) and the new inner
+polynomial \(P_l\). For \(x'\) uniform in \(x+D'\) we have
+exactly
+\[
+ P(x)=\E\left(\sum_l\chi_{c(l)}(x)P_l(x')\ \middle|\ x\right).
+\]
+Apply Jensen and integrate against \(\lambda\). The marginal
+on \(x'\) is \(\mu'\). Its mass where its density is below
+\(e^{-L}/b_C\) is \(O(e^{-L})\) by support in \(C^+\).
+Elsewhere the conditional density of \(x\) is bounded by
+\(2e^{2L}\pi_{D'}(x'-x)\) because \(b_C\lambda_{C,y'}\le e^L\).
+Conditional H\"older at \(p_0\) costs \(\exp(O(L/p_0))=
+\exp(O(k))\) after the root. Expand the \(2p_0\)-th power
+against the translated reference, and bound each surviving
+Fourier coefficient by one. By \eqref{outercount},
+\begin{equation}\label{centerremove}
+ \int |P|^2\,d\lambda
+ \le L^{2\sum_{\mathcal R'}D_r^*+o(k)}
+              \int\max_l|P_l|^2\,d\mu' +e^{-L+O(kQ)} .
+\end{equation}
+
+On sampled nonnull high positions tilt uniform roots of order
+\(4(2k)p'+3\) as in Section~\ref{sec:sampling}. Include dummy
+roots for nulls. Denote the resulting joint measure by
+\[
+ d\sigma=K_Y(x')\,d\mu'(x')\,d\pi_Y,\qquad
+ K_Y(x')=\prod_\beta
+    (1+\operatorname{Re}(\chi_\beta(x')\overline{Y_\beta})/2),
+\]
+where the product uses the occupied positions and \(\pi_Y\)
+is uniform product. For \(Y_w\) the product of roots along
+a rank word, put
+\[
+ C_{vz'}(Y)=\sum_w\widetilde b_{wvz'}Y_w,\qquad
+ F_l(x',Y)=\sum_v\sum_{z'\in Z_l}C_{vz'}(Y)
+                              \chi_{S_J(v)+E(z')}(x').
+\]
+Using the conditional root means and Jensen bounds the integral
+on the right of \eqref{centerremove} by
+\(16^{h_s}\int\max_l |F_l|^2\,d\sigma\).
+
+Under \(K_Y\,d\pi_C\,d\pi_Y\) the high marginal is uniform
+product by the last-draw argument. Hence \eqref{tailmass}
+gives full marginal comparison \(\exp(O(kp'))\) for \(\sigma_Y\).
+For a subset of at most \(L^{1.5}\) coordinates integrate out
+all remaining roots. The retained tilt changes by a factor
+\(1+o(1)\) on translation by \(D'\) by the phase bound and
+the lower bound \(1/2\) on each factor. Its integral against
+\(\mu'\) is thus at most \(1+o(1)\) times its integral
+against \(\lambda\). Use \eqref{tiltprice} just on the packed
+axes and these individual frequencies, at its original narrow
+width. This gives constant comparison on the small marginals
+regardless of the larger width used in \eqref{tailmass}.
+
+Now \(\xi'/2+\nu<1.5<A\). Apply \RP, Lemma~6.4 as in
+\eqref{projtensor} at \(p_H=2kp'\), and take a union over
+\(L^{O(k)}\) coefficient arrays, one for each \(v,z'\). Outside
+\(\sigma_Y\)-mass \(L^{-Dk}\) for arbitrarily large fixed \(D\),
+\[
+ |C_{vz'}(Y)|^2\le (n')^{h_s}L^{ah_s/2+o(k)}
+\]
+simultaneously. The trivial bounds \(L^{O(k)}\) absorb the
+exceptional contribution. This includes the case of no high
+slots, when the bound holds directly.
+
+On the good set, H\"older at \(p'\) and \eqref{tailmass} allow
+comparison to \(K_Y\,d\pi_C\,d\pi_Y\) at cost \(\exp(O(k))\)
+after the root. For fixed good \(Y\) sum the \(2p'\)-th powers
+over \(l\) at cost \(L^{O(k)/p'}=L^{o(k)}\) after the root.
+Every nonconstant tilt term in the expansion integrates to
+zero. Otherwise solve for the last participating high draw.
+The \(O(kp')\) low and internal terms each fit at width
+\(w_{\rm stop}-C_0Q\) on the available axes, and
+\(\supp\widehat\pi_C\) fits at \(w_D+O(Q)\) on the original
+axes. Each earlier high position occurs at most once. This
+puts the draw in its own forbidden box. For the constant
+term use \eqref{innercount} and the simultaneous bound on
+the coefficients. Together these estimates give
+\begin{align}
+ \log_L\int |P|^2\,d\lambda
+ &\le(\xi'+a/2)h_s+
+            \sum_{i\in J'}(v_i+a+g_i+6\eps)\notag\\
+ &\quad +\sum_{r\in\mathcal R'}
+     (b_r+\min(b_r,D_r)+2D_r^*)+o(k).             \label{tailnorm}
+\end{align}
+A common character multiplying \(P\) has no effect.
+
+\subsection{Reversing the insertion}
+Write \(V_{\rm tot}=\sum_{\mathcal C}v_i+\sum_{\mathcal R^+}V_r\).
+Sum the transform at the chosen edges, with phases aligning
+each term, weighting by the probability of the selected
+label and insertion events. The result is at least
+\(L^{V_{\rm tot}+\log_L\beta+b-o(k)}\).
+To evaluate this sum under blank, for each successful list
+the path likelihood for success is
+\[
+ \frac{N_i'}{n'}\sum_{l:\,{\rm draw}_l=x}
+                 \frac{|A_l|}{N_i'} ,
+\]
+where \(N_i'\le L^{v_i}\) is the size of the label. For
+failure it is the fraction of ranks at which \(x\) is forbidden.
+These are the two parts of \eqref{blankdensity}. Given a path
+the factors multiply, since each allowed set is evaluated on
+the realized past and the hidden ranks are independently
+averaged. Thus fix the other letters, pull \(N_i'/n'\)
+outside on each successful list and use a polynomial of the
+form in \eqref{tailnorm}. At a prescribed rank word and
+prescribed other letters the target tuple is determined.
+The remaining coefficients, including the allowed fractions
+and phases, have modulus at most one. Apply Cauchy--Schwarz
+with the unit helper, using \(e^{-\Delta}\le1\), and sum
+trivially over the fixed letters.
+
+After squaring and comparing to the full \(2V_{\rm tot}\),
+a successful list saves \(\xi'-a/2=H'-2\tau\).
+A surviving low slot saves \(v_i-a-g_i-6\eps\). For a retained
+tail position the saving is exactly
+\[
+ 2V_r-b_r-\min(b_r,D_r)-2D_r^*
+      =\tfrac23(V_r-D_r)+\tfrac13(b_r-D_r)_+ .
+\]
+The aggregate is retained, and the excluded ordinary slots
+cost \(O(\delta(B_1+H')k)\) in the total saving. Thus
+\[
+ \Phi\le -2b+O((\tau+\eps)k)
+              +O(\delta(B_1+H')k)+o(k).
+\]
+Compare with \eqref{phistart} and average over the initial bins.
+They have entropy \(o(k)\) and the log weights vary by \(o(k)\)
+inside a bin. Hence
+\[
+ \E_0 X=T-H_L(U)+o(k),\qquad
+ -2\E_0 b=H_L(U)-z+o(k).
+\]
+In particular \(-2\E_0 b+2\E_0 X=2z+2\Delta_v-Y+o(k)\).
+Use \(x\ge-o(k)\) and let \(\delta\) decrease to zero at
+fixed cutoff. This proves Proposition~\ref{tailprop}.

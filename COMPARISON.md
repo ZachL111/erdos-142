@@ -12,13 +12,15 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
-[Conditional columns, Theorem 1.1](conditional-columns/conditional-columns.pdf) gives, for each fixed $0<\beta<10000/37109=1/3.7109$,
+[Shorter lists, Theorem 1.1](shortened-transport/shortened-transport.pdf) gives, for each fixed $0<\beta<500/1851=1/3.702$,
 
 $$
 r_3(N)/N\le \exp\left(-c_\beta(\log N)^\beta\right).
 $$
 
-The threshold exceeds $125/464$ by $1375/17218576$. The result includes $125/464$ itself. The endpoint $10000/37109$ and the exponents $1/3$ and $1/2$ remain open.
+The threshold exceeds the [previous threshold](https://github.com/ZachL111/erdos-142/tree/dfe780e9115c8c30d08d3c1484c87de10329bd59/conditional-columns) $10000/37109=1/3.7109$ by $44500/68688759$. The denominator decreases by $89/10000$. The new range includes $10000/37109$ itself. The endpoint $500/1851$ remains open. The comparison concerns fixed powers for sufficiently large $N$ and gives no effective crossover.
+
+[Conditional columns, Theorem 1.1](conditional-columns/conditional-columns.pdf) reached every fixed exponent below $10000/37109$. That threshold exceeds $125/464$ by $1375/17218576$.
 
 [Donahue's independent interpolation argument](https://github.com/0thernes/erdos-142-atlas/tree/d650fc03fd1826d69f68dd76736cfc3a1ebcbda3/lab/five_fronts/matching) gives a conditional threshold of $500000/1856413$ from two estimates based on Predictable columns. His two-point test gives an upper limit of $1168141/4336282$ for that formulation. The four estimates in Vector moments exceed that value.
 

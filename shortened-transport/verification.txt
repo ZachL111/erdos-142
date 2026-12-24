@@ -1,0 +1,22 @@
+small threshold 100001/100000 cuts 31 B points per cut 7
+normalizer 2499999999999/2500000000000 omission slope 22512751849109803/2251275179999099489928
+minimizer (s, B, g, d): 13/20 702551502880303/149999970000000 56992203065101/49999990000000 1071/250
+minimum, rounded down: 0.000549381412 > 27/50000
+matched: SmallData.lean
+matched: SmallCheck.lean
+large threshold 1993/2000 cuts 30 B points per cut 5
+normalizer 9999999999999/10000000000000 omission slope 360165019344548402/36016501889996398349811
+minimizer (s, B, g, d): 51/100 2553/1000 0 0
+minimum, rounded down: 0.001666924659 > 83/50000
+matched: LargeData.lean
+matched: LargeCheck.lean
+rejected: positive masses
+rejected: unused C fields
+rejected: chord
+rejected: moment
+rejected: two moments
+rejected: tail types
+rejected: global deficit
+rejected: margin
+rejected: margin
+PASS. Finite rational tests only. Exponent range 0 < beta < 500/1851.

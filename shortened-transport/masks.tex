@@ -1,0 +1,229 @@
+\section{Witnesses on the actual list}\label{sec:masks}
+
+We make the selection in \RP, Section~5 at the observation just
+constructed. We give details of the selection and the entropy
+charges because the number of selected entries may stay bounded.
+
+\begin{lemma}\label{mask}
+There is a fixed \(C_4\) such that on a further subsequence we
+can choose a random set \(I\subseteq[n]\) of size
+\(J\le K_0=\lceil C_4\kappa\rceil\) with the following properties.
+It is uniform among all least nonempty witnesses of a deterministic
+symmetric family on \(Y,X^n\), and empty on failure. The family
+succeeds with probability \(1-o(1)\). Its reference cost
+\[
+ \mathcal C(\mathcal A)=\sum_{j=1}^{K_0}\binom{n}{j}
+             (p\otimes p^j)(\mathcal A_j)
+\]
+is at most \(\exp(-bh+o(h))\). No other family with this bound
+and the same cutoff and success criterion can reduce the expected
+least size by a fixed positive multiple of \(\kappa\), even along
+a further subsequence. We have
+\begin{align}
+ \liminf \E J/\kappa&>0,\qquad
+ H(I)=(t_c-\nu)Q\,\E J+o(h),\label{sizeI}\\
+ \E\KL(\law(X_I\mid Y,J)\Vert p^J)
+      &=bh+\E\log\binom nJ+o(h),\label{seldiv}\\
+ \E\KL(\law(X_{I^c},T\mid Y,I,X_I)\Vert
+                 p^{n-J}\otimes\law(T))&=o(h),\qquad
+ H(I\mid Y,X^n,T)=o(h).\label{leftdiv}
+\end{align}
+The positions in \(X_I\) are read in increasing order.
+Each \(\mathcal A_j\) is a relation on the target and \(j\)
+letters, invariant under permuting the letters.
+\end{lemma}
+
+\begin{proof}
+\stephead{A bounded cutoff}
+Fix \(0<d<1\), and choose a sufficiently small fixed \(e>0\)
+in \eqref{derivative} so that its slope error is at most \(d/4\).
+Write
+\[
+ \begin{aligned}
+ K&=\lceil(D_*+d)\kappa\rceil,&
+ \epsilon&=de/100,& \lambda'&=(4D_*+14)e,\\
+ c_*&=b-(D_*+d/2)e,&
+ B_*&=\exp((b+\epsilon)h),& G_*&=\exp((b-\lambda')h).
+ \end{aligned}
+\]
+Here and below exponentials have the natural base. We choose
+\(e\) with \(\lambda'<b/2,\ c_*>0\).
+In particular \(K=o(h)\), \(K\le n/2\), and the later length
+in \eqref{later} satisfies
+\[
+ (K+1)\log(m/n)\ge ((D_*+d)e+o(1))h.
+\]
+There is no need to neglect the rounding of \(K\) relative to
+\(\kappa\).
+
+For each \(y\in\supp p\) let
+\(F_y=\min(B_*,\E_T f_n(y,S_n+T))\), a function of the list.
+It has mean at most one. Under the actual posterior experiment,
+\(f_n(Y,O_n)\le\exp(\epsilon h) F_Y\) with probability \(1-o(1)\).
+Indeed the mean log ratio to the uncapped average is
+\(I(Y;T\mid X^n)=o(h)\), with bounded negative part in mean,
+and the cap itself is covered by \eqref{post}.
+
+For clarity we specify the finite estimates used from the proof of
+\RP, Lemma~5.4. For a symmetric \(F\) in \([0,B_*]\) of mean
+at most one use the canonical kernels
+\[
+ H_j(x_{[j]})=\sum_{D\subseteq[j]}(-1)^{j-|D|}
+                 \E[F\mid X_D=x_D].
+\]
+Orthogonality gives
+\(\sum_j\binom nj\|H_j\|_2^2\le B_*\).
+In the average of \(F\) over all \(n\)-subsets of an independent
+\(m\)-letter list, the degree \(j\) part \(U_j\) is the sum of
+\(H_j\) over the \(j\)-subsets multiplied by
+\(\binom nj/\binom mj\). Thus
+\(\|\sum_{j>K} U_j\|_2^2\le B_*(n/m)^{K+1}\).
+If the conditional means fixing up to \(K\) letters are at most
+\(G_*\), the same proof gives, for integer \(p'\ge1\),
+\[
+ \|U_j\|_{2p'}\le (16\exp(1)p')^j \sqrt{B_*G_*}\,(n/m)^{j/2}
+ \qquad (1\le j\le K).
+\]
+In particular this is the version without a factorial in \(j\).
+To recall the estimate, fixing \(a\le j\) arguments in \(H_j\)
+gives second moment at most
+\(4^a B_*G_*/\binom{n-a}{j-a}\), by inclusion and exclusion in
+the fixed arguments and orthogonality on the rest. Partition the
+\(m\) positions uniformly into \(j\) nearly equal classes. A
+given \(j\)-subset meets every class with probability at least
+\((2\exp(1))^{-j}\). Restrict to such subsets and symmetrize
+independently in the classes. Centering and the sign moment
+bound give \(2^j(2p')^{j/2}\) times the square root of the
+\(L^{p'}\) norm of the sum of squared kernels. In the expansion
+of that norm, a last tuple repeating \(a\) indices from earlier
+tuples costs at most
+\(\binom ja(p')^a(2m/j)^{j-a}\) choices times the section
+bound above. Sum over \(a\), using
+\(\binom{n-a}{j-a}^{-1}\le (2j/n)^{j-a}\), to obtain at most
+\(B_*G_*(8p'm/n)^j\) per tuple. Iteration and the averaging
+coefficient give the asserted estimate.
+
+Mark a hit when a kernel of \(F_y\) of degree \(1\le j\le K\)
+has modulus at least \(G_*/2^{K+1}\) on a selected tuple.
+The reference cost for each \(y\), summed over degrees and
+positions, is at most \(K4^{K+1}B_*/G_*^2\).
+Set \(F_y^*\) equal to zero on lists with a hit and to \(F_y\)
+otherwise. Its conditional means fixing at most \(K\) entries
+are at most \(G_*\). Indeed an already present hit gives zero,
+and otherwise the original conditional mean is at most
+\(1+G_*/2\) by the kernel expansion.
+
+Under the independent-target reference the later event
+\(f_m(y,O_m)\ge\exp(c_*h)\) has probability at most
+\(\exp(-c_*h)\) for each \(y\). Under the actual law the
+event at \(Y\) has probability \(1-o(1)\) by \eqref{later}.
+Bound the probability of failure together with this event
+by the preceding cap comparison, paying \(\exp(\epsilon h)\)
+outside an \(o(1)\) exception. In the resulting reference
+expectation replace \(F_y^*\) by its average over all
+\(n\)-subsets of the \(m\) letters. This uses symmetry of the
+later event in those letters. The original error \(T\) has
+already been integrated out of \(F_y\).
+The degree zero contribution is at most
+\(\exp((\epsilon-c_*)h)\).
+By Cauchy--Schwarz the terms above \(K\) have log cost divided
+by \(h\) at most \(3\epsilon/2-de/4+o(1)<0\).
+For the remaining degrees choose a fixed integer \(p'\) with
+\(c_* /(2p')<e\). H\"older gives at most
+\[
+ 3\epsilon/2+(D_*+d/2+1)e-\lambda'/2+o(1)<0
+\]
+in the same units, since
+\(K\log(16\exp(1)p')+\log K=o(h)\). Hence success tends to one.
+Take \(d,e\) to zero sufficiently slowly and use \(C_4=D_*+2\).
+This gives a family of the required reference cost and cutoff.
+
+\stephead{Minimality and the reference measure}
+For each fixed integer \(a\ge1\) minimize the expected least
+size, charging \(K_0+1\) on failure, with cost at most
+\(\exp((-b+1/a)h)\) and success at least \(1-1/a\).
+The finite classes are eventually nonempty. Pass to convergence
+of the minima divided by \(\kappa\) simultaneously for every
+\(a\). Their nondecreasing limits are bounded. A slow diagonal
+attains their supremum asymptotically. Every competing sequence
+qualifies eventually for each fixed \(a\), proving minimality
+on all further subsequences. Charging zero on failure now
+changes the expectation by \(o(\kappa)\).
+
+By permutation invariance, given \(Y,J\) the set \(I\) is
+uniform at its size and its sorted tuple law is independent of
+the particular positions. Compare to the reference with the true
+\(Y,J\) joint law, uniform positions and independent \(p^n,T\).
+The full divergence is
+\[
+ I(Y;O_n)+\E\log\binom nJ-H(I\mid Y,X^n,T)+O(H(J)).
+\]
+Indeed \(I\) is chosen using \(Y,X^n\) and independent coins,
+and the true information of \(Y\) on \(X^n,T\) is \(I(Y;O_n)\).
+The selected-tuple divergence is at least
+\(bh+\E\log\binom nJ-o(h)\) by testing the event
+\(\mathcal A_j\) for each positive size under the marginal
+reference, using the cost bound, \(H(J)=o(h)\) and failure \(o(1)\).
+Subtracting proves \eqref{seldiv} and \eqref{leftdiv}.
+Uniformly for \(0\le J\le K_0\),
+\[
+ \log\binom nJ=(t_c-\nu)JQ+o(h).
+\]
+Use \(J|\log(J/\kappa)|=O(\kappa)\) at positive \(J\),
+\(\inf\kappa>0\) and \(n=L^{t_c+o(1)}\).
+This gives the entropy identity in \eqref{sizeI}.
+
+\stephead{A positive mean size}
+For each position use an independent channel \(Z_i\)
+consisting of its image plus \(s-1\) fresh images and a fresh
+\(N\). We claim
+\[
+ I(Y;Z^n)\ge bh-H(I)-o(h).
+\]
+In \eqref{leftdiv} restore \(T_0,N_1,\ldots,N_n\) by the prior
+conditional distribution given \(T\). This preserves divergence.
+The unselected letters and the \(N_i\)'s are separately
+exchangeable given \(Y,I,X_I\). Pair each selected letter with
+\(s-1\) unused unselected letters and one unused \(N_i\).
+The vector of group sums on those blocks, together with the
+unused data and \(T_0\), determines \(O_n\). By the divergence
+chain rule, conditioning on the used data leaves the rest at
+mean divergence \(o(h)\) from its independent prior given the
+positions. Convexity gives the same bound after keeping only
+the group sums in place of the used data. Thus the group sums
+and \(I\) already give information at least \(bh-o(h)\) on \(Y\).
+
+There are at least \(\lfloor n/(3K_0s)\rfloor\) disjoint
+batches of the same filler and error sizes. Separate
+exchangeability and additivity of the divergence lower bound
+for disjoint marginals against a product show that the cost of
+the used fillers and errors alone is
+\(O(K_0s/n)o(h)=o(1)\), as \(t_c>v+2\nu\).
+Replacing them by fresh ones costs \(o(h)\) in conditional entropy
+of \(Y\) by coupling and \(\log|E|=O(h)\). This gives \(I,Z_I\),
+so the claim follows by keeping all channels and paying \(H(I)\).
+
+Draw a full posterior replica of the list given \(O_n\), independent
+of \(Z^n\) there. Its coordinates are independent marginally,
+and each has the same joint law with \(Z^n\) as \(Y\).
+Thus \(I(O_n;Z^n)\ge nI(Y;Z^n)\). From \eqref{post},
+\[
+ h_T(S_n\mid Z^n)=I(X^n;O_n)-I(Z^n;O_n)
+                 \le n H(I)+o(nh).
+\]
+Apply the interpolation used for \eqref{bpos} with independent
+labels \(Z_i\), starting at a full symmetric lift absorbing \(T\),
+and with dyadic middle length in \([2n,4n)\). The middle
+score is at most \(H(I)+o(h)\) by the last estimate and the
+positive comparison. Indeed the positive per-letter scores
+decrease also with separate labels, by the chain rule and
+degradation. The one-letter score at the extension is at least
+\((3z_*-C_2)h-o(h)\) by \eqref{cub} and
+\(I(X_1;Z_1)=b_s(p,N)\le C_2h+o(h)\). Therefore for the same
+\(u\in(t_c,R)\) as in \eqref{bpos},
+\[
+ (t_c-\nu)\liminf \E J/\kappa
+ \ge (1-t_c/u)(3z_*-C_2)>0.
+\]
+This proves the lemma for both regimes of \(\kappa\).
+\end{proof}

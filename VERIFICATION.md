@@ -4,9 +4,10 @@
 
 ## Reproduce the checks
 
-Run these commands from the repository root with Python 3.9 or later (3.11 or later for `tower-interpolation`) and Lean 4.33.1. No external Python packages or Mathlib checkout are needed. The Lean scripts can use `LEAN=/path/to/lean` or the toolchain file in their directory.
+Run these commands from the repository root with Python 3.9 or later (3.10 or later for `shortened-transport`, 3.11 or later for `tower-interpolation`) and Lean 4.33.1. No external Python packages or Mathlib checkout are needed. The Lean scripts can use `LEAN=/path/to/lean` or the toolchain file in their directory.
 
 ```sh
+python3 -I -B shortened-transport/verify.py
 python3 -I -B conditional-columns/verify.py
 python3 -I -B vector-moments/verify.py
 python3 -I -B mixed-moments/verify.py
@@ -34,6 +35,7 @@ python3 -B periodic-lifts/quadratic.py
 python3 -B periodic-lifts/quartic.py
 python3 -B periodic-lifts/verify.py
 python3 -I -B coefficients.py
+sh shortened-transport/lean/check.sh
 sh conditional-columns/lean/check.sh
 sh vector-moments/lean/check.sh
 sh mixed-moments/lean/check.sh
@@ -67,6 +69,7 @@ Use `shasum -a 256 -c SHA256SUMS` on macOS or `sha256sum -c SHA256SUMS` on Linux
 
 | Work | Reproduced result | What still depends on the written proof |
 |---|---|---|
+| [Shorter lists](shortened-transport/) | The [exact verifier](shortened-transport/verification.txt) checks both tables, the two minima, nine negative controls and the generated Lean sources. The [Lean supplement](shortened-transport/lean/README.md) checks the scaled integer comparisons for 61 cuts, including all 367 cut and size combinations, and the list price inequality on a common integer scale. [Lean output](shortened-transport/lean/check-output.txt) | Uniform sum length, the cover, return and sampling estimates, the reduction to the finite tests and the interval theorem |
 | [Conditional columns](conditional-columns/) | The [exact verifier](conditional-columns/verification.txt) checks the masked estimates, both projection cases, 255 scalar evaluations, unbounded directions, nine negative controls and the interval costs. The [Lean supplement](conditional-columns/lean/README.md) checks 28 deductions. [Lean output](conditional-columns/lean/check-output.txt) | Erasure, conditional moments, sampling, the reduction to finitely many inequalities and the interval argument |
 | [Vector moments](vector-moments/) | The [exact verifier](vector-moments/verification.txt) checks both projection cases, the scalar inequalities on the unbounded domain, seven negative controls and the interval costs. The [Lean supplement](vector-moments/lean/README.md) checks 19 finite deductions. [Lean output](vector-moments/lean/check-output.txt) | Projection, vector moments, sampling, Fourier and entropy estimates and passage to integers |
 | [Mixed moments](mixed-moments/) | The [exact verifier](mixed-moments/verification.txt) checks the parameters, scalar inequalities, unbounded directions, four negative controls and the interval costs. The [Lean supplement](mixed-moments/lean/README.md) checks 15 finite deductions. [Lean output](mixed-moments/lean/check-output.txt) | List representation, sampling, moment comparison, entropy and Fourier estimates and passage to integers |
@@ -147,6 +150,8 @@ Generated on 19 December 2026 from the [status table](https://github.com/ZachL11
 <!-- lean-status:end -->
 
 ## Rebuild the PDFs
+
+For [Shorter lists](shortened-transport/), keep all TeX sources together and use the [three-pass build instructions](shortened-transport/README.md#reproduce-the-checks). This paper postdates the snapshot in the Lean proofs table. Its interval theorem has no full Lean proof in this collection.
 
 Run the following in each of [conditional-columns](conditional-columns/), [vector-moments](vector-moments/), [mixed-moments](mixed-moments/), [predictable-columns](predictable-columns/), [conditional-splitting](conditional-splitting/), [double-compression](double-compression/), [histogram-pricing](histogram-pricing/), [paired-quadratic-lifts](paired-quadratic-lifts/), [symmetric-quadratic-lift](symmetric-quadratic-lift/), [multiscale-restriction](multiscale-restriction/), [higher-arity-interpolation](higher-arity-interpolation/), [replica-permutation](replica-permutation/), [coupled-skipping](coupled-skipping/), [tower-interpolation](tower-interpolation/), [two-regime-tower](two-regime-tower/), [slope-memory-tower](slope-memory-tower/), [premarked-tower](premarked-tower/), [tier-six-lifts](tier-six-lifts/), [tier-four-lifts](tier-four-lifts/), [higher-k-lifts](higher-k-lifts/), [repeated-smoothing](repeated-smoothing/), [five-terms](five-terms/), [periodic-lifts](periodic-lifts/), [cubic-bsg](cubic-bsg/) and [half-circle](half-circle/) with pdfLaTeX (or Tectonic for `replica-permutation`, `coupled-skipping`, `two-regime-tower`, `slope-memory-tower`, `premarked-tower`, `tier-six-lifts`, `tier-four-lifts` and `higher-k-lifts`) and Latin Modern fonts.
 

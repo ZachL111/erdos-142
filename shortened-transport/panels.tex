@@ -1,0 +1,178 @@
+\section{One classification for all lengths}\label{sec:panels}
+
+We will compare several estimates using the same law and
+the same ordering of the letters. Fix a finite menu of scales
+\(0<a\le .65\), including \(.65\), and list these in increasing
+order as \(s_1,\ldots,s_n\). The estimates below use the limiting
+exponent \(\nu\), so \(k=L^{\nu+o(1)}\), even if \(k\) is bounded.
+After fixing \(B_1\) take a small constant \(\tau>0\), and take
+\(\eps\) sufficiently small depending on \(\tau\) and the menu
+in the construction of Section~\ref{sec:packing}. Constants
+inside \(o(k)\) can depend on all fixed choices. We keep separate
+the errors that must be made small by the choice of those constants.
+
+\subsection{Multiplicity with fewer axes}
+We first refine the classes to control boxes of several ranks.
+Fix a finite set of positive exponents \(x\) with \(x+\nu<A\).
+We choose \(\eps\) so that \(a_x=x+\nu+\eps<r-2\eps\) for each.
+Except for entries of expected total occurrence \(o(k)\), we may
+assume that every translate of a box of width \(w_D+2L^{\zeta/3}\)
+on \(\mathcal A\) with at most \(L^{a_x}\) additional axes contains
+at most
+\begin{equation}\label{paneltrim}
+ L^{x+\nu+g+6\eps},\qquad g=C-r ,
+\end{equation}
+tagged entries of the whole class \((b,C)\). Counts always include
+multiplicity, even when the images are the same group element.
+
+Indeed, remove a violating group whenever one exists. If
+\(\lceil L^{r-a_x-\eps}\rceil\) removals were possible for a
+class and exponent, their union would fit in a single test box of
+\eqref{classboxes}. Use the original axes once and append all extra
+axes and one nominal axis for each translation. Every element uses
+just its own group's coefficients, so this costs no width. The
+count would exceed \(L^{C+2\eps}\), a contradiction. Hence the full
+set removed in this step fits in one such box. By the nonexceptional
+marginal bound its expected occurrence is at most \(L^{C-b+4\eps}\).
+This tends to zero since \(C\le(b+t)/2+\nu+3\eps\) and
+\(b\ge B_0\). Work successively through the finite menu.
+
+This argument is useful also with a list of added frequencies
+already fixed. If its size is at most \(L^{x+\nu+\eps/2}\),
+there remains room for another \(\lfloor L^{x+\nu+\eps/2}\rfloor\)
+axes. In particular one can add a signed span of a list of this
+length by placing each of its entries on its own nominal axis.
+The assertion is simultaneous in the choices and translations.
+After any restriction of the alphabet it holds for every law
+on the restricted alphabet. It does not give the same estimate
+for an alphabet of pairs mapped to sums.
+
+\subsection{Assigning a length}
+For \(a=s_i\) and \(b\ge i\) write
+\begin{equation}\label{listlengths}
+ \begin{aligned}
+ h_b&=A+s_b/2,& \xi_{bi}&=h_b+a/2,\\
+ n_b&=\lceil L^{A+s_b-2\tau}\rceil,&
+ m_{bi}&=\lceil L^{\xi_{bi}-2\tau}\rceil .
+ \end{aligned}
+\end{equation}
+Thus \(m_{ii}=n_i\), while \(m_{bi}^2/n_b\) has order
+\(L^{A+a-2\tau}\) for every \(b\ge i\). This last identity
+will allow a common price for sampling.
+
+The following selection, as in \MS, Section~4, uses the full
+lengths only. Start with the nonexceptional available entries
+remaining after \eqref{paneltrim}. Put \(M_0=\lceil k/Q\rceil\), and
+fix \(C_0>B_1+10\). For each of \(n\) rounds use \(\lceil Q\rceil\)
+levels in a single increasing sequence of log widths, starting at
+\(1.2w_D\) and increasing by \(C_0Q\) at each level. All widths
+are at most \(1.3w_D\) for large \(L\).
+
+In round \(b\) test a centered box at the current width, on
+\(\mathcal A\), all extra axes selected so far and at most
+\(2nk n_b\) further axes. If some such box contains at least
+\(L^{B_h-\tau}\) remaining entries in each of at least \(M_0\)
+distinct slots \(h\), move those entries to this level and keep the
+further axes. Repeat until the test fails, then advance a level.
+Make all choices deterministically. Each slot can contribute at
+most \(L^\tau\) groups, so there are at most \(Q L^\tau\) moves
+per round. By averaging, one level in this round has expected
+occurrence \(O(k/Q)\) under \(\Prb_0\). Stop at this level,
+undo the later moves and their axes, and discard for labeling the
+entries moved at the stopping level. Give label \(b\) to all
+entries moved at earlier levels of the round. Continue with
+the remaining entries. Denote the selected extra axes through
+the stop by \(\mathcal A_b\) and its log width by \(w_b\).
+Then
+\begin{equation}\label{nesting}
+ \mathcal A_1\subseteq\cdots\subseteq\mathcal A_n,\qquad
+ |\mathcal A_b|\le L^{A+s_b+\nu-\tau+o(1)} .
+\end{equation}
+Every entry labeled at most \(b\) belongs to the centered box
+on \(\mathcal A\cup\mathcal A_b\) at log width \(w_b-C_0Q\).
+
+Give the last remaining entries label \(n+1\). Delete any label
+in any slot \(h\) with fewer than \(L^{B_h-\tau/2}\) entries.
+This costs \(O_n(L^{-\tau/2+\eps})\) expected occurrences per
+available slot. No deletion or omission here conditions the
+original law. Let \(\Theta_0\) record the set \(K\) of slots
+without a surviving label, including all unavailable slots, and
+the actual class and label \(u_h\) at every other slot. We have
+\begin{equation}\label{pattern}
+ H_L(\Theta_0)=O(k/Q),\qquad
+ \E_0 |K|\le (3t+1)k/B_1+o(k) .
+\end{equation}
+The entropy bound follows from a fixed finite menu at each slot.
+
+\subsection{Deficits}
+Hereafter order the slots outside \(K\) first by increasing label
+and then by original index. Before any further experiment set
+\[
+ q_h(x)=\Prb_0(U_h=x\mid\Theta_0,U_{<h}),\qquad
+ d_h(x)=(B_h+\log_L q_h(x))_+,\qquad d_h=d_h(U_h),
+\]
+using zero for \(d_h(x)\) when \(q_h(x)=0\).
+At \(a=s_i\), let \(J\) be the low slots, with label at most
+\(i\), and \(I\) the remaining high slots outside \(K\).
+Write \(V=U_J\). Set
+\[
+ Y=H_L(U)-3z,\qquad
+ Y_K=\E_0 T_K-H_L(U_K\mid\Theta_0,U_{K^c}).
+\]
+Both are nonnegative, and independent of the choice of scale.
+Since \(J\) is an initial segment, the chain rule gives
+\begin{equation}\label{predictors}
+ \E_0 T_J-H_L(V\mid\Theta_0)
+  =\Delta_v-Y-\E_0\sum_{h\in I}d_h-Y_K+o(k).
+\end{equation}
+Indeed the expected negative part removed at a slot is at most
+\(1/(eQ)\), by maximizing \(u\log(1/u)\) with \(u=L^{B_h}q_h(x)\)
+and summing over at most \(L^{B_h}\) entries. The pattern itself
+is a function of the tuple and costs \(o(k)\). Later reorderings
+inside the low word will never change these predictors.
+
+\subsection{Two blank experiments}\label{sec:blank}
+For each surviving label \(u>i\) in each slot \(h\), form a list
+indexed by \((u,h)\). This entire collection is deterministic,
+including the lists unused by an actual tuple. Process lists in
+lexicographic order. With \(b=u-1\) the full length is \(n_b\).
+For each list draw a uniform set of \(m_{bi}\) retained ranks,
+independently of other sets and the blank lists. At each rank
+the forbidden entries are those of the full label in the centered
+box at width \(w_b\) on \(\mathcal A\cup\mathcal A_b\) and
+all earlier nonnull draws, including earlier ones in this list.
+Stop the list at the first rank with at least \(L^{B_h-\tau}\)
+forbidden entries. From this rank on all entries are forbidden.
+
+In the first experiment draw uniformly from the allowed set at
+each live rank and use nulls from the stop on. The label size
+guarantees that the allowed set at any live rank is nonempty.
+In the second experiment generate independent proposals, null
+with probability \(1/2\) and otherwise uniform on the full label,
+even after stopping. Accept only allowed nonnull proposals.
+Include all earlier nonnull proposals as axes, even rejected ones.
+In both versions the masks play no role in the decisions.
+Call a position occupied if it holds an accepted entry.
+
+Fewer than \(M_0\) lists can stop at any one label. Otherwise
+the at most \(2nk n_b\) drawn axes up through that label would
+witness a successful test on \(M_0\) original slots at the end
+of round \(b\). At that stop all entries of label \(b+1\) were
+still available. Thus there are \(O_n(k/Q)\) stopped lists on
+every path, including no stops when \(M_0=1\).
+
+Let \(\pi_C=|\phi_C|^2/\int|\phi_C|^2\) be the majorant
+probability at the narrowed host in Section~\ref{sec:packing}.
+Its Fourier support lies in \(\mathcal A[w_D+O(Q)]\).
+Every signed sum of distinct occupied high positions involving
+at least one term, plus any signed sum of distinct low positions,
+avoids this support. Here the low positions may include all entries
+of labels at most \(i\), as tagged entries. For if such a sum were
+in the support, solve for its last participating high draw.
+The earlier high draws are axes, and the at most \(kL^{B_1}\)
+low terms use \(\mathcal A\cup\mathcal A_i\) at width
+\(w_i-C_0Q\). Nesting and the width margin put the last draw
+in its own forbidden box. The same argument without low terms
+excludes any nonempty signed sum of distinct occupied high
+positions in \(\mathcal A[w_i]\), using the support box on
+the original axes alone.

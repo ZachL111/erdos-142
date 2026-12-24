@@ -1,0 +1,153 @@
+\section{Return bounds for letters of different sizes}\label{sec:mixed}
+
+The estimates in Section~\ref{sec:return} are for bounded
+logarithmic sizes in base \(L\). We also need to handle a
+single letter recording an entire subword. We give the
+unequal-size argument since it is important to distinguish its
+allowance from the count of the tagged letters. In this and the
+following sections, \(I_L,\TC_L\) denote information and total
+correlation divided by \(Q\).
+
+\begin{lemma}\label{charge}
+Let \(Z_i\) be letters with arbitrary dependence and
+\(\log_L|\supp Z_i|=O(u_i)\), where \(u_i\ge1\) and
+\(U_*=\sum_i u_i\). For each \(i\) let \(f_i\) be a map to the
+group, possibly including a sign. Use the ladder of
+Section~\ref{sec:return} with initial lift \(R_0\) and top \(R_*\).
+For each relevant marginal law \(q\) suppose an intercept \(F_i(q)\)
+is bounded above by \(O(u_i)\) and satisfies the following.
+\begin{enumerate}
+\item For every channel \(B\) from \(f_i(Z_i)\), with \(Z_i\)
+of law \(q\), the posterior \(q_B\) on the raw letter satisfies
+\(\E F_i(q_B)\ge F_i(q)-2I_L(Z_i;B)\).
+\item For independent letters of law \(q\), and every dyadic
+\(l\le (U_*/u_i)(KQ)^K\) for each fixed \(K\),
+\begin{equation}\label{allrates}
+ l^{-1}h_{R_*,L}\left(\sum_{j=1}^l f_i(Z_i^{(j)})\right)
+           \ge F_i(q)-o(u_i).
+\end{equation}
+The error is uniform, including for all the posterior laws.
+\end{enumerate}
+Then
+\begin{equation}\label{mixedcharge}
+ h_{R_0,L}\left(\sum_i f_i(Z_i)\right)
+       \ge \sum_i F_i(\law(Z_i))-2\TC_L(Z)-o(U_*).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply \RP, Proposition~2.8 in nats with fixed \(C'>2\),
+\(1<\lambda<C'/2\), \(H_0=C_H u_iQ,\ D_*=U_*/u_i\)
+and accuracy \(1/Q\). Take \(C_H\) large enough for both
+the entropy and intercept upper bounds. Use the image as
+record and input. For every channel from this image, the
+mutual information with the raw letter is the same as that
+with the image. Thus averaging \eqref{allrates} gives the
+channel hypothesis with intercept \(QF_i(q)-o(u_iQ)\)
+and coefficient \(C'\). The preceding image sum has initial
+score at most \(H_0 D_*\). Its actual joint law with the
+current image defines a channel from that image, and the
+charged information with the noisy preceding sum is at most
+\(I_L(Z_i;Z_{<i})\) in base \(L\). The ladder inequalities
+and length condition are as in Lemma~\ref{dependentreturn}.
+Telescoping yields \eqref{mixedcharge} with factor \(\lambda\)
+on the left and \(C'\) in place of two. Both the initial
+score and total correlation are \(O(U_*)\). Let \(C'\)
+decrease to two and \(\lambda\) to one after taking the
+large parameter limit. No uniform lower bound on the intercept
+is used.
+\end{proof}
+
+For example with \(F_i(q)=cH_L(q)-d_i\), \(0<c\le2\), the
+posterior condition is automatic. If the sum belongs to a
+translate of the box absorbed by \(R_0\), then
+\begin{equation}\label{signedcount}
+ 2H_L(Z)\le (2-c)\sum_i H_L(Z_i)+\sum_i d_i+o(U_*).
+\end{equation}
+For \(c=1\) the marginal term can be reduced when letters have
+distinct slot tags within each of a bounded number of classes.
+Indeed, independently in each class of a row containing \(l\)
+such slots with the same sign, permute the entries uniformly,
+keeping their tags. The image sum stays fixed. The output
+determines each permutation from the tags, increasing the
+joint entropy by \(\log_L(l!)\). The marginal sum increases
+by at most \(l\log_L l\), by giving the original slot at each
+destination. If \eqref{allrates} holds for the whole class at
+the same allowance, this reduces the original right side of
+\eqref{signedcount} by at least
+\[
+ 2\log_L(l!)-l\log_L l\ \ge\ l\log_L l-2l/Q .
+\]
+Use disjoint groups for different copies. Summed over a
+fixed number of groups in a row of \(O(k)\) letters this saves
+\(\nu\) times the number permuted, up to \(o(k)\), since
+\(\log_L k=\nu+o(1)\) and \(\sum l\log(k/l)=O(k)\).
+The same gain applies in the lower bound \eqref{mixedcharge}
+at \(c=1\) without a return constraint. No permutation of the
+subword letter will be needed.
+
+\subsection{Recovering the full one-letter difference}
+Here is the argument of \MM, Section~5 with the rank and
+width requirements explicit. For a map \(f\) on a raw alphabet
+of log size \(O(uQ)\) with \(1\le u\le k\), take a symmetric
+starting noise \(N\) on a box of log width \(w\).
+Fix \(0<v_1<v_2<v_3<3\), a small fixed \(\chi>0\), and
+\(D=O(u)\), \(D\ge0\). Suppose for both signs and all raw laws
+\(q\) we have
+\begin{equation}\label{letterpart}
+ h_{T',L}(\pm f(Z))\ \ge\ c_*(H_L(q)-D)-o(u),
+                 \qquad Z\sim q ,
+\end{equation}
+for some fixed \(c_*>0\), at all noises \(T'\) on extensions by
+\(O(uQ L^{v_3+8\chi})\) axes and log widths
+\(w+O(Q^3+L^{8\chi})\). Allow the same orders for support
+differences. We claim that at noise \(N\) the normalized score
+of a balanced signed sum of any even dyadic length up to
+\(L^{v_1}\) is at least \(H_L(q)-D-o(u)\). The same holds
+for positive sums through half that length.
+
+For independent letters of law \(q\) write \(S_l\) for the
+sum with \(l/2\) terms of each sign, \(O_l=S_l+N\) and
+\[
+ e_l=l^{-1}h_{N,L}(S_l),\qquad b_l=I_L(Z_1;O_l).
+\]
+All one-letter informations agree by symmetry. Subadditivity
+with independent summands at fixed noise gives \(0\le e_{2l}
+\le e_l=O(u)\). For some dyadic \(l\) between \(L^{v_1}\)
+and \(L^{v_2}\) we have \(e_l-e_{2l}=O(u/Q)\). In adding
+a second balanced block, every one-term increment is at most
+\(b_l\) by data processing, since the existing terms contain
+the other \(l-1\) terms of a balanced block for either sign.
+Thus \(2e_{2l}-e_l\le b_l\) and
+\begin{equation}\label{smalltc}
+ \TC_L(Z^l\mid O_l)=l(e_l-b_l)=O(lu/Q).
+\end{equation}
+
+Start an inner ladder with a full lift absorbing the support
+difference of \(N\). For each replacement law on a letter,
+apply \RP, Theorem~2.12 from this ladder's top, with terminal
+dyadic length in \([L^{v_3},2L^{v_3}]\), interpolation parameter
+\(\chi\) and bit cap \(\lceil C_H uQ/\log 2\rceil\) strictly
+above the log alphabet size in bits. The cap is below \(2M\)
+and clipping does not occur. The extension uses precisely
+the orders of rank and width allowed in \eqref{letterpart},
+since \(M^\chi=L^{8\chi}\). For all dyadic
+\(n\le l(KQ)^K\) the chord at \(2n\) retains a fixed
+positive fraction of its first endpoint. Use zero at the far
+endpoint, and nonnegativity if the entropy is below \(D\).
+By subadditivity a positive sum of length \(n\) has normalized
+score at least that of the balanced sum of length \(2n\).
+Removing the independent extension of the top noise only
+increases this score. Hence \eqref{allrates} holds for
+\(F(q')=c(H_L(q')-D)\) for some fixed \(0<c\le1\).
+
+Condition on \(O_l\), so the signed sum lies in a translate of
+\(-\supp N\). Apply \eqref{mixedcharge} to the \(l\) signed
+letters on these fibers with this inner ladder, and average.
+By \eqref{smalltc} the mean conditional one-letter entropy is
+at most \(D+o(u)\). Thus \(e_l\ge b_l\ge H_L(q)-D-o(u)\).
+This proves the claim for shorter dyadic lengths by
+subadditivity. For positive sums use the comparison at half
+a balanced length and decreasing positive increments.
+The extension axes in this argument can depend on the
+replacement law. The budget is for each test separately.

@@ -1,0 +1,457 @@
+\section{Packing at the physical threshold}\label{sec:packing}
+
+Our aim is the following estimate on the original lists.
+\begin{proposition}\label{physical}
+Under the hypotheses and conclusions of
+Propositions~\ref{cells} and~\ref{cover}, with \(t\) chosen as in
+Section~1, we have
+\begin{equation}\label{desired}
+ P(t)\ge 2\log_L w(E_0)-o(\kappa).
+\end{equation}
+\end{proposition}
+We prepare a contradiction to failure of \eqref{desired}.
+Here \(t\) is a price threshold and has no effect on the density
+of the host. We give the optimization and the tests it permits,
+since several estimates for lists in the literature have been
+stated only for \(t>1\).
+
+\subsection{Changing the host}
+Use the notation of \RP, Section~3. At a regular host \(H'\)
+of rank \(O(m_0 L)\) put
+\[
+ c(H')=d(H')/m_0+v(H')/W,\quad
+ S_{H'}=\exp(2(P(0)+c(H'))),\quad
+ \lambda_{H',y'}=\mu(y'+\cdot)\,v_{H'}/S_{H'} .
+\]
+Here \(P(0)\) in the definition of \(S_{H'}\) denotes the
+global price of \RP, and \(v_{H'}=\ind_{H'}/b_{H'}\)
+is normalized Haar measure on the host, of ambient measure
+\(b_{H'}\). In particular \(\int\lambda_{H',y'}\le1\) and
+\(b_{H'}\lambda_{H',y'}\le e^L\). Let
+\(Z'=(\lambda_{H',y'} f')^\wedge\), where
+\(\int\lambda_{H',y'}|f'|^2=1\), and \(a(x)=|e^{-\Delta}Z'(x)|^2\)
+with the same global gap \(\Delta\) throughout.
+
+If \(X\) has law \(q\) on a separated family of positive
+weights then \(h_{N_{H'}}(X)=H(q)\). The global cubic reciprocal
+bound of \RP, Section~3 gives
+\begin{equation}\label{changecub}
+ \E_q\log a\le-2H(q)/3,\qquad
+ 3F_a(q)\le h_D(X)+6r/m_0+o(1)
+\end{equation}
+for independent \(D\) in a translate of a box of relative log
+width \(o(W)\) on the host and \(r\le M^2/2\) additional axes.
+In particular if \(X\) is drawn proportionally to \(a\),
+\(F_a(q)=\log\sum a\). If every point is a fixed translate
+of a sum of list entries up to the same box, give a deterministic
+witness \(U\) to the sum. For a full lift enlarged by \(M^{200}\)
+after accounting for the error, \(h_D(X)\le H(U)+o(1)\)
+by conditioning on \(U\). With \(r=o(\kappa m_0)\) this gives
+\(3\log_L\sum a\le T+o(\kappa)\).
+
+In the original representation, replace each letter by the
+disjoint constituents of Proposition~\ref{cells}. Their total
+weight is at least \(w(E_0)\exp(-o(\kappa Q))\).
+The log width \(w_-=L^\zeta+o(L^\zeta)\) may be increased by
+an absolute constant to accommodate their displacements. Even
+putting every entry of every slot with \(B_i\le t\) among the
+axes leaves \(o(\kappa m_0)\) outside axes. Indeed the number
+added is \(O(\kappa L^t)\), and repetitions only increase the
+log width by \(O(Q)\). This proves
+\begin{equation}\label{shortcubic}
+ 3\log_L w(E_0)\le T_{>t}+o(\kappa).
+\end{equation}
+
+We will also need a change of host with a prescribed list of
+centers. On the host axes and \(r=o(\kappa m_0)\) further axes
+take a regular narrowing \(C\), using radii
+\(M^{-100}e^{-w_D}\) times nominal radii followed by a common
+factor in \([1,2]\), where \(w_D=L^\zeta+o(L^\zeta)\). Outside
+axes start at radius one. Write \(\mathcal A\) for the list
+before narrowing. Suppose a separated family is partitioned
+into sets \(D_i\), with
+\(D_i-y_i\subset\mathcal A[w_D+O(1)]\). Then for a single
+translate and unit square helper at \(C\) the resulting
+normalized squared amplitudes satisfy
+\begin{equation}\label{packparseval}
+ \sum_i a_C(y_i)\ \ge\
+ (1-O(M^{-10}))\frac{S_{H'}}{S_C}\sum_i\sum_{x\in D_i}a(x).
+\end{equation}
+Here \(S_{H'}/S_C\ge\exp(-2r/m_0-o(1))\).
+
+For the proof take the majorant \(\phi\ge\ind_{H'^+}\) of
+\RP, Section~3 with \(\int|\phi|^2\le(1+M^{-10})b_{H'}\)
+and Fourier support \(S\) inside \(\Omega_{H'}\).
+Set \(F=\lambda_{H',y'}f'/\phi\), zero off \(H'\).
+Cauchy--Schwarz gives
+\[
+ |Z'(x)|^2\le(1+M^{-10})b_{H'}\sum_{\gamma\in x-S}
+                |\widehat F(\gamma)|^2 .
+\]
+The sets \(x-S\) are disjoint. For \(z\in G\) set
+\(g_z(t')=(\ind_{H'}f'/\phi)(z+t')\), using the same zero
+extension, and \(I(z)=\int\lambda_{C,y'+z}|g_z|^2\). Then
+\[
+ 0<\int I(z)\,dz
+ =\frac1{S_C}\int_{H'}\mu(y'+u)|f'(u)/\phi(u)|^2\,du
+ \le b_{H'}S_{H'}/S_C=:b .
+\]
+By changing variables the Fourier coefficient at \(\gamma\)
+in \(z\) of \((\lambda_{C,y'+z}g_z)^\wedge(y_i)\) is
+\(b\widehat F(\gamma)\widehat v_C(y_i-\gamma)\).
+On \(x-S\), \(x\in D_i\), the last factor has modulus
+at least \(1-O(M^{-10})\), by summing the phase variations
+on at most \(M^2\) axes with majorant half widths at most
+\(M^{35}\) divided by nominal radii. Apply Parseval and
+choose \(z\) with density \(I/\int I\), using helper
+\(g_z/\sqrt{I(z)}\) on positive support. Summing the resulting
+expectations proves \eqref{packparseval}. This uses only
+separation and the displacement condition on the tested family.
+
+
+\subsection{A uniform test on the packed law}
+Suppose along a subsequence that
+\(2\log_L w(E_0)-P(t)\ge\rho_0\kappa\) with fixed \(\rho_0>0\).
+Fix a large upper cutoff \(B_1\), then a small positive
+\(\eps<10^{-9}\). Put
+\[
+ r=A-20\eps,\quad R'=A-10\eps,\quad
+ B_0=2A-t-30\eps,\qquad B_{\min}=2A-t-10^{-7}.
+\]
+Thus \(1.64<r<R'<A\),
+\(B_{\min}<B_0<2R'-t\) and \(2r-t<B_0\).
+All limits in \(L\) here are at fixed auxiliary constants.
+
+Take the original count and total exponent as caps
+\(K_{\max},T_{\max}=O(\kappa)\). Fix \(0<\ell<t\) so small
+that \(\ell K_{\max}\le\rho_0\kappa/2\).
+At level \(0\le j\le\lceil Q\rceil\), allow any regular host
+\(H'\) extending the axes of \(H\), any translate, unit square
+helper and nonempty separated family with positive exact weights
+\(a\) as in \eqref{changecub}. For the representation lists
+keep both caps and allow the following changes.
+\begin{itemize}
+\item The host log radius cost is at most \(v(H)+3jL^\zeta\).
+The representing axes contain the host axes at their own radii.
+The others have nominal radius one. The total axis count and
+the count outside the host can each exceed the initial counts
+by at most \(j\lceil L^{R'+\nu}\rceil\).
+\item Allow a translate of the sum of the lists up to an error
+of log width \(w_j=w_-+jL^{\zeta/2}\) on the representing axes.
+\end{itemize}
+The initial axes outside \(H\) can be taken at radius one
+by including any initial \(o(L^\zeta)\) loss in \(w_-\).
+The total host rank is \(O(m_0 L)\), and the count outside
+is \(o(\kappa m_0)\), uniformly in \(j\).
+
+At each level take the supremum of
+\[
+ \Psi=2\log_L\sum a-P(t)-\ell K
+\]
+where the price and slot count \(K\) refer to the representation
+being tested. The suprema start at \(\rho_0\kappa/2-o(\kappa)\)
+or above by the constituent replacement. They increase weakly
+and are bounded by \(2T_{\max}/3+o(\kappa)\) by \eqref{changecub}.
+Hence for some \(j<\lceil Q\rceil\) the next increase is
+\(o(\kappa)\). Take a choice within \(o(\kappa)\) of the
+supremum at this \(j\). Since
+\(\Psi\le-T/3+(t-\ell)K+o(\kappa)\), its slot count
+\(k=K\) is comparable with \(\kappa\), and
+\(T\le3tk+o(k)\). In particular \(k=L^{\nu+o(1)}\).
+We keep these \(k\) slots for the remainder of the argument.
+
+Give each frequency a deterministic tuple of witnesses \(U\),
+and draw the frequency proportionally to \(a\). Write \(S(U)\)
+for the sum of its entries without the translate.
+For \(0\le i\le\lceil Q^2\rceil\) define \(l_i=w_j+iQ^2\).
+Let \(m_i(U)\) be the probability that the sum of an independent
+witness tuple lies in \(S(U)+\mathcal A[l_i]\).
+The sum of the mean log ratios
+\(\E\log(m_{i+1}(U)/m_i(U))\) is bounded by
+\(H(U)\le TQ\). At some \(i\), there is a set of mass at least
+one half on which \(m_{i+1}/m_i\le\exp(2T/Q)\).
+Choose a maximal set of centers from these tuples with sums
+mutually separated outside \(\mathcal A[l_{i+1}]\).
+Their larger neighborhoods cover the indicated half, and
+their smaller neighborhoods are disjoint. Thus the smaller
+neighborhoods together retain mass at least
+\(\exp(-2T/Q)/2=L^{-o(k)}\).
+
+Use the translated center sums \(y_i\) and all frequencies
+in the corresponding smaller neighborhoods in
+\eqref{packparseval}, with \(w_D=l_i+2\), using the chosen
+scale index in this formula. The extra two units absorb the old
+error. The centers are separated even outside
+\(\mathcal A[w_D+Q^2/2]\). The narrowed host \(C\) has
+log radius cost at most \(v(H')+2L^\zeta\), and its majorant
+and separation boxes, including their differences, fit in
+\(\mathcal A[w_D+O(Q)]\). In particular the centers are
+\(C\)-separated. Drop those of zero new weight. With
+\[
+ T_y=e^{-\Delta}(\lambda_{C,y'}f_C)^\wedge(y)
+\]
+for the new translate and helper, let \(\Prb_*\) be the law
+on the remaining centers proportional to \(|T_y|^2\).
+Each center has its assigned tuple and is exactly the
+translated sum. Different centers necessarily have different
+tuples. The objective with these weights is within \(o(k)\)
+of the next supremum.
+
+\begin{lemma}\label{test}
+Fix any \(\delta'>0\). On an event \(F\) of positive
+\(\Prb_*\)-probability give a test representation obeying the
+same caps. Allow
+\(O(kL^r+kL^{R'-\delta'}+kL^{1.64})\) further axes and log
+width at most \(w_D+2L^{\zeta/3}+O(Q^4)\) on the axes before
+narrowing and these further axes. Then uniformly
+\begin{equation}\label{testineq}
+ 2\log_L\Prb_*(F)+P(t)-P_{\rm test}(t)+\ell(k-K_{\rm test})
+ \le o(k).
+\end{equation}
+The same conclusion holds for probabilities conditional on any
+prior event of probability \(L^{-o(k)}\).
+\end{lemma}
+
+\begin{proof}
+The new axes number \(o(L^{R'+\nu})\), the allowed increment
+in width is \(o(L^{\zeta/2})\), and the narrowed radii only
+increase coefficient allowances. Thus on \(C\) the test is a
+choice at level \(j+1\). Subtract the packed objective from
+its objective. For the conditional version apply the estimate
+to the intersection.
+\end{proof}
+
+In particular, on deleting any set \(I\) of slots whose sum
+is confined to a given translate of such a box,
+\begin{equation}\label{erase}
+ \log_L\Prb_*\{S_I\text{ in the translate}\}
+  \le -\tfrac12\sum_{i\in I}(B_i-t)_++o(k).
+\end{equation}
+This holds even for slots that will be omitted from later
+classification. We use only one test at a time.
+
+
+\subsection{Cleaning the marginals}
+We first locate most of the slots. Those with \(B_i\le t+.1\)
+can be erased in a single test by putting all their entries on
+axes. This costs \(O(kL^{t+.1})\) axes and an \(O(Q)\) widening.
+By the \(\ell\) term in \eqref{testineq} there are \(o(k)\)
+such slots. For \(t+.1<B_i<B_0\) select uniformly without
+replacement up to \(\lfloor L^{R'-\eps}\rfloor\) entries in
+each slot, independently across slots. Taking expectation on
+the original law shows that some choice retains probability
+at least
+\[
+ L^{-\sum_i(B_i-R'+\eps)_+-o(k)}
+\]
+with the sum restricted to these slots. Erase them on this
+event. The net increase per erased slot before the \(o(k)\)
+error is at least
+\(\min(.1,2R'-t-B_0-2\eps)>0\).
+Again there are \(o(k)\) such slots. Both tests leave the
+original tuple available. Call the slots with
+\(B_i\in[B_0,B_1]\) active. At most
+\((3t+1)k/B_1+o(k)\) slots are inactive.
+
+For sets \(J\) of indices write \(T_J=\sum_{i\in J}B_i\).
+Put \(\eps_J=.30\) as a fixed joint tolerance, independent
+of the set \(J\), so \(2\nu<\eps_J<B_0-t\).
+There is a restriction of probability \(L^{-o(k)}\), with
+resulting law \(\Prb_0\), and a fixed set of all but \(o(k)\)
+of the active slots, called available, such that
+\begin{enumerate}
+\item For available \(i\) every translate of a box on
+\(\mathcal A\) and at most \(L^r\) additional axes at log width
+\(w_D+2L^{\zeta/3}\) contains images of at most
+\(L^{(B_i+t)/2+\eps}\) used entries of slot \(i\), including
+multiplicity.
+\item For every set \(J\) of \(q\ge2\) available slots,
+every particular value satisfies
+\begin{equation}\label{packedjoint}
+ \Prb_0(U_J=u_J)\le L^{-T_J+(q-1)t+\eps_J q}.
+\end{equation}
+\item For some constant \(c>0\), in each available slot
+entries of total probability at most \(L^{-c}\) can be marked
+exceptional so that the others have marginal probability at
+most \(L^{-B_i+\eps}\).
+\end{enumerate}
+
+Here is the restriction procedure. Choose
+\(2\nu<e'<\eps_J,\ \nu<d'<e'/2\) and \(0<\lambda_0<\eps/10\).
+In the current conditional law, repeatedly remove a used
+entry of an available slot of marginal probability below
+\(L^{-B_i-\lambda_0}\), whenever present. Count each removed
+entry only once over the entire procedure. This costs at most
+\(O(kL^{-\lambda_0})\) in natural log probability.
+
+Carry out any applicable operation from the following list
+and then return to small entry removal. Affected slots are
+frozen, which means that they cease to be available and their
+modification is kept for the cumulative test.
+\begin{itemize}
+\item A box as in part 1 with too many entries has probability
+at least \(L^{-(B_i-t)/2+\eps-\lambda_0}\).
+Restrict to these entries and erase the slot. This gains
+at least \(2(\eps-\lambda_0)\) in \eqref{testineq}.
+\item If the joint values of probability above
+\(L^{-T_J+(q-1)t+e'q}\) have total probability at least
+\(L^{-d'q}\), restrict to them and replace these slots by a
+single slot recording their sum. Its exponent may be taken
+as \(T_J-(q-1)t-e'q>t\). This gains at least
+\((e'-2d')q\).
+\item For a singleton use the threshold \(L^{-B_i+\eps/2}\).
+If the mass above it is at least \(L^{-\eps/8}\), restrict
+to those values and decrease the exponent by \(\eps/2\).
+This gains at least \(\eps/4\).
+\end{itemize}
+All modifications fit a single test, as the additional ranks
+sum to at most \(kL^r\) and summing the box errors costs
+only \(O(Q)\) more in log width. Both caps hold. Thus only
+\(o(k)\) slots are frozen. The retained probability up to this
+point is \(L^{-o(k)}\) since \(B_1\) is fixed. At termination
+remove all remaining heavy joint values simultaneously. Their
+total mass is at most
+\(\sum_{q\ge2}\binom{k}{q}L^{-d'q}=o(1)\).
+Mark the remaining heavy singleton entries using the law
+just before this last removal. Renormalizing proves parts
+2 and 3, and the counts in part 1 cannot increase.
+
+Restore the original \(k\) slots on the resulting event. With
+\(z=\log_L\sum |T_y|^2\) on this event and
+\(H_L=H/Q\), the actual tuple law satisfies
+\begin{equation}\label{physicalentropy}
+ H_L(U)+2\E_0\log_L|T_y|=z,\qquad
+ T\ge H_L(U)\ge3z .
+\end{equation}
+The last inequality is the direct part of \eqref{changecub}.
+The packed objective loses \(o(k)\) upon restriction. Thus
+\(\rho k=2z-T+tk\ge-o(k)\), since \(P(t)\ge T-tk\).
+For \(\Delta_v=T-3z\ge0\) we have the identities
+\begin{equation}\label{identities}
+ 3tk-T=2\Delta_v+3\rho k,\qquad
+ 2z+2\Delta_v=2tk-2\rho k .
+\end{equation}
+
+\subsection{A common classification across slots}
+Bin the available slots by \(B_i\) with mesh at most \(\eps\).
+Write \(b\) for a bin's upper endpoint. Treat the nonexceptional
+entries as tagged by their slots. The number in any box of
+part 1 is at most
+\(kL^{(b+t)/2+\eps}\le L^{(b+t)/2+\nu+2\eps}\).
+Starting at the latter exponent descend in steps of at most
+\(\eps\) to \(r\). The starting exponent exceeds \(r\)
+by \(B_0>2r-t\). At level \(C\) remove one box at a time
+containing at least \(L^C\) remaining tagged entries, assigning
+all its remaining entries to that box. Continue until no such
+box remains. At \(r\) include the final remainder in packets
+of \(\lfloor L^r\rfloor\) entries, placing them directly on
+their own axes.
+
+Thus for each class \((b,C)\) and \(i\) in the bin,
+\begin{align}
+ r\le C&\le (B_i+t)/2+\nu+3\eps,\notag\\
+ \#\{\text{tagged entries in any test box}\}
+      &\le L^{C+2\eps},\qquad
+ \#\{\text{covering boxes}\}\le 4k L^{b-C}.
+ \label{classboxes}
+\end{align}
+The first count follows by exhaustion at the preceding level.
+For the second, charge \(L^C\) entries per chosen box except
+for rounding and the last packet, using \(b>C\).
+Entries have a fixed assignment even when boxes overlap.
+A pattern specifies these classes and the exceptional or
+omitted statuses at the \(k\) slots. A fixed finite refinement
+per slot is also allowed. Its entropy in base \(L\) is \(o(k)\).
+
+Select a set \(D\) of classified slots on a pattern. In each
+class record just the unordered multiset of their covering box
+indices. Under any law on this pattern the record \(G_D\) has
+\begin{equation}\label{classrecord}
+ H_L(G_D)\le\sum_{i\in D}(B_i-C_i)+O(\eps k)+o(k).
+\end{equation}
+Indeed if there are \(l\) such slots in a class the record has
+at most \(\binom{\lceil4kL^{b-C}\rceil+l}{l}\) possibilities.
+The sum of \(l\log(k/l)\) over a fixed menu is \(O(k)\).
+For every record, the sum on \(D\) is in a known translate of
+one box on the union of its axes, with \(O(Q)\) additional
+log width. The multiset suffices because the sum is commutative.
+Apply \eqref{erase} with \(D=\{i:2C_i>B_i+t\}\) among
+classified slots, to each event specifying the pattern
+and record. Average the negative log probability of these
+events and use \eqref{classrecord}. This gives
+\begin{equation}\label{classsurplus}
+ \E_0\sum_{\rm classified}(2C_i-B_i-t)_+\le O(\eps k)+o(k).
+\end{equation}
+Extra random choices in a pattern are allowed, since on each
+event its probability is at most the original probability of
+the indicated sum constraint. Consequently in an average of
+uniformly Lipschitz functions one can truncate
+\(g_i=C_i-r\) above at
+\[
+ \frac{2}{10^7}+\frac{5000001}{10^7}(B_i-B_{\min})
+\]
+with total cost \(O(\eps k)+o(k)\). Indeed
+\(B_{\min}\le 2A-t\) and \(A-r=20\eps\).
+This changes no actual box bound or rank allowance.
+
+
+\subsection{The price of a residual word}
+On any law on the tuple at a fixed pattern put
+\[
+ f=H_L(U)+2\E\log_L|T_y| .
+\]
+For disjoint sets \(J,D\), with \(D\) classified, consider
+the word \(V=U_J\). Let \(N'\) be one fixed independent
+noise on a translate of the host box with \(o(km_0)\) extra
+axes and log width \(o(W)\), with a common such allowance.
+Then, with \(h_{N',L}=h_{N'}/Q\),
+\begin{equation}\label{wordprice}
+ 3(f-H_L(G_D))\le T-T_J-T_D+h_{N',L}(S_J(V))+o(k).
+\end{equation}
+Indeed, condition on the record \(G_D\). The sum on \(D\)
+is a known translation plus an error. Use an independent
+symmetric full lift on the record axes absorbing that error
+at negligible cost, and apply \eqref{changecub} on the fiber
+at the sum of the two noises. The extra rank is
+\(o(km_0)+O(kL^r)\) and the relative log width stays \(o(W)\).
+The resulting observation can be formed from the coordinates
+off \(D\cup J\), the observation of the sum on \(J\) in
+noise \(N'\), and the observation of the error in the full
+lift. Since these observations are conditionally independent
+given the tuple and record, their information is at most the
+sum of the three individual informations. The record is
+determined by the tuple at fixed pattern. Average over it,
+using concavity of the score with the same \(N'\) on all
+fibers. This proves \eqref{wordprice}.
+
+First take \(J\) empty and \(D\) all classified positions with
+\(3C_i>2B_i\). For the actual law conditioned on the pattern,
+the average of \(f\) is at least \(z-o(k)\) by
+\eqref{physicalentropy}. Thus
+\begin{equation}\label{cubicsurplus}
+ \E_0\sum_{\rm classified}(3C_i-2B_i)_+
+             \le \Delta_v+O(\eps k)+o(k).
+\end{equation}
+More generally let an event fixing the pattern have probability
+\(L^{-e}\), including any randomization, and let \(\pi_V\) be
+the word law there. For any \(q\ll\pi_V\), use this new word
+law and the original conditional law of the rest given the
+event and word. Since the density of the full event law
+relative to the original tuple law is at most \(L^e\), we get
+\[
+ f\ge z-e-\KL_L(q\Vert\pi_V),\qquad \KL_L=\KL/Q .
+\]
+This follows also by writing \(z-f\) as relative entropy
+against the normalized exact squared weights. In any prescribed
+set of high classes outside \(J\), take the positive part
+positions as \(D\). By \eqref{wordprice} and nonnegativity,
+\begin{align}
+ h_{N',L}(S_J(V))\ \ge\
+ &\left(T_J-\Delta_v+
+      \sum_{\rm high}(3C_i-2B_i)_+-3e\right)_+\notag\\
+ &\quad -3\KL_L(q\Vert\pi_V)-O(\eps k)-o(k),
+ \qquad V\sim q .                                      \label{wordlaw}
+\end{align}
+Thus a large word has a lower bound uniform over changes of
+its law. This is a separate input from the estimate on
+bounded alphabets in Lemma~\ref{dependentreturn}.

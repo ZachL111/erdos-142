@@ -1,0 +1,257 @@
+\section{Insertion and the first moment test}\label{sec:insert}
+
+We next compare the packed law with the two blank laws.
+We use only the scales in \([.46,.65]\) in these experiments.
+Throughout, an entry includes its slot tag and its label is
+determined by the entry. Use the actual predictors of
+Section~\ref{sec:panels}, defined before the choice of experiment.
+
+\subsection{Inserted lists}
+Given the tuple, designate any subset of its actual high slots
+to be attempted, by a rule depending on the tuple. At each such
+slot choose a uniform hidden rank in its retained mask, with
+independent choices. If the target is allowed there, force it
+and mark success. Otherwise mark failure. At a failure use a
+blank draw in the first experiment and force a null in the
+second. All other draws are blank. The sample \(S\) includes
+the independent masks and the complete list paths, but not
+the hidden ranks. The choices of the masks are made as in the
+blank experiment. In particular a uniform hidden rank in
+the mask is uniform on the whole list before conditioning
+on the mask.
+
+\begin{lemma}\label{failures}
+The expected number of failures is \(o(k)\) in both experiments.
+For each fixed tuple the sample law is dominated by
+\(L^{O(k)}\) times the blank law. In particular the exceptional
+mask probabilities from Section~\ref{sec:sampling} remain
+negligible after insertion.
+\end{lemma}
+
+\begin{proof}
+In the first experiment, given the masks, the list likelihood
+for an attempted target \(x\) is \eqref{blankdensity} with the
+average taken over the retained ranks only. Thus the product
+for two attempts has conditional mean at most
+\[
+ 1+\frac{L^{B_j}}{m_{bi}}\ind_{\{x=x'\}}
+\]
+in a list for slot \(j\) at label \(b+1\), conditional on all
+preceding lists. In the second experiment let \(N_j\) be
+the full size of this label. At a given hidden rank the
+likelihood relative to the proposal \(P\) is
+\[
+ 2N_j\ind_{\{x\ {\rm allowed},\,P=x\}}
+       +2\ind_{\{x\ {\rm forbidden},\,P=\varnothing\}} .
+\]
+It has conditional mean one. Two different designated ranks
+therefore cost one in the product expectation by integrating
+backwards. At a common rank the bound is
+\(2+2N_j\ind_{\{x=x'\}}\). After averaging, the product
+bound is at most
+\(1+2/m_{bi}+(2L^{B_j}/m_{bi})\ind_{\{x=x'\}}\).
+When one word does not attempt this list the expectation is
+one. The same formulas with denominators \(n_b\) apply to
+the list paths before conditioning on masks. These statements
+use the inclusion of rejected proposals as axes in the
+second version.
+
+We compare the history before a possible attempt for the
+current slot \(h\). First condition only on \(U_h=x\) at a
+surviving high entry with \(\Prb_0(U_h=x)\ge L^{-B_h-\eps}\).
+There is no conditioning on the pattern, the other designations
+or whether this attempt is made. Consider the density of the
+previous lists mixed under this conditional tuple law.
+For its second moment take independent tuples under that law.
+Expand the product bounds backwards. For a nonempty set \(D\)
+of earlier matched lists, there is at most one match per
+original slot and none at \(h\). Given the first tuple the
+possible matched labels are determined. By \eqref{packedjoint}
+the probability that the second tuple matches on this set is
+at most
+\[
+ L^{-T_D+(t+\eps_J)|D|+\eps_J+\eps}.
+\]
+Here we used just coincidence of the entries and discarded
+further designation requirements. Set
+\(s_*=\min_{b\ge i}(\xi_{bi}-2\tau)\). Allowing for the extra
+factor \((1+2L^{-s_*})^{O(k)}=1+o(1)\) in the proposal
+case, the variance is at most
+\[
+ o(1)+O(1)L^{\eps_J+\eps}
+       \left[(1+2L^{t+\eps_J-s_*})^k-1\right]=o(1).
+\]
+Indeed \(t+2\eps_J+\eps+\nu<s_*\). This argument is uniform
+at fixed masks. Before the hidden rank the current list still
+follows its blank rule. Give even unattempted targets an
+auxiliary rank to upper bound the failure event without
+conditioning on the attempt.
+
+Entries below the marginal floor cost at most \(L^{-\eps}\)
+probability per slot. By the variance estimate the remaining
+history comparison with blank costs \(o(1)\) per actual slot
+in total variation. Under blank, before a stop, the forbidden
+set of a list has total nonexceptional marginal probability
+at most \(L^{-\tau+\eps}\). The number of labels is fixed,
+and on each path the stopped lists number \(O(k/Q)\).
+Summing gives the asserted expected failure count. Finally
+the pointwise likelihood is bounded by the product of at
+most \(k\) factors bounded by \(2L^{B_1}+2\), proving the
+domination. The blank masks are independent of the path
+to which the comparison of Section~\ref{sec:sampling} applies.
+\end{proof}
+
+\subsection{The information in a masked sample}
+For the first moment test, denoted (M), use the first blank
+experiment with the parameters of \eqref{chordcost}.
+For each high \(j\) of label \(b+1\) put
+\[
+ \xi_j=\xi_{bi}-2\tau,\quad H_j=\xi_j-a/2,\quad
+ \ell=1-\Lambda+\Gamma=1-\lambda'\in(0,1).
+\]
+Attempt precisely when \(d_j\le\xi_j+H_j/\ell\).
+Write \(F\) for the successful slots and \(K_s=K\cup(I\setminus F)\).
+Let \(Z\) record \(\Theta_0\) and the skip, success or failure
+statuses, so \(H_L(Z)=o(k)\). Use these information quantities
+under the true experiment.
+\begin{align*}
+ u'&=\E\left(T_F-\sum_{j\in F}\xi_j\right)-I_L(U;S\mid Z),\\
+ e&=\E\left(T_{K_s}+\sum_{j\in F}\xi_j\right)
+                       -H_L(U_{F\cup K_s}\mid V,S,Z),\\
+ w&=I_L(V;S\mid Z).
+\end{align*}
+By signed avoidance each successful target has only one
+matching rank in its list. The likelihood of a path together
+with its statuses, for a fixed tuple, is therefore at most
+\(L^{T_F-\sum_F \xi_j}\) times blank. A failure contributes
+at most one. On dividing by the conditional probability of
+the statuses and averaging, the extra log cost is at most
+\(H_L(Z)=o(k)\). The mean divergence to blank bounds
+\(I_L(U;S\mid Z)\) from above. Thus \(u'\ge-o(k)\).
+Counting possible letters on the retained lists likewise
+gives \(e\ge-o(k)\), with the rounding of lengths included.
+The chain rule and \eqref{predictors} yield
+\begin{equation}\label{identinfo}
+ e+u'+w=\E\sum_{j\in I}d_j+Y_K+o(k).
+\end{equation}
+Indeed the lengths cancel and the left side equals
+\(\E(T-T_J)-H_L(U_{I\cup K}\mid V,Z)\). Replacing \(Z\)
+by \(\Theta_0\) in this entropy costs \(o(k)\).
+
+There is a finer upper bound on the information about the
+low word given by
+\begin{equation}\label{sampleinfo}
+ w\le \E\sum_{j\ {\rm attempted}}(d_j-\xi_j)_++o(k).
+\end{equation}
+First condition on \(\Theta_0,V\) and compare \(S\) to blank.
+The extra statuses in \(Z\) cost \(o(k)\) by the chain rule.
+The masks themselves have unchanged law before these extra
+statuses are given. Expand the divergence successively over
+the lists, using convexity also to condition on the preceding
+actual high letters. Past lists depend only on those letters,
+the pattern, the low word and independent coins. Hence the
+current letter still has its original predictor law. Unused
+and skipped lists cost zero. For an attempted list partition
+the predictor values into one bin up to \(\xi_j\) and bins
+of mesh \(1/Q\) above it. If a bin has conditional probability
+\(p_B>0\) and upper endpoint \(d'\), then the conditional
+probability of each target in it is at most \(L^{d'-B_j}/p_B\).
+The two-target bound of Lemma~\ref{failures} gives a second
+moment at most \(1+L^{d'-\xi_j}/p_B\). The divergence is
+bounded by its log in base \(L\), at most
+\((d'-\xi_j)_++\log_L(2/p_B)\).
+Convexity and the entropy bound \(O(\log Q/Q)\) per slot
+for these bins give \eqref{sampleinfo}.
+
+\subsection{Posterior pairing}
+For clarity put \(D_i=(3A+3g_i-2B_i)_+\) on classified
+positions. Then \(0\le D_i-D_i^{\rm phys}\le3(A-r)\).
+We will prove the estimate
+\begin{align}
+ &(\lambda+u)\Delta_v+(1-\Lambda)(Y+Y_K)
+       +\E\sum_{j\in J}(B_j-b_j)\notag\\
+ &\quad+\E\sum_{j\in I}\left[
+       u D_j+(1-\Lambda)d_j+h_b-
+       \min\{h_b,(d_j-\xi_{bi})_+\}\right]\notag\\
+ &\hspace{3em}\le 2z+2\Delta_v+O((\eps+\tau)k)+o(k).
+                                                     \label{Mbudget}
+\end{align}
+Here and below \(b=u_j-1\) in the high summand refers to
+the label, and the low cost \(b_j\) is as in \eqref{chordcost}.
+
+Fix the sample and \(Z\) and use the actual posterior law
+\(P\) of the tuple. Identify a tuple with its low word \(v\),
+successful rank word \(w'\) and remaining letters \(z'\) on
+\(K_s\). Put \(\varrho=\law(V\mid Z)\) and form coefficients
+of moduli
+\[
+ b(v)\sqrt{P(w',z'\mid v)},\qquad
+ b(v)=\varrho(v)^{\Gamma/2}P_V(v)^{\lambda'/2},
+\]
+using zero off the posterior support. Align phases with
+the transform \(T_y\). The squared sum of the products of
+these moduli and \(|T_y|\) has log in base \(L\) at least
+\begin{equation}\label{postlower}
+ 2\E_P\log_L|T_y|+H_{L,P}(U_{F\cup K_s}\mid V)
+        +(2-\Lambda)H_L(P_V)-\Gamma\KL_L(P_V\Vert\varrho).
+\end{equation}
+This is the log-sum inequality with law \(P\) and
+\(\lambda'+\Gamma=\Lambda\).
+
+For the upper bound apply Cauchy--Schwarz against the unit
+helper, then over \(z'\), at cost \(L^{T_{K_s}}\) in the
+squared estimate. The common translate and the characters
+of \(z'\) drop out. Use the conditional means of the high
+and low roots and Jensen as in Section~\ref{sec:sampling},
+at cost \(16^{O(k)}\). On a good mask, use \eqref{projtensor}
+for all the high coefficient arrays indexed by \(v,z'\).
+For a fixed pair their squared coefficient norm is
+\(b(v)^2 P(z'\mid v)\). Thus for each \(v\) the resulting
+vector over \(z'\) has norm at most
+\(L^{a|F|/4+\delta k}b(v)\) outside high marginal mass
+\(L^{-Dk}\), with any fixed \(\delta>0\) and arbitrarily
+large fixed \(D\). The union costs only \(L^{O(k)}\).
+Trivial \(L^{O(k)}\) bounds absorb the exceptional mass and
+the removed submeasure. Conditionally on the good high roots,
+H\"older at \(p=\lceil L^a\rceil\) against \(\pi_R\) costs
+\(\exp(O(k))\) by the conditional comparison following
+\eqref{goodsmall}. Apply \eqref{synthchord} to the vectors,
+with \(\Theta=Z\). The sum in parentheses there equals one.
+The resulting upper bound for \eqref{postlower} is
+\[
+ T_{K_s}+\tfrac a2 |F|+A_Z+2\delta k+O(\eps k)+o(k).
+\]
+We use only samples of positive probability, where the
+posterior coordinates are defined. On exceptional masks
+\eqref{postlower} is at most \(O(k)\) directly since
+\(|T_y|\le1\). Their probability is negligible by
+Lemma~\ref{failures}. Average and let \(\delta\) tend to zero.
+
+Write \(Y'=H_L(U\mid Z)-3z=Y+o(k)\). We have
+\begin{align*}
+ \E\KL_L(P_V\Vert\varrho)&=w,\\
+ \E T_J-H_L(V\mid S,Z)&=\Delta_v-e-u'-Y',\\
+ \E(T_J-b_Z)&\le\Delta_v-\E\sum_{j\in I}D_j^{\rm phys}+o(k).
+\end{align*}
+The last line uses \(\E e_Z=H_L(Z)=o(k)\). Substitute these
+identities and \eqref{physicalentropy} into the averaged
+inequality, and use the definition of \(A_Z\). Up to an
+error \(O(\eps k)+o(k)\), the following is bounded above
+by \(2z+2\Delta_v\).
+\begin{align*}
+ &\E\left[\sum_{j\in F}H_j
+       +\sum_{j\in J}(B_j-b_j)+u\sum_{j\in I}D_j^{\rm phys}\right]
+           +(\Lambda-u)\Delta_v\\
+ &\qquad +(1-\Lambda)(e+Y')+(2-\Lambda)u'-\Gamma w .
+\end{align*}
+The last line is
+\((1-\Lambda)(e+u'+w+Y')+u'-\ell w\).
+Use \eqref{identinfo}, \eqref{sampleinfo}, and \(u'\ge-o(k)\).
+Replacing successes by attempts in \(\sum_F H_j\) costs \(o(k)\)
+by Lemma~\ref{failures}. By the choice of attempts the net
+high contribution beyond the predictor and \(D_j\) terms is
+\[
+ [H_j-\ell(d_j-\xi_j)_+]_+
+    \ge h_b-\min\{h_b,(d_j-\xi_{bi})_+\}-O(\tau).
+\]
+This proves \eqref{Mbudget}.

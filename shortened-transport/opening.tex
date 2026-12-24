@@ -1,0 +1,185 @@
+\section{Introduction}
+
+Write \(r_3(N)\) for the maximum size of a subset of
+\(\{1,\ldots,N\}\) containing no nonconstant three-term arithmetic
+progression.
+
+\begin{theorem}\label{main}
+Let \(A=851/500\). For every fixed \(0<\omega<1/4\), every positive
+integer \(N\) and every nonempty such set \(E\),
+\begin{equation}\label{int}
+ \log N\ll_\omega (3+\log(N/|E|))^{2+A+\omega}.
+\end{equation}
+In particular, for every fixed \(0<\beta<500/1851\) there is
+a \(c_\beta>0\) such that for all sufficiently large \(N\),
+\[
+ r_3(N)\le N\exp\big(-c_\beta(\log N)^\beta\big).
+\]
+\end{theorem}
+
+The denominator \(2+A=3.702\) is smaller by \(89/10000\)
+than the denominator \(3.7109\) in \cite{CC}. In particular
+the new range contains \(10000/37109\) itself. We do not obtain
+the endpoint \(500/1851\) or an asymptotic formula for \(r_3(N)\).
+
+\stephead{Two different scales}
+We use the abbreviations \RP, \HP, \MS, \DC, \CS, \PC, \MM, \VM\
+and \CC\ for \cite{RP,HP,MS,DC,CS,PC,MM,VM,CC}.
+The argument starts with the separated support of \RP, Proposition~3.15.
+An entropy estimate for sums of \(s\) independent letters leads
+to a covering by sums of lists. For a log density bound \(L\) as below, put \(Q=\log L\).
+Write \(h\)
+for the entropy scale of a letter and \(\kappa=h/Q\). Along a
+subsequence we have \(\kappa=L^{\nu+o(1)}\). The first point of
+this paper is that \(s=L^{1-\nu+o(1)}\) suffices. The choice
+of \(s\) can be made before knowing \(\nu\), by using a preliminary
+estimate for \(h\). The estimate is valid for every law on the same
+alphabet. This uniformity is important because a later optimization
+changes the law.
+
+For a family of lists with log sizes \(B_i\) in base \(L\) put
+\[
+ P(u)=\sum_i(B_i-u)_+,\qquad T=\sum_i B_i .
+\]
+A list description of total weight \(L^z\) will give
+\(T\ge 3z-o(\kappa)\) and \(P(v)\le c_0\kappa+o(\kappa)\)
+at \(v=1-\nu\), with \(z\ge(1-c_0/c_1)\kappa-o(\kappa)\).
+The second scale is a threshold \(t\) in an estimate for the
+same lists obtained from their action on the original group.
+The required estimate is \(P(t)\ge 2z-o(\kappa)\).
+Here one needs the cubic bound also after absorbing every slot
+of size at most \(L^t\) in the axes. These slots cost
+\(O(\kappa L^t)=o(\kappa m_0)\) axes. Write
+\(T_{>t}=\sum_{B_i>t} B_i\). The resulting bound is
+\(T_{>t}\ge3z-o(\kappa)\). For \(0\le v\le t\) we then have
+\begin{equation}\label{convert}
+ P(v)\ge(1-v/t)T_{>t}+(v/t)P(t)\ge(3-v/t)z-o(\kappa).
+\end{equation}
+The first comparison is equality on the slots with \(B_i>t\).
+The other slots contribute only on the left. Using the full
+\(T\) in this comparison would reverse the first inequality.
+The thresholds we test are
+\[
+ t=\begin{cases}
+   1.00001 & 0\le\nu\le .004,\\
+   .9965 & .004<\nu\le .1495.
+ \end{cases}
+\]
+Set \(\eta=1/100001,\ c_0=2+\eta/8,\ c_1=64/\eta\).
+In the first range \(1-v/t\ge\eta\), and in the second
+\(1-v/t\ge1/1993\). Even using \(3-v/t\ge 2+3\eta/4\) and
+\(c_0<3\) leaves the strict margin
+\[
+ (2+3\eta/4)(1-3\eta/64)-c_0=\eta(136-9\eta)/256.
+\]
+When \(t<1\) the underlying density bound is still \(e^L\).
+In particular a sampling step needing order \(L\) positions may
+not use \(L^t\) instead.
+
+\stephead{Plan of the proof}
+Section~\ref{scells} chooses the length uniformly. Sections
+\ref{sec:contact} to \ref{sec:names} choose one law, study its
+conditional distributions and construct the lists.
+Sections~\ref{sec:return} and~\ref{sec:packing} reduce the lower
+bound for \(P(t)\) to tests on sublists. Sections
+\ref{sec:panels} to \ref{sec:mixed} prepare one common
+classification and sampling procedure. The estimates in
+Sections~\ref{sec:tails} to \ref{sec:column} are combined in
+Section~\ref{sec:assembly}, which also proves
+Theorem~\ref{main}. The reader interested in the numerical
+bound can start with the two propositions on the lists,
+Propositions~\ref{cover} and~\ref{physical}.
+
+\stephead{Finite reduction}
+Throughout we work with odd order groups \(G\), normalized Haar
+measure and counting measure on \(\widehat G\). Logs are natural
+unless otherwise indicated. Put
+\[
+ M=L^8,\quad m_0=L^A,\quad W=L^\omega,\quad
+ R_0=1.2,\quad R=1.7,\quad \bar\nu=.1495,\quad 0<\zeta<\omega/3 .
+\]
+Use the oversized hypothesis of \RP, Section~3. Thus
+\(\log_2|G|\le M\), \(\log|G|/(m_0 W L^2)\) tends to infinity and
+a probability density \(\mu\le e^L\) is supported on a set
+without nonconstant three-term progressions. Here
+\(1-A/2=.149<\bar\nu\), \(R<A\) and \(R+\bar\nu<2\).
+
+Excluding such sequences suffices for \eqref{int}. Indeed on a
+contradictory sequence take \(L\ge 3+\log(N/|E|)\) tending to
+infinity slowly enough that \(\log N/L^{2+A+\omega}\) still
+diverges. Put \(N'=\min(N,\lfloor e^{L^6}\rfloor)\). Cover by
+at most \(\lceil N/N'\rceil\) intervals of length \(N'\) inside
+\([1,N]\), allowing overlap at the end. Some interval retains
+at least half the original density. Translate this interval into
+\([1,N']\) and embed in a cycle of prime order between \(2N'\)
+and \(4N'\) by Bertrand's postulate. The progression equation has
+no wrap, and normalization costs at most a factor of eight.
+The resulting group satisfies both size inequalities. Conversely
+the exponent range stated after \eqref{int} follows by choosing
+\(\omega\) with \(\beta(2+A+\omega)<1\).
+
+\stephead{Noise convention}
+For independent noise \(D\) write
+\(h_D(U\mid J)=H(U+D\mid J)-H(D)\), using an independent copy
+even if another displayed variable has the same law as \(D\).
+For a law \(q\) of \(X\) and images \(\gamma(X)\) write
+\(S_a(q)\) for a sum of \(a\) independent images and put
+\[
+ g_a(q,D)=a^{-1}h_D(S_a(q)),\qquad
+ b_a(q,D)=I(X_1;S_a(q)+D).
+\]
+The latter quantities are successive increments of \(a g_a\).
+They decrease by data processing and so do the averages \(g_a\).
+Information and divergence are in nats. Each cap for \RP,
+Theorem~2.12 is converted to bits by dividing by \(\log 2\) and
+rounding up. We use the clipped interpolation in parts (a),(b)
+of that theorem, including the positive-sum comparison. Specifically,
+at a dyadic middle length \(d\) and terminal length \(q>d\)
+the extension's clipped rate at \(d\) is at least
+\((1-\log d/\log q)\) times its clipped one-letter rate, up to
+\(o(H_0)\) at a cap \(H_0\). The rate at \(d\) is at most the
+positive rate at \(d/2\) with the starting noise, by the positive
+comparison and degradation. The extra rank is at most
+\(H_0 q M^\sigma\) for a bit cap, the extra log width
+\(O(M^\sigma+Q)\), at fixed polynomial length bound and fixed
+\(\sigma>0\).
+
+For an axis list \(\mathcal A\) with nominal radii \(r_i\),
+\(\mathcal A[w]\) denotes the integer box on those axes with
+half widths \(e^w/r_i\) as in \RP. Old axes retain their nominal
+radii, and new axes start at one. A full lift uses independent
+uniform integer coefficients on the respective intervals.
+We use lists of at most \(M^4\) axes. If a displacement has
+coefficient bounds \(b_i\) and the lift has integer half widths
+\(a_i>0\), the information cost of that displacement is at most
+\[
+ \sum_i\log\frac{2a_i+2b_i+1}{2a_i+1}\le \sum_i b_i/a_i .
+\]
+Choose one representative per displacement and use the entropy
+of the lifted sum before projection to prove this inequality.
+A fixed translate can always be subtracted first. Increasing
+widths by \(M^{200}\) after allowing for any indicated sum of boxes
+therefore makes the cost \(O(M^{-190})\). If \(D'\) absorbs \(D\)
+at this cost, adding \(D\) to \(D'\) changes the score of any
+independent input by at most this cost, by the entropy chain rule.
+In particular \(h_{D'}(S)\le h_D(S)+O(M^{-190})\). The same
+comparison applies to the information about a single letter.
+These estimates also hold conditionally when the fresh lift is
+chosen from the conditioning data.
+
+\stephead{Scope of the initial estimates}
+We use the angular convention in \RP, Definition~2.18. In the
+reciprocal estimates, a new coefficient half width \(B\) calls for
+a radius proportional to \(1/\max(1,B)\) times the stated polynomial
+loss, measured from nominal radius one. Reciprocal averages are
+taken on positive support, retaining the indicator of a positive
+denominator. When a zeroth moment includes additional zero terms
+of the underlying function this gives an upper bound for the
+reciprocal average. In the local spectrum expansion the coefficient
+sum is bounded before collecting equal frequencies. In the
+sampling argument of \RP, Lemma~2.5, the even integer
+\(2\lceil(1+a)/2\rceil\) lies in \([1+a,3+a)\), and the empirical
+average with shifts of law \(q\) has mean
+\(\E_{u\sim q}\phi(x+u)\). The applications of the rounding lemma have
+\(b\ge4M^2\) with \(2\log |G|/b<1/2\). All square helpers used
+in extracting the separated support have nonempty index families.

@@ -1,0 +1,270 @@
+\section{Sampling at unequal lengths}\label{sec:sampling}
+
+We give the comparison for the masks of \eqref{listlengths}.
+A direct comparison on all retained positions by the number of
+axes would charge a term of order \(L^{(s_b+a)/2}\) per list.
+The estimate we need has order \(L^a\), including lists belonging
+to all the later levels. We start with a finite probability lemma.
+All density bounds in this section use natural logarithms.
+
+\begin{lemma}\label{rootslemma}
+Let \(\pi\) be product uniform measure on \(N\) coordinates taking
+values in the complex roots of unity of some order at least three.
+Suppose a probability \(\sigma\le e^H\pi\) has
+\(\sigma_P\le e^B\pi_P\) on all sets \(P\) of at most \(M_*\)
+coordinates, where \(M_*\) is a positive integer and
+\[
+   0\le B\le H,\qquad M_*\le N,\qquad M_*^2\ge10NH .
+\]
+Suppose that after observing any set of other coordinates the
+conditional density of one coordinate \(X_j\) against uniform is
+\(1+\operatorname{Re}(\gamma X_j)\), with \(|\gamma|\le 1/2\).
+Take an independent uniform set \(J\) of \(m\le N/4\) coordinates,
+\(p=m/N\), and \(t_*=p^2H\ge100\log(N+2)\). Then, with absolute
+positive constants \(c,C\),
+\begin{equation}\label{rootstail}
+ \Prb_{J,X\sim\sigma}\left\{
+  \log\frac{d\sigma_J}{d\pi_J}(X_J)>C(t_*+pB)\right\}
+ \le \exp(-ct_*).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Reveal a random permutation one coordinate at a time, including
+the identity of the next coordinate only at its reveal. For the
+conditional density \(f\) of a single coordinate, uniform
+expectation of \((f-1)^2\) equals twice the squared modulus of
+the conditional mean of that coordinate. This follows from the
+first two vanishing root moments. It is at most three times
+the conditional relative entropy by the second derivative of
+\(u\log u\) on \([1/2,3/2]\). Under the actual law the expected
+likelihood factor for the next reveal, given the past, is one
+plus the average of these squared fluctuations over the remaining
+coordinates. The product of successive likelihood factors divided
+by their successive conditional expectations is a nonnegative
+mean-one martingale.
+
+\stephead{Comparison with a large disjoint set}
+Fix \(0\le l\le m\), take a uniform \(l\)-set \(S\) and a uniform
+\(\lfloor N/2\rfloor\)-set \(V\) in its complement.
+Equivalently expose \(V,X_V\) first and then the \(l\) coordinates
+of \(S\) sequentially. At each intermediate stage the likelihood
+of the whole observed portion against product uniform is at least
+\(e^{-H}\) except with probability \(e^{-H}\), by integration
+at fixed indices. On this event the joint conditional density on
+the rest is at most \(e^{2H}\). By entropy subadditivity the sum
+of its one-coordinate divergences is at most \(2H\). There are
+at least \(N/4\) choices at the next reveal, so the expected
+likelihood factor is at most \(1+24H/N\). Applying the martingale
+estimate to the portion after \(V\) gives
+\[
+ \log\frac{d\sigma_{S\mid X_V}}{d\pi_S}(X_S)
+       \le 24pH+t_*
+\]
+except with probability \(e^{-t_*}+(m+1)e^{-H}\).
+The likelihood of \(X_S\) alone is at least \(e^{-t_*}\)
+except with probability \(e^{-t_*}\). By Bayes' rule and Markov's
+inequality, outside probability \(O(e^{-t_*/2})\) over
+\(S,X_S,V\), the conditional law of \(X_V\) given \(X_S\)
+has mass at most \(e^{-t_*/2}\) where its density against
+\(\sigma_V\) exceeds \(\exp(24pH+2t_*)\).
+
+\stephead{A small-marginal estimate}
+For any unit vector \(b\) on \(V\) and any even integer
+\(2\le q\le3H+2\),
+\begin{equation}\label{rootmoment}
+ \|\langle b,X_V\rangle\|_{q,\sigma_V}
+         \le C\sqrt q\,e^{B/q}.
+\end{equation}
+Indeed take a real or imaginary part \(R\) of this linear form,
+put \(U=M_*/\sqrt q\ge\sqrt N\), and average the polynomials
+\((1\pm R/(2U))^{M_*}\) over both signs. Each base is a convex
+combination of the constant one and nonnegative functions of
+single coordinates, by \(\sum |b_j|\le\sqrt N\). Expansion thus
+bounds its expected power by \(e^B\) times the product expectation.
+The latter is at most \(e^{q/8}\), using \(1+x\le e^x\)
+and the centered exponential moment bound for independent
+variables bounded in modulus by \(|b_j|\). Here \(q\le M_*\)
+by the assumptions. The even term of order \(q\) alone is at least
+\((|R|/(2\sqrt q))^q\), by
+\(\binom{M_*}{q}\ge(M_*/q)^q\). This proves \eqref{rootmoment}.
+
+\stephead{Prediction}
+Take the next even integer \(q\) above \(pH+B+t_*\).
+On the good triples \(S,X_S,V\) of the first step, apply
+H\"older's inequality on the bounded part of the conditional
+density and use the trivial bound \(\sqrt N\) on the remainder.
+For every unit \(b\) this gives
+\[
+ \left|\E(\langle b,X_V\rangle\mid X_S)\right|
+   \le C\sqrt q\exp((B+24pH+2t_*)/q)+\sqrt N e^{-t_*/2}
+   \ll\sqrt{pH+B}.
+\]
+The good event does not depend on \(b\). Thus the sum of squared
+predictions over \(V\) is \(O(pH+B)\). Given \(S,X_S\), the
+predictions on the whole complement are fixed. A random \(V\)
+sees at least one sixth of their squared sum with probability at
+least \(1/5\), since its expected fraction is at least \(1/3\).
+Consequently the same bound up to a constant holds for that
+whole sum outside probability \(O(e^{-t_*/2})\) over \(S,X_S\).
+
+Use this conclusion at every prefix of length \(l<m\) in a
+fresh reveal. On good prefixes the expected next likelihood
+factor is at most \(1+C(pH+B)/N\). The martingale estimate now
+bounds the log likelihood by \(Cp(pH+B)+t_*\) except with
+probability \(e^{-t_*}+O(me^{-t_*/2})\). The lower bound on \(t_*\)
+absorbs the union loss, proving \eqref{rootstail}.
+\end{proof}
+
+\subsection{Reference and physical laws}
+Fix a blank path in either experiment of Section~\ref{sec:blank}.
+Take one independent uniform auxiliary root at each position,
+including empty positions. For the low vector use one position
+per eligible tagged low letter, allowing a restriction to specified
+low slots. Given \(x\in G\), tilt the distribution at frequency
+\(\gamma_\alpha\) by the factor
+\[
+ 1+\tfrac12\operatorname{Re}
+       \bigl(\chi_{\gamma_\alpha}(x)\overline{X_\alpha}\bigr).
+\]
+The mean root at that coordinate is \(\chi_{\gamma_\alpha}(x)/4\).
+Use factor one and coefficient zero for empty positions.
+Products of the factors indexed by a set \(P\) will be written
+\(K_P(x)\). Integrating over unused uniform roots deletes the
+corresponding factors.
+
+Take \(x\) first with law \(\pi_C\), and then with the physical
+measure \(d\lambda=\lambda_{C,y'}\,dx\) of mass at most one.
+For the reference law, signed avoidance kills every term with
+a nonconstant high factor in the expanded product. Thus the
+reference measure on the roots is \(\pi_R\times\pi_Y\), where
+\(R\) denotes the low vector and \(Y\) the high vector in this
+section. Here \(\pi_Y\) is uniform product but \(\pi_R\) need
+not be. For the physical measure, conditioning any single
+unrevealed high coordinate on other observations gives the
+first harmonic in Lemma~\ref{rootslemma}, by mixing over \(x\).
+We use this fact prior to any truncation.
+
+For \(P\) containing \(r_P\) high coordinates and possibly low
+coordinates we have, pointwise in the roots,
+\begin{equation}\label{tiltprice}
+ \int K_P\,d\lambda
+ \ \le\ \exp\bigl(O((r_P+r_{\rm low})/m_0)+o(1)\bigr)
+            \int K_P\,d\pi_C ,
+\end{equation}
+where \(r_{\rm low}=0\) in the absence of low coordinates and
+\(r_{\rm low}=|\mathcal A_i|\) otherwise.
+To check this, narrow on \(\mathcal A\), the indicated high axes
+and the selected low axes when needed, multiplying the nominal
+radii by \(L^{-C_2}e^{-3w_D}\) with \(C_2\) large and regularizing
+by a factor in \([1,2]\). Call the resulting host \(D'\).
+Its rank is \(O(m_0L)\) since \(s_n+\nu<1\). Its increase in
+log radius cost from \(C\) is \(O(w_D+C_2Q)\). All phases in
+the product use log width at most \(1.3w_D\) on these axes.
+On translation by \(D'\) the product changes by a factor
+\(1+o(1)\), since each factor is at least \(1/2\) and the number
+of factors is polynomial in \(L\) at fixed \(B_1\). Finally,
+\(C+D'\subseteq C^+\), and pointwise we have
+\[
+ \lambda_{C,y'}*v_{D'}
+   \le \frac{S_{D'}}{S_C}\frac{\ind_{C^+}}{b_C}
+   \le (1+o(1))\frac{S_{D'}}{S_C}\pi_C .
+\]
+The first inequality uses \(\int\lambda_{D',y''}\le1\) at every
+translate. Using the host costs in \(S_{D'}/S_C\) proves
+\eqref{tiltprice}, also when the chosen positions depend on
+the path. The comparison holds for all the corresponding
+unnormalized marginals.
+
+
+\subsection{Groups of equal full length}
+For fixed masks write \(Y'\) for the retained high vector.
+Except on a set of masks of probability \(\exp(-\Omega(kL^a))\),
+the physical law of \(R,Y'\) has a submeasure \(\sigma_*\) missing
+at most \(\exp(-\Omega(kL^a))\) mass, such that
+\begin{align}
+ \sigma_*&\le \exp(O(kL^a))\,\pi_R\times\pi_{Y'},\label{goodjoint}\\
+ (\sigma_*)_P&\le O(1)\,\pi_P
+ \quad (P\text{ high},\ |P|\le L^{1.5}).\label{goodsmall}
+\end{align}
+Moreover, conditionally on the high vector under \(\sigma_*\),
+the low law is at most \(\exp(O(kL^a))\,\pi_R\).
+These are assertions for each fixed blank path, with uniform
+constants. One set of masks working on every path is not required.
+
+To prove this, the case of physical mass below \(e^{-kL^a}\)
+is immediate by using the zero submeasure. Otherwise normalize,
+at cost at most \(e^{kL^a}\). Reveal the low vector and then the
+groups \(b=i,\ldots,n\) of retained high coordinates. The low
+likelihood is bounded by \(\exp(O(kL^a))\) by \eqref{nesting}
+and \eqref{tiltprice}. For fixed previous masks, the likelihood
+of each observed prefix against its reference is at least
+\(e^{-kL^a}\) except on probability at most \(e^{-kL^a}\).
+On such a prefix the conditional law of the next full group
+satisfies the full and small marginal comparisons with
+\[
+ H=C k L^{s_b},\qquad B=C k L^{v_{\rm prev}},\qquad
+ M_*=\lfloor L^{1.68}\rfloor .
+\]
+Here \(v_{\rm prev}\) is the maximum of \(a\) and all preceding
+retained exponents \((a+s_{b'})/2\). Indeed divide the joint
+bounds \eqref{tiltprice} by the prefix lower bound, noting that
+\(L^{1.68}=o(m_0)\). The conditional first harmonics remain valid.
+For \(b=i\) the full bound already suffices.
+
+Choose \(2\tau<A-1.68\). For a nonempty group with \(b>i\), let \(N\) denote its full
+number of positions. Then \(N\ge n_b>M_*\), and
+\(M_*^2/(NH)\) tends to infinity by
+\(1.68>A/2+.65+.1495\). With \(p=m_{bi}/n_b\) we have
+\[
+ p=o(1),\qquad p^2H\asymp k L^a,\qquad pB=O(kL^a).
+\]
+In the last bound use \(v_{\rm prev}\le(a+s_b)/2\).
+Apply Lemma~\ref{rootslemma} first with a uniform set of size
+\(pN\) in the group. For \(j\) equal lists, the event of exactly
+\(m_{bi}\) ranks per list has probability at least
+\((n_b+1)^{-j}\). Indeed the balanced vector is a mode, by
+pairwise balancing the product of binomial coefficients.
+Conditioning on this event produces the desired independent
+masks at cost \(\exp(O(kQ))\) in the exceptional probability.
+It is legitimate to make this comparison at a fixed prefix,
+since the blank path does not use the masks.
+
+Multiply conditional likelihoods through the fixed number of
+groups. Except for joint probability \(\exp(-\Omega(kL^a))\)
+the likelihood of the retained observations is at most
+\(\exp(O(kL^a))\). Markov's inequality over the masks gives
+\eqref{goodjoint} by restriction and restoring the original
+mass. Discard also the high observations on which the resulting
+high marginal density against product uniform is below
+\(e^{-kL^a}\), at cost at most this much mass. Division proves
+the stated conditional low comparison. The small marginal bound
+\eqref{goodsmall} follows directly by domination by the
+original unnormalized physical marginal in
+\eqref{tiltprice}, without low coordinates.
+
+\stephead{Use in tensor estimates}
+Take order \(4p_H+3\) with \(p_H=k\lceil L^a\rceil\), or the
+corresponding order with a fixed multiple of \(k\) in place
+of \(k\) when needed. On any choice of up to \(k\) lists the
+projected high marginal of \(\sigma_*\) satisfies the hypotheses
+of \RP, Lemma~6.4. In that lemma use
+\(\alpha_H=\nu+a>\nu\), \(\xi=A+(a+.65)/2\) and small
+marginal exponent \(1.5>\xi/2+\nu\). In particular for \(l\)
+different lists and a fixed coefficient array \(c\), except
+on mass less than \(L^{-Dk}\) for any fixed \(D\), we have
+\begin{equation}\label{projtensor}
+ \left|\sum_{j_1,\ldots,j_l} c_{j_1,\ldots,j_l}
+                    \prod_{h=1}^l Y'_{h,j_h}\right|
+ \le L^{a l/4+o(k)}\|c\|_2.
+\end{equation}
+Here one can take any fixed positive multiple of \(k\) for
+the exponent error and then let that multiple decrease.
+Taking a union over \(L^{O(k)}\) fixed arrays only increases
+the required \(D\). In particular the per-list exponent in the
+squared bound is \(a/2\), at every retained length. The
+exceptional mask and submeasure costs above remain negligible
+after losses \(L^{O(k)}\). This observation permits estimates
+of positive integrals on the good part followed by a trivial
+bound on the removed part. It does not assert a conditional
+first harmonic for the truncated measure.

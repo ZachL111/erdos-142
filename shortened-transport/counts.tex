@@ -1,0 +1,535 @@
+
+\section{Counts at three lengths}\label{sec:counts}
+
+Put \(\mathcal M_0=\{s,sd_1,sd_2\}\) as in \eqref{three}.
+For a set \(S\subset E\) write \(N_a(S)\) for the number of
+occurrences in \(a\) independent letters of law \(p\).
+
+\begin{proposition}\label{counts}
+On a further subsequence there is one finite family of distinct
+sets \(S_j\) with probabilities \(w_j=p(S_j)\) satisfying
+\begin{equation}\label{smallmass}
+ 0<w_j\le L^{-1.30+o(1)},\qquad
+ \sum_j w_j\le \kappa Q^{1/4}.
+\end{equation}
+Write \(C_a=(N_a(S_j))_j\). At all three lengths,
+\begin{equation}\label{reversible}
+ H(C_a\mid S_a+N)=o(ah),\quad
+ h_N(S_a\mid C_a)=o(ah),\quad
+ H(C_a)=h_N(S_a)+o(ah).
+\end{equation}
+In particular \(H(C_s)\le s C_2 h+o(sh)\).
+Here \(S_a\) without a set argument is the sum of the images of
+the letters and the error is independent.
+\end{proposition}
+
+We use the finite arguments of \RP, Propositions~5.6 and~5.10
+and Lemmas~5.7--5.9. We specify the coupling in the matching
+argument, prove the estimates with the indicated cutoff in both
+regimes, and arrange the total probability in \eqref{smallmass}
+during the construction.
+
+\subsection{Matching witnesses}
+Partition the positions into blocks, allowing a random partition
+\(\mathcal P\). For a set \(D\) of positions let \([D]\) denote
+the union of the blocks it meets. Consider two copies of the
+list with shared target \(Y\). We require that each unconditional
+list and target pair have exactly the joint law used in
+Lemma~\ref{mask}. We compare against a measure with independent
+target of law \(p\), under which, at each partition, the two
+lists separately have law \(p^n\), the pairs of blocks are
+independent and their laws are invariant under separate
+permutations in the two copies of a block. The partition in the
+comparison is independent of the target. Suppose the density
+of the actual experiment relative to this measure is at most
+\(\exp(bh+o(h))\) off an event of actual probability \(o(1)\).
+Auxiliary observations and coins can be retained when checking
+this hypothesis. For least witnesses \(I,I'\) of the family in
+Lemma~\ref{mask} we claim
+\begin{equation}\label{blockmatch}
+ \E|I\setminus[I']|+\E|I'\setminus[I]|=o(\kappa).
+\end{equation}
+
+For a target \(y\) define \(u_D\) by summing, over all candidate
+witness sets containing \(D\), their conditional probabilities at
+\(y,X_D\) under the product prior. Thus
+\(\E_{\rm ref}\sum_D u_D\le 2^{K_0}\mathcal C(\mathcal A)\).
+The same notation with primes refers to the other list.
+For fixed \(0<\delta<b\), the cases
+\(u_\varnothing\ge\exp(-\delta h)\) and
+\(\max_{D'}u'_{D'}>\exp(\delta h/4)\)
+have actual probability \(o(1)\), by the target marginal in
+the first case and density transfer in the second.
+
+Here is the section estimate for all other cases.
+Fix two candidate masks \(M,M'\) of sizes \(j,k\).
+In the first witness indicator impose
+\(u_D<\exp(-\delta h)\) for every \(D\subseteq M\cap[M']\).
+In the second impose \(u'_{D'}\le\exp(\delta h/4)\)
+for every \(D'\subseteq M'\). At fixed \(y,\mathcal P\),
+expand these two functions in orthogonal components on
+the separate product spaces. For a contributing pair of
+components the index sets \(D,D'\) must meet identical blocks
+by centering. Write \(d=|D|\), \(d_B=|D\cap B|\).
+With \(a_j(y)\) the ordinary probability of the size \(j\)
+test at \(y\), the first component has squared norm at most
+\[
+  a_j(y)\exp(-\delta h)\big/\binom{n-d}{j-d}.
+\]
+Indeed the conditional mean on \(D\) is bounded by the
+threshold divided by the number of extensions, by symmetry,
+and its integral is at most \(a_j(y)\). On averaging over
+the permutations in each block there is a further factor
+\(\prod_B\binom{|B|}{d_B}^{-1}\) by orthogonality on distinct
+index sets. Use the same bounds on the other side with
+exponent \(\delta h/4\).
+
+For detail, summing the Cauchy--Schwarz bounds over \(M,M'\)
+gives at most
+\[
+ e^{-3\delta h/8}
+ \sqrt{\binom nj a_j(y)\binom nk a_k(y)}
+ \sum_{d\le j,\,d'\le k}\sqrt{\binom jd\binom k{d'}}
+ \sum_{\supp v=\supp v'}\sqrt{p_d(v)p_{d'}(v')},
+\]
+where \(p_d\) is the occupancy distribution of a uniform
+\(d\)-subset. This follows by counting the supersets of each
+\(D\) and using
+\(p_d(v)=\prod_B\binom{|B|}{v_B}/\binom nd\).
+For each support there are at most \(2^d\) possible \(v\),
+including the empty convention. Cauchy--Schwarz within and
+then across supports bounds the inner sum by \(2^{(d+d')/2}\).
+The double sum costs \(\exp(O(K_0))=\exp(o(h))\).
+Sum over \(j,k\), average in \(y\) by Cauchy--Schwarz and
+use the reference cost. The result is at most
+\(\exp(-(b+3\delta/8)h+o(h))\), uniformly in the partition.
+This permits a single density transfer for the joint experiment.
+
+Consequently, on simultaneous success off a negligible event,
+some nonempty \(D\subseteq I\cap[I']\) has
+\(u_D\ge\exp(-\delta h)\). This last test is independent of
+the partition. Taking \(\delta\) to zero slowly, adjoining
+the tests to the family preserves its cost bound, and would
+save at least \(|I\setminus[I']|\) positions on that event.
+Apply minimality to the original marginal on the first side.
+Repeat with the two sides exchanged to obtain \eqref{blockmatch}.
+
+\subsection{Allocating the selected letters}
+Order the \(J\) selected letters uniformly, calling them \(U_i\).
+Set \(l=\lceil L^{1.30}\rceil\). The choices for each position
+are a raw letter, a full list, or a sum. The last two choices
+use a length \(k\in\mathcal M_0\cup\{l\}\). Take \(k-1\)
+unselected letters, insert \(U_i\) at a uniform position, and
+at \(k\ne l\) include one \(N\) component. The sum is the
+sum of the images with this error, or just the sum at \(l\).
+Use distinct fillers and errors from the original data drawn
+uniformly without replacement. For joint probes one may reserve
+\(l-1\) fillers and one error for each position in advance.
+Indeed \(K_0l/n=o(1)\).
+
+Assign types independently at probabilities \(\mathbf p\)
+in a compact subset of the open probability simplex.
+Let \(F(\mathbf p)\) be the mean divergence of all outputs
+conditional on \(Y,J\) and their types to the product of
+their respective ordinary laws. We prove
+\begin{equation}\label{tilt}
+ F(\mathbf p)=D_{\rm sel}-\E\sum_{i}\log k_i+o(h),
+ \quad D_{\rm sel}=bh+\E\log\binom nJ+o(h),
+\end{equation}
+where \(D_{\rm sel}\) is the left side of \eqref{seldiv}
+and raw positions have \(k_i=1\). The estimate is uniform
+on every such compact set.
+
+Let \(\theta_k\) be the combined probability at length \(k\),
+and \(\theta_0\) the raw probability. Partition uniformly into
+\(n_k=\lfloor\theta_k n/k\rfloor\) ordered blocks at each
+nonraw length, leaving \(n_0\) raw singletons.
+Given a specified assignment of the selected positions,
+with \(d_k\) of each kind, the probability of that placement
+in distinct blocks is
+\[
+ \rho=\frac{(n_0)_{d_0}\prod_k(n_k)_{d_k} k^{d_k}}{(n)_J}
+\]
+using falling factorials. Reweight the partition by zero
+on collisions and by
+\(w=\theta_0^{d_0}\prod_k\theta_k^{d_k}/\rho\) otherwise.
+Summing over the named assignments gives conditional mean one
+given the full original record, including its least witness.
+On the retained placements,
+\[
+ |\log w|=O(K_0(K_0+1)l/n)=o(\kappa).
+\]
+The record therefore has exactly its original law. Placements
+realize the required independent length choices and give
+uniform insertion positions and fillers.
+
+First take all sums. Keep the partition and let \(D\) record
+the block outputs, the unused errors, and \(T_0\).
+These determine \(O_n\). Take two independent redraws under
+the tilted law at \(Y,\mathcal P,D\). Each redraw has the
+required list and target marginal. The divergence of this
+joint law against the analogous untilted redraw is at most
+\(2\E_{\rm tilt}\log w=o(\kappa)\), by expanding first at the
+shared data. Under the untilted redraw the density against
+the independent-target comparison is \(f_n(Y,O_n)\).
+Indeed the conditional distributions inside the blocks given
+their observations are the ordinary prior conditionals,
+and the witness coins use the same rule in both measures.
+The independent-target comparison satisfies the block
+conditions above. The log density from the tilt is at most
+\(o(h)\) with probability \(1-o(1)\), by the bound on its
+mean and the bounded expected negative part. The other
+log density is \(bh+o(h)\) in probability by \eqref{post}
+and the unchanged marginal. Thus \eqref{blockmatch} applies.
+
+Writing \(A_0\) for the set of occupied blocks, prediction by
+the more likely status of each block at \(Y,\mathcal P,D\)
+makes \(o(\kappa)\) errors in expectation by the independent
+redraws. The number of predicted blocks is at most \(2K_0\).
+Encoding the errors at \(O(Q)\) nats each, with a length
+record of entropy \(o(h)\), gives
+\(H(A_0\mid Y,\mathcal P,D)=o(h)\).
+On the other hand
+\[
+ H(A_0\mid Y,\mathcal P)=
+ \E\log\binom nJ-\E\sum_i\log k_i+o(h).
+\]
+The tilt reveals \(o(\kappa)\) information about the record
+through the partition, and within the occupied blocks the
+positions are conditionally uniform by the formula for \(w\).
+
+The divergence of \(D\) against the ordinary block prior
+given \(Y,\mathcal P\) is \(bh+o(h)\). For the upper bound
+use the full data, \eqref{post} and the tilt cost. For the lower
+bound project to \(O_n\), whose ordinary prior is the same at
+each partition. Revealing \(A_0\) adds its conditional entropy
+given \(Y,\mathcal P\) up to \(o(h)\).
+Dropping the unoccupied data loses \(o(h)\) by
+\eqref{leftdiv}, since the tilt uses only the mask and the
+partition. More explicitly, condition on the selected record,
+take the used fillers and errors first in the chain rule and
+project the occupied data to their sums. The remaining reference
+is still the independent prior, so averaging the conditionals
+preserves the upper bound on the lost divergence.
+Permutation symmetry and the independent assignments identify
+the divergence on the occupied blocks, in random order given
+their lengths, with the one in \eqref{tilt}.
+For all lists use the identical argument with the unordered
+multiset and its error as block data. Fresh independent uniform
+orders in the two copies give the separate permutation
+invariance, and restoring a uniform order costs no divergence.
+The intermediate mixed choices follow by projection between
+these two bounds at fixed lengths.
+
+\subsection{One selected position}
+Fix \(m\in\mathcal M_0\). Choose all type probabilities except
+that of the \(m\)-list independently and uniformly in
+\([\theta,2\theta]\) for a small fixed \(\theta>0\), assigning
+the remaining mass to the \(m\)-list. Bias the experiment by
+\(J/\E J\), and take \(i\) uniform among the selected positions.
+At this position choose the output type separately. Let \(C\)
+give the probabilities, \(Y,J,i\), and the types and outputs
+at the other positions. Put
+\[
+ q=\law(U_i\mid C),\qquad A=\log(q(U_i)/p(U_i)).
+\]
+At length \(k\) write \(V_k,D_k\) for the actual list and sum,
+\(B_k\) for the insertion position, \(\pi_k,\rho_k\) for the
+ordinary list and sum laws. The list includes the error for
+\(k\in\mathcal M_0\). We have
+\begin{align}
+ H(B_k\mid C,V_k)&=o(Q),\qquad
+          \E(\log l-A)_+=o(Q),\label{oneslot}\\
+ \E\left|A-\log k-
+       \log\frac{\Prb(D_k\mid C)}{\rho_k(D_k)}\right|&=o(Q).
+       \label{oneslotlog}
+\end{align}
+Indeed \(F\) is a polynomial in the probabilities. Its directional
+derivative from raw to \(k\)-list, divided by \(\E J\), is the
+mean change of conditional divergence at the random position,
+with the probabilities fixed. Keeping the insertion position
+makes insertion invertible. The change is
+\[
+ -\log k+H(B_k\mid C,V_k)
+ +\E\KL(\law(\text{fillers and error}\mid C,U_i)
+                         \Vert\text{ordinary law})
+\]
+at fixed probabilities, with the error omitted at \(l\).
+The derivative from sum to list at that length gives the
+nonnegative mean conditional divergence of the list given
+the sum and \(C\), against the ordinary list given the sum.
+Integrate on the probability box. Each directional derivative
+used here is a difference of coordinate derivatives or one
+coordinate derivative with a choice of sign. The boundary
+terms of \eqref{tilt}, after removing the explicit main term,
+are \(o(h)\). This uses no differentiation of an asymptotic
+remainder. By \eqref{sizeI}, each of the nonnegative corrections
+therefore has mean \(o(Q)\) in the biased experiment.
+At the realized list the log density is
+\(A-\log k-\log\Prb(B_k\mid C,V_k)\) plus the filler and error
+log density. Its difference from the sum log density is the
+conditional log density given that sum. Each of the two log
+densities with small mean has negative part of mean at most
+\(1/e\), proving \eqref{oneslotlog}. The lower tail of \(A\)
+now follows by taking \(k=l\).
+
+\begin{proof}[Proof of Proposition~\ref{counts}]
+We apply the finite counting argument in the proof of \RP,
+Proposition~5.10. We spell out the bounds and the limiting
+choices here.
+
+\stephead{Fresh fillers}
+Given \(Y,J,(U_i)_i\), restrict to the event that the remaining
+population, including all the separate error components, has
+log density at most \(h\) against its independent prior. This is
+one event in the joint experiment. Its failure probability is
+\(o(1)\) by \eqref{leftdiv}. The mean residual divergence after
+restriction is still \(o(h)\), by the chain rule with the event
+flag and the bound on the negative part. The restriction also
+has probability \(1-o(1)\) in the biased law by \eqref{sizeI}.
+Equations \eqref{oneslot} and \eqref{oneslotlog} hold there with
+the new conditional laws. Indeed the log changes of each
+conditional density have mean absolute value \(O(1)\) by the
+chain rule for conditioning on the event.
+
+Reserve the complete fillers and errors at all other positions.
+Under the unnormalized restriction the conditional density of
+the unreserved population against its prior is at most \(e^{2h}\)
+after normalization at the reserved record, apart from reserved
+records of probability \(O(e^{-h})\). This follows by excluding
+marginal subdensities below \(e^{-h}\).
+Given the selected letters and reserved record the unreserved
+letters and the remaining \(N_i\) are separately exchangeable.
+The distinguished \(T_0\) contributes to the residual divergence
+but is never sampled as one of these errors. The exchangeable
+populations include
+\(\gg n/k\) disjoint batches of the required size, so the
+divergence of one batch is \(O(hk/n)\) off that exception.
+After mixing, except for a set of \((C,x)\), \(x=U_i\), of
+probability \(O(e^{-h/2})\), the exceptional weight is at most
+\(e^{-h/2}\). Call the remaining pairs good. We can thus couple
+the actual probe and the ordinary probe planted at \(x\) with
+disagreement event \(E_k\) of probability at most
+\[
+ 0\le\delta_L=O\left(\max_{k\in\mathcal M_0\cup\{l\}}
+                         \sqrt{hk/n}+e^{-h/2}\right)=o(1)
+\]
+uniformly on good pairs. Also the mean divergence of the
+actual fillers and error given \(C,x\) is \(o(h)O(k/n)=o(1)\)
+without an exceptional set, by the mean version of the same
+disjoint batch estimate. In particular the full \(m\)-list
+divergence in this law is \(\E A-\log m+o(Q)\).
+
+\stephead{Choosing the tests}
+For the family already chosen let \(\mathcal H_k\) denote its
+counts under the ordinary law at length \(k\), taking the
+empty vector to have entropy zero. At the selected position
+let \(R_{\mathcal H}\) be the mean divergence lost in replacing
+the actual \(m\)-list by its counts, at \(C\), with the ordinary
+law as reference. Work in the restricted biased experiment
+until the end of this step. Fix \(\eps>0\). While
+\(R_{\mathcal H}>2\eps Q\), form at each \(C\) the bins \(S\)
+of good letters according to \(u=\lfloor A\rfloor\), using
+only \(A\ge\log l-\eta_L Q\). Here \(\eta_L\) tends to zero
+slowly enough for the omitted lower tail to have probability
+\(o(1)\), by \eqref{oneslot}. For \(w=p(S)>0\) write
+\[
+ G(S)=m^{-1}H(N_m(S)\mid\mathcal H_m),\qquad
+ w\le e^{-u}q(S)\le L^{-1.30+o(1)} .
+\]
+On this bin the two conditional priors \(p,q\) differ by a
+factor at most \(e\) in either direction.
+
+We give the two comparisons used to select a bin. For the
+first, test the count divergence with the logarithm of
+\[
+ \tfrac12\left(1+
+    \E_{p^m}[q(X_1)/p(X_1)\mid\mathcal H_m]\right).
+\]
+This test density has mean one and is at least
+\(e^u r_S/2\), where \(r_S=\Prb_{p^m}(X_1\in S\mid\mathcal H_m)\).
+Using the full list estimate gives an upper bound for
+\(R_{\mathcal H}\) of \(o(Q)\) plus the mean, on the used
+bins, of
+\[
+  \min\{C_5h,\log_+(1/(m r_S))\}
+\]
+at the actual counts. Here \(A\le C_5 h\) by the positive
+letter mass bound. The discarded lower tail has upper cost
+\(O(Q)o(1)\), and discarded bad pairs cost
+\(O(h e^{-h/2})\). Transfer this clipped quantity from the
+actual fillers to fresh ones. For \(0\le f\le1\) the bound
+\(\E_P f\le\KL(P\Vert R)+(e-1)\E_R f\) follows by the
+exponential test. Thus the multiplicative loss is bounded
+and the additive cost is
+\[
+ O(h^2m/n+h e^{-h/2})=o(Q)
+\]
+since \(m\le L^{1-\nu+.15+o(1)}\) and \(t_c>1.60\).
+Change to \(p\) on each bin and use the single-count
+inequality of \RP, Lemma~5.9 with sample size \(m\).
+The fresh expectation on the bin is at most
+\(G(S)/w+O(mw\log(e/(mw)))\). We obtain
+\begin{equation}\label{countgain}
+ \E_C\sum_S q(S)G(S)/w\ge c_\eps Q,\qquad c_\eps>0 .
+\end{equation}
+
+For \(k\in\mathcal M_0\), use \(K_k(x,\cdot)\) for the fresh
+sum kernel planted at \(x\), \(\mu_{k,D}\) for the ordinary
+posterior of the first letter at the sum \(D\), and set
+\[
+ d_k=\log((qK_k)(D)/\rho_k(D)),\qquad
+ e_k(C,S)=\E_{p\mid S,K_k}\ind_{E_k^c}
+                       \log_+\frac1{k\mu_{k,D}(S)}.
+\]
+The coupling is applied at the fixed \(C,x\). By
+\eqref{oneslotlog}, on agreement the mean absolute error of
+\(A-\log k-d_k\), with the agreement indicator, is \(o(Q)\)
+under the \(q\) experiment. The replacement of the sum
+log density costs \(O(1)\) by the mean divergence estimate
+for the fillers. The posterior probability \(\pi_S(D)\)
+of the bin at \(C,D\) in the fresh \(q\) experiment satisfies
+\(\mu_{k,D}(S)\ge e^{d_k-u-1}\pi_S(D)\).
+The entropy of the bin label given \(C,D\), including an
+outside label, is \(o(Q)\). Indeed reveal the outside and
+agreement flags, paying at most \(2\log 2\). On an inside
+disagreement pay \(\delta_L O(\log(2+h))\) in mean. On inside
+agreement subtract \(\lfloor\log k+d_k\rfloor\) from the
+bin index. The weighted mean absolute residual is \(1+o(Q)\)
+or less, so the weighted entropy is \(O(\log(2+Q))\) by
+comparison to a two-sided geometric law. It follows that
+\[
+ \E_C\sum_S q(S)e_k(C,S)=o(Q)
+\]
+using the factor \(e\) on the bins again.
+
+By \eqref{countgain} we may fix one bin satisfying
+\[
+ G(S)\ge c_\eps Qw/2,\qquad
+ w\sum_{k\in\mathcal M_0}e_k(C,S)=o(G(S)).
+\]
+All errors are uniform in the family already chosen.
+Append this test, retaining the specified coupling for each
+letter in its bin. Strict increase of the count entropy gives
+termination on the finite alphabet. By telescoping,
+\[
+ \sum_j G(S_j)\le H(p)=O(h),\qquad
+             \sum_j w_j=O_{\eps,\theta}(\kappa).
+\]
+Apply the fallback code of \RP, Lemma~5.9 with enlargement
+\(\lceil Q\rceil\). Its nonnegative error bound is the
+\(\delta_L\) above, and
+\((1+\lceil Q\rceil(k-1))w_j=o(1)\) uniformly.
+Thus \(H(\mathcal H_k\mid S_k+N)=o(kh)\) for every
+\(k\in\mathcal M_0\). In fact the first two terms per
+letter are \(O(\sum w_j)+o(\sum G(S_j))=o(h)\), and the
+fallback term is \(O_{\eps,\theta}((\delta_L+1/Q)h)\).
+
+
+\stephead{Returning to ordinary blocks}
+Denote by \(D_{\mathcal H}\) the mean divergence of the counts
+on all \(J\) synthetic \(m\)-lists, given \(Y,J\), against the
+product of the ordinary count laws. Use the unrestricted,
+unbiased experiment here. We claim
+\[
+ D_{\mathcal H}\ge D_{\rm sel}-(\E J)\log m
+                      -O((\theta+\eps)h)-o(h).
+\]
+In \eqref{tilt}, the initial divergence is at least the first
+two terms on the right less \(O(\theta h)+o(h)\). Replace each
+\(m\)-list by its counts. The drop is a conditional divergence,
+so for an upper bound one can also condition on the restriction
+flag. On success use the chain rule and give all other original
+outputs when bounding each summand. By the definition of the
+biased law and \(R_{\mathcal H}\le 2\eps Q\), the contribution
+is \(O(\eps h)\). On failure the contribution is \(o(h)\).
+Indeed, before projection the log density relative to independent
+data and a uniform size \(J\) mask, with \(Y,J\) retaining
+their joint law, is bounded above by
+\[
+ \log f_n(Y,O_n)-\log\Prb(J\mid Y)+\log\binom nJ .
+\]
+This is \(O(h)\) plus a positive excess of mean \(o(h)\) by
+\eqref{post} and \(H(J)=o(h)\). Restricting to the failure
+event adds at most the entropy of the flag in mean. One can
+include the independent assignments and use the ordinary
+reserved records at this stage.
+
+Conversely, start with the counts at all positions, formed
+from the same reservations and uniform insertions. On the
+positions other than \(m\)-lists keep the full record of the
+selected letter, all reserved data, and independent insertion
+coins. Their full divergence at every position together is
+at most \(D_{\rm sel}+o(h)\) by \eqref{leftdiv}. Given the
+probabilities the extra records are retained independently
+with probability \(O(\theta)\). In their chain rule with
+counts fixed give also the skipped predecessors. This bounds
+the added divergence by \(O(\theta)(D_{\rm sel}+o(h))\).
+All the replaced outputs are projections of these data.
+This proves the claim.
+
+Write \(b_m'=\lfloor n/m\rfloor\), and let \(\mathcal Z_m\)
+give the counts on these consecutive full blocks of the
+original list. All selected positions occupy distinct full
+blocks except with probability \(O((K_0+1)^2m/n)=o(1)\),
+uniformly given \(Y,J\), by permutation symmetry. At fixed
+\(Y,J\) on success, the ordered occupied vectors have precisely
+the joint law used for \(D_{\mathcal H}\). The weighted
+divergence lost by this exception is \(o(h)\), since the
+failure bound is uniform and \(D_{\mathcal H}=O(h)\).
+The full count law before giving \(Y\) is the ordinary product.
+Give \(J\), the success flag and on success the occupied set,
+then project to the occupied vectors. Thus
+\begin{align*}
+ I(Y;\mathcal Z_m)
+   &\ge D_{\mathcal H}-H(J)-\log 2-\E\log\binom{b_m'}J-o(h)\\
+   &\ge bh-O((\theta+\eps)h)-o(h),
+\end{align*}
+using \(\log\binom{b_m'}J=\log\binom nJ-J\log m+o(h)\)
+uniformly and \eqref{seldiv}.
+
+Perform the construction at each of the three lengths. Unite
+the families and remove duplicates. Count prediction costs are
+subadditive and the information lower bounds persist. Send
+\(\eps,\theta\) to zero sufficiently slowly along the sequence.
+In addition to retaining every vanishing error, require at
+each stage that the sum of the three constants multiplying
+\(\kappa\) in the mass estimates be at most \(Q^{1/4}\).
+This is possible since each stage has fixed parameters.
+Consequently \eqref{smallmass} holds and
+\(I(Y;\mathcal Z_m)=bh+o(h)\) at each length, with the upper
+bound from the channel through \(O_n\).
+
+\stephead{Reversibility}
+As in the proof of Lemma~\ref{mask}, a full posterior replica
+gives
+\[
+ I(O_n;\mathcal Z_m)\ge nI(Y;\mathcal Z_m),\qquad
+ h_T(S_n\mid\mathcal Z_m)=o(nh)
+\]
+by \eqref{post}. Drop the independent remainder and take a
+symmetric lift absorbing \(T\). Apply the conditional interpolation
+used for \eqref{bpos} to the independent \(m\)-blocks, with
+their counts as labels. Use bit cap
+\(1+\lceil m\log_2|E|\rceil\), terminal dyadic length in
+\([L^u/m,2L^u/m)\), \(t_c<u<R\), and middle dyadic length
+in \([2b_m',4b_m')\). The positive comparison bounds the
+middle score by \(o(mh)\). The coefficient of the one-block
+score tends to
+\((u-t_c)/(u-\lim\log_L m)>0\). The extension \(G\) has
+additional rank \(O(h L^{u+8\sigma+o(1)})\) and log width
+increase \(O(Q+L^{8\sigma})\), with
+\(8\sigma<\min(R-u,\zeta/3)\). Thus
+\[
+ h_G(S_m\mid C_m)=o(mh),\qquad
+ H(C_m)\ge h_G(S_m)-o(mh)=h_N(S_m)-o(mh)
+\]
+by \eqref{three}. Since counts are functions of the block
+letters and the observation uses only the sum and independent
+noise, the identity
+\[
+ h_N(S_m)=H(C_m)-H(C_m\mid S_m+N)+h_N(S_m\mid C_m)
+\]
+gives all three claims in \eqref{reversible}. Finally apply
+\eqref{arity} at \(s\).
+\end{proof}
