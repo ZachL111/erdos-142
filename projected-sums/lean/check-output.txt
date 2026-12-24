@@ -1,0 +1,36 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Affine.lean
+'Projected.monotone' depends on axioms: [propext]
+'Projected.dot_positive' depends on axioms: [propext, Quot.sound]
+'Projected.dot_plus' depends on axioms: [propext, Quot.sound]
+'Projected.dot_times' depends on axioms: [propext]
+'Projected.dot_lesser' depends on axioms: [propext, Quot.sound]
+'Projected.dot_choose' depends on axioms: [propext, Quot.sound]
+'Projected.Formula.lower' depends on axioms: [propext, Quot.sound]
+'Projected.Formula.leaf' depends on axioms: [propext, Quot.sound]
+'Projected.Formula.transport' depends on axioms: [propext]
+'Projected.Formula.transport_two' depends on axioms: [propext, Quot.sound]
+'Projected.Formula.bisect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Projected.Formula.prism' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Columns.lean
+'Projected.Column.assemble' does not depend on any axioms
+'Projected.ninth' does not depend on any axioms
+'Projected.ninth_floor' depends on axioms: [propext, Quot.sound]
+'Projected.cap_bound' depends on axioms: [propext, Quot.sound]
+'Projected.budget' depends on axioms: [propext, Quot.sound]
+
+Inputs.lean
+
+Totals.lean
+'Projected.column_1' does not depend on any axioms
+'Projected.column_2' does not depend on any axioms
+'Projected.column_3' does not depend on any axioms
+'Projected.column_4' does not depend on any axioms
+'Projected.column_5' does not depend on any axioms
+'Projected.column_6' does not depend on any axioms
+'Projected.column_7' does not depend on any axioms
+'Projected.column_8' does not depend on any axioms
+
+Checked the affine rules, the ninth column and all eight tables.

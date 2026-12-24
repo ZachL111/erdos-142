@@ -1,0 +1,363 @@
+\section{Marginals, records and entropy deficits}\label{records}
+
+From now on log costs and entropy are in base \(L\), except
+where a natural logarithm is indicated. Write \(k=L^{\nu+o(1)}\)
+for the number of slots in \eqref{attained}. Choose the first
+column in the table whose upper endpoint \(n\) is at least \(\nu\).
+\begin{equation}\label{intervals}
+\begin{array}{c|ccccccccc}
+ n&.001&.002&.004&.008&.014&.020&.027&.034&.172\\
+ t&1.00001&.99905&.99805&.99605&.99205&.98605&.98005&.97305&.96605
+\end{array}
+\end{equation}
+Here and below columns are read from left to right. In
+particular \(t>v=1-\nu\), including when \(\nu\) equals a
+listed endpoint. Put
+\[
+ l_*=2A-t-10^{-7},\qquad r=A-20\eps
+\]
+with \(0<\eps<10^{-9}\) taken sufficiently small.
+All slot sizes satisfy \(B_i\ge 2A-t-10\eps\) eventually,
+by \eqref{attained}. The quantity
+\[
+ F=2z-T+tk=(2-\lambda)z+(t-v)k+o(k)
+\]
+is positive and bounded below by a fixed multiple of \(k\).
+Consequently \(T\le3tk\), by \(T\ge3z\).
+The comparisons below only need \(F\ge-o(k)\).
+
+Use a large fixed cutoff \(B_1\). Slots of log size above
+\(B_1\) are omitted from the bounded alphabets. They number
+at most \(3tk/B_1\), but their sum of log sizes need not be
+small. We will keep their full cost. Errors denoted by
+\(o(k)\) are for fixed cutoffs and fixed positive auxiliary
+parameters as \(L\) tends to infinity, including when \(k\)
+is bounded. We will also use errors with coefficient tending
+to zero on \(k\) by choosing fixed auxiliary parameters in
+order. We specify that order in Section~\ref{comparison}.
+
+\subsection{Restrictions on the actual law}
+
+For any set \(J\) of slots and any fixed translate of a box
+in the allowances of \eqref{test}, application of that inequality
+by deleting \(J\) gives
+\begin{equation}\label{erase}
+ \Prb\left(\sum_{i\in J} U_i\ \text{belongs to the translate}\right)
+ \le L^{-\sum_{i\in J}(B_i-t)/2+o(k)}.
+\end{equation}
+Here \(U\) is the tuple, and the remaining slots are kept.
+This holds also after restricting to mass \(L^{-o(k)}\).
+Call a slot active if \(B_i\le B_1\).
+For sets \(J\) of indices write \(T_J=\sum_{i\in J}B_i\).
+Put \(\eps_J=.35\) as a fixed joint tolerance, independent
+of the set \(J\), so \(2\nu<\eps_J<l_*-t\).
+There is a restriction of probability \(L^{-o(k)}\), with
+resulting law \(\Prb_0\), and a fixed set of all but \(o(k)\)
+of the active slots, called available, such that
+\begin{enumerate}
+\item For available \(i\) every translate of a box on
+\(\mathcal A\) and at most \(L^r\) additional axes at log width
+\(w_D+2L^{\zeta/3}\) contains images of at most
+\(L^{(B_i+t)/2+\eps}\) used entries of slot \(i\), including
+multiplicity.
+\item For every set \(J\) of \(q\ge2\) available slots,
+every particular value satisfies
+\begin{equation}\label{packedjoint}
+ \Prb_0(U_J=u_J)\le L^{-T_J+(q-1)t+\eps_J q}.
+\end{equation}
+\item For some constant \(c>0\), in each available slot
+entries of total probability at most \(L^{-c}\) can be marked
+exceptional so that the others have marginal probability at
+most \(L^{-B_i+\eps}\).
+\end{enumerate}
+
+Here is the restriction procedure. Choose
+\(2\nu<e'<\eps_J,\ \nu<d'<e'/2\) and \(0<\lambda_0<\eps/10\).
+In the current conditional law, repeatedly remove a used
+entry of an available slot of marginal probability below
+\(L^{-B_i-\lambda_0}\), whenever present. Count each removed
+entry only once over the entire procedure. This costs at most
+\(O(kL^{-\lambda_0})\) in natural log probability.
+
+Carry out any applicable operation from the following list
+and then return to small entry removal. Affected slots are
+frozen, which means that they cease to be available and their
+modification is kept for the cumulative test.
+\begin{itemize}
+\item A box as in part 1 with too many entries has probability
+at least \(L^{-(B_i-t)/2+\eps-\lambda_0}\).
+Restrict to these entries and erase the slot. This gains
+at least \(2(\eps-\lambda_0)\) in \eqref{test}.
+\item If the joint values of probability above
+\(L^{-T_J+(q-1)t+e'q}\) have total probability at least
+\(L^{-d'q}\), restrict to them and replace these slots by a
+single slot recording their sum. Its exponent may be taken
+as \(T_J-(q-1)t-e'q>t\). This gains at least
+\((e'-2d')q\).
+\item For a singleton use the threshold \(L^{-B_i+\eps/2}\).
+If the mass above it is at least \(L^{-\eps/8}\), restrict
+to those values and decrease the exponent by \(\eps/2\).
+This gains at least \(\eps/4\).
+\end{itemize}
+There is one more operation before the stopping test.
+In one available slot, consider disjoint groups of at least
+\(L^d\) used entries each, of total size \(L^{B_i-p'}\).
+Suppose each group lies in a translate of the same box on
+\(\mathcal A\) with at most \(L^{r-\eps}\) additional axes
+of log width \(w_D+L^{\zeta/3}\), with that same width
+allowance on the old axes. The translates can differ.
+Fix a small tolerance \(\eta\), with \(\lambda_0\ll\eta\),
+and use a finite \(\eta\)-mesh for \(d\). If
+\[
+ p'<\min(d,(B_i-t)/2)-\eta,
+\]
+restrict to the union, freeze the slot, and use a list of
+representatives in the test. The displacements use the common
+axes with a doubling. The new exponent is at most
+\(B_i-p'-d\), the mass is at least \(L^{-p'-\lambda_0}\),
+and the gain in \eqref{test} is at least
+\(\min(p'+d,B_i-t)-2p'-2\lambda_0\ge\eta-2\lambda_0\).
+Thus on stopping,
+\begin{equation}\label{groups}
+ p'\ge\min(d,(B_i-t)/2)-2\eta
+\end{equation}
+for arbitrary thresholds, by rounding down. This is a count
+bound and persists on all smaller alphabets.
+
+All modifications fit a single test, as the additional ranks
+sum to at most \(kL^r\) and summing the box errors costs
+only \(O(Q)\) more in log width. Each replacement reduces the slot count
+or leaves it unchanged. Thus only
+\(o(k)\) slots are frozen. The retained probability up to this
+point is \(L^{-o(k)}\) since \(B_1\) is fixed. At termination
+remove all remaining heavy joint values simultaneously. Their
+total mass is at most
+\(\sum_{q\ge2}\binom{k}{q}L^{-d'q}=o(1)\).
+Mark the remaining heavy singleton entries using the law
+just before this last removal. Renormalizing proves parts
+2 and 3, and the counts in part 1 cannot increase.
+
+Finally perform the simultaneous projection restriction in
+Section~\ref{project}. It changes the mass by a factor \(1-o(1)\).
+For this and any fixed number of further such restrictions use
+the displayed atom bounds first with slightly smaller exponents,
+leaving fixed slack for normalization. Here it suffices to take
+\(e'<.35\) and use the singleton threshold already indicated.
+
+Restore the original \(k\) slots on the resulting event. Write \(T_y\) for the normalized Fourier
+amplitude at frequency \(y\), so that \(a'_y=|T_y|^2\).
+Update \(z\) to \(\log_L\sum|T_y|^2\) on this event, a change
+of \(o(k)\). With \(H_L=H/Q\), the actual tuple law satisfies
+\begin{equation}\label{physicalentropy}
+ H_L(U)+2\E_0\log_L|T_y|=z,\qquad
+ T\ge H_L(U)\ge3z .
+\end{equation}
+The last inequality is the direct part of \eqref{global}.
+Use \(F=2z-T+tk\) with the updated \(z\). For
+\(V=T-3z\ge0\) we have the identities
+\begin{equation}\label{identities}
+ 3tk-T=2V+3F,\qquad
+ 2z+2V=2tk-2F .
+\end{equation}
+
+\subsection{A common classification across slots}
+Bin the available slots by \(B_i\) with mesh at most \(\eps\).
+Write \(b\) for a bin's upper endpoint. Treat the nonexceptional
+entries as tagged by their slots. The number in any box of
+part 1 is at most
+\(kL^{(b+t)/2+\eps}\le L^{(b+t)/2+\nu+2\eps}\).
+Starting at the latter exponent descend in steps of at most
+\(\eps\) to \(r\). The starting exponent exceeds \(r\)
+by \(B_i>2r-t\). At level \(C\) remove one box at a time
+containing at least \(L^C\) remaining tagged entries, assigning
+all its remaining entries to that box. Continue until no such
+box remains. At \(r\) include the final remainder in packets
+of \(\lfloor L^r\rfloor\) entries, placing them directly on
+their own axes.
+
+Thus for each class \((b,C)\) and \(i\) in the bin,
+\begin{align}
+ r\le C&\le (B_i+t)/2+\nu+3\eps,\notag\\
+ \#\{\text{tagged entries in any test box}\}
+      &\le L^{C+2\eps},\qquad
+ \#\{\text{covering boxes}\}\le 4k L^{b-C}.
+ \label{classboxes}
+\end{align}
+The first count follows by exhaustion at the preceding level.
+For the second, charge \(L^C\) entries per chosen box except
+for rounding and the last packet, using \(b>C\).
+Entries have a fixed assignment even when boxes overlap.
+A pattern specifies these classes and the exceptional or
+omitted statuses at the \(k\) slots. A fixed finite refinement
+per slot is also allowed. Its entropy in base \(L\) is \(o(k)\).
+
+Select a set \(D\) of classified slots on a pattern. In each
+class record just the unordered multiset of their covering box
+indices. Under any law on this pattern the record \(G_D\) has
+\begin{equation}\label{classrecord}
+ H_L(G_D)\le\sum_{i\in D}(B_i-C_i)+O(\eps k)+o(k).
+\end{equation}
+Indeed if there are \(l\) such slots in a class the record has
+at most \(\binom{\lceil4kL^{b-C}\rceil+l}{l}\) possibilities.
+The sum of \(l\log(k/l)\) over a fixed menu is \(O(k)\).
+For every record, the sum on \(D\) is in a known translate of
+one box on the union of its axes, with \(O(Q)\) additional
+log width. The multiset suffices because the sum is commutative.
+Apply \eqref{erase} with \(D=\{i:2C_i>B_i+t\}\) among
+classified slots, to each event specifying the pattern
+and record. Average the negative log probability of these
+events and use \eqref{classrecord}. This gives
+\begin{equation}\label{classsurplus}
+ \E_0\sum_{\rm classified}(2C_i-B_i-t)_+\le O(\eps k)+o(k).
+\end{equation}
+Extra random choices in a pattern are allowed, since on each
+event its probability is at most the original probability of
+the indicated sum constraint. In fact at every pattern
+of probability at least \(L^{-k/\sqrt Q}\) we have
+\[
+ \sum_{\rm classified}(2C_i-B_i-t)_+\le O(\eps k)+o(k).
+\]
+Indeed the same upper bound on each record probability holds
+before conditioning, and the multiset count bounds the
+number of records by the exponential in \eqref{classrecord}.
+The remaining patterns have total mass \(o(1)\).
+Write
+\[
+ g_i=C_i-r,\quad D_i=(3A+3g_i-2B_i)_+ .
+\]
+For actual testing use \(0\le g_i\le (B_i+t)/2+\nu-A+23\eps\).
+In the scalar inequalities, truncating \(g_i\) from above at
+\((B_i-l_*)/2\) costs at most \(O(\eps k)+o(k)\) for a sum
+of functions with bounded slopes. This truncation is only
+made after the tests. In particular for every subset \(I\)
+of classified slots on the retained patterns,
+\begin{equation}\label{Dmax}
+ \sum_{i\in I}D_i\le (3A-2l_*)_+|I|+O(\eps k)+o(k).
+\end{equation}
+
+\subsection{The price of a residual word}
+On any law on the tuple at a fixed pattern put
+\[
+ f=H_L(U)+2\E\log_L|T_y| .
+\]
+For disjoint sets \(J,D\), with \(D\) classified, consider
+the word \(V_J=U_J\). Let \(N'\) be one fixed independent
+noise on a translate of the host box with \(o(km_0)\) extra
+axes and log width \(o(W)\), with a common such allowance.
+Then, with \(h_{N',L}=h_{N'}/Q\),
+\begin{equation}\label{wordprice}
+ 3(f-H_L(G_D))\le T-T_J-T_D+h_{N',L}(S_J(V_J))+o(k).
+\end{equation}
+Indeed, condition on the record \(G_D\). The sum on \(D\)
+is a known translation plus an error. Use an independent
+symmetric full lift on the record axes absorbing that error
+at negligible cost, and apply \eqref{global} on the fiber
+at the sum of the two noises. The extra rank is
+\(o(km_0)+O(kL^r)\) and the relative log width stays \(o(W)\).
+The resulting observation can be formed from the coordinates
+off \(D\cup J\), the observation of the sum on \(J\) in
+noise \(N'\), and the observation of the error in the full
+lift. Since these observations are conditionally independent
+given the tuple and record, their information is at most the
+sum of the three individual informations. The record is
+determined by the tuple at fixed pattern. Average over it,
+using concavity of the score with the same \(N'\) on all
+fibers. This proves \eqref{wordprice}.
+
+First take \(J\) empty and \(D\) all classified positions with
+\(3C_i>2B_i\). For the actual law conditioned on the pattern,
+the average of \(f\) is at least \(z-o(k)\) by
+\eqref{physicalentropy}. Thus
+\begin{equation}\label{cubicsurplus}
+ \E_0\sum_{\rm classified}(3C_i-2B_i)_+
+             \le V+O(\eps k)+o(k).
+\end{equation}
+Here replacing the actual summand by \(D_i\)
+costs at most \(60\eps\) per slot.
+
+
+\subsection{A bound after fixing arbitrary coordinates}
+
+Here and below choose the initial class and label of each
+entry deterministically. The pattern specifying them is a
+function of the tuple. Discard a subset of total probability
+\(o(1)\) when passing to the count estimates in this subsection,
+without changing the reference probabilities. Let
+\(\pi_\theta\) be the law given an initial pattern \(\theta\)
+of probability at least \(L^{-k/\sqrt Q}\). For every subset
+\(J\) of classified slots, including the empty set, put
+\(D_J=\sum_{i\in J}D_i\) and \(J^c=[k]\setminus J\).
+We may impose simultaneously
+\begin{equation}\label{complement}
+ T_{J^c}+\log_L\pi_\theta(U_{J^c})
+ \le V-D_J+O(\eps k)+o(k)
+\end{equation}
+where the probability is that of the observed complement.
+
+Indeed a set of complement values of size \(L^{T_{J^c}-b}\)
+determines, together with the pattern, an event of probability
+\(L^{-e}\), say. For the law on that event \(f=z-e\).
+Apply \eqref{wordprice} with the word on \(J^c\) and
+record all positions in \(J\) having \(3C_i>2B_i\).
+Bound the word score by its log support size. This gives
+\[
+ b\le V-D_J+3e+O(\eps k)+o(k).
+\]
+For any threshold \(b\) the values with the left hand side
+of \eqref{complement} above \(b\) number at most
+\(L^{T_{J^c}-b}\). Set the threshold to the right hand side
+of \eqref{complement}, taking the uniform error in the last
+estimate and a further \(12k/\sqrt Q\). The conditional
+probability of the excess is at most \(L^{-3k/\sqrt Q}\).
+Sum over at most \(2^k\) subsets.
+
+Bin the full tuple by the lower endpoint \(X\) of
+\(T+\log_L\Prb_0(U)\) at mesh \(k/Q\), ignoring the tail
+below \(-k\). It has mass at most \(L^{-k}\) and negligible
+entropy by the support bound. In each retained bin of the
+fixed pattern, for any fixed values on \(J^c\) the number
+of possible words on \(J\) is bounded by
+\begin{equation}\label{incident}
+ L^{T_J-D_J+Y_0+O(\eps k)+o(k)},\qquad Y_0=V-X .
+\end{equation}
+Each tuple contributes at least \(L^{-T+X}\) to the conditional
+probability in \eqref{complement}. Taking \(J\) empty shows
+that \(Y_0\) can be increased to its positive part at the
+stated cost. Write
+\[
+ Y=H_L(U)-3z\ge0 .
+\]
+The expectation of \(Y_0\) is \(Y+o(k)\) before that increase.
+The count \eqref{incident} persists on all smaller sets.
+
+\subsection{A common order}
+
+Once the classifications below are made, order the
+nonexceptional classified positions by increasing label,
+breaking ties by slot index. Let \(K\) consist of all
+remaining positions, called omitted. We use \(K\) for the
+index set, not its size. The initial pattern \(\Theta\)
+includes each position's status. Define
+\[
+ Y_K=\E_0 T_K-H_L(U_K\mid \Theta,U_{K^c}),\qquad
+ d_i=\big(B_i+\log_L\Prb_0(U_i\mid\Theta,U_{<i})\big)_+
+       \quad (i\notin K).
+\]
+Here the ordered prefix does not include \(K\).
+Thus \(Y_K\ge0\), \(0\le d_i\le B_i\), and
+\begin{equation}\label{balance}
+ V=Y+Y_K+\E_0\sum_{i\notin K}d_i+o(k).
+\end{equation}
+This is the chain rule. The pattern costs \(o(k)\), and the
+negative part discarded at a position contributes at most
+\(1/(e_{\rm nat}Q)\) in expectation, since
+\(x\log(1/x)\le1/e_{\rm nat}\) for \(0<x<1\),
+where \(e_{\rm nat}=\exp(1)\). The same argument on an
+initial segment gives the mean entropy deficit of that
+segment, even when its end depends on the pattern.
+In refinements we bin these \(d_i\)'s with mesh at most
+\(1/Q\). At fixed cutoff this costs \(O(k\log Q/Q)\) in
+base \(L\). A lower endpoint \(d_i'\) gives a branching
+bound \(L^{B_i-d_i'}\) at each actual earlier prefix,
+also after arbitrary further restrictions. We never evaluate
+the conditional probability on a new optimizing rectangle.

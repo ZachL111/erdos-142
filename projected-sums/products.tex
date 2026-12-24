@@ -1,0 +1,285 @@
+\section{Return estimates on projected words}\label{products}
+
+Here we prove two estimates for a sum of letters. The first uses
+only the alphabet of each letter. The second uses the support of
+the word itself. It will matter which estimate is being applied
+when we take powers of a polynomial.
+
+\subsection{Transport convention}
+
+Use the lifts of \SL, Section~7, on the axes in question. Given
+a starting box of log width \(w\), the first lift \(R_0'\)
+has integer half widths rounded up from \(M^{200}e^w/r_i\)
+on axes of nominal radii \(r_i\). Multiply the half widths
+by \(\lceil M^{200}\rceil\) at each of
+\(\lceil(\log M)^2\rceil+2\) steps to get the top lift \(R_*'\).
+Each lift absorbs the preceding support, and the first absorbs
+the starting box. The log width increases by \(O(Q^3)\).
+These are symmetric independent noises.
+
+We use \SL, Lemma~11.1 in the following form. For raw letters
+\(Z_j\) with size bounds \(\log_L|\supp Z_j|=O(b_j)\),
+\(b_j\ge1,\ B'=\sum b_j\), let the maps \(f_j\) include
+any desired signs. Suppose, for every law \(q\) on a letter,
+the rate
+\[
+ \frac{1}{lQ}h_{R_*'}\left(\sum_{h=1}^l f_j(Z_j^{(h)})\right)
+ \ge c_jH_L(q)-a_j-o_*(b_j),
+ \quad 0<c_j\le2,\qquad |a_j|=O(b_j)
+\]
+holds for independent copies, through dyadic lengths
+\((B'/b_j)(C'Q)^{C'}\) for each fixed \(C'\).
+Then under arbitrary dependence
+\begin{equation}\label{transport}
+ h_{R_0'}\left(\sum_j f_j(Z_j)\right)/Q
+ \ge 2H_L(Z)-\sum_j\{(2-c_j)H_L(Z_j)+a_j\}-o_*(B').
+\end{equation}
+Indeed averaging the proposed rate over any channel from the
+image costs at most twice the mutual information with the raw
+letter. Lemma~11.1 telescopes the charges, at most twice
+the total correlation in the limit. This proof allows different
+\(c_j\)'s. A sum supported in a translate of the starting box
+has left side \(o(1)\). For any noise \(N\) on this box we
+can also replace \(R_0'\) on the left by \(N\), with negligible
+error. To see this, add both noises, observing that the score
+lost from the first lift is at most \(h_{R_0'}(N)\).
+
+\subsection{Two endpoints for individual letters}
+
+Write
+\[
+ U_*=A-t/2-n,\qquad e_i=n(1+g_i/U_*).
+\]
+We give the argument for \(n\le.034\), so \(U_*>\max(t,1)\).
+The cap in \eqref{classboxes} gives
+\begin{equation}\label{primitive}
+ U_*+g_i\le B_i/2+O(\eps).
+\end{equation}
+We use the actual class exponents at this step.
+Our letters are in any one nonomitted slot and class,
+possibly restricted further, with image its frequency,
+a translate, or a reflection. Take the axes \(\mathcal A\)
+and up to \(L^{1+\alpha}\) further axes with
+\(1+\alpha<U_*\). Take symmetric starting noise supported
+at width \(w_D+O(Q^4)+O(L^{\alpha'})\) with
+\(0<\alpha'<\zeta/4\). All counts below are on boxes
+containing differences of noise supports.
+
+For fixed \(0\le p<U_*\), at lengths \(\le L^{p+o(1)}\)
+the positive sum rate in base \(L\), uniformly for any law
+\(q\) on the letter, is at least
+\begin{equation}\label{oneletter}
+ (2-\theta)H_L(q)-(1-\theta)B_i-\theta(U_*+g_i)-o_*(1),
+ \qquad \theta=p/U_* .
+\end{equation}
+To prove it take the terminal dyadic exponent \(u'<U_*\)
+near \(U_*\), above \(1+\alpha\) and \(p\). Use \RP,
+Theorem~2.12 with bit cap exceeding the log cardinality,
+of order \(Q\), and small fixed \(\chi>0\) as its \(\sigma\).
+The extension adds \(O(Q L^{u'+8\chi})\) axes, with
+\(u'+8\chi<U_*\), \(8\chi<\zeta/8\). Its support
+differences fit the neighborhood bounds of Section~\ref{common}
+at \(u=U_*\). The powers may be fixed with arbitrarily small
+positive gaps before the final tolerances.
+
+At the one-letter end, for the actual letter \(z\) there
+are at most \(N_z\) possible preimages of the observation,
+counting symbols. By \eqref{untag} and \eqref{primitive},
+\(\#\{z:N_z\ge L^d\}\le L^{B_i-d+o_*(1)}\) at every
+relevant mesh threshold. Indeed \(d\le U_*+g_i+o_*(1)\)
+whenever the set is nonempty. Binning the letters by
+\(\log_L N_z\) gives
+\[
+ H_L(q)+\E_q\log_L N_z\le B_i+o_*(1).
+\]
+Thus the rate with the extension is at least \(2H_L(q)-B_i-o_*(1)\).
+
+For the other end use balanced sums, half with each sign,
+at even dyadic lengths \(l\). Use this same symmetric extension.
+Let \(e_l'\) be the rate in base \(L\) and \(b_l'\) the
+information about one letter in the observation in that base.
+The latter is the same for both signs. Subadditivity makes
+\(e_l'\) nonincreasing on dyadics and data processing gives
+\(2e_{2l}'-e_l'\le b_l'\), by adding a further block one
+letter at a time. Between two fixed powers strictly above
+\(u'\) and below \(U_*\), some \(l\) therefore satisfies
+\(e_l'-b_l'=O(1/Q)\). This difference times \(l\) is the
+mean conditional total correlation in base \(L\).
+
+Condition on the observation and apply \SL, Lemma~7.1 to the
+raw signed letters. The support of the conditioned sum lies
+in a translate of the reflected extension support. For the
+difference of this support plus signed combinations of
+\(l\lfloor L^\gamma\rfloor\) arbitrary elements use
+\eqref{paneltrim} at \(x=U_*-\nu\), taking \(\gamma>0\)
+small enough that these additional axes fit. The count is
+at most \(L^{U_*+g_i+o_*(1)}\). The ratio of log alphabet
+size to \(\log\lfloor L^\gamma\rfloor\) is bounded at fixed
+parameters. Hence the conditional word entropy averages at
+most \(l(U_*+g_i+o_*(1))\) in base \(L\).
+This gives the terminal rate \(H_L(q)-U_*-g_i-o_*(1)\)
+by dyadic monotonicity. In particular the argument controls
+the actual support at the terminal test.
+
+Take the chord to a dyadic whose half length dominates the
+requested lengths and has limiting exponent \(p\), using
+arbitrarily small increases if needed. The positive-sum
+comparison and monotonicity in Section~1, followed by
+\(u'\) approaching \(U_*\), give \eqref{oneletter}.
+All errors are uniform in the law. This includes \(p=0\)
+by taking small positive powers.
+
+\subsection{A product estimate without support conditions}
+
+Take a list \(D'\) of \(O(k)\) of the above slots, with a
+bounded number of repetitions per slot. Use \(T_{D'}\)
+and \(E_{D'}\) for the sums of \(B_i\) and \(e_i\), including
+repetitions. Write \(X_{D'}(Z)\) for the image sum of a
+word \(Z\) in these slots. Under any law,
+\begin{equation}\label{wordshort}
+ h_N(X_{D'}(Z))/Q\ge 2H_L(Z)-T_{D'}-E_{D'}-o_*(k)
+\end{equation}
+for any noise \(N\) on a box as at \eqref{oneletter}.
+Indeed \eqref{transport} with \(b_j=1\) needs lengths through
+\(L^{\nu+o(1)}\). Use \eqref{oneletter} with \(p=\nu\),
+bounding the residual marginal entropy by \(B_i\).
+The allowance becomes \(B_i+\nu(1+g_i/U_*)\le B_i+e_i\).
+The empty word has score zero.
+
+The host \(C\) of Section~\ref{project} has rank \(O(m_0 L)\).
+Write \(\rho\) for its physical measure of mass at most one
+\(\lambda_{C,y}\) at the chosen translate. For coefficients
+\(b_z\) on the above words let
+\[
+ \mathcal S b=e^{-\Delta}L^{-T_{D'}}
+        \sum_z b_z\,\chi_{X_{D'}(z)}
+\]
+where \(\chi\) denotes the corresponding character. Then
+\begin{equation}\label{cubicexit}
+ \|\mathcal S b\|_{L^2(\rho)}^2
+ \le L^{-2(T_{D'}-E_{D'})/3+o_*(k)}
+       \left(L^{-T_{D'}}\sum_z|b_z|^3\right)^{2/3}.
+\end{equation}
+Indeed \(N_C\) fits the allowance of \eqref{wordshort},
+including the narrowing factor in Section~\ref{project}.
+For any unit helper \(f\) in \(L^2(\rho)\) put
+\(Z_f=(\rho f)^\wedge\). The direct cubic price of \RP,
+Section~3, on the image law gives
+\[
+ H_L(q)+\E_q\log_L |e^{-\Delta}Z_f(X_{D'})|
+ \le H_L(q)-h_{N_C}(X_{D'})/(3Q)
+ \le (H_L(q)+T_{D'}+E_{D'})/3+o_*(k)
+\]
+for any word law \(q\). There is no separation hypothesis
+in the direct price. Pairing against \(f\) and using the
+log-sum formula on nonzero terms, with
+\(H_L(q)+3\E_q\log_L|b_z|\le\log_L\sum|b_z|^3\),
+proves \eqref{cubicexit}. This is a bound on the entire
+product. In using it on a power, the single gap factor on
+that product suffices since \(\Delta\ge0\).
+
+
+\subsection{Projection and a signed count}
+
+Consider a subset \(D'\) of nonomitted slots in a single
+copy, on the projection of the true support. We may further
+restrict that projection to words \(z\) with
+\begin{equation}\label{floor}
+ \log_L p_{D'}(z)\ge -T_{D'}+x-o_*(k),
+ \qquad 0\le x=O(k).
+\end{equation}
+We may always take \(x=0\), by Section~\ref{project}.
+Fix \(0<c<v\) and a symmetric starting noise on \(\mathcal A\)
+at width \(w_D+O(Q^4)\). Then for any law on this support,
+for positive sums through lengths \(L^{c+o(1)}\), the rate
+in base \(L\) is at least
+\begin{equation}\label{wordlong}
+ 2H_L(q)-T_{D'}-c|D'|-(1-c/v)E_{D'}+2cx/v-o_*(k).
+\end{equation}
+
+In fact use \RP, Theorem~2.12, now on the single word, with
+bit cap \(O(kQ)\) above the log size and terminal length an
+even dyadic \(l\) between \(s/(2Q)\) and \(s/Q\).
+The extension adds
+\[
+ O(kQ L^{v+8\chi})=L^{1+8\chi+o(1)}
+\]
+axes. Take \(8\chi\) below \(\zeta/16\) and \(U_*-1\),
+with fixed slack. This fits both the extra allowance of
+Section~\ref{project} and the starting allowance of
+\eqref{wordshort}. The width, including support differences,
+is at most \(w_D+O(Q^4+L^{8\chi})\).
+Use \eqref{wordshort} at length one. At \(s\) positive
+summands, \eqref{projected} with \eqref{floor} gives
+\(2H_L(q)-T_{D'}-v|D'|+2x-o_*(k)\).
+
+To compare with the terminal balanced sum of length \(l\),
+first add this balanced sum to the extension, then add the
+\(s\) independent positive summands. The last \(s\) increments
+are each at most the final positive increment of the balanced
+sum by data processing. The latter is equal to the final
+negative increment by symmetry, and all the increments forming
+the balanced sum are at least this large. The positive rate
+at \(s\) is therefore at most \(1+l/s\) times the balanced
+rate at \(l\), since adding an independent sum cannot decrease
+entropy. These rates are \(O(k)\). Interpolate at a dyadic
+of exponent \(c\) as for \eqref{oneletter}. Its limiting
+terminal fraction is \(c/v\). This proves \eqref{wordlong}.
+
+Use a bounded number of copies, each with its own projection,
+restriction and \(x\). Denote their respective data by
+\(D_j',x_j\). Put \(p_c=\lceil L^c\rceil\). On their product,
+zero off the separate supports, use Hilbert coefficients
+\(b_z\) of norm at most one. Let \(R_z\) be the product of
+the low roots of Section~\ref{columns} along the word, with
+separate coordinates for the copies. Then
+\begin{equation}\label{lownorm}
+ \left\|\sum_z b_zR_z\right\|_{L^{2p_c}(\pi_{R'})}^2
+ \le L^{\sum_j\{T_{D_j'}+c|D_j'|+(1-c/v)E_{D_j'}-2cx_j/v\}
+                   +o_*(k)} .
+\end{equation}
+Here \(\pi_{R'}\) uses the common reference point with
+law \(\pi_C\) from \SL, Section~10. Given that point each
+root at frequency \(\gamma\) is tilted independently from
+uniform by \(1+\tfrac12\operatorname{Re}(\chi_\gamma\overline R)\).
+Use orders greater than \(2p_c+2\). In the norm expansion
+only net powers \(0,\pm1\) at each root can contribute,
+and the residual character integrates to zero unless the
+signed sum of the frequencies lies in the Fourier support
+of \(\pi_C\), inside the box of width \(w_D+O(Q)\).
+Inner products have modulus at most one.
+
+Count the returning arrays by taking their uniform law.
+There are \(2p_c\) rows, half reflected. In \eqref{transport}
+take one letter per row per copy, with \(b_j=k\), so
+\eqref{wordlong} covers all the required lengths.
+The left side is \(o(1)\) by absorption and every slope
+is two. The resulting log count divided by \(p_c\)
+gives \eqref{lownorm}. The same proof applies to actual
+characters under \(\pi_C\). Correlations between copies
+cost nothing extra in this calculation. No claim about the
+original probability of a concatenation of projected words
+is required.
+
+\subsection{An initial segment}
+
+For the actual low prefix \(J\) at cut \(a\), set
+\[
+ x_0=T_J+\log_L\Prb_0(U_J\mid\Theta).
+\]
+On a bin of \(x_0\) of width \(k/Q\) within a pattern,
+write \(b\) for the lower endpoint. Use \eqref{floor}
+with \(x=(b+\log_L\Prb_0(\Theta))_+\). Indeed the true
+marginal dominates the joint mass of this pattern and word
+up to the initial restriction factor. The bound with zero
+is simultaneous. If needed put all \(x_0<0\) together at
+zero. There are \(O(Q)\) bins since \(T\le3tk\).
+The entropy cost of the pattern and bins is \(o(k)\).
+In particular
+\begin{equation}\label{firstcredit}
+ \E_0 x\ge \E_0 x_0-o(k)
+       =V-Y-Y_K-\E_0\sum_{i\in I}d_i-o(k),
+ \qquad \E_0 x_0\ge0 .
+\end{equation}
+The equality is the prefix version of \eqref{balance}.
+We spend this improvement just at the first low test.

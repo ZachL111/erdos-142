@@ -1,0 +1,657 @@
+\section{Successive products on the projected supports}\label{supported}
+
+Fix two indicated cuts \(1/2<a<c_2\) in one of the first eight
+columns, as specified for this test in the table. Use \(c_2\) and every common cut after it through \(S\),
+even if some earlier cuts after \(a\) were passed over.
+For \(c\ge c_2\) write
+\[
+ L_i(c)=B_i-c-(1-c_2)e_i,\qquad
+ G_i=2(B_i-e_i)/3,\qquad R_i(c)=A+(u_i+c)/2-n .
+\]
+On \(I\), the high positions at \(a\), define
+\begin{equation}\label{step}
+ P_i^*=\min\left\{
+ h_i+a/2,\ L_i(\max(c_2,v_i)),\
+ \left.R_i(c_2)\right|_{u_i\ge c_2},\
+ \left.G_i\right|_{u_i=S}
+ \right\}.
+\end{equation}
+In minima a term with a false subscript condition is absent.
+The term involving \(R_i(c_2)\) must be kept even when the
+two initial cuts are close. We will show
+\begin{equation}\label{ztest}
+ V+\E_0\left[\sum_{i\in J}(B_i-a-(1-a)e_i)
+       +\sum_{i\in I}(P_i^*-d_i)_+\right]
+ \le\mathcal B+o_*(k).
+\end{equation}
+
+The idea is to reserve a bound for the residual product whenever
+some of the terms of a high list are replaced by their means.
+First we prove the estimate that makes this substitution
+possible. Then we construct the high lists at the successive
+cuts. Finally we use the true law at \(a\).
+
+\subsection{Reversing the proposals}
+
+In this section use the second experiment of \SL,
+Sections~9.4 and 14.1.
+Concretely each virtual list of a high portion of cardinality
+\(N_i\) has a prescribed full and retained length, the latter
+denoted here by \(m_i\). Its blank proposals are independent,
+half null and otherwise uniform on the portion. At a rank
+declare an entry allowed if it is outside a prescribed centered
+box on the current base and earlier nonnull proposals.
+Include earlier rejected proposals in those axes. Once the
+stopping threshold is reached, no entry is allowed on that list.
+Keep generating proposals to the prescribed end. An accepted
+rank has an allowed nonnull proposal. Retain a uniform mask of
+\(m_i\) ranks independently for each list. Only accepted
+retained ranks will have nonzero coefficients.
+
+Given a word, attempt its designated positions at independent
+uniform ranks of their respective masks. At an attempt force
+the target if allowed, otherwise force a null. Call these
+outcomes success and failure. For fixed masks, the likelihood
+on the blank path for a success targeting \(x_i\) is
+\[
+ \frac{2N_i}{m_i}\sum_{l\ {\rm retained}}
+       \ind_{\{x_i\ {\rm allowed\ at}\ l,\ P_l=x_i\}},
+\]
+where \(P_l\) is the proposal. A failure has likelihood
+\(2/m_i\) times the number of retained null proposals at which
+the target was forbidden. These factors multiply over lists
+by conditioning on the previous proposals. In particular the
+failure factor has modulus at most two.
+
+Suppose the total word weight under consideration is
+nonnegative, with negligible relative weight on words whose
+probability of at most \(\epsilon' k\) failures is below
+\(1/2\). Keep the other words and divide their coefficients
+by this probability before inserting. Summing the reversed
+expression on blank paths over the possible exact failure sets
+of size at most \(\epsilon' k\) reproduces the retained sum.
+In a pairing with a fixed unit helper we align the phases
+before this division. The coefficients at this point are
+deterministic, have modulus at most two and remain zero
+outside the prescribed supports. There are \(\exp(O(k))\)
+possible status patterns at fixed repetition bound.
+A success, when the original sum is normalized by \(N_i\),
+replaces evaluation of a character polynomial in that position
+by the functional
+\begin{equation}\label{rankform}
+ B\longmapsto \frac{2}{m_i}
+ \sum_{l\ {\rm retained}}\ind_{\{P_l\ {\rm accepted}\}}4Y_l B(P_l).
+\end{equation}
+Here we have already taken the conditional-mean representation
+of the character from Section~\ref{columns}, using the
+retained root \(Y_l\). Likewise replace low characters by
+four times their tilted roots, with independent roots at
+distinct occurrences. These replacements are made in the
+linear expression before Cauchy's inequality. At fixed paths
+each term uses at most one rank per list.
+
+For the moment assume the following two properties.
+\begin{enumerate}
+\item At the current cut \(c\), the joint law of low and high
+roots admits the first estimate and conditional low comparison
+of \eqref{sample}, with \(a=c\). The exceptional estimates
+there have exponent of order \(k L^c\).
+\item For each subcollection \(F'\) of the successes, on
+\(r'\) copies of those positions one has a squared estimate
+\(L^{-r'\sum_{F'}q_i+o_*(k)}\) for the synthesis of arbitrary
+coefficients of modulus at most one on the projected supports,
+normalized by the product of the \(N_i\)'s. It includes
+one factor \(e^{-\Delta}\) in the synthesis. Here \(r'\)
+is any sufficiently large fixed positive integer chosen for
+the current comparison. The price \(q_i\) may be negative.
+\end{enumerate}
+Only a fixed repetition count is needed for each application.
+For an empty residual collection the second estimate with
+zero price is automatic.
+
+Fix a low word. Allow an output vector indexed by a word
+\(z'\) of fixed or unsampled entries, with its ordinary
+counting Hilbert norm. At each word on the successful
+positions let the deterministic coefficient vector have
+squared norm \(\le D'\), with the support restriction
+above. Failure factors, when present, act diagonally in \(z'\)
+and can be removed at cost \(\exp(O(k))\) in the norm.
+Let \(B_{\rm high}\) be the resulting vector after
+\eqref{rankform} at each success, including one gap factor.
+On the original physical high marginal, averaged also over
+masks and blank paths, the bound we need is
+\begin{equation}\label{highmoment}
+ \left(\E\|B_{\rm high}\|^{2r'}\right)^{1/r'}
+ \le D'\, L^{-\sum_{\rm successes}\min(\log_L m_i,q_i)+o_*(k)} .
+\end{equation}
+
+\subsection{Proof of the high moment bound}
+
+Take high roots of order a multiple of the exponent of the
+finite group and greater than \(2r'+2\). The first-harmonic
+comparison in Section~\ref{columns} uses only the vanishing
+first two uniform moments, unit modulus and the displayed
+tilt. Its cost has no dependence on this order.
+Under the original high marginal, conditionally on the
+physical point \(x\) and the path, write
+\[
+ 4Y_l=\chi_{P_l}(x) R_l
+\]
+at accepted positions. This rotation is exact since the grid
+is invariant. The \(R_l\) are independent, of modulus four
+and mean one, drawn from four times the grid with density
+\(1+\operatorname{Re}(R_l/4)/2\). They may be drawn
+independently of all proposals and \(x\).
+
+Separate the conditional mean just before each rank. As a
+functional on formal letters, before evaluating characters,
+the centered difference is
+\[
+ 2\ind_{\{P_l\ {\rm accepted}\}}R_l B(P_l)
+       -N_i^{-1}\sum_{y\ {\rm allowed}}B(y).
+\]
+Expand by the set \(D\) of lists taking centered terms.
+Each remaining list supplies a multiplier between zero and
+one on its alphabet, inside the uniform average. Their product
+on the residual positions \(F'\) is independent of \(x\) and
+common to all output coordinates. Bound it by the supremum
+over a single arbitrary input function of modulus at most
+one on the residual words. This supremum is taken outside
+the physical norm, at each blank path and rotation.
+
+The resulting \(2r'\)-th power of the operator norm from
+this input space to \(L^{2r'}(\rho;\ell^2)\) is convex
+separately in each centered rank functional. Replace those
+functionals in reverse chronological order. Conditional on
+the past, subtracting an independent copy in place of the
+mean increases the convex expectation. The difference is
+symmetric, so one may multiply it by an independent fair
+sign. Split the signed difference by convexity, doubling
+the single term. Removing the acceptance and nonnull
+indicators then only increases the sign average, since the
+average at opposite inputs dominates the value at zero.
+Thus we may bound each centered rank using
+\[
+ 4\epsilon_l R_l B(X_l),
+\]
+with independent fair signs and independent uniform letters
+on the full portion. After each replacement the bound is
+independent of the permitted set at that rank. This is why
+the replacement works backwards even across intervening
+unused proposals. No coefficients depending on the physical
+point have entered the input supremum.
+
+For clarity we give the common input argument for the
+resulting signed sum. Form the pointwise \(r'\)-fold tensor
+at the same physical point, with Hilbert output, and allow
+arbitrary input on the \(r'\) residual copies in place of
+the tensor of the input. Its squared \(L^2\) norm bounds the
+\(2r'\)-th power just considered. Each fixed assignment of
+ranks to these copies gives the same scalar residual synthesis
+operator \(V'\), followed or preceded by the following factors.
+\begin{itemize}
+\item Centered letters give a character shift on the output,
+and constants of modulus at most \(\exp(O_{r'}(k))\).
+The gap \(e^{-r'\Delta}\) is bounded by the single gap in \(V'\).
+\item On the input there are diagonal multipliers indexed
+by the output word tuple. Their pointwise sum of squared
+moduli is at most \((D')^{r'}\). They include the zeros
+outside the joint domain. We may take for the domain of
+\(V'\) the product of the projections in the separate copies,
+regardless of the centered arguments.
+\end{itemize}
+
+For any map \(V'\) from finite \(\ell^\infty\) into a
+Hilbert space there is a probability \(w\) on its input
+coordinates such that
+\[
+ \|V'f\|^2\le C\|V'\|^2\sum w |f|^2
+ \quad\text{for every }f.
+\]
+Indeed for a finite collection \(f_j\) with
+\(\sum|f_j|^2\le1\) pointwise, pad to equality with one
+more function. Form the coordinatewise phase of
+\(\sum g_j f_j\) with independent standard circular complex
+Gaussians \(g_j\). Its projection onto the \(g_j\)'s has
+coefficients \(\E|g_1| f_j\) by unitary invariance.
+Applying \(V'\) and Bessel's inequality gives
+\(\sum\|V'f_j\|^2\le C\|V'\|^2\). If no \(w\) existed,
+compactness would give a finite infeasible family of the
+displayed linear inequalities on the probability simplex.
+Separation gives a nonnegative combination violating just
+this last bound after rescaling the functions. We may mix
+in half the uniform probability, doubling \(C\).
+
+Take this \(w\) for \(V'\) before specifying any rank
+multipliers. On this one Hilbert input the squared norm of
+each coefficient operator is at most
+\[
+ \exp(O_{r'}(k))(D')^{r'} L^{-r'\sum_{F'}q_i+o_*(k)} .
+\]
+The independent signs now give the desired lengths. For
+the resulting operator \(M'\) use
+\(\|M'\|^{2j}\le\operatorname{Tr}((M'^*M')^j)\) at
+\(j=\lceil Q\rceil\). In each centered list there are
+\(2r'j\) rank occurrences. Any sign used only once makes
+the expectation vanish. There are at most
+\((2r'j)^{2r'j}m_i^{r'j}\) assignments remaining per list,
+by grouping equal ranks. Each trace costs at most the
+input dimension \(L^{O_{r'}(k)}\) times the product of the
+operator bounds. Dividing by \(m_i^{2r'j}\) per list and
+taking the \(j\)-th and \(r'\)-th roots gives the saving
+\(\log_L m_i\) on \(D\), with cost \(o(k)\) from dimension
+and partitions. Triangle over centered subsets proves
+\eqref{highmoment}. The proof permits repeated occurrences
+of the same rank across copies inside the tensor.
+
+
+\subsection{Combining low and high positions}\label{combine}
+
+In a pairing, use Cauchy against the physical helper and,
+for an output vector, Cauchy also on the unsampled coordinates,
+at squared cost the number of possible vector indices.
+On the good law of the roots apply conditional Hölder at
+\(p_c=\lceil L^c\rceil\) to the squared norm of the vector
+sum in the low roots. By \eqref{sample}, the conditional
+likelihood costs \(\exp(O(kL^c)/p_c)=\exp(O(k))\).
+Apply \eqref{lownorm} on the reference law with the maximum
+coefficient norm over the low words. If each low position
+is summed with denominator \(L^{b_i'}\), the squared saving
+is at least
+\begin{equation}\label{lowpiece}
+ \sum_{\rm low}\{B_i-c-(1-c/v)e_i-2(B_i-b_i')\}
+       +\sum_j2cx_j/v-o_*(k).
+\end{equation}
+This includes the case of no low positions, with zero
+saving. On exceptional masks and discarded mass use the
+trivial squared bound \(L^{O(k)}\) before integrating the
+square against the physical measure. The exponential tails
+dominate this bound. Cauchy with the unit helper does not
+require a pointwise bound on that helper.
+
+Restore the original high marginal and all blank paths and
+masks in the nonnegative maximum. With \(b_z'\) the high
+vector at low word \(z\), including the gap, we have
+\[
+ \E\max_z\|b_z'\|^2\le
+       \left(\sum_z \E\|b_z'\|^{2r'}\right)^{1/r'} .
+\]
+This uses mass at most one. The cost of the number of words
+in the squared exponent is \(O(C' B_1 k/r')\) for at most
+\(C'\) copies. Choose \(r'\) sufficiently large at fixed
+\(C'\) and \(B_1\). The use of \eqref{highmoment} now gives
+its savings on top of \eqref{lowpiece}, subject to the factor
+\(D'\). It is essential that rotation was on the restored
+marginal. The words in \eqref{lownorm} are confined to the
+indicated projections, even when the high coefficients vary
+with the paths. We apply no projection estimate on a new
+physical law.
+
+\subsection{An estimate for the residual product}
+
+Use a bounded number of copies, each with any subset of
+positions from a fixed original pattern. In each copy allow
+its own projected support, including further restrictions.
+Use the full surviving label in its class for each alphabet,
+with cardinality denoted by \(N_i^0\), so
+\[
+ B_i-\tau/2\le\log_L N_i^0\le B_i .
+\]
+This is the size of a single intersection, after the last
+deletion of Section~\ref{common}. Each occurrence in the
+induction has a fixed class.
+
+We claim a bound on \(\mathcal S\) with the \(N_i^0\)'s
+as denominators, from coefficients bounded by one into
+\(L^2(\rho)\). For each used cut \(c\) from \(c_2\) on,
+define prices in reverse order. The price immediately after
+\(S\) is \(G_i\). With \(P_i^+\) the price at the next step,
+use at \(c\)
+\begin{equation}\label{recur}
+ P_i=\begin{cases}
+ L_i(c)&u_i<c,\\
+ \min\{L_i(c),R_i(c)-\delta_0,P_i^+\}&u_i\ge c ,
+ \end{cases}
+\end{equation}
+where \(\delta_0>0\) is arbitrarily small.
+The squared norm is at most
+\(L^{-\sum_i P_i+o_*(k)}\) at that step. All these prices
+are positive for small \(\delta_0\), since
+\(e_i\le n B_i/(2U_*)+O(\eps)\) by \eqref{primitive}.
+The terminal assertion follows on the entire residual
+product from \eqref{cubicexit}, paying \(O(\tau)\) per slot
+for changing normalization. For the induction it suffices
+to prove one step at \(c\), assuming the next step for any
+fixed repetition count.
+
+\stephead{Choosing the alphabets}
+Call \(u_i<c\) mandatory low and the remaining positions
+flexible. In duality with a unit helper \(f\), weight words by
+\[
+ |e^{-\Delta}Z_f(X(z))|
+      \ind_{\{\text{word in the prescribed domain}\}}.
+\]
+The gap is constant, \(X\) is the sum of the entries, and
+the indicator is fixed before choosing any smaller alphabets.
+For each flexible position take a nonempty subalphabet of
+size \(L^{V_i}\), and put
+\[
+ y_i=\log_L N_i^0-V_i,\qquad p_i=(P_i-\gamma y_i)_+,
+      \quad 1<\gamma<2 .
+\]
+Maximize, over such rectangles, the quantity
+\begin{equation}\label{rect}
+ 2\log_L m+\sum_{\rm flexible}p_i ,
+\end{equation}
+where \(m\) is the uniform average of the weight, including
+zeros, on the rectangle with all mandatory low alphabets.
+We may suppose the full average is positive. An upper bound
+\(-\sum_{\rm mandatory}P_i+o_*(k)\) for this maximum proves
+the assertion by taking the full product and then duality.
+
+Under the probability proportional to the weight on the
+maximizing rectangle, denoted here by \(\Prb_*\), restricting
+one flexible coordinate to a fraction \(\alpha\) has probability
+at most \(\alpha^{1-\gamma/2}\). Indeed the ratio of averages
+is this probability divided by \(\alpha\), and the loss in
+\(p_i\) is at most \(-\gamma\log_L\alpha\). Also prescribing
+any set \(D\) of flexible letters gives
+\begin{equation}\label{rectatom}
+ \Prb_*(Z_D=z_D)\le L^{-\sum_D V_i+\sum_D p_i/2}
+\end{equation}
+by the total price loss bound. Retain for further tests only
+flexible positions with \(p_i>0\), without conditioning on
+the others.
+
+\stephead{A fresh selection}
+Take \(\delta\ll\delta_0\) for the tests in
+\eqref{smalltest}. Assign an auxiliary power \(w_i=c\) if
+\(u_i-y_i\le c+10\delta\). Otherwise take
+\[
+ u_i-y_i-9\delta\le w_i\le u_i-y_i-7\delta
+\]
+from a fixed mesh of spacing at most \(\delta\) included
+in \eqref{smalltest}. Since \(u_i\le w_i+y_i+10\delta\),
+\begin{equation}\label{auxpower}
+ p_i\le P(w_i):=A+(w_i+c)/2-n-\delta_0/2 .
+\end{equation}
+At \(w_i>c\) we also have
+\[
+ B_i-(u_i-w_i)+4\delta\le V_i-2\delta .
+\]
+
+Use full lengths \(M_w=\lceil L^{A+w-2\eta}\rceil\) and
+retained lengths \(\lceil L^{A+(w+c)/2-2\eta}\rceil\),
+with \(0<\eta\ll\delta\). At \(w=c\) we select on the
+current subalphabets, starting with the original axes and
+\(\mathcal A_c\). Adjoin first all letters from positions
+of size at most \(M_c\) in this group, making them low.
+At each of \(\lceil Q\rceil\) levels spaced by \(C_0Q\)
+above \(w_c\) exhaust the following moves. If one centered
+box with at most \(6C' k M_c\) more axes contains at least
+\(L^{V_i-\eta'}\) remaining letters in each of at least
+\(M_0\) positions of the group, retain the axes and move
+those letters to the level. Take \(0<\eta'\ll\eta\).
+There are \(O_{C'}(Q L^{\eta'})\) moves by cardinalities.
+Keep a level with expected moved count \(O_{C'}(k/Q)\)
+under \(\Prb_*\), undo later moves, discard the entries
+moved at the chosen level and make earlier moved entries
+low. The new low entries and all mandatory ones fit the
+chosen box with a \(C_0Q\) buffer. Positions at \(w>c\)
+are taken high throughout. Discard any nonmandatory low
+or high portion of size below \(L^{V_i-\eta'/2}\).
+The total expected number of discarded occurrences is
+\(o(k)\), using the single-coordinate restriction bound.
+The failed move test applies to the survivors before this
+last deletion.
+
+Use the chosen width and base axes for the centered
+prohibition, in increasing order of \(w\). The base contains
+at most \(O_{C'}(kQ L^{A+c-2\eta+\eta'})\) new axes in
+addition to \(\mathcal A_c\). For \(w>c\) the width fits
+\(w_{u_i}-C_0Q\) by the gap between original rounds.
+Each high portion has its own list of proposals. Stop
+accepting when at least \(L^{V_i-\eta'}\) entries of that
+portion are forbidden. Attempt precisely the active positions
+whose realized letters are in surviving high portions.
+As always, the definitions are made on all paths before
+any conditioning on success.
+
+
+\stephead{Testing earlier positions}
+A difficulty with these variable powers is that the preceding
+actual lists can be shorter than the current one. We enlarge
+only the test for failures. Draw the blank proposals for all
+lists, overwriting at the inserted ranks. Independently given
+the word, for each group \(w\) put at each active flexible
+position through this group an auxiliary array of length
+\(M_w\). Fill one uniform hidden place with that position's
+letter and the rest independently uniformly from its entire
+maximizing subalphabet. Use independent hidden places. These
+arrays are made even when the letter is low or discarded.
+
+For a current position \(i\) at power \(w\) take the base
+axes, the blank proposals through the end of group \(w\),
+and the auxiliary arrays just of the positions preceding
+\(i\) in the order. Do not take the array for \(i\) itself.
+This box contains every pre-attempt prohibition on the true
+path. Each overwritten earlier proposal is either the true
+letter or null, and before the current hidden rank all
+proposals in its list are blank. An earlier stop on this
+list implies the threshold was reached in the enlarged box
+as well.
+
+For a pathwise count of large boxes one may now take the
+union through the entire group, including all its arrays.
+At most \(2C'k M_w\) further axes are needed. At \(c\) the
+failed move test shows that fewer than \(M_0\) positions
+can reach the threshold. At \(w>c\) this common list,
+including the base additions, has rank at most
+\(L^{A+w+\nu+\delta}\) beyond \(\mathcal A\).
+Apply \eqref{smalltest} for each \(u_i,w\), using
+\(V_i-2\delta<V_i-\eta'\). A fixed number of copies
+multiplies the exceptional count by at most that factor.
+Thus large tests account for \(o(k)\) positions on every
+path.
+
+For a small test fix a target at \(i\) with marginal
+probability at least \(L^{-V_i-\epsilon''}\) under
+\(\Prb_*\). Dropping lower probabilities costs \(o(k)\)
+occurrences by counting. Compare the preceding arrays for
+this test against independent uniform arrays. There is no
+conditioning on the label outcomes. Given earlier letters,
+the density for each array is \(L^{V_j}\) times the
+empirical frequency of that letter. The cross moment for
+two prescribed letters is at most
+\[
+ 1+(L^{V_j}/M_w)\ind_{\{\text{letters agree}\}}.
+\]
+In the conditional mixture the probability of matching on
+a nonempty set \(D\) is at most the largest conditional atom,
+bounded by
+\[
+ L^{-\sum_D V_j+\sum_D p_j/2+p_i/2+\epsilon''}
+\]
+by \eqref{rectatom} on \(D\cup\{i\}\). By the monotonicity
+of \(P(w)\) in \eqref{auxpower}, the excess of the second
+moment over one is at most
+\[
+ L^{P(w)/2+\epsilon''}
+ \big[(1+L^{P(w)/2}/M_w)^{C'k}-1\big]=o(1).
+\]
+In fact the power reserve in the first nonconstant term is
+\[
+ A+w-2\eta-P(w)-\nu
+       =(w-c)/2+n-\nu+\delta_0/2-2\eta>\epsilon''
+\]
+for small fixed \(\epsilon''>0\), also at \(w=c,\nu=n\).
+The blank proposals are independent of the arrays and targets.
+Total variation therefore costs \(o(1)\) per position. Under
+the comparison law the target is independent of its test, so
+a small set has probability at most
+\(L^{-\eta'(1-\gamma/2)}\) by rectangular restriction,
+after averaging in the target. This proves \(o(k)\)
+expected failures. The auxiliary arrays are now integrated
+out. In particular they enter neither sampling densities nor
+the trace estimate.
+
+\stephead{Finishing the induction}
+The signed avoidance for accepted proposals follows by
+solving a purported relation for its last participating
+high rank. The other proposals are axes, and the entire
+current low alphabet and the Fourier support of \(\pi_C\)
+fit in the base with the reserved buffer. For repeated
+positions use their own root coordinates, increasing \(C_0\)
+if necessary at fixed cutoff. The density comparison in
+Section~\ref{columns} applies with \(a=c,\ b=w\).
+Indeed the low additions have rank \(O(kL^{A+c})\),
+the width cost is still \(o(kW)\), and the actual lists
+through \(w\) have total length \(O_{C'}(kL^{A+w-2\eta})\).
+Use the reserve \(A/2+S+n<1.92<A+c-2\eta\)
+and the masked proportion of order \(L^{(c-w)/2}\).
+A list with no accepted rank may use all dummy roots.
+These checks also give the comparison when only the low
+vector is present.
+
+Apply the proposal reversal to \(\Prb_*\), keeping at most
+\(\epsilon' k\) discards and at most \(\epsilon' k\) failures
+with conditional probability at least \(1/2\) for the latter.
+This loses \(o(1)\) of the relative weight by the estimates
+just proved. Sum over statuses and fix the inactive,
+discarded and failed letters, averaging them back with their
+original rectangle denominators. They cost at most
+\(O(\epsilon' B_1 k)\) in lost positive prices. Replacing
+the other rectangle denominators by the sizes of the
+indicated portions costs factors at most one in the original
+average. For fixed letters, failure factors are bounded
+scalars. We may use \(D'=O(1)\) in \eqref{highmoment}
+apart from the already allowed exponential factors.
+
+For mandatory low positions, \eqref{lowpiece} gives
+\(L_i(c)-O(\tau)\) or more per position since
+\(1-c/v\le1-c_2\). The new low positions pay at least
+\[
+ L_i(c)-2y_i-O(\tau+\eta')\ge
+ p_i-(2-\gamma)y_i-O(\tau+\eta').
+\]
+For centered successes \(\log_L m_i\ge P(w_i)\ge p_i\).
+On residual successes the induction hypothesis, with
+\(r'\) copies of each remaining projection, gives
+\[
+ q_i=P_i^+-2(y_i+\eta'/2)\ge p_i-(2-\gamma)y_i-\eta'.
+\]
+Indeed, zero extension from a portion to the original label
+and restoration of its denominator cost at most
+\(2(y_i+\eta'/2)\) in the square. This uses the original
+physical measure, not a measure carrying any current
+auxiliary axes. Fixing the centered arguments leaves support
+in the smaller projection in every copy. Thus
+\eqref{highmoment} applies, with the low estimate as in
+Section~\ref{combine}. Together they bound \eqref{rect}
+by minus the mandatory low prices, up to the indicated
+errors and \((2-\gamma)\sum y_i\).
+The latter is at most \((2-\gamma)C'B_1 k\).
+At fixed cutoff and depth, choose the moment at each stage
+large before determining the next repetition bound.
+Then take \(\gamma\) sufficiently close to two and all the
+small losses sufficiently small, with \(\gamma<2\) fixed
+before \(L\) increases. This proves \eqref{recur}.
+
+\subsection{The first high lists and the prefix}
+
+Return to the original pattern at \(a\). In the limit as
+\(\delta_0\) decreases to zero, the residual bound starting
+at \(c_2\) on a high position gives the last three terms
+in \eqref{step}. In fact \(R_i(c)\) increases with \(c\),
+and the weakest low price up to the first mandatory low is at
+\(\max(c_2,v_i)\). Positions remaining high through \(S\)
+must meet both \(L_i(S)\) and \(G_i\). A position already
+low at \(c_2\) need not meet any subsequent bound.
+
+Use the full and retained lengths of Section~\ref{columns}
+but with the proposal rule of the present section. Skip
+a high position if \(d_i>P_i^*\), using the actual
+predictor. As in Section~\ref{columns}, make lists for all
+possible surviving pairs, not just the attempted ones.
+Use the same prohibition with all earlier nonnull proposals
+as axes. The comparison \eqref{sample} uses only the
+rank, widths, orders of the roots and signed avoidance,
+so holds here as well. In the likelihood second moment of
+the proposal experiment unequal retained ranks again cost
+one, and a shared rank costs at most
+\(2+2N_i^{\rm all}\ind_{\{\text{same target}\}}\), with
+\(N_i^{\rm all}\le L^{B_i}\) for the pooled list. This follows
+by multiplying the success and failure likelihoods at that
+rank. Consequently the proof in Section~\ref{columns}
+has at most the extra factor
+\(\prod_i(1+2/m_i)=1+o(1)\) and a fixed factor two
+inside the binomial bound. We have \(o(k)\) expected
+failures uniformly for the specified attempts. No skip
+or pattern is conditioned on in this calculation.
+
+Retain tuples for which at most \(\epsilon' k\) failures
+have conditional probability at least \(1/2\). Within the
+original pattern bin \(x_0\) as in \eqref{firstcredit},
+the high predictors with mesh \(1/Q\) split at the skip
+threshold, and
+\[
+ y_K=(T_K+\log_L\Prb_0(U_K\mid\Theta,U_J,U_I))_+
+\]
+with mesh \(k/Q\). The last binning costs \(O(\log Q/Q)\)
+in base \(L\). Its mean lower endpoint is at least
+\(Y_K-o(k)\). The retained mass tends to one. All these
+estimates concern the original conditional probabilities.
+For each fixed failure set let \(Z\) consist of \(K\), skips
+and failures. At a given low word and successful word, the
+number of incident words on \(Z\) is at most
+\begin{equation}\label{unsampled}
+ L^{T_Z-D_Z+o(k)},\qquad
+ D_Z=y_K+\sum_{\rm skips} d_i
+\end{equation}
+using bin lower endpoints. Indeed walk down the actual prefix
+order with the successful entries fixed, allowing full sizes
+at failures. At a skip use the branching bound of
+Section~\ref{records}. At the end use the conditional
+probability for the omitted word, or full size at zero.
+In particular this assertion works before any rotation.
+
+At a bin pair the phase-aligned sum of the actual amplitudes
+with the chosen helper, using the reversal above.
+For each successful position divide by \(N_i^{\rm all}\)
+and restore exactly that denominator outside, with log cost
+at most \(B_i\). In \eqref{rankform} use the pooled lists,
+extending coefficients by zero on the other classes.
+For each occurrence in a residual tensor, changing the
+denominator from \(N_i^0\) to \(N_i^{\rm all}\) multiplies
+the norm bound by \(N_i^0/N_i^{\rm all}\le1\).
+For the low positions use the
+unnormalized form of \eqref{lowpiece}. Cauchy on \(Z\)
+costs \(L^{T_Z}\) in the square. By \eqref{unsampled}
+the factor \(D'\) in \eqref{highmoment} is at most
+\(4L^{T_Z-D_Z+o(k)}\). The high coefficient estimate
+uses \eqref{recur} on residual positions while centered
+positions pay \(h_i+a/2-2\tau\). Thus relative to \(2T\)
+the squared sum of moduli has saving at least
+\[
+ \sum_{i\in J}(B_i-a-(1-a)e_i)
+ +2ax/v+\sum_{i\in I}\max(P_i^*,d_i)+y_K
+ -O(\epsilon' B_1 k)-o_*(k).
+\]
+Indeed \(1-a/v\le1-a\). The skipped positions are
+accounted for by \(D_Z\), and failures may lose their
+bounded prices. Summing over the failure sets costs \(o(k)\)
+in the exponent.
+
+By the log-sum inequality on each bin with the retained
+tuple law, twice the mean log of the sum of moduli is at
+least \(H_L(U)+z-o(k)\), using \eqref{physicalentropy}.
+To check restriction errors directly, the total alphabet
+has size at most \(L^T\), so the entropy lost on mass
+\(o(1)\) is \(o(k)\), and
+\(2\log_L|T_y|=z+\log_L\Prb_0(U)\). Bins cost \(o(k)\)
+in entropy. Therefore the mean saving is at most
+\(\mathcal B-Y+o(k)\). Use \(2a/v\ge1\) and
+\eqref{firstcredit}. Taking the indicated small losses to
+zero leaves \(V\) and
+\(\max(P_i^*,d_i)-d_i=(P_i^*-d_i)_+\), proving
+\eqref{ztest}.

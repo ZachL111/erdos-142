@@ -12,13 +12,15 @@ $$
 r_3(N)/N\le \exp\left(-c(\log N/\log\log N)^{1/6}\right).
 $$
 
-[Shorter lists, Theorem 1.1](shortened-transport/shortened-transport.pdf) gives, for each fixed $0<\beta<500/1851=1/3.702$,
+[Projected sums, Theorem 1.1](projected-sums/projected-sums.pdf) gives, for each fixed $0<\beta<1000/3657=1/3.657$,
 
 $$
 r_3(N)/N\le \exp\left(-c_\beta(\log N)^\beta\right).
 $$
 
-The threshold exceeds the [previous threshold](https://github.com/ZachL111/erdos-142/tree/dfe780e9115c8c30d08d3c1484c87de10329bd59/conditional-columns) $10000/37109=1/3.7109$ by $44500/68688759$. The denominator decreases by $89/10000$. The new range includes $10000/37109$ itself. The endpoint $500/1851$ remains open. The comparison concerns fixed powers for sufficiently large $N$ and gives no effective crossover.
+The threshold exceeds the [previous threshold](https://github.com/ZachL111/erdos-142/tree/1a3a117440269d49b982b725743dd2853c115543/shortened-transport) $500/1851=1/3.702$ by $2500/752123$. The denominator decreases by $45/1000$. The new range includes $500/1851$ itself. The endpoint $1000/3657$ remains open. The comparison concerns fixed powers for sufficiently large $N$ and gives no effective crossover.
+
+[Shorter lists, Theorem 1.1](shortened-transport/shortened-transport.pdf) reached every fixed exponent below $500/1851$. That threshold exceeds $10000/37109$ by $44500/68688759$.
 
 [Conditional columns, Theorem 1.1](conditional-columns/conditional-columns.pdf) reached every fixed exponent below $10000/37109$. That threshold exceeds $125/464$ by $1375/17218576$.
 

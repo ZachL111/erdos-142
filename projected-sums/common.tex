@@ -1,0 +1,258 @@
+\section{Testing several powers on the same entries}\label{common}
+
+We will use finitely many powers \(a\), with fixed positive
+gaps. A power \(a\) in a moment calculation means a length
+\(\lceil L^a\rceil\). For the first eight columns of
+\eqref{intervals} the ordered powers, called cuts, are given
+in the accompanying table. Their maximum is denoted by \(S\).
+We also use intermediate powers for auxiliary tests. These
+are chosen before setting the tolerances in Section~\ref{records}.
+In the last column only the single power \(A/3\) is needed.
+Except for errors explicitly displayed, strict gaps are
+implemented by taking fixed interior exponents and then
+letting them approach the stated values.
+
+\subsection{Multiplicity with fewer axes}
+We first refine the classes to control boxes of several ranks.
+Fix a finite set of positive exponents \(x\) with \(x+\nu<A\).
+We choose \(\eps\) so that \(a_x=x+\nu+\eps<r-2\eps\) for each.
+Except for entries of expected total occurrence \(o(k)\), we may
+assume that every translate of a box of width \(w_D+2L^{\zeta/3}\)
+on \(\mathcal A\) with at most \(L^{a_x}\) additional axes contains
+at most
+\begin{equation}\label{paneltrim}
+ L^{x+\nu+g+6\eps},\qquad g=C-r ,
+\end{equation}
+tagged entries of the whole class \((b,C)\). Counts always include
+multiplicity, even when the images are the same group element.
+
+Indeed, remove a violating group whenever one exists. If
+\(\lceil L^{r-a_x-\eps}\rceil\) removals were possible for a
+class and exponent, their union would fit in a single test box of
+\eqref{classboxes}. Use the original axes once and append all extra
+axes and one nominal axis for each translation. Every element uses
+just its own group's coefficients, so this costs no width. The
+count would exceed \(L^{C+2\eps}\), a contradiction. Hence the full
+set removed in this step fits in one such box. By the nonexceptional
+marginal bound its expected occurrence is at most \(L^{C-b+4\eps}\).
+This tends to zero since \(C\le(b+t)/2+\nu+3\eps\) and
+\(b\ge l_*\). Work successively through the finite menu.
+
+This argument is useful also with a list of added frequencies
+already fixed. If its size is at most \(L^{x+\nu+\eps/2}\),
+there remains room for another \(\lfloor L^{x+\nu+\eps/2}\rfloor\)
+axes. In particular one can add a signed span of a list of this
+length by placing each of its entries on its own nominal axis.
+These counts include the tag even if several entries have
+the same frequency. Discarded entries are given a
+separate status. Now take any of a fixed finite number of
+powers \(u\) with \(t<u<A\), with \(\eps\) small also relative
+to \(A-u\). We may apply \eqref{paneltrim} at \(x=u-\nu\).
+Here are two consequences for neighborhoods on extensions
+by at most \(L^{u-\delta}\) extra axes, of log width at most
+\(w_D+3L^{\zeta/3}/4\), with any fixed small \(\delta>0\).
+In stating the bounds \(o_*(1)\) means errors made arbitrarily
+small by the mesh and slack choices followed by large \(L\).
+Write \(N_z\) for the count in a neighborhood centered at the
+value of the symbol \(z\). Neighborhoods in a given test use
+the same symmetric box. In both cases
+\(\log_L N_z\le u+g+o_*(1)\).
+
+\stephead{Tagged neighborhoods}
+On the whole class, for \(d\ge0\),
+\begin{equation}\label{tags}
+ \log_L\#\{z:N_z\ge L^d\}
+ \le b+\nu-\min\{(d-\nu)_+,b-u-g\}+o_*(1).
+\end{equation}
+For a nonempty set of indicated centers take a maximal
+disjoint family of their neighborhoods and attach the other
+indicated centers to meeting neighborhoods, leaving each
+selected neighborhood intact. This partitions a union of
+size \(L^{b+\nu-p'}\) into groups each having at least
+\(L^d\) members in a doubled translate.
+For \(d>\nu+2\eta\), drop from each group those tags
+contributing fewer than \(L^{d-\nu-\eta}\) members.
+This loses a vanishing fraction. Some slot supplies at least
+\(L^{b-p'-o(1)}\) members of the remaining groups.
+Apply \eqref{groups} to that slot. Either
+\(p'\ge d-\nu-o_*(1)\), or both \(p'\) and \(d-\nu\)
+are at least \((b-t)/2-o_*(1)\). In the second case there
+were at most \(L^{t+o_*(1)}\) groups. Add one axis for
+each of their representatives. As \(t<u\), \eqref{paneltrim}
+bounds the entire original union by \(L^{u+g+o_*(1)}\).
+This proves \eqref{tags}, with smaller \(d\) immediate by
+cardinality.
+
+\stephead{Neighborhoods within one slot}
+Put \(j_0=A-u\). In each slot of size exponent \(B\)
+and within each of its classes, we can arrange simultaneously
+\begin{equation}\label{untag}
+ \log_L\#\{z:N_z\ge L^d\}
+       \le\max\{B-j_0-d,u+g\}+o_*(1)
+\end{equation}
+for thresholds \(d\) bounded below by an arbitrarily small
+fixed positive number. To prove this take a fine finite
+mesh in \(d\), starting strictly above zero. Choose a small
+\(\chi>0\) below the initial threshold and the fixed gaps,
+then \(\eta,\eps\) sufficiently small compared with \(\chi\).
+Remove the family of disjoint groups just used whenever
+the displayed bound fails by \(5\chi\), using the complete
+remaining subalphabet of this slot and class. In at most
+\(\lceil L^{j_0-\chi}\rceil\) such operations the groups
+are all disjoint and their common axes fit \eqref{groups},
+by taking the union of the extra axes. For the total removed
+size \(L^{B-p'}\) we have either \(p'\ge d-2\eta\),
+or \(p',d\ge(B-t)/2-2\eta\). In the second case there are
+at most \(L^{t+4\eta}\) representatives, and adjoining them
+still fits \(L^r\) extra axes. Thus \eqref{classboxes} bounds
+the removed set by \(L^{A+g+2\eps}\) in that case.
+The union bound in the two cases is
+\(L^{\max(B-d,A+g)+2\eta+2\eps}\). But if the stated number
+of operations were reached, their lower counts would exceed
+this bound, since \(u+j_0=A\).
+
+Consequently the total removed obeys the same union bound.
+It has negligible probability per slot by the singleton
+bound and \(B-A-g\ge (B-t)/2-\nu-23\eps>0\).
+Repeat for the fixed finite menu and mark the discarded
+entries exceptional. All the counts persist under deletion.
+For thresholds below the first mesh point one uses the
+trivial size bound, with loss at most that mesh point in
+subsequent entropy estimates. The counts are unchanged under
+reflection. Translating the observations merely changes the
+centers. All the arguments establishing the bounds are
+deterministic over the eligible boxes.
+
+
+\subsection{The last power with a high label}
+
+Fix the ordered cuts \(a_1<\cdots<a_m=S\). A position remains
+high at \(b=a_j\) if its first low label is later than \(j\).
+It is high at all earlier powers too. Put
+\[
+ n_b=\lceil L^{A+b-2\tau}\rceil,\qquad
+ M_0=\lceil k/Q\rceil,\qquad
+ \mathcal L=k Q^3 L^{\zeta/8},
+\]
+where \(0<\tau<10^{-8}\) is smaller than all the fixed power
+reserves, and \(\eps\ll\tau\). Let \(C_0\) be sufficiently
+large compared with \(B_1\) and the fixed menu.
+
+Use the following selection on the available entries after
+the preceding deletions. At round \(j\) start at log width
+\(1.2w_D+(4j-3)\mathcal L\) and use \(\lceil Q\rceil\)
+levels separated by \(C_0 Q\). One may increase the interval
+between starts by \(O(C_0 Q^2)\) to leave \(4\mathcal L\)
+between rounds. At a level, if a centered box on the original
+axes, the extra axes retained so far and at most \(2mk n_b\)
+further axes contains \(L^{B_i-\tau}\) or more remaining entries
+in each of at least \(M_0\) slots, move these entries to this
+level and keep the new axes. Continue until impossible. Each
+slot contributes at most \(L^\tau\) groups, so the number of
+moves in a round is at most \(Q L^\tau\). Fix a level whose
+moved entries have total expected occurrence at most
+\(k/\lceil Q\rceil\). Undo the later levels, mark entries
+moved at this level exceptional and give the entries moved at
+earlier levels in this round first low label \(j\). Proceed with
+the remaining entries.
+
+Denote the extra axes through the chosen level by
+\(\mathcal A_b\) and its width by \(w_b\). These axis sets are
+nested, of sizes at most \(L^{A+b+\nu-\tau+o(1)}\).
+Every position low at \(b\) belongs to the centered box at
+\(w_b-C_0 Q\) on \(\mathcal A\cup\mathcal A_b\).
+No extension by \(2mk n_b\) axes at \(w_b\) captures the
+above numbers of remaining high entries in \(M_0\) slots.
+
+Mark the entries high at the end with label \(m+1\).
+At each power \(b\), mark as exceptional all higher labels
+in slots where \(n_b\ge\lceil L^{B_i-\tau}\rceil\) and at
+least that many high entries survive. There are fewer than
+\(M_0\) such slots, by using those entries themselves as
+additional axes. Slots with fewer such high entries may just
+have these entries discarded from their high labels at cost
+\(O(L^{-\tau+\eps})\) in probability per slot. Thus on every
+surviving position high at \(b\) we have
+\(n_b<\lceil L^{B_i-\tau}\rceil\), hence \(n_b<L^{B_i-\tau}\).
+In particular \(B_i>A+b-\tau\), which implies the rounded bound
+\begin{equation}\label{highsize}
+ B_i\ge A+b-10^{-7}.
+\end{equation}
+These steps do not require all slot sizes to exceed \(A+S\).
+
+\subsection{A simultaneous high count}
+
+We need a further deletion for tests of smaller rank shared
+by several positions. Fix a small mesh spacing \(\delta\)
+with \(\tau\ll\delta\). For each cut \(b\) and each of
+finitely many positive powers \(w<b-5\delta\), consider
+one list of at most \(L^{A+w+\nu+\delta}\) extra axes common
+to all slots, and a translate in each slot of the box on
+these and the original axes, at width at most \(w_b-C_0Q\).
+In the entries high at \(b\), we can arrange that
+\begin{equation}\label{smalltest}
+ \#\{\text{entries in the translate in slot } i\}
+             \le L^{B_i-(b-w)+4\delta}
+\end{equation}
+except in fewer than \(M_0\) slots per test.
+Indeed whenever it fails in \(M_0\) or more slots, delete
+the entries counted there. The total number deleted weighted
+by \(L^{-B_i}\) in slot \(i\), summed over slots, is at most
+\(k\). Hence at most \(Q L^{b-w-4\delta}\) moves occur.
+The union of the added axes, with an axis for each translation,
+uses at most
+\[
+ Q L^{b-w-4\delta}(L^{A+w+\nu+\delta}+k)
+     \le kL^{A+b-3\delta+o(1)}
+\]
+axes. The single centered box on this extension, padded with
+zeros off each list, contains all the deleted entries. By
+the stopping property at \(b\), fewer than \(M_0\) slots
+lost at least \(L^{B_i-\tau}\) entries. In all other slots
+the probability lost is at most \(L^{-\tau+\eps}\).
+Apply this procedure successively for the fixed menu of
+pairs \((b,w)\). We will include powers below the first
+common cut when required.
+
+This assertion applies along a realized path which adds axes
+as it goes. If the cumulative rank through a stage of power
+\(w\) is \(O(k L^{A+w+o(1)})\) and all its tests fit the
+specified width, use the entire final axis list in
+\eqref{smalltest}. For any subalphabet of log size
+\(V_i=B_i-y_i\) with \(w\le b-y_i-6\delta\), a stop due to
+\(L^{V_i-\delta}\) forbidden entries would violate the bound,
+since its right side is at most \(L^{V_i-2\delta}\).
+Thus only \(o(k)\) such stops are possible on each path.
+For bounded \(k\) there are none. The assertion concerns
+the number of exceptions to one common test. The exceptional
+set need not be the same on different paths.
+
+Before fixing any predictors, delete from each slot every
+intersection of a label and a class with fewer than
+\(L^{B_i-\tau/2}\) remaining entries. The number of such
+intersections per slot is bounded at fixed parameters, so
+the cost in expected occurrences is
+\(O(kL^{-\tau/2+\eps})=o(k)\). In the initial lists for
+that slot and label, pool all surviving class intersections.
+The pattern still specifies the actual class as well as
+the label.
+All these deletions assign an omitted status, leaving the
+actual letters in the tuple. Write \(\Theta\) for the resulting
+pattern. As in Section~\ref{records},
+\begin{equation}\label{pattern}
+ H_L(\Theta)=O(k/Q),\qquad \E_0 |K|\le 3tk/B_1+o(k).
+\end{equation}
+For \(i\notin K\) let \(u_i\) be the last cut at which it
+is high, zero if it is low from the start. Put \(h_i=A+u_i/2\).
+If it is high at the last cut let \(v_i=S\), otherwise let
+\(v_i\) be its first low cut. Thus the variable \(u_i\)
+now records a power and \(v_i\) a particular cut, distinct
+from the exponent \(v\) in Section~\ref{project}.
+
+The largest width here is \(O(w_D+\mathcal L)=o(kW)\).
+For mass comparisons on the enlarged lists this costs
+\(o(k)\) in natural log units, allowed wherever the cost
+is \(O(k L^a)\). The tests on a high marginal alone use the
+individual high frequencies and the original, smaller widths.
+In particular the small support tests on the original axes
+are never applied at the width \(w_b\).

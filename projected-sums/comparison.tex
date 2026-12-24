@@ -1,0 +1,231 @@
+\section{Combining the four tests}\label{comparison}
+
+We now conclude the argument on an oversized sequence.
+All decimals in this section and in the tables are exact
+rationals. Terms \(o_*(k)\) include the fixed small losses
+described below.
+
+\subsection{The last column}
+
+For \(.034<\nu\le.172\) we have \(t=.96605\) and
+\(a=A/3\). Use the version of \eqref{ttest} with
+\eqref{ninth}. The translate and shuffle inequalities
+needed here include
+\[
+ 2n<.35<l_*-t,\quad a/2>n,\quad
+ a-n>d_*,\quad a+n<1,\quad (A+a)/2+n<1.5,
+\]
+\[
+ 1.30+n<1.64<A,\qquad 2.05<A+a .
+\]
+There are no later masks or individual center prices.
+For \(B,g\ge0\),
+\[
+ B-g+(3A+3g-2B)_+\ge 3A/2 .
+\]
+Indeed if \(B\le3A/2\) the expression is minimized at
+\(g=0\). Otherwise it is minimized at \(g=2B/3-A\),
+where it is \(A+B/3\). Thus the active slots in
+\eqref{ninth} pay at least \(7A/6\) up to the total
+truncation error of \eqref{Dmax}. Since
+\(7A/6-2t>.001\) and the omitted cost is nonnegative,
+\eqref{pattern} and \(2z+2V=2tk-2F\) contradict the
+estimate upon taking \(B_1\) large and errors small.
+
+\subsection{The other columns}
+
+In each of the first eight columns use the cuts in
+\texttt{cuts.tsv}. Use \texttt{weights.tsv} as follows.
+Each row names its column by the upper endpoint \(n\)
+and gives its type, the initial cut \(a\), the second
+cut \(c_2\) when used, and a rational weight. Unused
+cuts are zero. Types \(\mathrm C,\mathrm Z,\mathrm T,\mathrm O\)
+denote respectively \eqref{ctest}, \eqref{ztest},
+\eqref{ttest}, \eqref{otest}. Denote the weights of the
+last two special types \(\mathrm b,\mathrm s\) by \(b,s'\).
+Divide every weight including these last two by the sum
+of just the four test types in the column. Henceforth
+use the normalized weights.
+
+Let \(p(B,g,d;u_i,v_i)\) be the weighted sum of the
+four active slot prices, with variables
+\(B=B_i,\ g=g_i,\ d=d_i\) at the fixed label.
+For this formula use \(D=(3A+3g-2B)_+\) in place of
+\(D_i^0\). On the domain below \(D\le d_*\).
+At a cut \(a\) use the high price if and only if
+\(u_i\ge a\). Denote the combined coefficients of
+\(V,Y,Y_K\), before either special row is used, by
+\(v_1,y_1,z_1\), respectively. The total weight of the
+\(\mathrm T\) tests is \(w_T\). In particular the
+\(\mathrm Z\) tests contribute their weight only to
+\(v_1\), and \(\mathrm O\) contributes half its weight
+each to \(v_1,y_1\). Put \(\alpha=v_1+s'-b\).
+We will verify the exact inequalities
+\begin{align}
+ 0<b<4/3,\quad s'<0,\quad
+ \min\{\alpha,y_1-s',z_1-s',w_T/3-b/2\}&> 4/10^5, \label{coeffs}\\
+ p(B,g,d;u_i,v_i)+\alpha D-s'd+b(3t-B)/2-2t&>1/4000 .
+                                                               \label{margin}
+\end{align}
+For \eqref{margin} the label runs through the number of
+cuts at which the slot is high, from zero to the full number.
+Thus \(u_i=0\) or the last such cut, and \(v_i\) is the
+first subsequent cut, using \(S\) also at the terminal
+high. The domain is
+\begin{equation}\label{domain}
+ B\ge B_*=\max(l_*,A+u_i-10^{-7}),\qquad
+ 0\le 2g\le B-l_*,\qquad 0\le d\le B .
+\end{equation}
+
+Here is the deduction. Apply the four tests to the same
+tuple law, and add \(s'\) times the identity
+\(V-Y-Y_K-\E_0\sum_{i\notin K}d_i=o(k)\) from
+\eqref{balance}. Use \eqref{coeffs} to drop the remaining
+terms in \(Y,Y_K\). On the \(V\) coefficient use
+\eqref{cubicsurplus} for \(\alpha\), and write
+\[
+ bV=b(3tk-T-3F)/2 .
+\]
+Truncate \(g_i\) to \((B_i-l_*)/2\) if larger, at total
+cost \(O(\eps k)+o(k)\) in expectation by
+\eqref{classsurplus}. All prices are piecewise affine with
+bounded slopes in this variable on the finite menu.
+The high size comparison \eqref{highsize} now gives
+\eqref{domain}, and the bound on \(D\) follows by
+\(3A+3g-2B\le 3A-3l_*/2-B/2\).
+No rank test used the truncated \(g_i\)'s.
+
+Subtract \(2tk-2F\) and collect terms. Writing \(m_i\)
+for the left hand side of \eqref{margin}, we get
+\begin{align*}
+ &(2-3b/2)F+\E_0\sum_{i\notin K}m_i\\
+ &\quad+\E_0\sum_{i\in K}
+ \left\{(w_T/3-b/2)B_i-w_T t/3+3bt/2-2t\right\}
+ \le o_*(k).
+\end{align*}
+The coefficient on every omitted size is positive.
+The constant term there is bounded independently of the
+cutoff. By \eqref{pattern}, the omitted contribution is
+bounded below by \(-O(k/B_1)-o(k)\), even if the omitted
+sizes add to order \(k\). The active contribution exceeds
+\((k-\E_0|K|)/4000\) and the term in \(F\) is nonnegative
+eventually. This is impossible.
+
+\subsection{Exact check of the continuous comparison}
+
+For reproducibility the companion program \texttt{verify.py}
+uses integer and rational arithmetic. We specify its proof
+of \eqref{margin}. Every test uses the sign of a rational number. Divide the expression
+on the left minus \(1/4000\) by \(B\). Use coordinates
+\[
+ (h,g',d')=(1/B,g/B,d/B).
+\]
+Constants become multiples of \(h\) and \(B\) itself
+becomes one. The transformed expression uses addition,
+rational scalar multiplication, minimum and maximum.
+The closure of the domain is the prism
+\[
+ 0\le h\le1/B_*,\qquad
+ 0\le g'\le(1-l_*h)/2,\qquad 0\le d'\le1 .
+\]
+In particular \(h=0\) is tested as well. Split the
+quadrilateral base along the diagonal from \((0,0)\) to
+\((1/B_*,(1-l_*/B_*)/2)\).
+For a triangle \(x,y,z\) at height zero with corresponding
+top vertices \(X,Y,Z\), take tetrahedra
+\[
+ (x,y,z,Z),\quad(x,y,Y,Z),\quad(x,X,Y,Z).
+\]
+They cover the prism. Indeed for barycentric coordinates
+\((r_x,r_y,r_z)\) in the triangle the height intervals
+are \([0,r_z],[r_z,r_z+r_y],[r_z+r_y,1]\).
+Degeneracies do not affect this argument.
+
+Push signs through the expression, exchanging minimum
+and maximum under negation. All multipliers after that
+step are nonnegative, with signed base coordinates.
+Compute four values on a tetrahedron for each expression
+so that their affine interpolation in barycentric weights
+is a lower bound throughout.
+For linear terms take their actual values. Add or scale
+bounds for the corresponding operations. At a minimum take
+the lesser value at each vertex, which under interpolation
+is no larger than either interpolated bound. At a maximum
+choose just one of the two bounds for the entire tetrahedron,
+using the one with larger sum of vertex values. No
+interpolation of a pointwise maximum is used.
+
+A strictly positive result at all four vertices certifies
+the tetrahedron. Otherwise bisect a longest edge with
+squared length \(240(\Delta h)^2+40(\Delta g')^2+
+9(\Delta d')^2\), replacing one endpoint in each of two
+children by the midpoint. They cover their parent by
+comparing the barycentric weights of the endpoints.
+A depth limit causes failure, never acceptance.
+Positive common denominators are carried implicitly in
+the vertex coordinates and positive factors of the
+expressions. The numbers of terminal tetrahedra and the
+greatest depths in column order are
+\[
+\begin{array}{c|rrrrrrrr}
+ n&.001&.002&.004&.008&.014&.020&.027&.034\\ \hline
+ \text{count}&38483&23569&20135&16754&10074&7630&6239&4637\\
+ \text{depth}&31&29&28&26&23&18&17&17
+\end{array}
+\]
+The algorithm therefore gives a finite proof by lower bounds
+on closed sets, with no truncation of the large \(B\) range.
+
+\subsection{Parameter order}
+
+We give the order explicitly to clarify the uniformity of
+the contradiction. The data and all the comparisons of
+fixed powers are independent of \(B_1\). The program
+checks \eqref{coeffs} and the fixed gaps used in the
+estimates. In particular in the first eight columns
+\[
+ \begin{gathered}
+ .35>2n,\quad t+.70+n<A+.43,\quad A/2+S+n<1.654<A,\\
+ S+n<1,\qquad (A+S)/2+n<1.5,\qquad 1.92<A+.43.
+ \end{gathered}
+\]
+At the \(\mathrm T\) cuts the reserves include
+\[
+ \begin{gathered}
+ \xi>2.055,\qquad a-n>d_*,
+ \qquad R_a>A+S/2,\qquad R_a<2(\xi-S),\\
+ \xi-R_a/2-n>\max(\xi-a,r_0)/2,\quad
+ t<u<A,\quad a+n<u,\quad 2A-t-a-3n>2j_0 .
+ \end{gathered}
+\]
+These are checked at the actual paired values of \(a,n,t\).
+No bound at a smaller cut is inferred from a larger one.
+
+Choose \(B_1\) large enough for the omitted count.
+At fixed cutoff choose the price reserves and approximation
+errors small relative to the displayed margins. Fix
+the finite recursion depths and at each step a sufficiently
+large fixed moment, with the corresponding repetition
+bound at the next step. Take the size penalty slopes
+sufficiently near their limits, then choose the auxiliary
+power meshes, smaller selection and history tolerances,
+and the finite translate tests. Use a common refinement for
+the prescribed deletions, without inserting additional
+cuts into the price table. Choose \(\tau,\eps\) in that
+order small enough for these choices, including
+\(2\tau<.00005\). Take the neighborhood threshold and
+interpolation slacks in Section~\ref{products} with
+positive rank and width reserves before sending \(L\) to
+infinity. They may equivalently be fixed before the
+common deletions, since only finitely many powers are
+involved. Each error on a bounded number of repeated
+positions or bounded alphabets can thus have an
+arbitrarily small coefficient at the fixed cutoff.
+The initial selection and change of scale were made
+along a subsequence with vanishing relative errors, before
+the fixed physical comparisons. This reasoning includes
+bounded \(k\), where an exceptional count \(o(k)\) of
+positions is eventually zero.
+
+This contradicts the oversized hypothesis in every column.
+The finite reduction of Section~1 proves Theorem~\ref{main}.

@@ -1,0 +1,33 @@
+\section*{Verification and AI assistance}
+\addcontentsline{toc}{section}{Verification and AI assistance}
+
+The files \texttt{cuts.tsv} and \texttt{weights.tsv} give the
+complete rational input for Section~\ref{comparison}. The
+program \texttt{verify.py} checks the parameter comparisons,
+\eqref{coeffs} and \eqref{margin}. It reconstructs the
+integer inputs and the eight table statements of the Lean
+supplement. The negative controls include an expression which
+is strictly positive at every original vertex and vanishes
+on an interior section.
+
+The Lean~4.33.1 supplement checks the table parameters and
+global coefficients, the last column and the cap comparison.
+It also proves the rules for lower bounds, bisection and
+triangular prisms in integer homogeneous coordinates. In
+particular, the rules apply to arbitrary nested expressions
+after signs have been moved to the inputs. The execution of
+the covering algorithm on the individual tetrahedra is
+checked in Python. The translation from the inequalities to
+the expressions, the real-variable argument, and the
+analytic proof require mathematical review. Theorem~\ref{main}
+has not been formalized in Lean.
+
+Zachary J. Lewis is the sole human author. Codex (OpenAI)
+assisted with the arguments, writing, computation and
+verification. A separate model-assisted review examined
+the analytic proof, reconstructed the comparisons and
+inspected the verification algorithm. The cited series
+includes contributions from GPT-6.3 Astra and Codex
+(OpenAI), Gemini~4 Neon (Google) and Claude Fable~5.2
+(Anthropic). This preprint has had no independent human
+peer review.

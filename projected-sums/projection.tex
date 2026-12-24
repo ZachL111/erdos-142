@@ -1,0 +1,222 @@
+\section{One law for all projections}\label{project}
+
+\subsection{Moving to the centers of the cover}
+
+Give each cell in \(E_0\) one witness in the cover. Assign all
+its constituents to the sum of that witness including the
+common shift. Merge identical sums, choosing one witness per
+distinct sum. Thus there are at most \(e^{4096h}\) distinct
+centers, and the log of their number is also at most
+\(Q(\sum_iN_i+N_*)=O(h')\). Call the list of axes before
+narrowing \(\mathcal A\). Relative to \(H\) it has at most
+\(B_i'+2B_{\rm mid}\) further axes. Every displacement to its
+assigned center belongs to the common box at log width
+\(w_0=u_i+O(Q^2L^{\zeta/2}+Q)\).
+
+Use the probability on the centers proportional to their
+assigned weights. For \(0\le j\le\lceil Q^2\rceil\) let
+\(m_j(c)\) be the mass in the translate at \(c\) of
+\(\mathcal A[w_0+j Q^2]\). Summing the mean log ratios
+\(m_{j+1}/m_j\) gives at most the entropy of the center,
+which is \(O(h')\). At some step \(j\) a set of mass at least
+\(1/2\) has ratio at most \(\exp(O(h'/Q^2))\).
+Choose a maximal subset of that set separated outside the
+larger box of the step. Its translates of the smaller box
+are disjoint, and its translates of the larger one cover the
+set. Keep the original constituents belonging to the smaller
+translates, assigning them to the corresponding chosen centers.
+Their log weight is at least \(h'-o(h')\). Their displacements
+fit at \(w_D=w_0+jQ^2+3\).
+
+Use the regular narrowing \(C\) on \(\mathcal A\) with factor
+\(M^{-100}e^{-w_D}\) on nominal radii, followed by a common
+regularizing factor in \([1,2]\). The chosen centers are
+\(C\)-separated since \(\Omega_C-\Omega_C\) fits in the larger
+box of the step. Apply \SL, (43). Its proof by Parseval sums
+over the selected sets before choosing the translate and
+normalized helper. The factor \(S_H/S_C\), in the notation
+of that formula, is bounded below by
+\[
+ \exp\big(-2(B_i'+2B_{\rm mid})/m_0-o(1)\big)=\exp(-o(\kappa')) .
+\]
+Here the radius cost increases by at most \(w_D+100\log M=o(W)\).
+Neither bounded multiplicative amplification at individual
+points nor a ratio tending to one is required.
+
+Discard zero amplitudes. We have a \(C\)-separated family
+\(\mathcal F\), with positive exact weights \(a'\) for this
+one helper, total weight \(W'\) and probability \(p=a'/W'\).
+In particular \(\log W'\ge h'-o(h')\). Each frequency equals
+the sum of its chosen entries and the fixed shift, with no
+box error. Its tuple is a deterministic function of the frequency.
+
+\subsection{Using the spare rank}
+
+The configuration of singleton cells at these very frequencies
+is eligible at level \(i+1\). Indeed,
+\[
+ d(C)\le d_{\rm in}+B_i'+2B_{\rm mid},\qquad
+ v(C)\le v_{\rm in}+4(i+1)L^\zeta,\qquad
+ B_{i+1}'-B_i'\ge B/(5J).
+\]
+Since \(R<A\), \(2B_{\rm mid}=o(B/J)\). In particular we can
+add \(\lfloor B/(6J)\rfloor\) axes. The log width
+\(u_{i+1}-300\log M\) in \eqref{upperopt} admits, on the
+pre-narrowing list and these new axes,
+\[
+ w_D+2L^{\zeta/3}+O(Q^4)
+\]
+with room for polynomial dilations. Indeed the old axes have
+only become narrower in radius and \(u_{i+1}-u_i=L^{2\zeta/3}\).
+We call noises on translates of these boxes admissible here.
+For every law \(q\) on \(\mathcal F\), uniformly for such
+independent noises and \(1\le j\le q_0^3s\), we get
+\begin{equation}\label{posthost}
+ b_j(q,D)\ge 2 F_{a'}(q)-(2-\lambda)h'-o(h').
+\end{equation}
+Use \eqref{upperopt} and \(\Lambda\ge2\) for nonnegative
+free energy. Otherwise the assertion follows from
+nonnegativity of information. In this formula the images are
+the exact frequencies.
+
+We use the histogram bound repeatedly. For \(s=L^{v+o(1)}\)
+samples from a slot of size \(L^b\), the histogram can be
+given at log cost per sample at most
+\[
+ \frac1s\log\binom{s+L^b-1}{s}
+ \le 1+\log(1+L^b/s)
+ \le Q(b-v)_++o(Q).
+\]
+The error is uniform even in \(b\). Replace nominal sizes by
+attained sizes, writing \(P(x)=\sum_i(b_i-x)_+\) over
+all the slots including the extra one. Histogram data suffice
+for the whole sum of frequencies. Thus \(b_s(p,D)\le
+g_s(p,D)\le QP(v)+o(h')\). By \eqref{nominal} and
+\eqref{posthost} this forces
+\begin{equation}\label{both}
+ \log W'=h'+o(h'),\qquad P(v)=\lambda\kappa'+o(\kappa').
+\end{equation}
+Moreover any event of probability \(\pi>0\) under \(p\),
+also on a randomized extension, on which the frequency has
+a test representation by \(O(\kappa')\) slots satisfies
+\begin{equation}\label{event}
+ 2\log_L\pi+P(v)-P_{\rm test}(v)\le o(\kappa') .
+\end{equation}
+Indeed condition on the event. The resulting law has
+divergence at most \(-\log\pi\) from \(p\), and its free
+energy is the log weight less that divergence. Use
+\eqref{posthost} and the test histograms. A test may have
+a shift and an error inside the above allowances, leaving
+room for summing \(s\) copies of the error and absorption
+by a full lift. Fix witnesses, give the histograms and use
+this lift in the score upper bound. This reasoning needs no
+lower bound on \(\pi\).
+
+\subsection{A uniform lower bound on sizes}
+
+For all but \(o(\kappa')\) ordinary slots, \(b_i\) exceeds
+\(v+.1\), by the gap in \eqref{nominal} and equality in
+\eqref{both}. The extra list costs its full nominal size,
+so if \(\kappa'\) stays bounded its attained log size is
+\(o(1)\). Such a list, if nontrivial, can be kept for the
+merging argument below. Let \(a_L=\lfloor m_0/J^3\rfloor\)
+and \(A_L=\log_L a_L=A-o(1)\).
+Take an arbitrary subset \(I\) of slots. In each sample
+\(\min(a_L,L^{b_i})\) distinct values uniformly, independently
+across \(i\). By averaging, some outcome keeps an event of
+probability at least \(L^{-\sum_I(b_i-A_L)_+}\). Delete those
+slots in a test on the event by using the sampled values as
+axes. This fits the spare rank since the count is
+\(O(\kappa')=O(\kappa)\) and \(J\) tends to infinity. Repetitions
+use \(O(Q)\) extra log width. Thus
+\[
+ \sum_{i\in I}\big((b_i-v)_+-2(b_i-A_L)_+\big)\le o(\kappa').
+\]
+Take all positive summands. Above \(A_L\) these equal
+\(2A_L-v-b_i\). Consequently outside \(o(\kappa')\) ordinary
+slots we have \(b_i\ge 2A-v-o(1)\), uniformly by choosing
+the convergence sufficiently slowly. The exceptional ordinary
+slots have total log size \(o(\kappa')\) in base \(L\).
+An extra slot below the cutoff costs \(o(\kappa')\) too,
+by the preceding observation when \(\kappa'\) is bounded.
+
+If necessary combine all the small slots into one, using the
+actual support of their sum. While this aggregate still falls
+below the cutoff, add ordinary slots one at a time. At growth
+the procedure ends since the full sum determines the frequency
+and \(\log_L|\mathcal F|\ge3\log_L W'\) by \eqref{global}.
+In the bounded case there are no small ordinary slots eventually.
+An extra slot of size exponent \(o(1)\) can be combined with
+one ordinary slot. Its sum with that slot has size exponent
+at least the ordinary exponent less \(o(1)\), by counting
+possible translations. Decrease the uniform cutoff by this
+\(o(1)\) if needed.
+
+At growth, just before the last addition, using this still
+bounded aggregate in \eqref{event} at probability one shows
+that the slots already included have total price \(o(\kappa')\).
+Thus only \(o(\kappa')\) ordinary slots are used in the entire
+merge. The last addition can cost at most the preceding
+bounded log size beyond its own price. For bounded \(\kappa'\)
+the additional price is \(o(1)\). The reverse comparison follows
+from \eqref{event}. In either case on writing \(k\) for the
+new number of slots, \(B_i\) for the attained sizes in log
+units, \(T=\sum_i B_i\) and \(z=\log_L W'\), we have
+\begin{align}
+ k&\asymp\kappa', & k&=L^{\nu+o(1)}, & T&=O(k),\notag\\
+ B_i&\ge2A-v-o(1),& T-vk&=\lambda z+o(k),& H_L(p)&\ge3z .
+ \label{attained}
+\end{align}
+Here \(H_L=H/Q\). In particular \(sk/L\ge Q^2\)
+eventually, since \(s\ge q_0^2 l\) and \(z_0 J\to\infty\).
+After fusion the frequency and its tuple still determine each
+other. No further maximizing choice of the helper or frequency
+law is made.
+
+For \(t>v\) in our comparisons \(t<\min_i B_i\). On the
+new slots \(P(t)=T-tk\). For every test of at most \(k\)
+slots, \eqref{event} implies
+\begin{equation}\label{test}
+ 2\log_L\pi+P(t)-P_{\rm test}(t)+(t-v)(k-k_{\rm test})
+ \le o(k).
+\end{equation}
+Indeed \(P_{\rm test}(v)\le P_{\rm test}(t)+(t-v)k_{\rm test}\).
+This gives the same cost for simultaneous tests as for a
+single one, in the sense that the error is uniform over the
+permitted choices.
+
+\subsection{Conditioning and projection}
+
+For a subset \(J'\) of slots write \(X_{J'}\) for its sum and
+\(p_{J'}\) for its word law. For every \(q\) on the support of
+that word law let \(S_s^{J'}(q)\) be the sum of \(s\) independent
+images \(X_{J'}\). Then for all admissible \(D\),
+\begin{equation}\label{projected}
+ \frac{h_D(S_s^{J'}(q))}{sQ}
+ \ge T_{J'}-v|J'|-2\KL(q\Vert p_{J'})/Q-o(k).
+\end{equation}
+Lift \(q\) by the old conditional law on the remaining
+coordinates. Its divergence is unchanged. Apply
+\eqref{posthost} at \(s\), using \(g_s\ge b_s\).
+Give the complementary histograms with the noisy projected
+sum to reconstruct the noisy full sum. The extra cost is
+at most \(T_{(J')^c}-v|(J')^c|+o(k)\) per sample in base \(L\).
+This proves \eqref{projected} by \eqref{attained}.
+There is no assumption that partial sums are injective.
+
+We will restrict \(p\) by events of mass \(L^{-o(k)}\),
+allowing also fixed auxiliary constants taken to their limits
+after \(L\). On any resulting law still bounded by
+\(L^{o(k)}p\), discard tuples having, for some projection,
+current marginal mass less than \(L^{-T_{J'}-k/\sqrt Q}\).
+The probability removed is at most
+\(2^k L^{-k/\sqrt Q}\) by counting. On the remaining supports,
+for every projected law \(q\) we have
+\begin{equation}\label{allsupport}
+ \frac{h_D(S_s^{J'}(q))}{sQ}
+ \ge 2H_L(q)-T_{J'}-v|J'|-o(k).
+\end{equation}
+Indeed \(p_{J'}\) is at least \(L^{-T_{J'}-o(k)}\) pointwise
+there. A loss of \(L^{\eta k}\) in domination instead adds
+\(2\eta k\) to the error. Reflection of the sum is also
+allowed by reflecting the noise.

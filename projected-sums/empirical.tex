@@ -1,0 +1,671 @@
+\section{An experiment with empirical measures}\label{empirical}
+
+We next use several different treatments of slots in one
+comparison. In this experiment the conditional density of a
+list history and the number of surviving words play different
+roles. The list tests use an auxiliary probability obtained
+by maximizing a density. The count of words still uses the
+bins of the original tuple law.
+
+\subsection{Prices and assertion}
+
+For the first eight columns fix an indicated cut \(a\)
+for this experiment. Put
+\[
+ \xi=A+a-n,\quad R_a=\xi-n,\quad
+ u=A-t+a-2n,\quad j_0=A-u=t-a+2n,
+\]
+\[
+ r_0=A+a-1,\quad c=1-(a+n)/u,\quad
+ \phi=c/(1+c),\quad X_i=B_i-a-n-g_i .
+\]
+Here \(u\) without subscript is an interpolation power.
+Use \(d_*=(3A-2l_*)_+\) and for this proof truncate \(D_i\)
+at \(d_*\), writing \(D_i^0=\min(D_i,d_*)\).
+This particular truncation costs \(O(\eps k)+o(k)\) on
+the typical patterns of Section~\ref{records}, by
+\eqref{Dmax} applied to the slots exceeding the cap.
+
+An omitted position pays \((B_i-t)/3\). For every other
+position let \(T_i(a)\) be the maximum of the following
+offers. We suppress the slot index on \(B,g,X,D^0\).
+Every position under consideration can choose from
+\begin{align}
+ &(B-t)/3,\qquad 2X/3,\qquad \min\{X,(X+r_0)/2\},\notag\\
+ &\min\left\{X,\frac{X+r_0+cg}{2},
+       \frac{(1-\phi)X+r_0+\phi(g+j_0-n)}{2-\phi}\right\}.
+                                                        \label{extoffers}
+\end{align}
+On \(u_i<a\) add
+\begin{equation}\label{rawlo}
+ X+n+D^0,\qquad X+cg .
+\end{equation}
+On \(u_i\ge a\) put \(q=u_i-a\) and add
+\begin{equation}\label{rawhi}
+ \min\{R_a,\ h_i-n+D^0,\
+       \max(X+n+\max(D^0,q),\,X+q+cg)\}.
+\end{equation}
+If additionally \(u_i<S\), write \(E=\xi-v_i\) and add
+\begin{align}
+ &\min\{R_a,X,(X+E)/2\},\notag\\
+ &\min\left\{R_a,X,\frac{X+E+cg}{2},
+       \frac{(1-\phi)X+E+\phi(g+j_0)}{2-\phi}\right\}.
+                                                        \label{lateoffers}
+\end{align}
+We claim
+\begin{equation}\label{ttest}
+ \E_0\left[\sum_{i\notin K}T_i(a)
+           +\sum_{i\in K}(B_i-t)/3\right]\le\mathcal B+o_*(k).
+\end{equation}
+
+We include a shorter version for the ninth column in the
+proof. Take \(a=A/3,\ \xi=A+a\). Use just the aggregate
+offer \((B_i-t)/3\) for the omitted slots, and on every
+other position use
+\begin{equation}\label{ninth}
+ P_i=\min\{A+a/2,\ B_i-a-g_i+D_i^0\}
+\end{equation}
+in place of \(T_i(a)\). All these latter positions take
+the first selection described below, irrespective of their
+original low or high status. There are no individual cells
+or later stages in this version.
+
+\subsection{Choice of roles}
+
+The choices are made at the original pattern, before any
+further restrictions.
+\begin{enumerate}
+\item Put all positions taking the first offer into one
+aggregate, including omitted positions. The aggregate
+symbol is the word, not just its frequency sum.
+\item The remaining offers of \eqref{extoffers} use separate
+external alphabets. They will have center indices and
+internal letters, as will the aggregate.
+\item Use the positions of \eqref{rawlo} with their full
+alphabet, as low positions at the initial power \(a\).
+Positions taking \eqref{rawhi} use the actual raw letters,
+with selection after optimization. Both these kinds and
+the active positions of \eqref{ninth} are called raw.
+\item The offers \eqref{lateoffers} use a separate alphabet
+of centers and internal letters, but the centers will be
+treated at the later power \(v_i\).
+\end{enumerate}
+The proof below works with fixed interior prices arbitrarily
+near the stated ones. Use a fixed reserve in \(R_a\),
+writing \(R'<R_a\) with \(\xi-R'>\nu\). All small losses
+are taken after this choice. Roles and powers are fixed on
+each pattern, allowing finite meshes for continuous parameters.
+
+\subsection{Bins and the maximizing product}
+
+Use the full bins of \eqref{incident}, writing \(X_0\) for
+the lower endpoint there, and \(Y_0=V-X_0\), increased to
+zero when necessary. For the subset \(D\) in the aggregate
+bin also its unconditional marginal surprisal
+\(-\log_L\Prb_0(U_D)\) at mesh \(k/Q\), with upper endpoint
+\(\Gamma\). Simultaneously over all subsets the probability
+of exceeding \(T_D+k/\sqrt Q\) is at most \(2^kL^{-k/\sqrt Q}\).
+Discard this tail. Put \(x=T_D-\Gamma\ge-o(k)\). The number of
+observed aggregate words is at most \(L^\Gamma\), and
+\eqref{erase} shows that on the original axes with at most
+\(L^{1.64}\) extra axes and width \(w_D+L^{\zeta/3}\)
+the number in any one translate is at most \(L^{d_0}\), where
+\begin{equation}\label{aggcap}
+ d_0=\Gamma-\tfrac12\sum_{i\in D}(B_i-t)+o(k).
+\end{equation}
+Take a uniform nonnegative allowance by increasing the error.
+The use of the letter \(D\) for the subset does not change
+the packed width \(w_D\). A missing aggregate can always
+be replaced by one dummy with zero prices.
+Write \(b_0\) for the log amplitude in a full bin up to
+\(O(k/Q)\). The bins and patterns cost \(o(k)\) in entropy.
+There are \(L^{o(k)}\) bins. Discard bins of probability
+below \(L^{-\delta_L k}\), taking \(\delta_L\) tending to
+zero sufficiently slowly that the total loss is \(o(1)\).
+Each remaining bin has \(L^{T-X_0+o(k)}\) tuples.
+
+Each original tuple is an edge of the product of the
+indicated alphabets. On each separate position, including
+the aggregate, choose a nonempty subalphabet. On a raw low
+of \eqref{rawlo} allow no optimization, padding with zeros
+up to the original cardinality. A dummy with coefficient
+zero can be omitted from every frequency count.
+Write \(V_i\) for the current log size, locally also using
+this notation on the aggregate. For every nonraw position
+partition into cells of equal cardinality \(L^{b_i}\)
+with \(L^{\Lambda_i}\) indices, \(\Lambda_i=V_i-b_i\).
+Give each cell a center in \(\widehat G\). All differences
+of its letters from that center must lie in a common box
+specified below. At level \(j\), take as fixed axes
+\(\mathcal A\) and \(\mathcal A_a\), allow at most \(jD_*\)
+additional axes, and use log width
+\begin{equation}\label{onestep}
+ w(j)=w_a+(j+1)L^{\zeta/8},\qquad
+ D_*=\lceil k L^{\xi-\eta/2}\rceil .
+\end{equation}
+Here \(\eta>0\) is sufficiently small compared with all
+the strict power gaps. Use \(0\le j\le\lceil kQ\rceil\)
+for the first eight columns, \(0\le j\le\lceil Q\rceil\)
+for the ninth. Thus the optimizer additions are
+\(o(kL^{A+a})\), since \(\nu\le n\) in the first case.
+The largest width still precedes the next original round
+with room for a fixed number of additional stages. Fixed
+axes at every level are not charged to a single increment.
+
+Write \(\rho_*\) for the edge density on the current
+product. At each level maximize
+\begin{equation}\label{objective}
+ \Phi=2\log_L\rho_*+\sum_i F_i
+\end{equation}
+over choices with at least one edge. Here are the prices
+\(F_i\). All multiplicities in this optimization are
+retained.
+\begin{itemize}
+\item Raw lows of \eqref{rawlo} keep their chosen price.
+On \eqref{rawhi} use \(P_i\) as in that formula with \(R'\)
+in place of \(R_a\). On these and on \eqref{ninth} use
+\[
+ F_i=(P_i-(2-\epsilon_0)y_i)_+,\qquad y_i=B_i-V_i ,
+\]
+with \(\epsilon_0>0\) arbitrarily small. These prices vanish
+at \(V_i=0\).
+\item On the aggregate and on an individual external
+alphabet choosing \(2X_i/3\), take
+\begin{equation}\label{twothirds}
+ F_i=2(V_i-d)/3+(b_i-d)_+/3 .
+\end{equation}
+Here \(d=d_0\) on the aggregate and \(d=a+\nu+g_i\)
+otherwise. Alphabet and translate bounds below allow the
+\(O(\eps)\) errors of \eqref{paneltrim}. In particular the
+price may be negative.
+\item On every remaining position use \(d=a+\nu+g_i\).
+Write
+\[
+ X'=B_i-d,\quad l=(b_i-d)_+,\quad e=(d-b_i)_+,\quad
+ x_i=\Lambda_i-e,\qquad X'=B_i-V_i+l+x_i .
+\]
+For a slope \(0<\alpha<1\) to be specified take
+\begin{align}
+ I_i(b)&=c\min\{g_i,(g_i+j_0-B_i+b)_+\},\notag\\
+ F_i&=l+I_i(b_i)+\alpha(x_i)_+ .                          \label{priced}
+\end{align}
+The slope can vary by slot. In a later role require
+\(\alpha X'<R'\). We will show that \(\alpha X'\) can
+approach or exceed the selected price up to arbitrarily
+small losses. Arguments using \(I_i\) are for these
+individual positions only.
+\end{itemize}
+
+Start with singleton cells and all observed alphabets.
+Relative to the nominal counts, the log density is at
+least \(-X_0+x\) plus the sum of the log size drops
+from \(B_i\) on individual positions and from \(\Gamma\)
+on the aggregate, up to \(o(k)\). This follows by counting
+the edges of the bin. All prices lose at most twice these
+drops at singleton cells. Moreover \(X'\ge X_i\), and
+\(2(\Gamma-d_0)/3\) gives the advertised aggregate price.
+Thus initially
+\begin{equation}\label{initialphi}
+ \Phi\ge \sum_i\text{chosen price}_i-2X_0+2x-o_*(k).
+\end{equation}
+
+The maxima are nondecreasing, finite and \(O(k)\) in
+absolute value by the size bounds and \eqref{initialphi}.
+There is a maximizing product at a level for which the next
+increase is \(O(1/Q)\), or \(O(k/Q)\) in the ninth column.
+Fix such a product and let \(\Prb_*\) be uniform on its
+edges. Restricting a raw optimized position by a factor
+\(L^{-p}\) costs it at most \((2-\epsilon_0)p\) in price,
+so the event has probability at most \(L^{-\epsilon_0p/2}\).
+Fixing its letter costs at most \(F_i\), hence at most
+\(R'\) for \eqref{rawhi} or \(A+a/2\) in \eqref{ninth}.
+Restricting a set of centers at fixed internal size in
+\eqref{priced} costs at most \(\alpha\) times the log size
+drop, and fixing one center costs at most \(\alpha(x_i)_+\).
+As in \eqref{rectatom}, simultaneous prescriptions with total
+log size drop \(p\) and price loss at most \(f\) have
+probability at most \(L^{-p+f/2}\). These are statements
+under \(\Prb_*\) before any attempts or labels are observed.
+
+
+\subsection{One more level and the distribution of centers}
+\label{mergers}
+
+Use scale \(m_i=1\) for an individual position, \(m_i=k\)
+for the aggregate, only in the center counts. Keep indices
+of marginal probability at least \(L^{-\Lambda_i-m_i/\sqrt Q}\)
+under \(\Prb_*\). The other indices cost \(o(k)\) expected
+individual positions and probability \(o(1)\) on the aggregate.
+No conditioning on these restrictions is used.
+
+First consider \eqref{twothirds}. Drop subscripts and let
+\(e=(d-b)_+\), \(D^*=(2\Lambda+e)/3\). On the optimizer
+axes plus at most \(D_*\) further axes, at width at most
+\(w(j)+L^{\zeta/8}/2\), let \(N_l\) count the retained
+indices in a box about the center of a retained index \(l\).
+Uniformly,
+\begin{equation}\label{centerhist}
+ L^{-\Lambda}\#\{l:\log_L N_l\ge h\}
+ \le L^{-(h-e)_+/2+o(m_i)} .
+\end{equation}
+For \(h>0\) take disjoint neighborhoods maximally among
+the indicated centers. Attach the other indicated indices
+to meeting neighborhoods, keeping all selected sets intact.
+Subdivide each group into blocks of \(\lceil L^h\rceil\)
+indices and drop the remainder. At least half the original
+number of indicated indices remains in total, counting also
+the additional indices. Write \(L^{-p}\) for their fraction
+of the whole alphabet of centers. Restrict to these indices
+and merge each block into one cell. The new internal size
+exponent increases by at least \(h\). The old displacements
+and the doubled box of each block fit at the next level,
+on the same added axes for every block. By the marginal
+threshold the log density loses at most \(m_i/\sqrt Q\).
+The increase of \(\Phi\) is at least
+\(-2m_i/\sqrt Q-2p/3+(h-e)_+/3\).
+The choice of level gives \eqref{centerhist}.
+
+Binning by \(\log_L N_l\) at spacing \(m_i/Q\) and using
+the log-sum inequality now gives for every law \(q'\) on
+these indices
+\[
+ \E_{q'}\log_L N_l\le e+2(\Lambda-H_L(q'))+o(m_i).
+\]
+Indeed \(\sum_l L^{(\log_L N_l-e)/2}\le L^{\Lambda+o(m_i)}\)
+over retained indices. Thus for any noise with support
+differences in the indicated box, the one-letter score of
+the center in base \(L\) is at least
+\begin{equation}\label{centerthree}
+ 3(H_L(q')-D^*)-o(m_i)
+\end{equation}
+by the posterior support size bound.
+
+Next consider \eqref{priced} with \(x_i=x>0\). In this
+calculation \(x\) is the center quantity, distinct from the
+aggregate deficit. Let \(V=V_i\) here only. For a group
+of retained indices of fraction \(L^{-p}\) in any one
+translate as above, restrict to that group and merge it
+entirely, taking the translating point for the new center.
+Its internal exponent becomes \(V-p\). With
+\(\beta'=1-\alpha\) and \(P'\) its probability, we have
+\begin{align}
+ 2\log_L P'+p+\beta'x+I_i(V-p)-I_i(b_i)&\le o(1),\notag\\
+ p&\ge\beta'x+I_i(V-p)-I_i(b_i)-o(1).
+ \label{groupprice}
+\end{align}
+Indeed the log density changes by \(\log_L P'+p\), and
+\((V-p-d)_+\ge l+x-p\). Use stability and then the floor
+on the individual indices.
+
+The pointwise bound on \(g_i\) in Section~\ref{records}
+gives \(X'-g_i>2j_0\) with fixed slack in these columns.
+We claim
+\[
+ I_i(V-p)-I_i(b_i)
+ \ge c\min\{g_i,(g_i+j_0-X'+x-p)_+\}.
+\]
+If \(I_i(b_i)=0\) this follows from \(B_i-V\le X'-x\).
+If both terms are on the linear part, their difference is
+\(c(\Lambda_i-p)\) and \(\Lambda_i\ge x,\ X'\ge g_i+j_0\).
+When \(I_i(V-p)=cg_i,\ I_i(b_i)>0\), the difference is
+\(c(B_i-b_i-j_0)_+\ge c(x-j_0)_+\), which suffices by
+\(X'-g_i\ge2j_0\). This proves the claim.
+
+The fixed point of
+\[
+ p=\beta'x+c\min\{g_i,(g_i+j_0-X'+x-p)_+\}
+\]
+is \(p_0(x)=\beta'x+\min\{cg_i,\phi(g_i+j_0-X'+\alpha x)_+\}\).
+The second part of \eqref{groupprice} implies
+\(p\ge p_0(x)-o(1)\). The sum of \(p\) and the right hand
+side of the fixed point equation is increasing since \(c<1\).
+At the fixed point that sum is \(2p_0(x)\).
+Consequently the first part gives the separate estimate
+\begin{equation}\label{groupdeletion}
+ P'\le L^{-p_0(x)+o(1)} .
+\end{equation}
+
+\subsection{Buying the center price}
+
+For an external position put \(E'=\xi+\nu-1\), for a later
+position \(E'=\xi-v_i\). Choose \(\alpha\) so that
+\begin{equation}\label{alphatest}
+ \max_{0\le x\le X'}(\alpha x-p_0(x))<E' .
+\end{equation}
+The ordinary condition \((2\alpha-1)X'<E'\) suffices.
+For \(\alpha\ge2/3\) the function maximized here is
+increasing, since \(\phi<1/2\). We may therefore take
+\(p=\alpha X'\) approaching, from below, the minimum of
+\[
+ X',\qquad (X'+E'+cg_i)/2,\qquad
+ \frac{(1-\phi)X'+E'+\phi(g_i+j_0)}{2-\phi}
+\]
+whenever improving on \(2X'/3\), subject also to the later
+cap \(R'\) for later positions. This follows by solving
+\(\,2p-X'-\min\{cg_i,\phi(g_i+j_0-X'+p)_+\}<E'\). If the second bonus is zero, satisfying the stronger
+inequality with the untruncated argument still suffices.
+
+For an external position \(X'=X_i+n-\nu\) and
+\(X'+E'=X_i+r_0\). The last numerator decreases by at most
+\(\phi n\) relative to the expression with \(X_i,r_0\).
+This proves availability of the last two offers in
+\eqref{extoffers}, using \(2X'/3\) from \eqref{twothirds}
+when larger. For a later position the expressions are
+nondecreasing in \(X'\) at fixed \(E'\). If the ordinary
+price fails to reach \(R'\) because \(X'\) itself is too
+small there is no improvement beyond \(X'\). Otherwise,
+if \((X'+E')/2<R'\), then
+\(X'<2R'-E'<3E'\), since \(R_a<2(\xi-S)\).
+Thus the bonus can improve the ordinary price only where
+slopes above \(2/3\) are available. This proves
+\eqref{lateoffers}. All the choices can be made with fixed
+strict gaps up to any prescribed error by compactness at
+fixed cutoff, or directly by reducing the target slightly
+and taking a finer mesh of slopes.
+
+Here is the use of \eqref{alphatest}. It includes the order
+in which the extra axes can be selected. Start with the
+optimizer axes. Allow an additional common list of
+\(o(D_*)\) axes determined by the path as specified below.
+For the individual external comparison take \(h_0>1\)
+just above one. For a later comparison take \(h_0>v_i+\nu\)
+just above that power. Choose \(r'>0\) with
+\[
+ r'+h_0<\xi+\nu-\eta/2,\qquad
+ r'>\max_{0\le x\le X'}(\alpha x-p_0(x)).
+\]
+This is possible by making \(\eta\) small after the slope
+choices. At \(x\) bounded below by a small fixed positive
+threshold remove any group of retained centers in one
+translate using these axes plus at most \(L^{h_0}\)
+further axes, at width \(w(j)+L^{\zeta/8}/3\), whenever
+its count exceeds
+\[
+ L^{\Lambda_i-p_0(x)-r'+\epsilon_1}
+\]
+for small \(\epsilon_1>0\). Repeating
+\(\lceil L^{r'}\rceil\) times is impossible. Indeed, the
+union would fit in one level increment by taking the extra
+axes of all groups together and one more axis for each
+translation. The common path axes are counted only once.
+This violates the group count proved before
+\eqref{groupdeletion}. The entire set removed also fits
+one increment, so has probability at most
+\(L^{-p_0(x)+o(1)}\) under \(\Prb_*\) for the given list of
+axes. The retained count bound applies to every unremoved
+center set. At smaller \(x\) forgo the center saving at
+arbitrarily small cost.
+
+This is a bound for each fixed path against the original
+optimizing probability. Its application to an inserted path
+requires a further argument, given below.
+
+
+\subsection{The ordinary lists}
+
+The first exponent is \(a\). Put \(N=\lceil L^{\xi-2\eta}\rceil\).
+A raw optimized position with zero price may be fixed
+throughout, summing back trivially. In the ninth column all
+remaining raw positions go to the first selection. In the
+other columns, positions of \eqref{rawlo} remain low at
+\(a\). For \eqref{rawhi}, if \(y_i\ge u_i-a-10\delta\),
+use the first selection. Otherwise choose a stage \(w>a\)
+in
+\[
+ [u_i-y_i-9\delta,\ u_i-y_i-7\delta]
+\]
+as in Section~\ref{supported}. At that stage the whole
+current alphabet is high. The remaining later stages are
+\(w=v_i\) for the low centers of \eqref{lateoffers}.
+Combine equal stages. The menu is fixed and finite.
+Each position has at most one role in this construction.
+
+\stephead{First selection}
+On top of the optimizer axes take all current letters of
+selected raw positions with \(V_i\le\xi-3\eta\) as
+additional axes and make these positions low. On the other
+positions of this selection use the greedy construction in
+Section~\ref{common}, with widths starting at \(w(j)+C_0 Q\),
+separation \(C_0 Q\), threshold \(L^{V_i-\eta}\),
+\(M_0\) participants, and at most \(2kN\) more axes per move.
+There are \(O(Q L^\eta)\) moves. Choose a level with
+expected moved count \(O(k/Q)\) under \(\Prb_*\), undo
+later moves, discard that level and make earlier moved
+entries low. The remaining high entries fail the move test.
+Discard low or high portions of size below \(L^{V_i-\eta/2}\)
+at expected cost \(o(k)\) occurrences by the restriction
+bound. None of these choices uses a realized word. These
+axes and all first draws cost at most
+\[
+ O(kL^{\xi-3\eta}+kQ L^{\xi-\eta}+kN)=o(D_*)
+\]
+axes beyond the optimizer. At the selected width \(w_*\)
+the first low letters, including \eqref{rawlo}, and the
+internal displacements all fit with a \(C_0Q\) buffer.
+
+At each first high portion make a list of length \(N\).
+Use the first experiment of Section~\ref{columns}, drawing
+uniformly among allowed entries, stopping at
+\(L^{V_i-\eta}\) forbidden entries and padding with nulls
+after a stop. Forbid the centered box on the current axes
+and all earlier nonnull draws at \(w_*\). Keep the entire
+list. In a path fewer than \(M_0\) lists can stop since
+all these draws fit in one extension of the failed test.
+
+\stephead{Later stages}
+At a later stage \(w\), keep all earlier ordinary axes
+and nonnull draws and include the original common axes
+through \(w\), meaning those from cuts at most \(w\).
+For \(w=v_i\) every current low center of that stage then
+lies in a box on these axes. Indeed subtract a displacement
+on the optimizer axes from any member of that cell. The
+actual member is low by this cut and has not changed its
+original label. There is no high draw on such a position.
+
+Make full high lists at this stage of length
+\(\lceil L^{A+w-2\eta}\rceil\), with independent masks of
+size
+\[
+ m_w=\lceil L^{A+(w+a)/2-2\eta}\rceil.
+\]
+Again draw from the allowed set, stopping at
+\(L^{V_i-\eta}\) forbidden entries. Use a width above all
+the current low centers, previous ordinary axes and the
+first narrowing of Section~\ref{elimination} below, with
+\(C_0 Q\) buffers, and below \(w_{u_i}-C_0Q\) for each
+currently sampled high. This is possible since its
+\(u_i>w\). More explicitly, between successive common
+rounds place the intermediate powers in order above the
+preceding widths with gaps of order \(Q^2\). At a common
+round use its chosen width plus a further \(O(Q^2)\). After \(a\) begin above \(w_*+2Q^2\). The total additional
+width fits in the gaps of Section~\ref{common}, including
+\eqref{onestep}. The rank beyond \(\mathcal A\) through
+\(w\) is \(O(kL^{A+w})\). As in \eqref{auxpower} we have
+\(B_i-(u_i-w)+4\delta\le V_i-2\delta\), and
+\(V_i\ge A+w+5\delta\) by the high size bound with small
+initial tolerances. Thus \eqref{smalltest} with the common
+realized list gives \(o(k)\) stops on every path, summing
+over the fixed menu of pairs.
+
+The ordinary blank paths in this construction can all be
+drawn before any masks. Their through-stage ranks are
+\(O(m_0 L)\) since \(S+\nu<1\), and all the enlarged widths
+are \(O(w_D+kQ^3 L^{\zeta/8})=o(kW)\). No use of a reciprocal
+cubic bound at these enlarged widths is intended.
+
+\subsection{The empirical observations and the insertion law}
+
+At each later position choose an auxiliary list of \(N\)
+indices independently with replacement. At a high position
+they are uniform among the retained ranks of that list,
+at a low position they are uniform among all its current
+center indices. These samples are conditionally independent
+on the blank law, given the ordinary paths and masks.
+The frequencies indicated by the samples are included
+individually when required, ignoring nulls.
+
+Under insertion use these rules.
+\begin{enumerate}
+\item At a first high use one uniform rank and attempt the
+raw entry, forcing it when allowed, otherwise drawing blank.
+\item At a later high choose a uniform hidden index in the
+auxiliary list and attempt the raw entry at the specified
+retained rank, with the same convention at a failure.
+\item At a later low plant the true center at one uniform
+hidden index in the auxiliary list. Use no high attempt.
+\end{enumerate}
+Hidden indices are independent and forgotten. The arrays
+of indices can be generated in advance given the masks
+and the word since the rank indices do not depend on the
+proposal values. Indices for positions not used are blank.
+Compute the exclusions on the realized histories after
+generating the draws.
+
+For an individual center at a later power \(w\), use
+Section~\ref{mergers} and the removal after \eqref{alphatest}
+with the first selection axes, all first draws and the
+individual frequencies indicated by the auxiliary samples
+at powers strictly between \(a\) and \(w\).
+For an individual external center subject to that removal
+take also all remaining auxiliary samples. The additions
+beyond the first selection number \(O(kN)=o(D_*)\).
+Neither use takes the entire list of axes of a later stage.
+The price \eqref{twothirds} has just the unconditioned
+marginal threshold, including on the single aggregate.
+
+\stephead{Likelihood test}
+At a fixed hidden rank the ordinary likelihood is
+\[
+ |A_l|\ind_{\{P_l=x_i\}}+\ind_{\{x_i\notin A_l\}},
+\]
+where \(A_l\) is the allowed set, empty after stopping,
+\(P_l\) the draw, and \(x_i\) the target. It has conditional
+mean one given the history. For two candidate targets at
+distinct ranks, backward integration therefore gives one.
+At coincident ranks the product expectation is bounded by
+\(1+L^{V_i}\ind_{\{x_i=x_i'\}}\). The hidden choices at
+a later high hit the same retained rank with probability
+\[
+ 1/N+(1-1/N)/m_w\le 2/N
+\]
+over the common blank auxiliary list, since \(m_w\ge N\).
+At a first list the probability is \(1/N\). For a later
+low the likelihood is \(L^{\Lambda_i}\) times the fraction
+of auxiliary indices equal to the target center. Its cross
+moment is at most
+\(1+(L^{\Lambda_i}/N)\ind_{\{\text{centers agree}\}}\).
+These bounds allow fixed masks. If only one word attempts
+a list, the cross moment is one.
+
+For an attempted optimized raw position fix a target of marginal at least \(L^{-V_i-\epsilon'}\)
+or a center above its marginal threshold. Write \(f\)
+for the loss on fixing it and \(H'=R'\), or \(A+a/2\)
+in the ninth column. For earlier lists, on a specified set
+of \(l\ge1\) matches the log cost of the coincidences
+under two independent conditional edges is at most
+\[
+ -\sum_{\rm matched} b_j'+(lH'+f)/2+\epsilon'+o(1),
+\]
+where \(b_j'=V_j\) at raw positions and \(\Lambda_j\)
+at center positions. Indeed apply the simultaneous
+restriction inequality including the target, divide by its
+marginal and bound by the largest conditional atom. These
+are distinct positions. On integrating the blank likelihoods
+backwards, discard designation restrictions in nonnegative
+match terms. Thus the excess second moment of the mixture
+density on the needed history is at most
+\begin{equation}\label{history}
+ L^{f/2+\epsilon'+o(1)}
+ \sum_{l\ge1}\big(C k L^{H'/2-\xi+2\eta}\big)^l .
+\end{equation}
+This expansion conditions on the one target only.
+It holds up to the earlier lists for a raw target, through
+the earlier stages for a later center, or over all lists
+for an external center. For a raw target, ranks in its
+own list before the hidden attempt are still blank.
+
+For these optimized raw targets \(f\le H'\), so the variance tends to zero
+by \(\xi-H'>\nu\), with \(\eta,\epsilon'\) small.
+In the ninth column this gap is \(a/2-\nu>0\).
+Before stopping, the forbidden set has marginal probability
+at most \(L^{-\epsilon_0\eta/2}\) by the restriction bound.
+Use total variation as in Section~\ref{columns}, counting
+low-probability targets trivially, and count stops on the
+actual path. This proves \(o(k)\) expected failures.
+
+For an exclusion of a center with \(x_i>0\) we have
+\(f\le\alpha x_i\). Put \(C'=\xi-R'/2-\nu\).
+For the two kinds of test \(C'>E'/2\), since \(a>n\)
+and \(2n<1\). From \eqref{history} the full second moment
+is at most \(O(1)L^{(\alpha x_i/2-C')_++2\eta+\epsilon'+o(1)}\).
+Against the product of the original center marginal and
+the blank history the removed mass is at most
+\(L^{-p_0(x_i)+o(1)}\) by \eqref{groupdeletion}.
+Cauchy's inequality gives vanishing probability under the
+inserted law, since
+\[
+ \alpha x_i/2-p_0(x_i)\le(\alpha x_i-p_0(x_i))/2<C',
+ \qquad p_0(x_i)\ge(1-\alpha)x_i .
+\]
+The latter is bounded below away from zero on the tested
+range. Take the threshold first and the small parameters
+in these estimates subsequently. No claim is needed on a
+law conditioned on passing one of the tests.
+
+\subsection{Reversal and bounded exceptions}\label{reverse}
+
+Retain a proportion \(1-o(1)\) of the edges for which the
+conditional probability of at most \(\epsilon_2 k\)
+bounded exceptional positions and no bad aggregate is
+at least \(1/2\). Here exceptions include failures, discarded
+labels, low marginal thresholds and the exclusions just
+tested. This follows from the expectation estimates and
+the separate aggregate threshold. Align phases with the
+actual amplitudes and divide by the conditional probability
+as in Section~\ref{supported}. Use exact status patterns
+for the reversal. The retained sum of moduli has log at least
+\begin{equation}\label{lowerpair}
+ \sum_i V_i+\log_L\rho_*+b_0-o(k).
+\end{equation}
+For an upper bound pair against the fixed helper. We may
+drop its global gap factor here, since \(e^{-\Delta}\le1\).
+
+Fix the exceptional raw letters, or the complete exceptional
+letters on positions with cells. Sum back at full cost
+\(L^{V_i}\) on each such position. An ordinary failure
+contributes a fraction of ranks forbidding the target,
+of modulus at most one. If a fixed exceptional center has
+already been inserted, its likelihood is bounded pointwise
+by \(L^{\Lambda_i}\). A fixed exceptional raw target
+may also have been inserted successfully. Its likelihood
+is at most \(L^{V_i}\) at each hidden rank since the
+two alternatives of the ordinary likelihood are disjoint.
+The same bound holds after averaging over the ranks.
+Pay one of these two costs per exceptional position before
+any norm, at additional squared cost at most
+\(L^{2B_1\epsilon_2 k}\) in all.
+Mean one alone would not suffice under a squared maximum.
+This payment is never used for the aggregate. Inactive raw
+letters of zero price are fixed and summed trivially also.
+Factors and indicators now depending just on the path and
+fixed letters may be bounded by their suprema in modulus.
+In particular no later argument conditions the blank law
+on the absence of failures.
+
+At a first success use the uniform average over ranks with
+multipliers \(|A_l|/L^{V_i}\le1\), restoring \(L^{V_i}\)
+outside. At a later high use the empirical average of the
+same expression at the indicated ranks. For a later low use
+the empirical average over centers, restoring \(L^{\Lambda_i}\)
+outside and keeping the entire internal sum. These identities
+are just the success likelihoods summed over possible targets.
+For a fixed path the following restrictions may remain.
+The original edges and deterministic coefficients depend
+on the sampled ranks or centers only through the individual
+arguments being evaluated. The exclusions for each center
+are a single indicator on that center, with dependence
+on the earlier auxiliary lists as specified above. They
+inspect no internal choice and no hidden index. For an
+external center this dependence can include every auxiliary
+list. These indicators are removed in a particular order
+in the next section.

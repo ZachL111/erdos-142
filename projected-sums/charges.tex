@@ -1,0 +1,865 @@
+\section{Eliminating the observations in reverse order}
+\label{elimination}
+
+We prove the upper bound matching \eqref{lowerpair}. The order
+of elimination is important. The empirical lists supply only
+individual frequencies in a conditional Fourier support.
+The full list of axes at their later sampling power would
+in general be too large in that calculation.
+
+\subsection{Rate estimates for the centers}
+
+Here are two useful consequences of \eqref{transport}. All
+rates are in base \(L\). First, suppose for a symbol of log
+size \(O(m)\), \(m=1\) or \(k\), that on all allowed test
+extensions its one-letter score is at least
+\begin{equation}\label{positiveslope}
+ b(H_L(q)-D)-o_*(m)
+\end{equation}
+with \(b>0\) fixed, \(D=O(m)\), for every law \(q\).
+We explain how to recover the rate \(H_L(q)-D-o_*(m)\)
+through a prescribed power of lengths. Use three increasing
+exponents \(p_1<p_2<p_3\), with \(p_1\) above the required
+power. Allow \(O(m Q L^{p_3+8\chi})\) extra axes and
+\(O(Q^3+L^{8\chi})\) more log width, including support
+differences.
+
+At the given symmetric noise use the balanced sums of
+Section~\ref{products}. Choose a dyadic \(l\) between
+the first two powers with \(e_l'-b_l'=O(m/Q)\). Observe
+the noisy sum. On each fiber use \eqref{transport} on the
+\(l\) signed symbols with the same scales \(m\), starting
+with a lift absorbing the observation noise support. To
+justify this, at its top lift interpolate with terminal
+exponent \(p_3\), bit cap \(O(mQ)\) above the log size and
+the single-letter bound \eqref{positiveslope} on the
+extension. For every needed length up to \(l(CQ)^C\)
+the first endpoint retains a fixed positive fraction
+by \(p_2<p_3\). Thus some fixed \(0<c'\le2\) gives rate
+\(c'(H_L(q)-D)-o_*(m)\) uniformly for every posterior,
+using nonnegativity on a negative difference.
+Apply \eqref{transport} and average. Its left side is
+negligible on the fibers, and the mean conditional total
+correlation is \(l(e_l'-b_l')=O(lm/Q)\). It follows that
+the mean single-letter conditional entropy is at most
+\(D+o_*(m)\). Thus \(e_l'\ge b_l'\ge H_L(q)-D-o_*(m)\).
+Dyadic monotonicity, symmetry and the positive comparison
+give the assertion for shorter balanced and positive sums.
+
+The second consequence is the direct use of a translate
+count \(L^d\) for symbols in a box containing support
+differences with \(L^{p+\epsilon'}\) arbitrary axes added.
+For log size \(O(Q)\) in nats the rate is at least
+\(H_L(q)-d-o(1)\) through lengths of exponent \(p\),
+including fixed polylogarithmic factors. Use the planted
+argument of Section~\ref{products} with the two slow
+decrement powers and the extra repetitions all within
+this reserve. This requires the bound on the whole tested
+alphabet, counting all preimages.
+
+\stephead{External centers}
+Take signed arrays of \(2p\) rows, \(p=\lceil L/k\rceil\),
+whose signed sum of center frequencies lies in the required
+return box. The box can use the optimizer axes, the first
+selected axes and draws, and one additional axis per later
+empirical observation, with log width at most
+\(w(j)+O(Q^3)\). Any fixed increase \(O(Q^4)\) here
+also fits. Use one symbol per external center per row
+including the aggregate, with scales \(1,k\) respectively.
+The total scale is \(O(pk)\). Thus the positive rates
+for \eqref{transport} require exponents at most one.
+
+On a position of \eqref{twothirds} use \eqref{centerthree}
+at the extension of a chord with terminal exponent \(2.02\).
+At that terminal balanced sum the preceding argument with
+\((p_1,p_2,p_3)=(2.03,2.04,2.05)\) gives the rate
+\(H_L(q)-D^*-o(m_i)\) with the same \(D^*\).
+The two extensions and lifts together use at most
+\(O(kQ L^{2.05+8\chi})\) further axes in any one test.
+Take \(8\chi<\min(\zeta/16,\xi-\eta/2-2.05)\).
+The rank and all widths fit \eqref{centerhist}.
+For the desired positive lengths the terminal fraction
+is at most \(1/2\), since \(1/2.02<1/2\).
+This gives \(2H_L(q)-2D^*-o(m_i)\) by the chord,
+using zero on negative differences.
+
+For \eqref{priced} use the translated group count after
+\eqref{alphatest} with its \(h_0>1\). The rate is at least
+\[
+ H_L(q)-\Lambda_i+p_0(x_i)+r'-\epsilon_1-o(1)
+ \ge 2H_L(q)-2\Lambda_i+\alpha x_i-o_*(1)
+\]
+on the tested range. Take \(\epsilon_1\) inside the strict
+gap. Elsewhere we use the trivial count on all the indices
+and lose at most the chosen small threshold.
+For later centers at \(w\) use \(p=\lceil L^w\rceil\)
+and the same argument with \(h_0>w+\nu\). Only the earlier
+empirical observations are included. For every one of
+these applications the empirical axes occur just once per
+observation, also when the observations repeat.
+
+In particular \eqref{transport} at slope two, followed by
+absorption, gives for each such group of centers
+\begin{equation}\label{centersigned}
+ \frac1p\log_L\#\{\text{returning arrays}\}
+ \le\sum_i (2\Lambda_i-s_i)+o_*(k),
+ \quad
+ s_i=
+ \begin{cases}
+ 2\Lambda_i-2D^* &\text{in \eqref{twothirds}},\\
+ \alpha(x_i)_+ &\text{in \eqref{priced}}.
+ \end{cases}
+\end{equation}
+These signed counts can include zero entries of the
+coefficient tensor by taking the full permitted support.
+We record the identities
+\begin{equation}\label{twoparts}
+ F_i=s_i+
+ \begin{cases}
+ b_i-\min(b_i,d) &\text{in \eqref{twothirds}},\\
+ (b_i-d)_++I_i(b_i) &\text{in \eqref{priced}}.
+ \end{cases}
+\end{equation}
+For example \(s_i=2(\Lambda_i-e)/3\) on the first line,
+with \(e=(d-b_i)_+\). It need not be nonnegative.
+
+\subsection{The first shift and the outer comparison}
+
+Here and below use the reference majorants and narrowings
+of \SL, Sections~9 and 10, with the following explicit
+allowances. Let \(X\) have the physical measure \(\rho\),
+of mass at most one. We use integrals with this mass
+convention. At fixed ordinary path take a regular host
+\(D_1\) on the first axes, including all first draws,
+at width \(w_*+Q^2+O(1)\). Write
+\(X_1=X+U_1\) with independent shift of density \(v_{D_1}\).
+Here \(v_D\) is normalized Haar restriction to \(D\).
+Use \(\pi_1\), the normalized square majorant for the small
+regular enlargement of \(D_1\), just as \(\pi_C\) for \(C\).
+Thus \(v_{D_1}\le2\pi_1\), and
+\(\supp\widehat\pi_1\) fits on the first axes at
+\(w_*+Q^2+O(Q)\). We detail the comparisons to specify
+which of these axes are used in each estimate.
+
+The mass comparison of \RP, Section~3, on an extension
+of \(C\) with \(r''\) extra axes at width \(w''\)
+costs at most
+\begin{equation}\label{physmass}
+ \exp(O(1+r''/m_0+w''/W))
+\end{equation}
+in the comparisons below. Indeed the mass price controls
+the log ratio \(S_{D'}/S_C\) by the rank cost and the
+maximum increase of log radius cost divided by \(W\).
+Convolving \(\rho\) with \(v_{D'}\) then gives a density
+bounded by this ratio times \(\ind_{C^+}/b_C\), since the
+convolution drops the original host indicator, uses
+\(s(D',\cdot)\le S_{D'}\), and is supported on \(C+D'\subset C^+\).
+Here \(b_C\) is the Haar mass and the last containment
+uses the width buffer on the original axes. The remaining
+factor is at most \(2\pi_C\). In comparisons with \(r''\)
+tested frequencies alone take width \(3w_D+C_4Q\)
+with \(C_4>240\) sufficiently large. The much larger widths through a sampling stage are used
+only with the corresponding larger likelihood budget.
+At any stage the extra rank is \(O(m_0 L)\) and
+\(w''=o(kW)\). These applications use the mass price alone.
+
+At fixed ordinary path, masks and auxiliary lists, the
+frequencies of the polynomial after reversal split into
+external centers, later observed centers or draws, and
+a first sum of first draws, low letters and all internal
+displacements. Fixed shifts can be removed in modulus.
+Move each first sum \(f\) to \(X_1\), dividing its
+coefficient by \(\E\chi_f(U_1)\). This denominator is
+\(1+o(1)\) uniformly by the \(Q^2\) narrowing and the
+polynomial number of axes and terms. The division depends
+only on the represented arguments. At each later empirical
+entry use a separate root \(Z\), tilted at \(X\), in place
+of its character with factor four. This gives the original
+polynomial in conditional mean, even when two sampled
+indices agree. Pass to the squared norm by Jensen.
+The output at a center index still includes its internal
+sum. All fixed factors of the form \(4^{O(k)}\) cost
+\(o(k)\) in the exponent.
+
+Let \(K_Z(X)\) denote the joint tilt for all these observed
+entries. Relative to uniform roots, the joint law of
+\(X,X_1,Z\) is dominated by \(O(e^L)\) times
+\[
+ \pi_C(X)\pi_1(X_1-X)K_Z(X)
+\]
+by \(v_{D_1}\le2\pi_1\) and \(\rho\le2e^L\pi_C\).
+Remove the part where the marginal likelihood on \(X_1,Z\)
+is below \(e^{-L}\) against this reference. This loses
+at most \(e^{-L}\) in mass. The conditional density on
+\(X\) now costs \(O(e^{2L})\). The reference conditional
+Fourier support in \(X\) lies in
+\begin{equation}\label{conditionalbox}
+ \supp\widehat\pi_C-\supp\widehat\pi_1
+       +\langle\text{individual observed frequencies}\rangle_{\pm},
+\end{equation}
+where the last term uses coefficients in \(\{-1,0,1\}\).
+The normalizing denominator need not be estimated, since
+a probability has Fourier coefficients of modulus at most
+one. Use conditional Hölder at \(p=\lceil L/k\rceil\),
+at squared cost \(\exp(O(k))\), and expand the reference
+moment over external centers. Equation \eqref{centersigned}
+applies. The factor in the square is at most
+\[
+ L^{\sum_{\rm external}(2\Lambda_i-s_i)+o_*(k)}
+\]
+times the maximum of the squared modulus of the remaining
+polynomial at \(X_1,Z\) over the fixed external centers.
+A cutoff loss \(e^{-L} L^{O(k)}\) is negligible.
+The external exclusions now merely restrict the maximum,
+so remove them and enlarge the remaining nonnegative integral
+to the full original marginal. This restores the true
+conditional distribution of the auxiliary observations
+given \(X,X_1\).
+
+
+\subsection{A maximal estimate for independent samples}
+
+For \(l\le k\) probability spaces take independent samples
+of size \(N\) on each space, also independent across spaces.
+Let \(A_i\) denote their empirical averages and \(P_i\)
+their true averages. For a family of scalar functions
+\(f_b\) on the product with at most \(L^{Ck}\) members,
+write \(q=\lceil (C+1)kQ\rceil\). Then
+\begin{equation}\label{empmax}
+ \E\max_b\left|\prod_i A_i f_b\right|^2
+ \le \exp(O(k))\sum_{D\subset[l]}
+ \left(\frac{C_1 q}{N}\right)^{|D|}
+ \max_{b,t_D}\left|\prod_{i\notin D}P_i f_b(t_D)\right|^2 .
+\end{equation}
+Products here mean successive applications of averages.
+Expand \(A_i=P_i+(A_i-P_i)\), using Cauchy on the
+\(2^l\) terms. A single centered empirical average at
+moment \(2q\) has norm at most \(C_2\sqrt{q/N}\) times
+the largest norm at a fixed argument, including any other
+independent variables in the norm. To see this subtract an
+independent copy by Jensen, symmetrize the differences
+by independent fair signs, and use
+\[
+ \left\|\sum_j \epsilon_j u_j\right\|_{2q}
+ \le C_3\sqrt q\left(\sum_j |u_j|^2\right)^{1/2}.
+\]
+This last inequality follows by the exponential moment bound
+\(\cosh x\le e^{x^2/2}\) and Gaussian tail integration
+on real and imaginary parts. Use triangle in \(L^q\) on
+the sum of squares. Apply this single-coordinate estimate
+successively, then bound the maximum in the \(2q\)-th power
+by the sum over \(b\). Its cost after the root is bounded,
+which proves \eqref{empmax}. In particular the maximum over
+the fixed arguments on the right is not replaced by a sum.
+
+\subsection{The comparisons at a later stage}
+
+Write \(Y_w\) for first-harmonic roots on the retained high
+ranks of a later stage \(w\), and \(V_w'\) for the vector
+on the entire current low center alphabets there. They use
+the same tilt as in Section~\ref{products}, at \(X\).
+Use dummy uniform roots for nulls. Write \(Z_w\) for the
+roots on the empirical lists of that stage, at \(X\) also.
+Take orders above \(2\lceil L^w\rceil+2\) on the low vectors
+and order \(4p_H+3\) on all ordinary high vectors, with
+\(p_H=2k\lceil L^a\rceil\). At fixed ordinary blank path use
+one marginal at a time, consisting of
+\begin{equation}\label{marginal}
+ X_1,\quad Z_{<w},\quad V_w',\quad Y_{\ge w}.
+\end{equation}
+All specified roots are independent given the physical point
+and their frequency indices. The reference uses the same
+tilts but \(\pi_C(X)\pi_1(X_1-X)\) for the points, integrating
+out \(X\). In particular a vector of roots at a stage is
+never tested together with its own empirical copy.
+
+Under this reference the high roots are independent uniform,
+independent also of the other displayed variables. Expand
+the tilts. A term containing a high factor specifies a
+nonempty signed sum on distinct high ranks. Solve for the
+last participating high draw. Earlier high draws are on the
+previous axes. Earlier empirical entries, even with repeated
+indices, cost at most polynomial factors on earlier axes.
+All stage-\(w\) low centers lie on the through-\(w\) base
+before the high draws. Finally the two reference Fourier
+supports fit with the prescribed width buffer. This puts the
+last draw in its prohibited box. The same proof works for
+any subset of high ranks and for unmasked full groups.
+
+We claim that, averaging over the masks and the indicated
+earlier sample indices, \eqref{marginal} has a submeasure
+missing at most \(\exp(-\Omega(kL^a))\) mass with density
+at most \(\exp(O(kL^w))\) relative to this reference.
+The masks and indices have their blank laws in both measures.
+For the group at \(w\), including all high ranks there if
+desired, convolve the physical variable with a regular
+narrowing on the axes through \(w\). Take width above
+the stage width and \(w_*+Q^2\) by \(C_4 Q\) for sufficiently
+large fixed \(C_4\). Translating by this narrowing changes
+the product of all tested tilts by a factor \(1+o(1)\).
+Indeed each factor is at least \(1/2\), the phase error
+is arbitrarily small polynomially, and the number of
+factors is polynomial at fixed cutoff. Also
+\(v_{D_1}(X_1-X)\le2\pi_1(X_1-X-h)\) for such shifts \(h\)
+by the small regular enlargement. Now use \eqref{physmass}
+on the convolved law. Its cost is \(\exp(O(kL^w))\).
+This proves the unmasked comparison through \(w\).
+
+To add a group \(b>w\), keep the intervening retained high
+coordinates. On the full group of size \(N_b'\), use
+the through-\(b\) narrowing. On any subset of at most
+\(M'=\lfloor L^{1.92}\rfloor\) new coordinates use the
+through-\(w\) axes plus just the intervening retained
+frequencies and these individual new frequencies. Use
+the preceding argument with the original untruncated
+prefix law, excluding prefix likelihood below
+\(\exp(-kL^a)\) against its reference. Conditional on the
+remaining prefix values the log bounds are
+\[
+ H'=C_5 kL^b,\qquad
+ B'=C_5\left(kL^w+\sum_{w<b'<b} kL^{(a+b')/2}
+                                 +L^{1.92-A}\right).
+\]
+Indeed each retained group has length at most
+\(O(kL^{A+(a+b')/2})\). The conditional density on
+one further root after partial observations still has
+the first-harmonic form by mixing over \(X\). With
+\(p'\) the masked proportion, the estimates required in
+\SL, Lemma~10.1 are
+\[
+ (M')^2\gg N_b'H',\qquad
+ (p')^2H'\asymp kL^a,\qquad p' B'=O(kL^w).
+\]
+The first has polynomial slack as \(A/2+S+n<1.92\). A nonempty full group exceeds \(M'\), and
+\(1.92-A<a\). The mask is independent of the lower
+observations before the comparison. Conditioning on the
+prescribed sizes in individual lists costs \(\exp(O(kQ))\)
+as in Section~\ref{columns}. Multiplying likelihoods gives
+the claim, taking the intersection of good events only
+after bounding the exceptional masses on the full laws.
+This argument uses finitely many groups. Empty groups
+require no estimate.
+
+The same comparison gives, at cost \(\exp(O(kL^a))\),
+the law of \(X_1\) and all later high roots, with reference
+\[
+ p_1(X_1)\ \text{ times uniform high roots},\qquad
+ p_1=\pi_C*\pi_1 .
+\]
+Use only the first axes at the starting step and no auxiliary
+observations. Here \(*\) is convolution with normalized Haar
+measure. In particular \(\supp\widehat p_1\subseteq
+\supp\widehat\pi_C\).
+
+\subsection{Eliminating one stage}
+
+Start at the greatest later stage, after the external
+comparison. At \(w\) the remaining integral has maxima
+over previously fixed arguments and centers, empirical
+averages at stages at most \(w\), and ordinary retained
+high rank averages at greater stages. The latter use the
+roots \(Y_{>w}\) at \(X\). Coefficients may depend on
+\(X_1\) through the first characters. Condition on
+\(X,X_1,Y_{>w}\) and lower auxiliary observations. Apply
+\eqref{empmax} just at stage \(w\), where an observation
+consists of the sampled index and its own tilted root.
+All higher exclusion indicators which could inspect this
+list have already been removed. The remaining indicators
+in the empirical sums at \(w\) use only the earlier lists
+and their own function arguments. Thus the hypotheses of
+\eqref{empmax} hold.
+
+Call positions in \(D\) of \eqref{empmax} centered.
+They now have fixed arguments in a maximum. Their root
+factors may be bounded in modulus. Each pays a squared
+saving
+\begin{equation}\label{centered}
+ \log_L(N/(C_1 q))=\xi-2\eta-\nu-o(1)> R'
+\end{equation}
+by the choice of reserve. At a centered high this covers
+the entire optimized price. At a centered low it pays the
+center part \(s_i\), and its internal sum is still present.
+On the other positions the true expectation of the root
+factor times four is the character of the selected frequency
+at \(X\). We thus restore the normalized ordinary retained
+rank sum on each such high and the normalized full center
+sum on each such low. By Jensen we can use \(4Y_w,4V_w'\)
+respectively there, conditionally on the same points and
+the remaining observations. This is valid also for a maximum
+of squared moduli.
+
+Now use the good submeasure in \eqref{marginal}.
+Take its marginal on \(X_1,Z_{<w},Y_{\ge w}\) and
+remove the part where the density of this marginal
+against its probability reference is below \(\exp(-kL^a)\).
+The removed mass is at most this threshold.
+Thus conditional densities on the retained part cost at
+most the joint density bound times \(\exp(kL^a)\).
+The
+conditional low comparison on \(V_w'\) costs
+\(\exp(O(kL^w))\). Use Hölder at \(p=\lceil L^w\rceil\).
+One may sum the \(2p\)-th powers over all current maxima
+since their cardinality is \(L^{O(k)}\), at cost
+\(L^{o(k)}\) after taking the root. Fixed auxiliary root
+values in \eqref{empmax} contribute only bounded scalars.
+Under the reference the high coordinates are independent
+uniform. Given \(X_1,Z_{<w}\), the reference Fourier
+support of \(X\) is in \eqref{conditionalbox} with only
+earlier observed frequencies included. Expanding the
+low center moment therefore leaves exactly the required
+return constraint on contributing terms, as in the proof
+of \eqref{lownorm}. Bound every other factor by its
+maximum over the specified centers. Equation
+\eqref{centersigned}, after dividing by the squared
+center counts, gives savings \(s_i\) for the uncentered
+low positions at this stage.
+
+The remaining maximum has fixed center indices on this
+stage, both centered and uncentered. Their exclusions now
+merely restrict this maximum and can be removed. This step
+must precede averaging any lower auxiliary lists. Enlarge
+the nonnegative integral to the original marginal on the
+remaining variables. It can be realized using \(X,X_1\),
+the ordinary \(Y_{\ge w}\) tilted at \(X\) and the lower
+auxiliary observations, with no auxiliary copies of the
+processed stages. This proves the induction step in
+decreasing order. Losses on exceptional events are negligible
+since \(kL^a\gg kQ\) and all trivial squares, including the
+cost of summing patterns and fixed values, are \(L^{O(k)}\).
+When there are no low centers at a stage only the empirical
+estimate and the replacement of characters are needed.
+When there are no later stages proceed directly from the
+outer comparison.
+
+
+\subsection{A count on the ordinary blank path}
+
+We come to the first sum. Let \(H\) be the set of first
+successful high positions and later uncentered high successes
+whose ordinary rank averages are still present.
+At \(i\in H\) let \(M_i\) be \(N\) or the retained length
+\(m_w\), respectively. The remaining summation variables
+are the raw low letters and the internal symbols for all
+specified cells. Among the raw low letters let \(J\) be
+those on which we use the tagged count, to be selected by
+size below. For a raw low or a position in \(H\) put
+\[
+ D_i'=(D_i^0-y_i)_+,\qquad y_i=B_i-V_i .
+\]
+Take \(V_i=B_i\) for a fixed initial low. Write \(z'\)
+for the entire remaining word apart from the ranks in \(H\).
+Let \(W(z')\) be the fraction of their rank words incident
+to the original bin at the given arguments, including null
+ranks in the denominator and giving them zero in the numerator.
+We may use the incidence indicator without any additional
+coefficient restrictions. Positive \(W\)'s have log
+bounded below by \(-O(k)\).
+
+For any \(F\subset J\), fixing all other letters, on the
+ordinary blank paths except for probability \(L^{-Ck}\)
+for any prescribed fixed \(C\), we have simultaneously
+\begin{equation}\label{rankincidence}
+ \sum_{z'_F} W(z')\le
+ L^{\sum_F V_i-\sum_{F\cup H}D_i'+Y_0+o_*(k)} .
+\end{equation}
+In particular \(F\) may be empty. The statement is made
+at fixed masks and then integrated in them. We give
+the proof as the high indices may repeat in a moment.
+
+Take \(p=\lceil Q\rceil\) copies of the sum on the left.
+At each \(i\in H\) partition the copies according to equality
+of their chosen ranks, with \(j_i\) distinct ranks. For
+prescribed nonnull values at distinct ranks, probability
+on blank is at most
+\[
+ \prod_{i\in H}(C' L^{-V_i+O(\eta)})^{j_i}.
+\]
+Indeed reveal the ranks chronologically, using the portion
+size and pre-stop forbidden bound at each such draw.
+A stopped rank cannot supply a nonnull value.
+Now count assignments of the distinct rank values and the
+free letters of \(F\) in order of copies. In each copy the
+ranks already used have fixed values. Among the new ranks
+and the free letters fix those of zero \(D_i'\) first,
+at cost their current sizes. For all remaining positions
+together apply \eqref{incident}. Here
+\(B_i-D_i^0=V_i-D_i'\) at positive \(D_i'\).
+Thus the number of assignments is at most
+\[
+ L^{p(\sum_F(V_i-D_i')+Y_0+O(\eps k)+o(k))
+                      +\sum_{i\in H}j_i(V_i-D_i')}.
+\]
+Only one \(Y_0\) is incurred in each copy. Multiplying by
+the probability estimate and by
+\(\prod_{i\in H}M_i^{j_i-p}\) for rank choices and
+normalization leaves, relative to the proposed \(p\)-th
+power, a correction
+\[
+ -\sum_{i\in H}(p-j_i)(\log_L M_i-D_i')\le0
+\]
+up to the stated errors. Indeed \(D_i'\le d_*\), below
+all the retained log lengths. There are at most \(p^{p|H|}\)
+partitions, costing \(o(k)\) after the root. Markov at a
+further \(\tilde C k/Q\) in the log bound, with
+\(\tilde C\) large, permits a union over the \(L^{O(k)}\)
+choices of fixed raw values, subsets, roles and bin data.
+The optimizer for each bin was chosen before drawing paths.
+This proves \eqref{rankincidence}. We use no union over
+all masks and no conditional incidence estimate given a
+successful insertion.
+
+\subsection{The internal letters}
+
+We now work on the original packed axes at
+\(w_D+O(Q^4)\), without the additional optimizer or
+sampling axes. For \eqref{twothirds} the internal symbol at
+a fixed center has log size \(b_i\), and every translated
+count in the applicable range has log at most
+\(\min(b_i,d)+o_*(1)\) for an individual position or
+\(\min(b_i,d_0)+o_*(k)\) for the aggregate. The former
+uses \eqref{paneltrim} at \(x=a\). The latter uses
+\eqref{aggcap}. In \eqref{transport}, with lengths through
+\(L^{a+\nu+o(1)}\) for an individual position, the ordinary
+planted estimate thus gives cost \(b_i+\min(b_i,d)\)
+up to errors. On the aggregate use scale \(k\) and lengths
+through \(L^{a+o(1)}\). The single-letter bound by posterior
+size on \eqref{aggcap} has the form \eqref{positiveslope}
+with \(b=1\) and \(D=\min(b_i,d_0)\). Use
+\((p_1,p_2,p_3)=(1.17,1.20,1.30)\), with
+\(1.30+\nu+8\chi<1.64\) and \(8\chi<\zeta/16\).
+The resulting allowance is \(b_i+\min(b_i,d_0)\).
+
+For an individual position of \eqref{priced}, or a raw
+low to be treated without a tag, take a fixed alphabet
+of log size \(b\) in its slot and class. In the latter case
+take \(b=V_i\), allowing an even smaller support.
+We show that its cost in \eqref{transport} can be taken
+as
+\begin{equation}\label{untaggedcost}
+ 2b-(b-d)_+-I_i(b)+o_*(1),\qquad d=a+\nu+g_i .
+\end{equation}
+If \(I_i(b)=0\) this is the same ordinary planted bound.
+Otherwise \(p'=B_i-b<g_i+j_0\) and \(b>d\)
+by \(X'-g_i>2j_0\).
+Use the two endpoints of Section~\ref{products} at
+the power \(u\) of Section~\ref{empirical}, replacing
+\(U_*\) there, and put \(D_0=u+g_i\). Here \(t<u<A\)
+and \(a+\nu<u\). The terminal estimate is again
+\(H_L(q)-D_0\) and the first is
+\(H_L(q)-\E\log_L N_z\), up to the allowed errors.
+We do not require \(D_0\le B_i/2\). Instead use
+\eqref{untag} at \(u\). The chord to positive lengths
+through \(L^{a+\nu+o(1)}\) has first fraction
+\(c'=1-(a+\nu)/u\ge c\). For a law of entropy \(h\)
+in a bin of neighborhood exponent \(d'\), the intercept
+to subtract from twice entropy is bounded by
+\[
+ h+c'd'+(1-c')D_0 .
+\]
+Indeed this formula can be averaged in the bins, losing
+only the entropy of the bin index, by applying the chord
+to the original law. Coefficients are uniform in all
+posterior laws.
+
+At \(d'\) near zero the intercept is at most
+\(b+(1-c')D_0\) up to the bin error. Otherwise
+\eqref{untag} gives either \(h\le B_i-j_0-d'\) or
+\(h\le D_0\), again up to small errors. In the first
+case use \(h\le b\) also to get
+\((1-c')b+c'(B_i-j_0)+(1-c')D_0\).
+The larger of this and the near-zero bound is
+\[
+ b+d-c'\min(g_i,g_i+j_0-p').
+\]
+In the second case \(d'\le D_0+o_*(1)\), giving
+at most \(2D_0\). But
+\[
+ b+d-2D_0\ge g_i+j_0-p'-O(\eps)
+\]
+by \(B_i\ge2A-t-2\nu+2g_i-O(\eps)\) and the choice of \(u\).
+This proves \eqref{untaggedcost} at slope two.
+The counts here concern the original letters translated by
+one fixed center. In particular they are not tested at the
+large widths of the outer experiment.
+
+\subsection{A weighted signed count}
+
+Write \(C_{\rm in}\) for the sum of the following allowances
+on the word \(z'\).
+\begin{itemize}
+\item On \(J\) take \(V_i+a+g_i\).
+\item On other raw lows take \eqref{untaggedcost} with
+\(b=V_i\).
+\item On the internal letters take \(2b_i-(F_i-s_i)\)
+by \eqref{twoparts} and the preceding estimates.
+\end{itemize}
+Assign the slots in the ninth column to the tagged option
+whenever low. Set
+\[
+ Z_*=\sum_{J\cup H}D_i'-Y_0 .
+\]
+For \(p=\lceil L^a\rceil\) we claim
+\begin{equation}\label{weighted}
+ \left(\sum_{\rm return}\prod_{j=1}^{2p}
+                 \sqrt{W(z'_j)}\right)^{1/p}
+       \le L^{C_{\rm in}-Z_*+o_*(k)},
+\end{equation}
+where the return is a signed sum, half with each sign,
+to the original packed Fourier support. A fixed translate
+is harmless.
+
+First take any law \(q\) supported on \(W>0\), draw
+\(l=L^{a+o(1)}\) independent words, and permute their
+entries independently in each column. Write \(G\) for the
+gain in entropy divided by \(l\), in base \(L\).
+The map that sums all the images has not changed. Put
+\(M'=\sum_{J}(V_i-H_L(q_i))\). We show
+\begin{equation}\label{shuffleweight}
+ M'+2G\ge Z_*+\E_q\log_L W-o_*(k).
+\end{equation}
+
+Conditionally on the column histograms, the permuted
+array has independent uniform columns with those counts.
+For each column the log number of permutations is at least
+\(l\) times the empirical entropy minus \(l/Q\), by factorial
+bounds. The original conditional entropy is at most \(l\)
+times that of one row by exchangeability. Therefore \(G\)
+is at least, up to \(O(k/Q)\), the mean conditional divergence
+of one row from the product of the empirical marginals.
+By forgetting the histograms this dominates
+\(\KL(q\Vert q')/Q\), where \(q'\) draws independent uniform
+row indices in the various columns and reads the entries
+at those indices in the original array.
+
+Use the test function
+\[
+ f(z')=\sqrt{W(z')}\prod_{i\in J}
+              \max(1,L^{V_i}q_i(z'_i))^{-1/2}.
+\]
+Its mean log under \(q\) is at least
+\((\E_q\log_L W-M')/2-O(k/Q)\) by the negative-part
+bound of Section~\ref{records}. To bound \(\E_{q'} f\),
+partition the columns by equality of their chosen row
+indices. For a partition of defect \(d'\), the number of
+columns minus the number of blocks, at most \(2d'\)
+columns are in nonsingleton blocks. The probability of
+the partition is at most \(l^{-d'}\).
+Given it, the blocks have independent laws with the
+corresponding marginals of \(q\). Fix the nonsingletons
+and all singletons outside \(J\), and write \(F\) for
+the remaining singletons. Drop the other penalty factors.
+Each remaining probability times its penalty is at most
+\(\sqrt{q_i(z'_i)L^{-V_i}}\). Cauchy and
+\eqref{rankincidence} bound the conditional expectation
+by \(L^{-Z_*/2+d'd_*+o_*(k)}\).
+If there are \(l'\le k\) columns, the number of such
+partitions is at most \(2^{l'}(l')^{d'}\), by choosing
+the minima and assigning the other elements. As
+\(a-\nu>d_*\), summation gives
+\(\E_{q'} f\le L^{-Z_*/2+o_*(k)}\). The empty product
+case follows from \eqref{rankincidence} directly.
+The variational divergence inequality proves
+\eqref{shuffleweight}.
+
+Now within each row uniformly permute the letters of \(J\)
+inside each original class, keeping the distinct slot tags.
+At \(l''\) positions of a class the joint entropy increases
+by \(\log_L(l''!)\), since the tags recover the permutation.
+The sum of marginal entropies increases by at most
+\(l''\log_L l''\), by giving the source index. The tagged
+alphabet has the translate allowance \(a+\nu+g_i+6\eps\)
+from \eqref{paneltrim}. Apply \eqref{transport} to the
+individual symbols of the resulting array, using slope one
+and the ordinary planted estimate on that alphabet.
+The net correction
+\(2\log_L(l''!)-l''\log_L l''\) summed over the fixed
+number of classes is at least \(\nu|J|-o(k)\) per row,
+by the same factorial bounds as in \eqref{classrecord}.
+This cancels the extra \(\nu\) on precisely the tagged
+positions. The other positions use their individual
+estimates above. Thus at the starting noise the score
+divided by \(lQ\) is at least
+\[
+ 2H_L(q)+2G+M'-C_{\rm in}-o_*(k)
+ \ge 2H_L(q)-C_{\rm in}+Z_*+\E_q\log_L W-o_*(k).
+\]
+Use a ladder starting by absorbing the top noise of a word
+ladder on the original axes. Together the additional
+widths are \(O(Q^3)\). The individual background is
+\(O(kl)\), or \(O(l)\) at scale \(k\). The rates already
+allow the corresponding polylogarithmic factors.
+The word bound holds for any shorter length by taking
+\(l\) at the largest requested length and using positive
+monotonicity. The sign may be reversed.
+
+Finally apply the transport argument to the \(2p\) signed
+rows of a returning array with arbitrary dependence.
+Each row is one word of scale \(k\). The extra expectation
+of \(\log_L W\) in the intercept is linear and bounded
+in absolute value by \(O(k)\) on its support, so the same
+posterior inequality used in \eqref{transport} holds.
+The first lift absorbs the return support. Consequently
+\[
+ 2H_L(\text{array})+\sum_{j=1}^{2p}\E\log_L W(z'_j)
+ \le 2p(C_{\rm in}-Z_*+o_*(k)).
+\]
+The log-sum formula gives \eqref{weighted}, including
+the zero-sum case by direct interpretation. The independent
+rows used to prove the rate were introduced before this
+last transport, with no independence assumption on a law
+conditioned on return.
+
+
+\subsection{The last high estimate}
+
+After the later stages only ordinary rank averages on \(H\)
+remain with the first low and internal sums. Introduce
+first high roots by conditional Jensen at \(X_1\), using
+order \(4p_H+3\). On the good submeasure from the last
+comparison after \eqref{marginal}, the joint density of
+\(X_1\) and the high roots is bounded by
+\(\exp(O(kL^a))\) times the reference consisting of
+\(p_1(X_1)\), first tilts there, and independent uniform
+later high roots. The entire reference high marginal is
+uniform product since \(\supp\widehat p_1\subseteq
+\supp\widehat\pi_C\) and the first lists have signed
+avoidance. Mask exceptions can be taken outside the
+root calculation by Markov, with the same exponential
+order of loss.
+
+For any at most \(\lfloor L^{1.5}\rfloor\) specified high
+coordinates, bound the good marginal by the untruncated
+one. The first frequencies change phase by an arbitrarily
+small inverse polynomial between \(X_1\) and \(X\), so move
+their tilts to \(X\) at cost \(1+o(1)\). Narrow on the
+packed axes and just the specified individual frequencies,
+using \eqref{physmass} at width \(O(w_D+Q)=o(W)\).
+The density relative to uniform is \(O(1)\), since
+\(1.5<A\) and the joint signed avoidance on all ordinary
+high draws gives the uniform comparison law. These
+estimates concern the unconditioned high marginal, without
+division by a probability of observing \(X_1\).
+
+The largest high list used here has exponent at most
+\(A+S\), with \((A+S)/2+\nu<1.5\).
+The hypothesis on length in \RP, Lemma~6.4 thus holds
+with that common upper exponent. Also
+\(p_H=L^{a+\nu+o(1)}\), \(kQ=o(p_H)\) and its full
+density allowance is \(\exp(O(p_H))\).
+At fixed remaining word \(z'\) and fixed choices in the
+maxima, the squared norm of the coefficient array of the
+unnormalized high polynomial is at most
+\[
+ \exp(O(k))\,\left(\prod_{i\in H} M_i\right) W(z').
+\]
+Indeed each rank word gives at most one represented edge
+when the remaining values are fixed. A null rank contributes
+zero. The pre-stop proportions are bounded by one, and
+the first shift adjustment is bounded uniformly.
+Apply the polynomial tail of that lemma normalized by
+this coefficient norm. Outside high mass \(L^{-Ck}\) for
+any desired \(C\), after division by the rank lengths the
+squared modulus of the high coefficient is bounded by
+\begin{equation}\label{ordinaryhigh}
+ L^{a|H|/2+o_*(k)} W(z')\big/\prod_{i\in H}M_i .
+\end{equation}
+This holds simultaneously for all the \(L^{O(k)}\) choices
+of words and fixed arguments by increasing the tail constant.
+At zero slots the estimate is direct. Use trivial bounds
+on the exceptional high sets and on the exceptional blank
+paths of \eqref{rankincidence}. The constants can be chosen
+after the cutoff so their contribution is negligible even
+relative to the smallest positive pairing in
+\eqref{lowerpair}, whose log is bounded below by \(-O(k)\)
+on retained bins.
+
+Drop also marginal high likelihood below \(\exp(-kL^a)\)
+against uniform, then apply conditional Hölder at
+\(p=\lceil L^a\rceil\) to the remaining \(X_1\) integral.
+This costs \(\exp(O(k))\), and the sum over the current
+maxima in the \(2p\)-th power costs \(L^{o(k)}\) after the
+root. In this reference integral every nonconstant term
+of the first tilt vanishes. Otherwise the last first high
+draw is a signed sum of earlier draws plus at most \(2pk\)
+first low and internal terms and the packed Fourier support.
+The \(C_0Q\) buffer and the rank ordering put it in its
+forbidden set. In the constant term use
+\eqref{ordinaryhigh} and \eqref{weighted}. The resulting
+squared log cost for this final integral, before restoring
+the outside factors, is at most
+\[
+ C_{\rm in} -\sum_{J\cup H} D_i' +Y_0
+       -\sum_{i\in H}(\log_L M_i-a/2)+o_*(k).
+\]
+All incidence factors were kept inside the moment.
+
+\subsection{Accounting for the slots}\label{finishT}
+
+We measure squared savings against \(2\sum_i V_i\).
+An external center and its internal letter pay \(F_i\)
+by \eqref{centersigned} and \eqref{twoparts}. A later
+low center pays at least \(s_i\) also when centered
+by \eqref{centered}, and its internal saving is unchanged.
+A centered high pays its whole \(F_i\), with no incidence
+saving needed there. All other high successes pay
+\[
+ \log_L M_i-a/2+D_i'\ge
+ \begin{cases}
+ \xi-a/2+D_i'-2\eta &\text{at the first lists},\\
+ A+w/2+D_i'-2\eta &\text{at a later stage }w .
+ \end{cases}
+\]
+There is the one common loss \(Y_0\).
+Tagged lows pay \(V_i-a-g_i+D_i'\). Untagged lows pay
+\((V_i-d)_++I_i(V_i)\). These statements include the
+normalizations restored in Section~\ref{reverse}. In
+particular a later low uses the first-axes internal sum
+even after fixing its center.
+
+For a fixed low of \eqref{rawlo} this gives both indicated
+options with \(V_i=B_i\). For \eqref{rawhi}, abbreviate
+\(y=y_i,\ q=u_i-a\). To check its price restore
+\((2-\epsilon_0)y\), as in the objective. A later high
+then covers \(h_i-n+D_i^0\) up to small errors since
+\(w\ge u_i-y-9\delta\) and \(D_i'\ge D_i^0-y\).
+A high success from the first selection also covers this
+amount since \(y\ge q-10\delta\) and
+\(\xi-a/2=A+a/2-n\). If made low instead, the tagged and
+untagged estimates after restoring \(2y\) give at least
+\[
+ B_i-a-g_i+\max(D_i^0,y),\qquad
+ X_i+y+c\min\{g_i,(g_i+j_0-y)_+\}.
+\]
+Both are nondecreasing in \(y\), and \(j_0>q\).
+Using \(y\ge q-10\delta\) and taking the better one
+therefore gives the final arm of \eqref{rawhi}, with losses
+\(O(\delta+\epsilon_0 B_1)\). The choice of tagged or
+untagged count can be made at the fixed alphabet sizes for
+each status. This exhausts the roles of that formula.
+In the ninth column first successes cover the cap \(A+a/2\)
+and the tagged low option after restoration gives at least
+\(B_i-a-g_i+D_i^0-O(\epsilon_0 B_1)\).
+This verifies \eqref{ninth}. Failed or discarded positions
+lose \(O(\epsilon_2 B_1 k)\) in total at fixed cutoff,
+including the extra payment of Section~\ref{reverse}.
+
+It follows by Cauchy against the helper and
+\eqref{lowerpair} that
+\[
+ \Phi\le -2b_0+Y_0+o_*(k).
+\]
+Combine this with \eqref{initialphi}. On averaging over
+the retained original bins,
+\[
+ \E X_0=T-H_L(U)+o(k),\qquad
+ -2\E b_0=H_L(U)-z+o(k),\qquad
+ \E Y_0=Y+O(\eps k)+o(k).
+\]
+Indeed these are \eqref{physicalentropy} and the bin
+identities of Section~\ref{records}. Dropping the negligible
+bin mass costs \(o(k)\) as before. Thus the sum of the
+chosen prices is at most
+\[
+ 2T-H_L(U)-z+Y+o_*(k)=2z+2V+o_*(k).
+\]
+This proves \eqref{ttest} and its ninth-column version.

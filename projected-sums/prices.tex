@@ -1,0 +1,354 @@
+\section{Erasing a block of raw positions}\label{eraseblock}
+
+For the first eight columns we will prove
+\begin{equation}\label{otest}
+ \tfrac12(V+Y)+\E_0\sum_{i\notin K}
+     \big(A+\max(g_i,u_i/2)\big)
+ \le \mathcal B+o_*(k).
+\end{equation}
+This time we keep the squared energy on a set of words
+with one covering record. The density coefficient in the
+optimization will be exactly \(3/2\). We control pairs of
+letters separately before using the insertion argument.
+
+\subsection{Counting faces of one product}
+
+Work at a pattern and full bin of Section~\ref{records},
+with edge set \(\mathcal E\), log amplitude \(b_0\)
+up to \(O(k/Q)\), and \(X_e=T-\log_L|\mathcal E|\).
+Fix the omitted entries on a fiber of size at least the
+average over their nominal alphabet. They carry no price
+in \eqref{otest}. Among the remaining positions allow an
+erased block, with a set of \(L^{M'}\) possible words, all
+having the same multiset record of \eqref{classrecord}.
+The empty block has one word. Other positions are called
+raw. Allow individual subalphabets of sizes \(L^{V_i}\)
+on them. Use all the edges induced by these choices.
+Write \(\tau'\) for their density in this product.
+
+Put \(\beta'=3/2,\ s=.43\), the first common cut.
+Choose a small \(0<r'<.01\), then \(\epsilon_0>0\)
+with \(\epsilon_0B_1<r'/10\), mesh
+\(\delta<r'/100\), and \(A-r=20\eps<r'/10\).
+Use powers as specified below in \eqref{smalltest}.
+At \(y_i=B_i-V_i\) put
+\[
+ F_i=
+ \begin{cases}
+ (A+u_i/2-r'-(\beta'-\epsilon_0)y_i)_+& u_i\ge s,\\
+ 0&u_i=0 .
+ \end{cases}
+\]
+Maximize
+\[
+ \mathcal J=\beta'\log_L\tau'+M'+\sum_{\rm raw}F_i
+\]
+over the choices above with a positive number of edges.
+The family is finite. At a maximum the erased block is
+a single alphabet. In particular it cannot be chosen afresh
+at each raw word.
+
+Here is a comparison available on any such product. Suppose
+an event defined by the values on a set \(D\) of raw positions
+has edge probability \(L^{-p}\), using uniform measure on
+the current edges. Suppose it has at most \(L^{V_D-d}\)
+different words and at most \(L^{R_D}\) different records,
+where \(V_D=\sum_D V_i\). Appending to the block the words
+of one record in this event increases \(\mathcal J\)
+by at least
+\begin{equation}\label{append}
+ -\beta' p+V_D+(\beta'-1)d-R_D-\sum_D F_i
+\end{equation}
+for some record. Indeed write \(e_j,n_j\) for the numbers
+of edges and words at the different records, and \(e\) for
+the total initial number of edges. For each record the
+new alphabet includes the whole Cartesian product of its
+words and the old erased alphabet. Its combined record
+is fixed. The change is at least
+\[
+ \beta'\log_L(e_j/e)+\beta' V_D
+      -(\beta'-1)\log_L n_j-\sum_D F_i .
+\]
+Use
+\(\sum e_j\le\max_j(e_j/n_j^{1-1/\beta'})
+  L^{R_D/\beta'}(\sum n_j)^{1-1/\beta'}\) by Hölder.
+This proves \eqref{append}.
+
+Begin with empty block and the available alphabets on the
+chosen fiber. Their log size drops \(y_i\) increase the log
+density from at least \(-X_e\) by \(\sum y_i\).
+Use \eqref{append} once at \(p=d=0\) on the positions
+where \(g_i\ge u_i/2\), including the initial lows.
+By \eqref{classrecord},
+\(R_D\le\sum_D(B_i-C_i)+O(\eps k)+o(k)\).
+These positions contribute at least \(C_i-y_i\) each up to
+the record errors. On the other positions the price losses
+are at most \((\beta'-\epsilon_0)y_i\) besides the reserve.
+Thus at the maximum
+\begin{equation}\label{Jlower}
+ \mathcal J\ge
+ \sum_{i\notin K}\big(A+\max(g_i,u_i/2)\big)-\beta'X_e
+         -O((r'+\eps)k)-o(k).
+\end{equation}
+
+At that maximum apply \eqref{append} simultaneously to all
+positive raw positions with \(y_i\ge u_i-r'\), at \(p=d=0\).
+Each gives
+\[
+ C_i-y_i-F_i
+ \ge r'-(A-r)-(u_i-y_i)/2-\epsilon_0 y_i\ge .3r'.
+\]
+Their number is at most \(O(\eps k/r')+o(k)\).
+Omit them from the sampling, paying their bounded prices.
+Also omit zero prices. We have changed neither the optimizer
+nor its law.
+
+\subsection{Lists and a simultaneous pair test}
+
+For every remaining raw position choose
+\(w_i\in[u_i-y_i-9\delta,u_i-y_i-7\delta]\) on the finite
+mesh. All \(w_i\) exceed \(a_0=r'/2>0\). The list of tests
+extends below \(s\). By the strict high size bound,
+\(V_i\ge A+w_i+5\delta\).
+Use full lengths of exponents \(\ell_i=A+w_i\),
+rounded up, and retain uniform masks of sizes
+\[
+ m_i=\lceil L^{A+(w_i+a_0)/2}\rceil .
+\]
+Work in increasing order of \(w_i\) and break ties by slot.
+Use the independent half-null proposals of
+Section~\ref{supported}. Include the fixed record axes from
+the start and every earlier nonnull proposal, even if
+rejected or after a stop. Use the centered box at
+\(w_D+4L^{\zeta/3}\) on these and \(\mathcal A\). Stop
+when at least \(L^{V_i-\delta}\) entries are forbidden.
+Through \(w\) there are \(O(kL^{A+w})\) extra axes and
+the width is below every original high test by at least
+\(C_0Q\). Thus \eqref{smalltest} bounds stops on every
+path by \(o(k)\), as \(B_i-u_i+w_i+4\delta\le V_i-3\delta\).
+
+Attempt the current raw letter at a uniform retained rank
+by the success or forced-null rule. We prove a failure
+estimate without assuming a product law for current edges.
+In the maximizing product the probability under its uniform
+edge law of a restriction of one raw coordinate by a factor
+\(L^{-p}\) is at most \(L^{-\epsilon_0 p/\beta'}\).
+Prescribing a set \(D\) of raw letters has probability at
+most
+\[
+ L^{-V_D+\sum_D F_i/\beta'}.
+\]
+Both statements follow by exact restriction at the same
+maximum, with the erased alphabet unchanged.
+
+For a preceding \(j\) and current \(i\), put
+\(d_j=\ell_j-\nu-h\), with \(h>0\) small. Only in this
+pair calculation \(d_j\) denotes a threshold, unrelated
+to the earlier predictors. Mark the pairs of values whose
+joint probability exceeds \(L^{-V_i-V_j+d_j}\).
+If nonempty they have at most \(L^{V_i+V_j-d_j}\) values.
+For these two slots use individual covering counts of
+\eqref{classboxes}, giving
+\[
+ R_{\{i,j\}}\le B_i+B_j-C_i-C_j+2\nu+O(\eps)+o(1).
+\]
+This bound has no error of order \(o(k)\). If their total
+probability is \(L^{-p}\), \eqref{append} gives
+\begin{align*}
+ \beta'p&\ge(\beta'-1)d_j
+       -\sum_{l=i,j}(F_l+y_l-C_l)-2\nu-O(\eps)-o(1)\\
+ &\ge (A-S)/2-(\beta'+1)\nu
+       -O(h+\delta+\epsilon_0 B_1+\eps)-o(1).
+\end{align*}
+Indeed the \(u_j-y_j\) terms cancel using
+\(w_j\ge u_j-y_j-9\delta\). Since
+\((A-S)/2-5.5n>0\), summing over all \(k^2\) ordered
+pairs costs \(o(1)\) of the optimizing edge probability.
+
+Use the remaining subprobability only in the test for
+failures. Disregard current values of marginal less than
+\(L^{-V_i-\epsilon'}\) under it, for \(0<\epsilon'<h\),
+losing at most \(L^{-\epsilon'}\) per slot.
+The conditional probability of any preceding value at
+\(j\) is now at most \(L^{-V_j+d_j+\epsilon'}\).
+Integrating out the masks makes each hidden rank independently
+uniform on the full list, since the prohibition never
+depends on these masks. At a given earlier list the cross
+moment of the likelihood is bounded by
+\(1+2L^{-\ell_j}+2L^{V_j-\ell_j}\ind_{\{\text{match}\}}\)
+as in Section~\ref{supported}. The product of the first
+two terms is \(1+o(1)\). The terms of exactly one
+match sum to \(O(k)L^{-\nu-h+\epsilon'}=o(1)\)
+by the pair test.
+
+For \(l\ge2\) matches use the restriction bound on the
+original maximum, which still upper bounds the numerator
+on unmarked edges. For a prescribed set \(D\) of earlier
+matches the conditional probability is at most
+\[
+ L^{-V_D+(F_i+\sum_D F_j)/\beta'+\epsilon'} .
+\]
+Writing \(b=\min_j(\ell_j-F_j/\beta')\) over attempted
+positions, we have
+\[
+ b\ge A/3+2s/3-9\delta-\epsilon_0B_1/\beta'.
+\]
+The sum of terms is at most a constant times
+\(L^{(A+S/2)/\beta'+\epsilon'}\sum_{l\ge2}(2kL^{-b})^l\).
+It is \(o(1)\) since \(2s-S/2-3n>0\).
+This proves the conditional history comparison in total
+variation. Before a stop the probability under the independent
+target law of a forbidden set is at most
+\(L^{-\epsilon_0\delta/\beta'}\), by single-coordinate
+restriction and domination by the original marginal.
+Together with the pathwise stop count and the negligible
+marks this proves \(o(k)\) expected failures. In particular
+at least half the edges have probability at least \(1/2\)
+of at most \(\epsilon_2 k\) failures for every fixed
+\(\epsilon_2>0\) and large \(L\).
+
+
+\subsection{Energy on the erased words}
+
+Keep the optimizer's record fixed. Give its additional axes
+nominal radii \(\exp(-w_D)\). Starting with the already
+narrowed radii of \(C\) on the old axes and these new
+radii, narrow by \(M^{-100}\exp(-3L^{\zeta/3})\)
+and regularize by a factor between one and two. Call this
+host \(C'\). The extra rank is \(O(kL^r)=o(km_0)\) and
+the log radius increase is \(o(W)\). Its majorant Fourier
+support, in the original radii convention, fits at
+\(w_D+3L^{\zeta/3}+O(Q)\). In particular there is no
+second cost of \(w_D\) on old axes.
+
+At fixed remaining raw word let \(t_0\) be its sum plus
+the fixed shifts and the translate determined by the record.
+Every compatible frequency belongs to \(t_0\) plus the
+record error box at \(w_D+2L^{\zeta/3}+O(Q)\).
+Use the Parseval comparison in the proof of \SL, (43)
+before selecting the shift. It gives
+\begin{equation}\label{blockshift}
+ \sum_{\rm compatible}|T_y|^2
+          \le L^{o(k)}\,\E_z |T_z'(t_0)|^2
+\end{equation}
+for one common distribution of shifts and unit helpers
+at \(C'\), with the same gap factor in \(T_z'\).
+To check the common distribution, let \(\varphi\) be the
+majorant at \(C\), \(f\) its chosen unit helper for the
+original translate \(y'\), and
+\(g_z(t')=(\ind_C f/\varphi)(z+t')\) with zero extension.
+Take the shift density proportional to
+\(I(z)=\int \lambda_{C',y'+z}|g_z|^2\) and, at positive
+density, the helper \(g_z/\sqrt{I(z)}\).
+Then \(\int I\le b_C S_C/S_{C'}\).
+In the shift Fourier expansion of
+\((\lambda_{C',y'+z}g_z)^\wedge(t_0)\), each coefficient
+at \(\gamma\) is the coefficient of
+\(\lambda_{C,y'}f/\varphi\) at \(\gamma\), times
+\(b_C S_C/S_{C'}\) and \(\widehat v_{C'}(t_0-\gamma)\).
+For \(\gamma\in y-\supp\widehat\varphi\) the last
+factor has modulus \(1-O(M^{-10})\) by the displacement
+bound and the narrowing. Those sets are disjoint over
+compatible \(y\) by the original separation. Parseval
+and Cauchy with \(\int|\varphi|^2\le(1+M^{-10})b_C\)
+give \eqref{blockshift}. The mass ratio costs
+\(\exp(O(kL^{r-A})+o(1))\) by \eqref{physmass}.
+No separation of the \(t_0\)'s for different raw words
+is required.
+
+\stephead{Restriction on the retained ranks}
+Fix a blank proposal path. Accepted nonnull draws are
+signed independent modulo the new majorant support, in
+the sense that every nonempty signed combination using each
+rank at most once lies outside it, by the last-draw test.
+For each shift, take first-harmonic roots at the accepted
+ranks and uniform dummy roots elsewhere. The physical
+measure is the one at \(C'\) for that shifted helper.
+For a prescribed set \(I\) of attempted lists and fixed
+values on all other raw positions, we have
+\begin{equation}\label{blockranks}
+ \E_{\rm masks}\sum_{\mathbf l}
+                  |T_z'(t_0(\mathbf l))|^2
+       \le L^{a_0 |I|/2+o_*(k)} .
+\end{equation}
+Here the sum runs over accepted retained rank choices,
+one per list in \(I\), including multiplicities.
+
+Indeed use the comparison of Section~\ref{columns}
+on just the high roots at the powers \(w_i\) in increasing
+order, with \(a_0\) the observation power. The full log
+cost at \(w\) is \(O(kL^w)\) by narrowing on the individual
+frequencies from the full lists thus far. In the mask lemma
+take the small-coordinate exponent \(1.654\), since
+\[
+ A/2+S+n\le1.6525<1.654<A .
+\]
+Thus even the shortest nonempty group has more than the
+required number of positions. For a subset of at most
+\(L^{1.654}\) new coordinates the conditional log cost is
+\(O(kL^{a_0}+\sum_{w'<w} kL^{(w'+a_0)/2}+L^{1.654-A})\),
+with the prefix cutoff as before. The retained fraction
+of order \(L^{(a_0-w)/2}\) makes its product with this cost
+\(O(kL^{a_0})\). Its square times the allowed full cost
+is of order \(kL^{a_0}\). Hence outside exponentially
+small mask and measure exceptions the density is bounded
+by \(\exp(O(kL^{a_0}))\) against uniform. The small
+marginals at exponent \(1.5\) cost \(O(1)\) on the original
+untruncated law at \(C'\).
+
+Use \RP, Lemma~6.4 at \(p_H=k\lceil L^{a_0}\rceil\)
+and order \(4p_H+3\), with
+\((A+(S+a_0)/2)/2+\nu<1.5\).
+For each coefficient array of counting norm one, integrating
+the tail estimate gives a squared synthesis bound
+\(L^{a_0 |I|/2+o_*(k)}\). Take the tail constant large
+compared with the trivial exponent bound. Replacing roots
+by characters by their conditional means costs at most
+\(16^{|I|}\) in the square. Duality against the unit helper,
+including the fixed character shift, gives the assertion
+on good masks. This uses uniform bounds after integration
+for each coefficient array, without a union over arrays.
+Bad masks cost \(\exp(-\Omega(kL^{a_0})) L^{O(k)}\).
+Integrate in masks before the shifts since a good set of
+masks may depend on the helper.
+
+\stephead{Reversing with energy}
+For every optimizing edge weight its squared amplitude
+by the probability of at most \(\epsilon_2 k\) failures.
+The log of the total is at least
+\[
+ M'+\sum_{\rm raw} V_i+\log_L\tau'+2b_0-o(k)
+\]
+by the failure estimate. For an exact failure set let \(I\)
+be the successes and \(Z\) all other raw positions. In the
+reversal of Section~\ref{supported} failures cost at most
+two per slot. At a success the likelihood is \(2L^{V_i}/m_i\)
+times the number of accepted retained matches. Thus it
+suffices to sum the squared amplitudes at fixed \(Z\)-word
+over all rank words on \(I\) and all compatible erased words,
+then average under blank and restore these factors.
+
+Apply \eqref{blockshift} at each such raw word followed by
+\eqref{blockranks}. The erased sum costs no separate
+cardinality factor. There are at most \(L^{\sum_Z V_i}\)
+fixed words of \(Z\). Consequently the upper log bound for
+the given status is
+\[
+ \sum_{\rm raw} V_i
+   -\sum_{i\in I}(\log_L m_i-a_0/2)+o_*(k).
+\]
+Summing over statuses costs \(o(k)\) in the exponent.
+Every success pays \(A+w_i/2+o(1)\ge F_i-O(\delta)\).
+The bounded price loss of failed and untested positions is
+\(O(B_1(\epsilon_2+\eps/r')k)+o(k)\).
+It follows that
+\[
+ \log_L\tau'+M'+\sum_{\rm raw} F_i\le-2b_0+o_*(k),
+\]
+which also bounds \(\mathcal J\) since \(\tau'\le1\).
+Use \eqref{Jlower} and average, observing that
+\(\E X_e=T-H_L(U)+o(k)=V-Y+o(k)\).
+The expected offered sum is at most
+\(H_L(U)-z+\tfrac32(V-Y)+o_*(k)
+=\mathcal B-(V+Y)/2+o_*(k)\).
+This proves \eqref{otest}.

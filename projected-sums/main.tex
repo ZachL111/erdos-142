@@ -1,0 +1,104 @@
+% Build with pdfLaTeX, without shell escape.
+\documentclass[11pt,letterpaper,twoside]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,textwidth=6.26in,textheight=8.90in,centering,
+            headheight=14pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{23,55,87}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Zachary J. Lewis},
+    pdftitle={Projected sums and three-term progressions},
+    pdfsubject={An upper bound for sets of integers with no three-term arithmetic progression}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.6em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=6000
+\allowdisplaybreaks[1]
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Prb}{\mathbf P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\TC}{\operatorname{TC}}
+\newcommand{\KL}{\operatorname{D}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\law}{\mathcal L}
+\newcommand{\SL}{\textnormal{[SL]}}
+\newcommand{\RP}{\textnormal{[RP]}}
+\newcommand{\HP}{\textnormal{[HP]}}
+\newcommand{\MS}{\textnormal{[MS]}}
+\newcommand{\CS}{\textnormal{[CS]}}
+\newcommand{\MM}{\textnormal{[MM]}}
+\newcommand{\VM}{\textnormal{[VM]}}
+\newcommand{\CC}{\textnormal{[CC]}}
+\newcommand{\PC}{\textnormal{[PC]}}
+\newcommand{\DC}{\textnormal{[DC]}}
+\newcommand{\stephead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\makeatletter
+\def\ps@paper{%
+ \def\@oddhead{\normalfont\small\color{ink}\hfil
+    \textsc{Projected sums and three-term progressions}\hfil\llap{\thepage}}%
+ \def\@evenhead{\normalfont\small\color{ink}\rlap{\thepage}\hfil
+    \textsc{Zachary J. Lewis}\hfil}%
+ \let\@oddfoot\@empty\let\@evenfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\color{ink}\LARGE\bfseries Projected sums and three-term progressions\par}
+  \vspace{1em}
+  {\large Zachary J. Lewis\par}
+  \vspace{.6em}
+  {\small Independent researcher\quad December 2026\par}
+  \vspace{.25em}
+  {\small Research preprint\par}
+\end{center}
+\begin{abstract}
+Let \(E\) be a set of integers between 1 and \(N\) containing
+no nonconstant three-term arithmetic progression. We obtain
+\[
+ |E|\le N\exp\big(-c_\beta(\log N)^\beta\big)
+ \qquad(0<\beta<1000/3657)
+\]
+for all sufficiently large \(N\). We choose a weighted family
+of frequencies so that after a change of the supporting measure
+we still have an entropy bound on sums of independent samples.
+The bound holds on every projection of a list representation.
+It permits estimates for repeated products on the support of
+the original law. A second argument removes sampled entries
+from a moment calculation while keeping their empirical
+distribution as side information. The final comparison uses
+rational inequalities in three variables.
+\end{abstract}
+
+\input{introduction}
+\input{selection}
+\input{projection}
+\input{records}
+\input{common}
+\input{columns}
+\input{products}
+\input{supported}
+\input{empirical}
+\input{charges}
+\input{prices}
+\input{comparison}
+\input{verification}
+\input{references}
+\end{document}

@@ -1,0 +1,308 @@
+\section{Samples and the column inequality}\label{columns}
+
+All tests below are separate bounds on one budget
+\(\mathcal B=2z+2V\). Different samples are used for the
+different bounds. Their prices refer to the common pattern
+and to the same \(d_i,V,Y,Y_K\). We start with tests for the
+first eight columns of \eqref{intervals}.
+
+\subsection{Sampling and comparison of measures}
+
+We detail the extension of the sampling argument in \SL,
+Sections~9 and 10. At cut \(a\) let \(J\) be the nonomitted
+positions with \(u_i<a\), and \(I\) the other nonomitted
+positions. For each \(i\in I\), with \(b=u_i\), use the
+full list length \(n_b\) and keep a uniform subset of size
+\[
+ m_{ba}=\lceil L^{A+(b+a)/2-2\tau}\rceil .
+\]
+Their ratio has order \(L^{(a-b)/2}\), while
+\(m_{ba}^2/n_b\asymp L^{A+a-2\tau}\). In particular the
+full list uses at most the fraction \(L^{-\tau/2}\) of the
+surviving label by the strict bound before \eqref{highsize}
+and the last small-label deletion in Section~\ref{common}.
+Make these lists in advance for every surviving pair
+of a higher label and a slot, including the pairs not used
+by the eventual tuple. Each list uses the pooled alphabet of
+that slot and label with cardinality \(N_i^{\rm all}\) for
+the pair in question. Order them lexicographically by the
+label and then the slot. In each full list sample sequentially from the allowed
+set, using the centered prohibition and the null continuation
+of \SL, Section~9.4. Include the earlier axes, the selected
+axes through \(b\), and earlier nonnull draws, using
+the applicable stopping width \(w_b\). Through power \(b\)
+there are at most \(mk n_b\) draws, so the stopping test at
+\(b\) limits to fewer than \(M_0\) the number of slots
+at this power with a prohibition of at least
+\(L^{B_i-\tau}\). The draws are in increasing order of
+power and then index. All forbidden sets before stopping
+therefore comprise a vanishing fraction of the relevant
+label in that slot.
+
+Use a blank draw, meaning the ordinary procedure, or the
+experiment inserting the prescribed tuple at uniform retained
+ranks if allowed. At a forbidden rank use the ordinary blank
+draw, as in the first experiment of \SL, Sections~9.4 and
+14.1. At fixed masks the likelihood at a designated rank
+is the size of the allowed set times the indicator of drawing
+the target when allowed, and one otherwise. Average over the
+retained ranks. For two words, unequal ranks give product
+expectation one by conditioning just before the later rank.
+At coincident ranks the product expectation is at most
+\(1+L^{B_i}\ind_{\{\text{same target}\}}\). In particular the
+estimate on coincidences for a prescribed present letter uses
+\eqref{packedjoint} before conditioning on the pattern.
+For a nonexceptional target of marginal probability at least
+\(L^{-B_i-\eps}\) the excess in the second moment from
+nonempty matched sets is bounded by
+\[
+ L^{.35+\eps}\left[
+ (1+O(1)L^{t+.35-\min_{b\ge a}(A+(b+a)/2-2\tau)})^{O(k)}-1
+ \right]=o(1).
+\]
+The lower marginal threshold here can be enforced by marking
+a further set of probability at most \(L^{-\eps}\) per slot
+before final labeling. The strict gap is
+\(t+.70+n<A+a-2\tau-\eps\). The mass of a nonstopping
+forbidden set under the original singleton bound is at most
+\(L^{-\tau+\eps}\) on the unmarked entries. Consequently,
+for each fixed failure tolerance, on all but \(o(1)\) mass
+the conditional probability of at most that fraction of failed
+insertions is at least \(1/2\). In the likelihood calculation
+one averages over the positions of attempted insertions.
+The blank history is generated without looking at the actual
+targets. One may use dummy continuations for stopped lists.
+
+Use the roots and reference measures of \SL, Section~10,
+with low vector \(R'\) and retained high vector \(Y'\).
+We use two conclusions. Except on mask probability
+\(\exp(-\Omega(kL^a))\), there is a physical submeasure of
+the pair, missing at most \(\exp(-\Omega(kL^a))\) mass, such
+that
+\begin{align}
+ \sigma_*&\le \exp(O(kL^a))\,\pi_{R'}\times\pi_{Y'},\notag\\
+ (\sigma_*)_P&\le O(1)\,\pi_P\quad
+           (P\text{ high},\ |P|\le L^{1.5}).                    \label{sample}
+\end{align}
+After reducing the measure by at most the same order again,
+the conditional low law given the high vector is at most
+\(\exp(O(kL^a))\,\pi_{R'}\). These statements are at each
+fixed blank path, with a mask drawn independently.
+
+Here are the changes to the proof of \SL, (62)--(64).
+In the narrowing for the low and high likelihood use the
+larger widths of Section~\ref{common}, adding \(O(Q)\) for
+phase control. This adds \(o(k)\) to the natural log cost.
+For a high group at \(b>a\), after conditioning on the
+preceding retained coordinates of likelihood at least
+\(\exp(-kL^a)\), the log costs of the full and small
+comparisons are bounded by
+\[
+ H_0=C k L^b,\qquad
+ B_0'=C\big(kL^{v_{\rm prev}}+L^{1.92-A}\big),\qquad
+ M_*'=\lfloor L^{1.92}\rfloor .
+\]
+The small comparison is on at most \(M_*'\) coordinates.
+The second term of \(B_0'\) charges all of them.
+Here \(v_{\rm prev}\) is the maximum of \(a\) and previous
+retained powers \((a+b')/2\). With \(p'=m_{ba}/n_b\) and
+\(N'\) the number of full coordinates in a nonempty group,
+\[
+ N'>M_*',\quad (M_*')^2/(N'H_0)\longrightarrow\infty,\quad
+ (p')^2 H_0\asymp k L^a,\quad p' B_0'=O(k L^a).
+\]
+Indeed \(A/2+S+n<1.92<A+a-2\tau\). Thus \SL,
+Lemma~10.1 applies. Conditioning on equal mask sizes in the
+individual lists costs a factor at most
+\((n_b+1)^k\), absorbed in the exponential exception.
+For \(b=a\) use the full comparison. The conditional bounds
+multiply over a fixed number of groups. Discarding the
+low likelihood prefixes and applying Markov in the masks
+gives the first bound in \eqref{sample}. Before using small
+high marginals restore the original normalization. Applying
+the high-only narrowing on the original axes and the indicated
+frequencies costs \(O(1)\), since \(1.5<A\). This proves
+the second bound, which does not involve the wider low
+axes. Finally discard high marginal likelihood below
+\(\exp(-kL^a)\) to obtain the conditional assertion.
+
+
+\subsection{Column prices}
+
+At each indicated column cut \(a\), put
+\[
+ P=3A/2,\quad \lambda_c=2(a-n)/P,\quad
+ \Xi=A+(a+S)/2,\quad r_*=\Xi/a,
+\]
+\[
+ t'=1-1/(2r_*),\quad c=(r_*+1)t',
+\]
+\[
+ \theta=\frac{\lambda_c^2}{(c+\lambda_c)(2-\lambda_c)},
+ \quad y=(1+\theta)(1-\lambda_c),\qquad
+ \sigma=(2\theta/\lambda_c-1-\theta)(1-\lambda_c).
+\]
+The local interpolation parameter \(\lambda_c\) is unrelated
+to the limit \(\lambda\) in \eqref{both}. Write \(f_i=h_i+a/2-.00005\).
+Define a slot price \(C_i(a)\), using \(C_i(a)\) with an
+argument to distinguish it from the class exponent,
+by
+\begin{equation}\label{cprice}
+ C_i(a)=
+ \begin{cases}
+ B_i+\theta B_i/3-(1+\theta)
+    \{a+g_i+(\lambda_c B_i-2(a-n))_+\},&i\in J,\\
+ h_i+y d_i+\sigma(d_i-f_i)_+,&i\in I.
+ \end{cases}
+\end{equation}
+With costs on the scale of the exponents, the claim is
+\begin{equation}\label{ctest}
+ (\lambda_c-(2-\lambda_c)\theta)V+y(Y+Y_K)
+       +\E_0\sum_{i\notin K} C_i(a)\le\mathcal B+o_*(k).
+\end{equation}
+
+We derive this from the column argument of \SL, Sections~16
+and 17. In that argument set the support slopes \(\delta_i\)
+and the support charge \(Z_0\) identically zero. The other
+changes are the top length, the moment parameter and the
+interpolation coefficient. We give the details to distinguish
+the uses of that coefficient.
+
+This step uses the projection method of \CS\ with the real
+interpolation order in \VM\ and independently in Donahue
+\cite{D}. We use the form in \SL, Proposition~16.1, with
+the indicated \(\Xi\) and \(r_*\). In its proof the length
+bound is used in the small coordinate comparisons, where
+\(\Xi/2+\nu<1.5\), and in the Hilbert--Schmidt bound for \(l\)
+residual lists, where the factor is at most
+\(L^{\Xi l/2+o(k)}\). The interpolation cancels this term
+using \(r_*a=\Xi\). For the band calculation the checked
+range is
+\[
+ 1/r_*<\lambda_c<(1+1/r_*)/2 .
+\]
+Thus on the good high marginal in \eqref{sample}, the squared
+Hilbert--Schmidt and complement costs at depth \(b\) are at
+most \(H_0+t'b\) and \(H_0-\lambda_c b/(r_*+1)\) respectively,
+up to \(o(k)\), where \(H_0=a/2\) times the number of successes.
+We use the projection on the coordinate subspace of nonzero
+sampled rows. The comparison on the low vector conditional on
+the high vector is used only on the good measure.
+
+
+\stephead{Accounting for the three terms}
+Make the incidence graph at the initial pattern after the
+insertion success restriction. Its rows are \((U_I,U_K)\),
+its columns \(U_J\). Take the row degrees here. As in
+\SL, (106), refine by an upper endpoint \(d_0\) for
+\(T_J-\log_L\deg\), a lower endpoint \(y_0\) for
+\((T_K+\log_L\Prb_0(U_K\mid\Theta,U_J,U_I))_+\), and
+full surprisal, all at mesh \(k/Q\). Bin the high predictors
+at mesh at most \(1/Q\), splitting also at \(f_i\).
+Writing \(X=T-\log_L|\mathcal E|\) in a bin, we have
+\[
+ d_0\le X+k/Q,\qquad \E X=V-Y+o(k),\qquad
+ \E y_0\ge Y_K-o(k).
+\]
+Indeed row counts give the first comparison, and the other
+two follow by averaging with the original law, up to the
+vanishing mass removed and the negligible costs of the bins.
+Pool full surprisal above \(T+k\), an event of mass at most
+\(L^{-k}\).
+
+Put \(\lambda'=\lambda_c\) and define
+\[
+ D'=\sum_{i\in J}\{a+g_i+(\lambda'B_i-2a)_+\},\qquad
+ A'=(1-\lambda')T_J+D'.
+\]
+The two low word costs of \SL, (107),(108) are \(A'\).
+Indeed the permutation estimate of Section~13 there
+uses the slope \(\min(\lambda',2a/B_i)\) in the marginal
+entropy comparison. Moving to the common slope costs
+\((\lambda' B_i-2a)_+\). The resulting intercepts in the
+entropy inequalities for one word and the difference of two
+words are \(A'\) and \(2A'\), at information coefficient
+\(2-\lambda'\). The two copies use distinct tags. For
+this application take \(x=a\) in \eqref{paneltrim} and use
+the bounded return test of \SL, Section~7, on the original
+axes. The largest signed span in this use has at most
+\(kL^{a+o(1)}\) positions. The support of the noise, including
+the dyadic ladder and all polynomial widenings, stays within
+\(w_D+O(Q^4)\). This verifies the count on its support
+differences, also with any needed signs. No estimate here
+uses the implication from absorption alone to a bound on
+noise support.
+
+For clarity put
+\[
+ U_f=y_0+\sum_{i\in I}\min(d_i',f_i),\quad
+ U_g=y_0+\sum_{i\in I} d_i',\quad
+ J_f=(1-\lambda')U_f,\quad E_f=(1-\lambda')(U_g-U_f).
+\]
+The reversal and sample counts of \SL, (109)--(111) use the
+full size of the label in a failed slot, the actual retained
+length in a successful one and the lower endpoints \(d_i'\)
+at actual prefixes. In bounding a column by moments, each
+distinct successful rank contributes one branching constraint,
+using the prefix of one occurrence of the rank. Sampled
+conditional probabilities are bounded by twice the reciprocal
+label size before a stop, and a stopped rank contributes zero.
+Repeated ranks are paid by the saving of a full rank choice,
+since \(f_i<A+(u_i+a)/2-2\tau\). Thus these estimates hold
+with the present lengths. All rank products are taken over
+successes only, summing over at most \(2^k\) failure sets.
+Their loss is \(O(\delta_0 B_1 k)+o_*(k)\) at failure
+tolerance \(\delta_0\).
+
+Write
+\[
+ M'= \sum_{i\in I}h_i+T_J-D'+\lambda' X,\qquad
+ P'=2T/3+T_J/3-D'+\lambda'X-2d_0/3 .
+\]
+Use the phase matrix of the bin. Split it on the left by
+the sampled projection at depth \(b\), and on its projected
+part on the right by the original singular directions
+strictly above \(L^{(T-X)/2-\alpha}\). The three bounds of
+\SL, (112)--(114) for the squared pairing give gains against
+\(2T\) of at least
+\begin{align*}
+ M'+J_f+\lambda'b/(r_*+1),\qquad&
+ M'+J_f+\lambda'\alpha-t'b+E_f,\\
+ &P'+J_f-(2-\lambda')\alpha+E_f .
+\end{align*}
+Here the first uses the complement norm with the sampled
+column bound, the second uses the Hilbert--Schmidt bound
+with the original operator cutoff, and the third uses the
+rank \(L^{2\alpha}\) and the degree bound on original rows.
+The coordinate restriction on the left projection preserves
+that degree bound. The proof of these three bounds uses the
+retained lengths through
+\(\log_L m_{ba}-a/2=h_i-2\tau+o(1)\), the preceding two
+low word estimates and \eqref{sample}. These substitutions
+do not require a common retained length.
+
+Set \(g'=P'-M'\). If \(g'\ge-c E_f/(\lambda'+c)\), take
+\[
+ \frac{b}{r_*+1}=\frac{\lambda'g'+2E_f}{2\lambda'+c(2-\lambda')},
+ \qquad \alpha=(g'+t'b)/2 .
+\]
+Both choices are nonnegative and the gains agree. Otherwise
+take \(\alpha=0\), so the last term is absent by the strict
+cutoff, and \(b=(r_*+1)E_f/(\lambda'+c)\).
+In either case the gain is at least
+\[
+ J_f+\frac{M'+\theta P'+(2\theta/\lambda')E_f}{1+\theta}.
+\]
+For the second case this follows by substituting the upper
+bound for \(g'\). As in \SL, (115), the mean of this gain
+is at most \(2z+2V-Y+o_*(k)\) by the log-sum inequality
+on the bins. Multiply through by \(1+\theta\), bound \(d_0\)
+by \(X+k/Q\), and use the means of \(X,y_0\).
+On moving \(2z+2V\) to the right, the coefficients of
+\(V,Y,Y_K\) on the left are
+\(\lambda'-(2-\lambda')\theta,y+2\theta/3,y\).
+The coefficient on \((d_i-f_i)_+\) is
+\((2\theta/\lambda'-1-\theta)(1-\lambda')\).
+Dropping \(2\theta Y/3\), and increasing the low cost by
+replacing \(2a\) with \(2(a-n)\) inside the positive part,
+proves \eqref{ctest}.

@@ -1,0 +1,13 @@
+Last column passed. Price excess 2/1875
+Cut, rank and coefficient comparisons passed.
+Negative controls and positive bisection controls passed.
+Lean data and statements match the exact input tables.
+n 1/1000 margin 1/4000 leaves 38483 depth 31
+n 1/500 margin 1/4000 leaves 23569 depth 29
+n 1/250 margin 1/4000 leaves 20135 depth 28
+n 1/125 margin 1/4000 leaves 16754 depth 26
+n 7/500 margin 1/4000 leaves 10074 depth 23
+n 1/50 margin 1/4000 leaves 7630 depth 18
+n 27/1000 margin 1/4000 leaves 6239 depth 17
+n 17/500 margin 1/4000 leaves 4637 depth 17
+All closed prisms passed. Total terminal tetrahedra 127521

@@ -1,0 +1,356 @@
+\section{Selection before the change of measure}\label{selection}
+
+We work along an oversized sequence. Every limiting argument
+below allows passage to subsequences. The rank of the fixed
+axes at which we start a test is distinguished from the rank
+added by the test.
+
+\subsection{An upper bound at the first length}
+
+Write \(F_w(p)=H(p)+\E_p\log w\) on a finite alphabet with
+positive weights. Use the global gap \(\Delta\) of \RP, Section~3.
+For a regular angular host \(H\), translate \(y\) and unit square
+helper \(f\) for \(\lambda_{H,y}\), the weights on a separated
+set of positive weights are
+\[
+ a_x=e^{-2\Delta}|(\lambda_{H,y} f)^\wedge(x)|^2 .
+\]
+Separation means that the translates of the host frequency
+window \(\Omega_H\) are disjoint. In particular
+\(h_{N_H}(X)=H(X)\) for a frequency in this family.
+The global cubic reciprocal bound of \RP, Section~3, applies
+to every such helper at rank \(O(m_0L)\). It gives
+\begin{equation}\label{global}
+ 3F_a(p)\le h_D(X)+6r/m_0+o(1),\qquad H(p)\ge 3F_a(p)
+\end{equation}
+for \(X\sim p\). Here \(D\) is any independent noise on a
+translate of a box on the host axes and \(r\le M^2/2\) further
+axes at relative log width \(o(W)\). Errors are uniform for
+common allowances. The second assertion uses the direct
+bound. This application to arbitrary hosts is only of the
+reciprocal bound. We use the existence part of \RP,
+Proposition~3.15, at the initial host.
+
+Fix \(0<\epsilon\le 1/4\). Use the proof of \SL,
+Proposition~2.1, with
+\[
+ 2<2\lambda_0<C<C_2<c_0=2+\epsilon/4,\qquad
+ \tau=.05,\qquad w=1.10 .
+\]
+We detail the change of parameters here and in the cover step
+below. The initial separated family exists since
+\(1-A/2<\bar\nu<1/2\). The trimming cost has rank
+\(O(L^{1.20+.05})=o(m_0)\). In the estimate on the first
+channel take the auxiliary support exponent strictly between
+\(\bar\nu\) and \(1/2\). Both errors with exponent \(2\bar\nu-1\)
+remain negligible. The information comparison is at the fixed
+strict gap \(C_2-2\lambda_0>0\). The two applications of the
+short interpolation use \(w<1.20\), with
+\(8\sigma<\min(.10,\zeta/3)\), and use the transported lengths
+before any passage to a limit. Thus \SL, (3),(4) hold with our
+parameters. In particular the construction gives, at a regular
+host \(H_{\rm in}\) of rank \(d_{\rm in}=O(m_0 L)\) and
+maximum log radius cost \(v_{\rm in}=O(WL)\),
+\[
+ h=\kappa Q,\qquad \inf\kappa>0,\qquad
+ \log_L\kappa\longrightarrow\nu\in[0,.172],\qquad
+ l=L^{v+o(1)},\quad v=1-\nu .
+\]
+Here we first take the integer in \SL, (4), then increase
+it to at least \(\lceil L Q^2/\kappa\rceil\) by taking the
+maximum. This preserves the asserted exponent and the upper
+bound by monotonicity. There are disjoint
+cells of an \(H_{\rm in}\)-separated family with a law of
+free energy at least \(h-o(h)\) on their centers, using as
+weights the sums over their constituents. For every law on the
+cells, \(g_l\le C_2h+o(h)\) at a full lift of log width \(L^\zeta\)
+on their axes. There are at most \(e^{4096h}\) cells. Indeed
+in the last step of that proof \(C_5=2c_0/(1-1/w)+10<56\)
+and at most \(\lceil e^{24C_5h}\rceil\) centers are sampled.
+The displacements have log width \(o(L^\zeta)\) and use at most
+\(hL^{1.20}\) extra axes.
+
+\subsection{A second optimization range}
+
+Put \(q_0=\lceil Q\rceil,\ J=\lceil\log(2+Q)\rceil\) and
+\(B=\lfloor\kappa m_0/J\rfloor\). For \(0\le i\le J\) set
+\[
+ m_i'=l q_0^{5i},\qquad
+ B_i'=\lfloor B(1/4+i/(4J))\rfloor,\qquad
+ u_i=L^\zeta+iL^{2\zeta/3}.
+\]
+The lengths all have exponent \(v+o(1)\).
+At level \(i\) allow the following choices.
+\begin{enumerate}
+\item Take an arbitrary regular host \(H\), \(r\) extra axes
+of nominal radius one, a translate and a unit helper, subject to
+\[
+ r\le B_i',\quad d(H)+r\le d_{\rm in}+B_i',\quad
+ v(H)\le v_{\rm in}+4iL^\zeta .
+\]
+Here \(v(H)\) is the maximum log radius cost. Use the weights
+in \eqref{global} for this helper.
+\item Take at most \(e^{4096h}\) disjoint nonempty cells on
+one separated set. For each cell \(x\) choose a center
+\(\gamma(x)\) so that every \(y\in x\) has
+\(y-\gamma(x)\) in the box of log width \(L^\zeta/2\)
+on the indicated axes. Use weight
+\(w_x=\sum_{y\in x}a_y\). We allow singletons, and distinguish
+cell indices even if images agree.
+\item Use the full lift \(T\) at width \(u_i\) on this list.
+Optimize over all probability laws on the cells.
+\end{enumerate}
+Write \(\Lambda=2+\epsilon\) and let \(M_i'\) be the supremum
+of \((\Lambda F_w(p)-b_{m_i'}(p,T))/h\) over these choices.
+The preceding construction is admissible, since
+\(hL^{1.20}=o(B)\). For every cell,
+\(\log w_x\le 2r/m_0+o(1)=o(h)\) by applying
+\eqref{global} to its normalized weights with a lift absorbing
+the cell. All host ranks are \(O(m_0L)\).
+Thus
+\[
+ \Lambda-C_2-o(1)\le M_i'\le\Lambda(4096+o(1)).
+\]
+These suprema can decrease by at most \(O(M^{-190}/h)\) per
+step, by absorption and monotonicity of \(b_j\) in \(j\).
+Choose \(i<J\) with next increase \(o(1)\) and let the two
+values tend to \(M_*\). Consequently, uniformly at every
+configuration of level \(i+1\), for every law \(q\),
+\begin{equation}\label{upperopt}
+ b_j(q,D)\ge\Lambda F_w(q)-M_*h-o(h)
+ \qquad(1\le j\le m_{i+1}').
+\end{equation}
+The noise \(D\) can be supported on any translate on these
+axes at relative log width at most \(u_{i+1}-300\log M\).
+Indeed the full lift at that level absorbs it. The test may
+change the host and helper, subject to the displayed budgets.
+
+\subsection{Choosing a homogeneous alphabet}
+
+At the lower level take choices within \(1/J\) of the
+normalized supremum. With \(n_0=q_0m_i'\) and \(s=q_0 n_0\)
+we claim that, after restricting this alphabet, there are
+constants \(z_0,\alpha_0,\rho\) with
+\begin{align}
+ \log |E|&=\alpha_0 h+o(h),&
+ \log w_x&=(z_0-\alpha_0)h+o(h) \quad(x\in E),\notag\\
+ 0&\le \rho=\Lambda z_0-M_*,&
+ 3\epsilon/(4\Lambda)&\le z_0\le 4096, \notag\\
+ g_s(q,T)&\le \rho h+o(h)&&\text{for every law on }E .
+ \label{homog}
+\end{align}
+In particular the log of the total cell weight on \(E\) is
+\(z_0 h+o(h)\).
+
+To prove this let \(p\) be the law just chosen and put
+\(r=m_i'\) for the moment. For \(x\) of positive mass set
+\[
+ d_p(x)=\KL\big(\law(T+S_{r-1}(p)+\gamma(x))
+                 \Vert\law(T+S_r(p))\big).
+\]
+Its mean is \(b_r(p,T)\). At every law \(q\) on that support,
+\[
+ n_0 g_{n_0}(q,T)\le (r-1)H(p)+n_0\E_q d_p .
+\]
+Add the independent padding \(S_{r-1}(p)\) to the sum, charging
+it first. Bound each later entropy increment by dropping the
+other \(q\)-letters and using the indicated reference output
+law. This proof also works at \(r=n_0\) and final length \(s\).
+
+Pool all cells with log weight below \(-5000h\). In the rest
+use a separate bin for surprise exceeding \(\log |E_{\rm old}|+h\),
+and bin both surprise and log weight at mesh \(\sqrt h\).
+The bin entropy is \(O(\log(2+h))\). For the conditional laws
+the mean of \(\Lambda F_w-b_{n_0}\) at \(T\) is at least
+\(M_*h-o(h)\) by the padding bound and the entropy chain rule.
+Each such objective is at most \(M_*h+o(h)\) by
+\eqref{upperopt}. The first pool has \(F_w\le-904h\) and the
+surprise tail has probability at most \(e^{-h}\). Thus some
+ordinary bin attains \(M_*h+o(h)\). Take limits on this bin,
+writing \(p_0\) for its law, \(\alpha_0 h+o(h)\) for its
+conditional surprise and \(z_0 h+o(h)\) for its free energy.
+The log weight is then uniform as asserted in \eqref{homog}
+and \(b_{n_0}(p_0,T)/h\) tends to \(\rho\).
+
+Use \(d_{p_0}\) at \(r=n_0\). For every fixed \(\delta>0\)
+the event \(d_{p_0}\le(\rho-\delta)h\) has probability \(o(1)\).
+Otherwise conditioning there preserves the free energy to
+\(o(h)\), and padding to \(s\) contradicts \eqref{upperopt}.
+Since the mean tends to \(\rho h\) in units of \(h\), this
+gives \(L^1\) convergence of \(d_{p_0}/h\) to \(\rho\).
+Remove the upper exceptional set at a slowly vanishing
+tolerance, retaining mass \(1-o(1)\). The rest is \(E\), and
+padding once more gives the uniform upper bound. All errors
+up to this point are at fixed \(\epsilon\).
+
+
+\subsection{The other length and the list cover}
+
+We record the precise consequence of \SL, Sections~3--6,
+needed with \eqref{homog}. At the selected lower configuration
+keep the axes of \(T\) fixed as the new base. Put
+\[
+ B_{\rm mid}=\lfloor L^{R+\nu}/(100J)\rfloor,\qquad
+ c_1=\max(128,1/\epsilon).
+\]
+After passage to a subsequence, a subfamily \(E_0\) has
+\begin{align}
+ \log w(E_0)&=z_* h+o(h),&
+ z_0-\rho/c_1\le z_*&\le z_0 .                                  \label{mass0}
+\end{align}
+Its centers are covered by a fixed shift, a sum of ordinary
+lists, one further list, and a box. Write \(r\) for the number
+of ordinary lists and \(N_i,N_*\) for nominal log sizes in
+base \(L\). The relevant assertions are
+\begin{align}
+ N_i&\ge 1.22-o(1),&
+ \sum_{i=1}^r(N_i-v)+N_*&\le \rho\kappa+o(\kappa).
+                                                               \label{nominal}
+\end{align}
+The box uses at most \(2B_{\rm mid}\) axes beyond the new
+base and log width \(u_i+O(Q^2 L^{\zeta/2})\), where the
+subscript of \(u_i\) is the selected level.
+
+Here are the details of applying the cover argument. They
+also specify the ranges of the general implications we use.
+In \SL, Section~3 take the monotone supremum of
+\((c_1F_w-b_j)/h\) on \(E\), now with the budget
+\(B_{\rm mid}\) for extra axes, starting widths \(u_i\) and
+the same \(Q^2\) subdivision and width increments
+\(2L^{\zeta/2}\) as there. Its limit function \(\mathcal M\)
+satisfies
+\[
+ c_1 z_0-\rho\le \mathcal M(u)\le c_1 z_0\qquad(v<u<R).
+\]
+The lower bound uses the normalized cell weights and
+\eqref{homog} after absorption. For the upper bound use the
+total weight. Finite subintervals where a power saving in rank
+is available still fit inside any one subdivision.
+Choose \(1.60<t_c<1.61\) with a finite derivative. Use
+the adjacent levels for all the lengths in \SL, (10), and
+the single binned law at that point. The conditional estimate
+at the binning step is precisely the padding inequality above.
+Consequently the parameters in \SL, (13) satisfy
+\[
+ z_0-\rho/c_1\le z_*\le z_0,\qquad
+ 0\le b=c_1z_*-\mathcal M(t_c)\le\rho .
+\]
+There is a strict gap \(3z_*>\rho\), since
+\(\rho\le\Lambda z_0\) and
+\(3(1-\Lambda/c_1)>\Lambda\).
+
+The cell version of \eqref{global} used here is valid on the
+chosen host. Lift a law on the cells to the constituents in
+proportion to their weights. This preserves free energy. Widen
+the test noise by an independent full lift absorbing its support
+and the within-cell displacements. The cubic lower bound at
+that lift is bounded above by the score of the centers at the
+test noise, up to an \(o(1)\) absorption cost. This follows
+by giving the noisy center first and then the lifted difference.
+Indeed, conditional on the first observation the difference
+before the fresh lift is still in one prescribed box. The
+total rank charged beyond \(H\), including \(B_i'\), the
+middle budget and the interpolation additions
+\(O(hL^{u+8\sigma})\), \(t_c<u<R\), \(8\sigma<\min(R-u,\zeta/3)\), is
+\(o(\kappa m_0)\). All log widths are \(o(W)\). Thus the
+argument for \SL, (14) gives \(b\ge3z_*(1-t_c/u)>0\).
+
+Use the following lengths and rarity exponent in the remaining
+steps of that proof.
+\[
+ s,\quad s\lceil L^{.01}\rceil,\quad s\lceil L^{.18}\rceil,
+ \qquad d_0=1.22 .
+\]
+For clarity, the checks for changing those exponents are as
+follows.
+\begin{enumerate}
+\item The minimization of the sum of the three normalized
+scores of the fixed law uses the same adjacent-level argument
+as \SL, (15). Every extension with extra rank at most
+\(L^{R+\nu-c}\) and added width at most \(L^{\zeta/2-c}\)
+for fixed \(c>0\) fits. This includes the interpolation
+for reversibility with cap \(O(mh+1)\) at any of the three
+lengths \(m\) and final dyadic of order \(L^u/m\) with
+\(t_c<u<R\) and \(8\sigma<\min(R-u,\zeta/3)\). The rank is
+\(O(hL^{u+8\sigma})\). For the posterior experiment use the
+same law and the sum of the individual lifts and the wider
+lift on that fixed list, as in \SL, Section~3.
+\item In the witness estimate of \SL, Section~4 the gap
+\(3z_*-C_2\) becomes \(3z_*-\rho>0\). Use the least
+witness of the posterior pair with both prescribed marginals
+and the subsequence selection there. In the comparison with a
+partition of the long observation of length \(L^{t_c+o(1)}\),
+the auxiliary probe is \(\lceil L^{d_0}\rceil\).
+For a mask cap \(O(1+\kappa)\) even the square of that cap
+times this length divided by the long length tends to zero,
+since \(2\nu+d_0\le1.564<1.60\).
+The same holds for every short length and its logarithmic
+enlargements since \(v+.18\le1.18\). The filler transfer
+error \(O(h^2m/L^{t_c+o(1)})\) is \(o(Q)\) by the same
+strict gaps. Thus the block comparison, clipped count estimate
+and return to ordinary blocks of \SL, Section~5 give (22)
+there with exponent \(1.22\) and histogram entropy at most
+\(s\rho h+o(sh)\) at the first length.
+\item In \SL, Section~6 the preliminary name bound now has
+\(d_0-v-\nu=.22\). Hence the degree is still \(O(\kappa)\).
+Use the full histogram comparison at all three lengths,
+including the tail class in (32) there. Its joint price is at
+most \(\rho h+o(h)\). The geometry required for the change
+of representatives and redistribution is
+\[
+ \delta=.18>\nu,\quad d_0>v+\delta,\quad
+ \epsilon_0=\epsilon_1=.01<\delta,\quad
+ v+3\delta+\epsilon_1+2\epsilon_0\le1.57<R .
+\]
+Thus the two independent lifts, with polynomial widening
+for the second one, and the rank and rounding allowances in
+that section are valid. The fixed starting list is included
+once. Only additions beyond it are charged in the changes
+of table. Use the general implication of \RP, Theorem~5.16
+for growing multiplicity, with the comparisons in \SL,
+Section~6, and the bounded version proved in that section
+when \(\kappa\) stays bounded. In both cases the ordinary
+nominal sizes are bounded below by the rarity exponent. The
+extra list is charged in full. Uniform surprise and uniform log
+weight on the selected law give \eqref{mass0} on the covered
+subfamily. This proves \eqref{nominal} with the indicated rank
+and width budgets.
+\end{enumerate}
+In these arguments the constants in the support and weight
+bounds may depend on \(\epsilon\), which has remained fixed.
+In particular no list obtained at one optimizer has been used
+as the alphabet for the posterior experiment of another.
+
+\subsection{Choice of scale}
+
+Let \(\epsilon\) decrease to zero on completed covers. Put
+\[
+ h'=z_0 h,\quad \kappa'=h'/Q,\qquad
+ \lambda=\lim \rho/z_0\in[0,2]
+\]
+after taking a subsequence. At the \(j\)-th choice require all
+uniform \(o(h)\) errors above to be at most \(z_0 h/j\), and
+likewise for errors measured in units of \(\kappa\). Require
+\(z_0 J\) to tend to infinity and \(\log_L z_0\) to tend to
+zero. This is possible since \(z_0\) is positive at each fixed
+stage. Take \(\nu\) to converge also, reusing \(\nu,v\) for
+the limits. Then \(\log_L s=v+o(1)\). We have
+\[
+ \log w(E_0)=h'+o(h'),\qquad
+ \sum_{i=1}^r(N_i-v)+N_*\le\lambda\kappa'+o(\kappa').
+\]
+Indeed \(\rho/(c_1z_0)\to0\) and the nominal gap gives
+\(r=O(\kappa')\) with an absolute constant. In particular
+replacing the stage value of \(v\) costs \(o(\kappa')\).
+Apply \eqref{global} on the constituents, giving the list
+indices and absorbing the total error at a widened lift.
+This gives \(3\kappa'\le\sum_i N_i+N_*+o(\kappa')\) since
+\(B/m_0=o(\kappa')\). Consequently
+\[
+ v r\ge(3-\lambda)\kappa'-o(\kappa').
+\]
+Thus \(r\ge1\) eventually and \(\kappa'\) is bounded away
+from zero. The count and the sum of nominal log sizes are
+both \(O(\kappa')\), including the extra list. In the final
+units the coefficient in \eqref{upperopt} satisfies
+\(M_*h/h'=\Lambda-\rho/z_0=2-\lambda+o(1)\).
